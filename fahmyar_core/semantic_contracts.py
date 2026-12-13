@@ -909,12 +909,15 @@ def semantic_contract_coverage() -> dict[str,Any]:
             "missing_required_fields":missing,
         }
     implemented=sum(item["status"]=="IMPLEMENTED" for item in operations.values())
+    unexpected_rules=sorted(set(_RULES)-set(registry))
     return {
         "schema":"fahmyar.semantic_operation_contract_coverage",
         "version":"1.0.0",
         "operation_count":len(registry),
         "semantic_contract_implemented_count":implemented,
         "semantic_contract_not_implemented_count":len(registry)-implemented,
+        "unexpected_semantic_rules":unexpected_rules,
+        "required_field_coverage_status":"PASS" if implemented==len(registry) and not unexpected_rules else "FAIL",
         "operations":operations,
         "non_claims":[
             "field validation is not a mathematical correctness proof",
