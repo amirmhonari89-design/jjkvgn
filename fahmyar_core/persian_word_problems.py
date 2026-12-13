@@ -42,7 +42,7 @@ _PATTERNS = {
         rf"^تفاضل\s+{_NUM.format(name='a')}\s*(?:{_UNIT.format(name='ua',unit=_UNIT_PATTERN)})?\s+از\s+{_NUM.format(name='b')}\s*(?:{_UNIT.format(name='ub',unit=_UNIT_PATTERN)})?\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?)?[.!؟?]?$"
     ),
     "product": re.compile(
-        rf"^(?:حاصل\s*)?ضرب\s+{_NUM.format(name='a')}\s+(?:در|ضربدر)\s+{_NUM.format(name='b')}\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?|[?؟])?$"
+        rf"^(?:حاصل\s*)?ضرب\s+{_NUM.format(name='a')}\s+(?:در|ضربدر)\s+{_NUM.format(name='b')}\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?)?[.!؟?]?$"
     ),
     "percentage": re.compile(
         rf"^{_NUM.format(name='percent')}\s*درصد\s+(?:از\s+)?{_NUM.format(name='base')}\s*(?:چقدر(?:\s*می\s*شود|\s*میشود)?|چیست)?[.!؟?]?$"
