@@ -170,3 +170,28 @@ def test_math_solve_api_validates_and_reports_redacted_typed_ir_v2_gate():
     assert gate['raw_text_present'] is False
     assert output['execution_isolation']['typed_ir_v2_worker_gate'] == 'PASS'
     assert source not in response.text
+
+
+def test_math_plan_api_preserves_v1_preview_and_exposes_v2_gate():
+    source = "x^3 + 2*x"
+    response = client.post('/api/math/plan', json={
+        'operation': 'calculus.derivative',
+        'data': {'expression': source, 'variable': 'x', 'order': 1},
+    })
+    assert response.status_code == 200
+    output = response.json()
+    assert output['status'] == 'planned'
+    assert output['ir']['operation'] == 'calculus.derivative'
+    assert output['ir']['input_contract_status'] == 'FIELD_SET_PASS'
+    assert output['typed_math_ir_v2']['schema_version'] == '2.0'
+    assert output['typed_math_ir_v2']['validation_status'] == 'PASS'
+    assert output['typed_math_ir_v2']['raw_text_present'] is False
+    assert source not in response.text
+
+
+def test_capabilities_publish_explicit_v1_compatibility_policy():
+    capabilities = client.get('/api/math/capabilities').json()
+    assert capabilities['typed_math_ir_schema_version'] == '2.0'
+    assert capabilities['typed_math_ir_v1_compatibility'] == (
+        'preserved_until_separately_versioned_deprecation'
+    )

@@ -207,6 +207,9 @@ def build_report() -> dict[str, Any]:
         route = routes.get(name)
         rows[name] = {
             "domain": metadata["domain"],
+            "runtime_solver_smoke_test": "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_valid_samples_reach_real_solver_and_no_verifier_fails" in (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED",
+            "empty_payload_rejection_test": "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_registered_handlers_reject_empty_payloads" in (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED",
+            "test_matrix_scope": "valid_runtime_sample_and_empty_payload_only; boundary_and_inconsistent_cases_still_partial",
             "phase": metadata["phase"],
             "handler_registry": handler,
             "required_fields": sorted(required),
@@ -247,6 +250,8 @@ def build_report() -> dict[str, Any]:
         "operations_with_verifier_route_static_signal": sum(r["verifier_route_static_signal"] != "NO_STATIC_ROUTE_UNKNOWN" for r in rows.values()),
         "operations_with_no_test_literal_signal": sum(r["test_file_literal_signal_count"] == 0 for r in rows.values()),
         "operations_with_complete_test_matrix": 0,
+        "operations_with_runtime_solver_smoke_test": sum(r["runtime_solver_smoke_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()),
+        "operations_with_empty_payload_rejection_test": sum(r["empty_payload_rejection_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()),
     }
     hard_pass = (
         len(rows) == 126 and names == contract_names and not (names - handler_names)
@@ -319,7 +324,9 @@ def main() -> int:
         f"required_rule_gaps={summary['operations_with_missing_required_rules']};"
         f"optional_rule_gaps={summary['operations_with_missing_optional_rules']};"
         f"verifier_route_signals={summary['operations_with_verifier_route_static_signal']};"
-        "test_matrices=0/126;status=PARTIAL_NOT_RELEASE_READY"
+        f"runtime_smoke={summary['operations_with_runtime_solver_smoke_test']}/126;"
+        f"empty_payload={summary['operations_with_empty_payload_rejection_test']}/126;"
+        "boundary_inconsistent_matrices=PARTIAL;status=PARTIAL_NOT_RELEASE_READY"
     )
     return 0 if report["hard_registry_invariants"] == "PASS" else 1
 

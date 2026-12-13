@@ -6,7 +6,8 @@ from fastapi.testclient import TestClient
 
 from fahmyar_core.api import app
 from fahmyar_core.contracts import load_operation_contract_registry
-from fahmyar_core.math_workbench import supported_math_operations
+from fahmyar_core.math_workbench import solve_math_request, supported_math_operations
+from fahmyar_core.verification import verify_math_result
 from fahmyar_core.planner import plan_math_request
 
 client = TestClient(app)
@@ -349,3 +350,32 @@ def test_planner_dag_marks_non_expression_operations_without_claiming_parse():
     )
     assert node["status"] == "NOT_APPLICABLE"
     assert node["parsed_expression_count"] == 0
+
+
+def test_all_126_valid_samples_reach_real_solver_and_no_verifier_fails():
+    contracts = load_operation_contract_registry()["operations"]
+    operations = supported_math_operations()
+    assert len(operations) == 126
+
+    observed_verifier_states = {"pass": 0, "unknown": 0, "not_run": 0}
+    for item in operations:
+        operation = item["operation"]
+        sample = _sample_data_for_contract(contracts[operation]["required"], operation)
+        solved = solve_math_request({"operation": operation, "data": sample})
+        assert solved.get("status") == "solved", (
+            operation, solved.get("status"), solved.get("code")
+        )
+        verdict = verify_math_result(operation, sample, solved)
+        assert verdict.status in {"pass", "unknown", "not_run"}, (
+            operation, verdict.status, verdict.verifier_id, verdict.reasons
+        )
+        observed_verifier_states[verdict.status] += 1
+
+    assert sum(observed_verifier_states.values()) == 126
+
+
+def test_all_126_registered_handlers_reject_empty_payloads():
+    for item in supported_math_operations():
+        operation = item["operation"]
+        result = solve_math_request({"operation": operation, "data": {}})
+        assert result.get("status") != "solved", operation
