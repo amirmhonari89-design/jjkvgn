@@ -283,7 +283,10 @@ def parse_persian_word_problem(source: str) -> dict[str, Any]:
             "provider":"none","message":"دو موجودیت و مقدارهایشان استخراج شدند؛ هیچ حل‌گری اجرا نشده است."}
 
     # Incomplete units/relations should trigger clarification rather than a guess.
-    if re.search(r"\b(?:مجموع|جمع|تفاضل|نسبت|درصد|برابر)\b", text):
+    if (
+        re.search(r"\b(?:مجموع|جمع|تفاضل|درصد|برابر)\b", text)
+        or re.match(r"^نسبت(?:$|\s+(?!به\b))", text)
+    ):
         return {"status":"clarification_required","reason":"incomplete_or_ambiguous_word_problem",
                 "message":"رابطه یا واحد مسئله کامل و بی‌ابهام نیست؛ مقدار یا واحد لازم را روشن کن.",
                 "requires_confirmation":True,"execution_performed":False,"persistence":"disabled"}
