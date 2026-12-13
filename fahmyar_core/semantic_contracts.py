@@ -107,13 +107,22 @@ _RULES: dict[str, dict[str, str]] = {
     "statistics.linear_regression": {"x": "number_list_2_1000", "y": "number_list_2_1000"},
 
     # Phase E graph contract: nodes and edges are bounded, references resolved.
-    "graph.topological_sort": {"nodes": "string_list_1_100", "edges": "graph_edges_500"},
-    "graph.strongly_connected_components": {"nodes": "string_list_1_100", "edges": "graph_edges_500"},
-    "graph.maximum_flow": {"nodes": "string_list_1_100", "edges": "graph_edges_500"},
+    "graph.topological_sort": {"nodes": "node_list_1_100_any", "edges": "graph_edges_500"},
+    "graph.strongly_connected_components": {"nodes": "node_list_1_100_any", "edges": "graph_edges_500"},
+    "graph.maximum_flow": {"nodes": "node_list_1_100_any", "edges": "graph_edges_500"},
     # Phase D graph contract uses string IDs and at most 60 nodes/240 edges.
     "graph.dijkstra": {"nodes": "string_list_1_60", "edges": "graph_edges_240"},
     "graph.minimum_spanning_tree": {"nodes": "string_list_1_60", "edges": "graph_edges_240"},
     "discrete.shortest_path": {"nodes": "string_list_1_60", "edges": "weighted_or_unweighted_graph_edges_240"},
+
+    # Geometry: exact positive dimensions and bounded simple-polygon inputs.
+    "geometry.area": {"shape": "shape_name", "dimensions": "positive_dimension_map"},
+    "geometry.perimeter": {"shape": "shape_name", "dimensions": "positive_dimension_map"},
+    "geometry.volume": {"shape": "shape_name", "dimensions": "positive_dimension_map"},
+    "geometry.surface_area": {"shape": "shape_name", "dimensions": "positive_dimension_map"},
+    "geometry.polygon_area": {"vertices": "point_list_3_150"},
+    "geometry.point_in_polygon": {"vertices": "point_list_3_150", "point": "number_list_exact_2"},
+    "geometry.triangle_classify": {"sides": "positive_list_exact_3"},
 
     # Statistical summaries and intervals with explicit domains.
     "statistics.mean_t_interval": {
@@ -166,15 +175,28 @@ def _list_error(value: Any, rule: str, field: str) -> str | None:
         minimum, maximum = 2, 3
     elif rule == "number_list_exact_2":
         minimum = maximum = 2
+    elif rule == "positive_list_exact_3":
+        minimum = maximum = 3
+    elif rule == "point_list_3_150":
+        minimum, maximum = 3, 150
     else:
         return None
     if not isinstance(value, list) or not minimum <= len(value) <= maximum:
         return field + f":must_be_list_{minimum}_{maximum}"
+    if rule == "point_list_3_150":
+        for index, point in enumerate(value):
+            if not isinstance(point, list) or len(point) != 2 or any(_exact(v) is None for v in point):
+                return field + f"[{index}]:must_be_numeric_coordinate_pair"
+        return None
     integer_rule = rule.startswith("integer")
     for index, item in enumerate(value):
         number = _integer(item) if integer_rule else _exact(item)
         if number is None:
             return field + f"[{index}]:" + ("must_be_exact_integer" if integer_rule else "must_be_exact_number")
+        if rule in {"nonnegative_list_2_20", "positive_list_exact_3"} and number < 0:
+            return field + f"[{index}]:must_be_nonnegative"
+        if rule == "positive_list_exact_3" and number <= 0:
+            return field + f"[{index}]:must_be_positive"
         if rule == "nonnegative_list_2_20" and number < 0:
             return field + f"[{index}]:must_be_nonnegative"
         if rule == "integer_list_2_8_signed_1e20" and abs(number) > 10**20:
@@ -191,8 +213,16 @@ def _list_error(value: Any, rule: str, field: str) -> str | None:
 def _field_error(value: Any, rule: str, field: str) -> str | None:
     if rule == "true":
         return None if value is True else field + ":must_be_true_boolean"
+    if rule == "shape_name":
+        return None if isinstance(value, str) and value in {"square","rectangle","circle","triangle","trapezoid","parallelogram","rhombus","cube","cuboid","cylinder","sphere","cone"} else field + ":unsupported_shape"
+    if rule == "positive_dimension_map":
+        if not isinstance(value, dict):
+            return field + ":must_be_object"
+        if any(not isinstance(key,str) or _exact(item) is None or _exact(item) <= 0 for key,item in value.items()):
+            return field + ":all_dimensions_must_be_positive_exact_numbers"
+        return None
     if rule == "alternative_hypothesis":
-        return None if value in {"two-sided", "greater", "less"} else field + ":invalid_alternative"
+        return None if isinstance(value,str) and value in {"two-sided", "greater", "less"} else field + ":invalid_alternative"
     if rule == "confidence_90_95_99":
         number = _exact(value)
         return None if number in {Fraction(9,10),Fraction(19,20),Fraction(99,100)} else field + ":invalid_confidence"
@@ -247,6 +277,14 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
         return None
     if rule.endswith("list_2_20") or rule.endswith("list_1_1000"):
         return _list_error(value, rule, field)
+    if rule == "node_list_1_100_any":
+        if not isinstance(value,list) or not 1 <= len(value) <= 100:
+            return field + ":invalid_node_count"
+        if any(isinstance(item,bool) or not isinstance(item,(str,int)) or item=="" for item in value):
+            return field + ":invalid_node_id"
+        if len(set((type(item).__name__,item) for item in value)) != len(value):
+            return field + ":duplicate_node_id"
+        return None
     if rule in {"string_list_1_100", "string_list_1_60"}:
         maximum = 100 if rule.endswith("100") else 60
         if not isinstance(value,list) or not 1 <= len(value) <= maximum:
@@ -264,7 +302,7 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
             allowed_lengths = {2,3} if rule == "weighted_or_unweighted_graph_edges_240" else {3}
             if not isinstance(edge,list) or len(edge) not in allowed_lengths:
                 return field+f"[{index}]:invalid_edge_shape"
-            if not isinstance(edge[0],str) or not isinstance(edge[1],str) or not edge[0] or not edge[1]:
+            if any(isinstance(item,bool) or not isinstance(item,(str,int)) or item=="" for item in edge[:2]):
                 return field+f"[{index}]:invalid_endpoint"
             if len(edge)==3:
                 weight=_exact(edge[2])
@@ -367,6 +405,45 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
         if operation=="graph.maximum_flow":
             if data.get("source") not in set(nodes or []) or data.get("sink") not in set(nodes or []) or data.get("source")==data.get("sink"):
                 errors.append("flow_terminals_must_be_distinct_existing_nodes")
+    if operation.startswith("geometry.") and operation in {"geometry.area","geometry.perimeter","geometry.volume","geometry.surface_area"}:
+        shape=data.get("shape")
+        dims=data.get("dimensions")
+        if isinstance(shape,str) and isinstance(dims,dict):
+            allowed=None
+            if operation in {"geometry.area","geometry.perimeter"}:
+                allowed={
+                    "square":{"side"},"rectangle":{"length","width"},"circle":{"radius"},
+                    "triangle":{"base","height"} if operation=="geometry.area" else {"a","b","c"},
+                    "trapezoid":{"base1","base2","height"},"parallelogram":{"base","height"},
+                    "rhombus":{"diagonal1","diagonal2"},
+                }
+                if operation=="geometry.perimeter":
+                    allowed={"square":{"side"},"rectangle":{"length","width"},"circle":{"radius"},"triangle":{"a","b","c"}}
+            elif operation=="geometry.volume":
+                allowed={"cube":{"side"},"cuboid":{"length","width","height"},
+                         "cylinder":{"radius","height"},"sphere":{"radius"},"cone":{"radius","height"}}
+            else:
+                allowed={"cube":{"side"},"cuboid":{"length","width","height"},
+                         "sphere":{"radius"},"cylinder":{"radius","height"}}
+            expected=allowed.get(shape)
+            if expected is None or set(dims)!=expected:
+                errors.append("geometry_shape_dimension_contract_mismatch")
+    if operation=="geometry.triangle_classify":
+        sides=data.get("sides")
+        if isinstance(sides,list) and len(sides)==3:
+            values=[_exact(v) for v in sides]
+            if all(v is not None and v>0 for v in values):
+                a,b,c=values
+                if a+b<=c or a+c<=b or b+c<=a:
+                    errors.append("triangle_inequality_violated")
+    if operation=="number_theory.proportion_wilson_interval":
+        successes,n=_integer(data.get("successes")),_integer(data.get("sample_size"))
+        if successes is not None and n is not None and successes>n:
+            errors.append("successes_exceed_sample_size")
+    if operation=="number_theory.modular_inverse":
+        value,modulus=_integer(data.get("value")),_integer(data.get("modulus"))
+        if value is not None and modulus is not None and gcd(value,modulus)!=1:
+            errors.append("modular_inverse_requires_coprime_value")
     return SemanticValidation("FAIL" if errors else "PASS",tuple(sorted(set(errors))),tuple(sorted(rule)))
 
 
