@@ -278,7 +278,7 @@ def build_operation_ir_v2(operation: str, data: dict[str, Any]) -> IRV2BridgeRes
     quantities, entities, skipped, scalar_ambiguities, scalar_spans, scalar_source_lengths = (
         _collect_scalar_inputs(data, expression_fields)
     )
-    source_spans.extend(scalar_spans)
+    spans.extend(scalar_spans)
     source_lengths.update(scalar_source_lengths)
     constraints: list[IRV2Constraint] = []
     relations: list[IRV2Relation] = []
