@@ -386,9 +386,23 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
     ]
     solver_family, execution_mode, resource_profile = _solver_profile(operation, metadata["domain"], metadata["phase"])
     verifier_method, verifier_status = _verifier_profile(operation, solver_family)
+    from .semantic_contracts import validate_operation_semantics
+    semantic_result = validate_operation_semantics(operation, data)
+    if semantic_result.status == "FAIL":
+        return {
+            "status": "invalid_input",
+            "code": "semantic_contract_rejected",
+            "message": "اعتبارسنجی نوع یا قید معنایی ورودی موفق نبود؛ اجرا متوقف شد.",
+            "semantic_validation": {"status": "FAIL", "errors": list(semantic_result.errors)},
+            "planner_version": PLANNER_VERSION,
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+
     planner_dag = _build_planner_dag(
         expressions, solver_family, execution_mode, resource_profile, verifier_method
     )
+    planner_dag["nodes"][0]["semantic_validation_status"] = semantic_result.status
 
     return {
         "status": "planned",
@@ -413,8 +427,8 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
             "version": CONTRACT_VERSION,
             "status": "FIELD_SET_PASS",
             "validation_scope": "required_optional_field_names_only",
-            "value_type_validation": "NOT_RUN",
-            "semantic_validation": "NOT_RUN",
+            "value_type_validation": "PASS" if semantic_result.status == "PASS" else "NOT_RUN",
+            "semantic_validation": semantic_result.status,
         },
         "solver_plan": {
             "solver_family": solver_family,
@@ -429,6 +443,7 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
             "independence_note": "این پاسخ فقط روش پیشنهادی را معرفی می‌کند؛ اجرای verifier مستقل در این endpoint انجام نمی‌شود.",
         },
         "planner_dag": planner_dag,
+        "semantic_validation": {"status": semantic_result.status, "checks": list(semantic_result.checks), "errors": list(semantic_result.errors)},
         "execution_performed": False,
         "persistence": "disabled",
         "privacy_note": "مقادیر ورودی در خروجی تکرار نمی‌شوند و این endpoint دادهٔ مسئله را ذخیره نمی‌کند.",
