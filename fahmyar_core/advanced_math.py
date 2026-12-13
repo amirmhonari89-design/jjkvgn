@@ -522,7 +522,12 @@ def _multivariable(data: dict[str, Any], operation: str) -> dict[str, Any]:
 
 def _linear_ode(data: dict[str, Any]) -> dict[str, Any]:
     _keys(data, {"independent", "dependent", "terms", "rhs"}, {"initial_conditions"})
-    independent = _var(data["independent"])
+    # Keep the same SymPy symbol assumptions as parse_expr_safe. Using
+    # _var(real=True) here made an otherwise identical RHS symbol compare as
+    # a different free symbol and rejected valid independent-variable terms.
+    independent_name = data["independent"]
+    _var(independent_name)  # validate the bounded identifier
+    independent = sp.Symbol(independent_name)
     dependent_name = data["dependent"]
     if not isinstance(dependent_name, str) or not re.fullmatch(r"[A-Za-z]{1,3}", dependent_name):
         raise AdvancedMathError("invalid_dependent", "نام تابع وابسته معتبر نیست.")

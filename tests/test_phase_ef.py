@@ -240,3 +240,21 @@ def test_plot_ui_uses_safe_svg_dom_construction_only():
     assert "createElementNS" in script
     for forbidden in ("innerHTML", "outerHTML", "eval(", "new Function", "localStorage"):
         assert forbidden not in script
+
+
+def test_linear_ode_rhs_uses_the_same_symbol_as_independent_variable():
+    output = solve("differential_equations.solve_linear_ode", {
+        "independent": "x",
+        "dependent": "y",
+        "rhs": "x",
+        "terms": [
+            {"order": 2, "coefficient": "1"},
+            {"order": 0, "coefficient": "1"},
+        ],
+        "initial_conditions": [
+            {"order": 0, "point": "0", "value": "1"},
+            {"order": 1, "point": "0", "value": "0"},
+        ],
+    })
+    assert output["status"] == "solved", output
+    assert output["result"]["verified_by_substitution"] is True
