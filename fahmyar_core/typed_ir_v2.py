@@ -170,6 +170,14 @@ def format_exact_number(value: Fraction | Decimal | int) -> str:
     return decimal_text if decimal_text is not None else f"{exact.numerator}/{exact.denominator}"
 
 
+def _is_canonical_exact_number(text: str, exact: Fraction) -> bool:
+    # Preserve an explicitly supplied reduced fraction even when it also has
+    # a finite decimal representation (for example 3/4); never round it.
+    if "/" in text:
+        return exact.denominator > 1 and text == f"{exact.numerator}/{exact.denominator}"
+    return format_exact_number(exact) == text
+
+
 def unit_dimension(unit: str | None) -> tuple[tuple[str, int], ...] | None:
     """Return a canonical dimension vector, or None for an unregistered unit."""
     if unit is None:
@@ -238,7 +246,7 @@ def validate_typed_ir_v2(
 
     for item in ir.quantities:
         exact = parse_exact_number(item.value)
-        if exact is None or format_exact_number(exact) != item.value:
+        if exact is None or not _is_canonical_exact_number(item.value, exact):
             errors.append("quantity_value_not_canonical_exact_number")
         axes = [axis for axis, _ in item.dimension]
         if len(axes) != len(set(axes)):
