@@ -231,6 +231,19 @@ class TypedMathIRV2Tests(unittest.TestCase):
         self.assertEqual(migrated.ir.quantities[0].dimension, (("L", 1),))
         self.assertFalse(migrated.ir.raw_text_present)
 
+    def test_v1_adapter_marks_unknown_units_ambiguous_without_guessing(self):
+        span = SourceSpan("legacy_unknown_unit", 0, 1)
+        legacy = TypedMathIR(
+            "1.0", "solve",
+            knowns=(Known("k_unknown", "2", "furlong", span),),
+            raw_text_present=False,
+        )
+        migrated = migrate_typed_ir_v1_to_v2(legacy)
+        self.assertIsNone(migrated.ir.quantities[0].unit)
+        self.assertIn("legacy_quantity_unit_unmapped:k_unknown", migrated.ir.ambiguity_flags)
+        self.assertIn("legacy_quantity_unit_unmapped:k_unknown", migrated.warnings)
+        self.assertIn("clarification_required", validate_typed_ir_v2(migrated.ir).warnings)
+
     def test_v1_adapter_rejects_raw_text_flag(self):
         legacy = TypedMathIR("1.0", "solve", raw_text_present=True)
         with self.assertRaises(ValueError):
