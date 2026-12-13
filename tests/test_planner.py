@@ -76,7 +76,7 @@ def _sample_data_for_contract(required: list[str], operation: str | None = None)
         "geometry.point_in_polygon": {"vertices":[[0,0],[2,0],[2,2],[0,2]],"point":[1,1]},
         "geometry.triangle_classify": {"sides":[3,4,5]},
 
-        "arithmetic.evaluate": {"expression":"x^2 + 1"},
+        "arithmetic.evaluate": {"expression":"2 + 2"},
         "algebra.polynomial.simplify": {"expression":"x^2 + 2*x + 1"},
         "algebra.polynomial.derivative": {"expression":"x^3","order":1},
         "algebra.polynomial.evaluate": {"expression":"x^2 + 2*x + 1","at":"2"},

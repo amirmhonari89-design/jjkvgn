@@ -57,7 +57,9 @@ class _GuardedData(dict):
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """Use the same line-ending-independent source hash as the runtime loader."""
+    content = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def build_contract_registry() -> dict[str, Any]:
