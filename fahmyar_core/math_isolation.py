@@ -132,9 +132,14 @@ def execute_isolated_math_request(payload: dict[str, Any]) -> tuple[dict[str, An
         admission_store, global_limit, admission_scope = configured_global_admission()
         if admission_store is not None:
             now = int(time.time())
-            admission_lease = admission_store.acquire_worker_slot(
-                global_limit, now + int(WORKER_TIMEOUT_SECONDS) + 35, now
-            )
+            try:
+                admission_lease = admission_store.acquire_worker_slot(
+                    global_limit, now + int(WORKER_TIMEOUT_SECONDS) + 35, now
+                )
+            except Exception as exc:
+                # Database/locking failures are translated to a safe closed
+                # error instead of leaking backend details through the API.
+                raise MathIsolationError("math_global_admission_unavailable") from exc
             if admission_lease is None:
                 raise MathIsolationBusy("math_global_worker_capacity_reached")
         # Spawn is preferred in services. Interactive interpreters without a
