@@ -695,12 +695,26 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
     if operation in {"multivariable.gradient","multivariable.hessian","multivariable.laplacian",
                      "multivariable.critical_points","multivariable.jacobian",
                      "multivariable.divergence","multivariable.curl"}:
-        variables=set(data.get("variables",[]))
+        raw_variables = data.get("variables", [])
+        if not isinstance(raw_variables, list) or not raw_variables or any(
+            not isinstance(item, str) or not item for item in raw_variables
+        ):
+            errors.append("multivariable_variables_invalid")
+            variables = set()
+        else:
+            variables = set(raw_variables)
         fields=("expression",) if "expression" in data else ("expressions",) if "expressions" in data else ("components",)
         for field in fields:
             values=data.get(field,[])
-            if isinstance(values,str): values=[values]
+            if isinstance(values,str):
+                values=[values]
+            elif not isinstance(values,list):
+                errors.append("multivariable_expression_collection_invalid")
+                continue
             for expression in values:
+                if not isinstance(expression,str):
+                    errors.append("multivariable_expression_invalid")
+                    break
                 symbols=_safe_symbols(expression)
                 if symbols is not None and not symbols.issubset(variables):
                     errors.append("multivariable_expression_uses_undeclared_variable")
