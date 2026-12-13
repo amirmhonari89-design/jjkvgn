@@ -19,6 +19,9 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(p["ir"]["schema_version"], "1.0")
         self.assertFalse(p["ir"]["raw_text_present"])
         self.assertEqual(p["ir"]["variables"][0]["symbol"], "x")
+        self.assertEqual(p["plan"]["planner_dag"]["status"], "PREVIEW_ONLY")
+        self.assertFalse(p["plan"]["planner_dag"]["execution_performed"])
+        self.assertEqual(p["plan"]["planner_dag"]["scope"], "single_operation")
 
     def test_unsupported_text_abstains(self):
         p = propose_chat_turn("بهترین روش برای یادگیری ریاضی چیست؟")
