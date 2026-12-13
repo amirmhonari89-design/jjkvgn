@@ -39,19 +39,19 @@ _PATTERNS = {
         rf"^(?:مجموع|جمع)\s+{_NUM.format(name='a')}\s*(?:{_UNIT.format(name='ua',unit=_UNIT_PATTERN)})?\s+(?:و|با)\s+{_NUM.format(name='b')}\s*(?:{_UNIT.format(name='ub',unit=_UNIT_PATTERN)})?\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?)?[.!؟?]?$"
     ),
     "difference": re.compile(
-        rf"^تفاضل\s+{_NUM.format(name='a')}\s*(?:{_UNIT.format(name='ua',unit=_UNIT_PATTERN)})?\s+از\s+{_NUM.format(name='b')}\s*(?:{_UNIT.format(name='ub',unit=_UNIT_PATTERN)})?\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?|[?؟])?$"
+        rf"^تفاضل\s+{_NUM.format(name='a')}\s*(?:{_UNIT.format(name='ua',unit=_UNIT_PATTERN)})?\s+از\s+{_NUM.format(name='b')}\s*(?:{_UNIT.format(name='ub',unit=_UNIT_PATTERN)})?\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?)?[.!؟?]?$"
     ),
     "product": re.compile(
         rf"^(?:حاصل\s*)?ضرب\s+{_NUM.format(name='a')}\s+(?:در|ضربدر)\s+{_NUM.format(name='b')}\s*(?:چیست|چقدر(?:\s*می\s*شود|\s*میشود)?|[?؟])?$"
     ),
     "percentage": re.compile(
-        rf"^{_NUM.format(name='percent')}\s*درصد\s+(?:از\s+)?{_NUM.format(name='base')}\s*(?:چقدر(?:\s*می\s*شود|\s*میشود)?|چیست|[?؟])?$"
+        rf"^{_NUM.format(name='percent')}\s*درصد\s+(?:از\s+)?{_NUM.format(name='base')}\s*(?:چقدر(?:\s*می\s*شود|\s*میشود)?|چیست)?[.!؟?]?$"
     ),
     "ratio": re.compile(
         rf"^نسبت\s+{_NUM.format(name='a')}\s+به\s+{_NUM.format(name='b')}\s*(?:را\s+)?(?:ساده\s*کن|ساده\s*کنید)?[.!؟?]?$"
     ),
     "two_entities": re.compile(
-        rf"^(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='a')}\s+(?P<ua>{_UNIT_PATTERN})\s+دارد\s+و\s+(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='b')}\s+(?P<ub>{_UNIT_PATTERN})\s+دارد[؛،.]?\s*(?:روی\s*هم|در\s*مجموع|مجموعاً)\s*(?:چند|چقدر)\s*(?:_UNIT_PATTERN\s*)?(?:دارد|دارند)?[.!؟?]?$"
+        rf"^(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='a')}\s+(?P<ua>{_UNIT_PATTERN})\s+دارد\s+و\s+(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='b')}\s+(?P<ub>{_UNIT_PATTERN})\s+دارد[؛،.]?\s*(?:روی\s*هم|در\s*مجموع|مجموعاً)\s*(?:چند|چقدر)\s*(?:{_UNIT_PATTERN}\s*)?(?:دارد|دارند)?[.!؟?]?$"
     ),
 }
 
