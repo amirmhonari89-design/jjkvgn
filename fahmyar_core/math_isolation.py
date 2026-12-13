@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 from threading import BoundedSemaphore
+import time
 from typing import Any
 
 MAX_WORKER_INPUT_BYTES = 32 * 1024
@@ -15,6 +16,25 @@ WORKER_TIMEOUT_SECONDS = 12.0
 MAX_CONCURRENT_WORKERS = 2
 _WORKER_SLOTS = BoundedSemaphore(MAX_CONCURRENT_WORKERS)
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+
+def configured_global_admission():
+    """Return optional single-host SQLite admission backend, or process-local scope."""
+    path = os.environ.get("FAHMYAR_GLOBAL_STATE_DB", "").strip()
+    if not path:
+        return None, MAX_CONCURRENT_WORKERS, "per_process_semaphore_only"
+    try:
+        limit = int(os.environ.get("FAHMYAR_GLOBAL_WORKER_LIMIT", str(MAX_CONCURRENT_WORKERS)))
+    except (TypeError, ValueError) as exc:
+        raise MathIsolationError("global_admission_configuration_invalid") from exc
+    if not 1 <= limit <= 128:
+        raise MathIsolationError("global_admission_configuration_invalid")
+    try:
+        from .atomic_state import SQLiteAtomicStateStore
+        return SQLiteAtomicStateStore(path), limit, "shared_host_sqlite"
+    except Exception as exc:
+        raise MathIsolationError("global_admission_store_unavailable") from exc
 
 
 class MathIsolationError(RuntimeError):
@@ -105,7 +125,18 @@ def execute_isolated_math_request(payload: dict[str, Any]) -> tuple[dict[str, An
     process = None
     parent_connection = None
     child_connection = None
+    admission_store = None
+    admission_lease = None
+    admission_scope = "per_process_semaphore_only"
     try:
+        admission_store, global_limit, admission_scope = configured_global_admission()
+        if admission_store is not None:
+            now = int(time.time())
+            admission_lease = admission_store.acquire_worker_slot(
+                global_limit, now + int(WORKER_TIMEOUT_SECONDS) + 35, now
+            )
+            if admission_lease is None:
+                raise MathIsolationBusy("math_global_worker_capacity_reached")
         # Spawn is preferred in services. Interactive interpreters without a
         # re-importable __main__ path use fork on POSIX to remain executable.
         import __main__
@@ -162,6 +193,8 @@ def execute_isolated_math_request(payload: dict[str, Any]) -> tuple[dict[str, An
             raise MathIsolationError("math_worker_cpu_measurement_unavailable")
         if verification.get("status") not in {"pass", "fail", "unknown", "not_run"}:
             raise MathIsolationError("math_worker_verification_status_invalid")
+        controls["global_admission_scope"] = admission_scope
+        controls["cross_replica_global_limit_enforced"] = False
         return solver_output, verification, controls
     except MathIsolationError:
         raise
@@ -185,6 +218,12 @@ def execute_isolated_math_request(payload: dict[str, Any]) -> tuple[dict[str, An
                 process.close()
             except Exception:
                 pass
+        if admission_store is not None and admission_lease is not None:
+            try:
+                admission_store.release_worker_slot(admission_lease)
+            except Exception:
+                # The bounded lease expires if cleanup cannot reach the store.
+                pass
         _WORKER_SLOTS.release()
 
 
@@ -202,4 +241,6 @@ def public_execution_controls(controls: dict[str, Any]) -> dict[str, Any]:
         "peak_rss_bytes": controls.get("peak_rss_bytes"),
         "cpu_used_seconds": controls.get("cpu_used_seconds"),
         "worker_duration_seconds": controls.get("worker_duration_seconds"),
+        "global_admission_scope": controls.get("global_admission_scope", "per_process_semaphore_only"),
+        "cross_replica_global_limit_enforced": controls.get("cross_replica_global_limit_enforced") is True,
     }
