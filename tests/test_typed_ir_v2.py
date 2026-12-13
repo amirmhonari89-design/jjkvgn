@@ -167,6 +167,39 @@ class TypedMathIRV2Tests(unittest.TestCase):
         self.assertTrue(result.valid, result.errors)
         self.assertIn("clarification_required", result.warnings)
 
+    def test_constraint_expression_is_safely_parsed_and_bound_to_declared_variables(self):
+        valid = TypedMathIRV2(
+            "2.0", "safe_expr",
+            variables=(IRV2Variable("v_x", "x"),),
+            constraints=(IRV2Constraint("c1", "equation", "x^2 = 9", ("v_x",)),),
+        )
+        self.assertTrue(validate_typed_ir_v2(valid).valid)
+        invalid_call = TypedMathIRV2(
+            "2.0", "unsafe",
+            variables=(IRV2Variable("v_x", "x"),),
+            constraints=(IRV2Constraint("c1", "equation", "__import__('os') = x", ("v_x",)),),
+        )
+        self.assertIn("constraint_function_not_allowlisted", validate_typed_ir_v2(invalid_call).errors)
+        unknown = TypedMathIRV2(
+            "2.0", "unknown",
+            variables=(IRV2Variable("v_x", "x"),),
+            constraints=(IRV2Constraint("c1", "equation", "x + y = 1", ("v_x",)),),
+        )
+        self.assertIn("constraint_symbol_unresolved", validate_typed_ir_v2(unknown).errors)
+
+    def test_constraint_kind_and_reference_consistency(self):
+        mismatch = TypedMathIRV2(
+            "2.0", "mismatch",
+            variables=(IRV2Variable("v_x", "x"), IRV2Variable("v_y", "y")),
+            constraints=(IRV2Constraint("c1", "equation", "x = 1", ("v_x", "v_y")),),
+        )
+        self.assertIn("constraint_variable_reference_mismatch", validate_typed_ir_v2(mismatch).errors)
+        malformed = TypedMathIRV2(
+            "2.0", "malformed",
+            constraints=(IRV2Constraint("c1", "equation", "x + = 2", ()),),
+        )
+        self.assertIn("equation_constraint_requires_equality", validate_typed_ir_v2(malformed).errors)
+
     def test_v1_adapter_migrates_without_raw_source_text(self):
         span = SourceSpan("legacy", 0, 2)
         legacy = TypedMathIR(
