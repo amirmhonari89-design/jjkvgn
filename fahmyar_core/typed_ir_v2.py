@@ -192,6 +192,111 @@ def _dimension_dict(dimension: tuple[tuple[str, int], ...]) -> dict[str, int]:
     return {axis: power for axis, power in dimension}
 
 
+_ALLOWED_FUNCTIONS = {
+    "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh",
+    "exp", "log", "ln", "sqrt", "abs", "floor", "ceil",
+}
+_ALLOWED_CONSTANTS = {"pi", "E", "I"}
+_COMPARISON = re.compile(r"(<=|>=|==|!=|=|<|>)")
+
+
+def _constraint_names(expression: str, expected_symbols: set[str]) -> tuple[set[str] | None, str | None]:
+    """Parse a bounded mathematical expression into a strict, non-executing AST.
+
+    No eval/exec, attribute access, indexing, comprehensions, lambdas, or
+    arbitrary function calls are accepted. Variable names must match the
+    declared variable references exactly.
+    """
+    import ast
+    from decimal import Decimal, InvalidOperation
+
+    if not isinstance(expression, str) or not expression or len(expression) > 500:
+        return None, "invalid_constraint_expression"
+    comparison_matches = list(_COMPARISON.finditer(expression))
+    if len(comparison_matches) > 1:
+        return None, "constraint_multiple_comparisons"
+    comparison = comparison_matches[0] if comparison_matches else None
+    if comparison:
+        left, right = expression[:comparison.start()].strip(), expression[comparison.end():].strip()
+        operator = comparison.group(1)
+        if not left or not right:
+            return None, "constraint_missing_comparison_operand"
+    else:
+        left, right, operator = expression.strip(), None, None
+
+    # v2 expressions use mathematical caret notation; map it to Python's AST power node.
+    parts = [left] + ([right] if right is not None else [])
+    discovered: set[str] = set()
+    total_nodes = 0
+
+    def parse_side(source: str) -> str | None:
+        nonlocal total_nodes
+        try:
+            tree = ast.parse(source.replace("^", "**"), mode="eval")
+        except (SyntaxError, ValueError, TypeError):
+            return "constraint_expression_syntax_invalid"
+
+        def visit(node: ast.AST, depth: int = 0) -> str | None:
+            nonlocal total_nodes
+            total_nodes += 1
+            if total_nodes > 180 or depth > 24:
+                return "constraint_expression_complexity_exceeded"
+            if isinstance(node, ast.Expression):
+                return visit(node.body, depth + 1)
+            if isinstance(node, ast.Constant):
+                if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
+                    return "constraint_literal_type_unsupported"
+                segment = ast.get_source_segment(source.replace("^", "**"), node)
+                try:
+                    value = Decimal(segment or str(node.value))
+                except (InvalidOperation, ValueError):
+                    return "constraint_numeric_literal_invalid"
+                if not value.is_finite() or abs(value) > Decimal("1e100"):
+                    return "constraint_numeric_literal_out_of_range"
+                return None
+            if isinstance(node, ast.Name):
+                if node.id in expected_symbols:
+                    discovered.add(node.id)
+                    return None
+                if node.id in _ALLOWED_CONSTANTS:
+                    return None
+                return "constraint_symbol_unresolved"
+            if isinstance(node, ast.BinOp):
+                if not isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow, ast.Mod, ast.FloorDiv)):
+                    return "constraint_operator_unsupported"
+                if isinstance(node.op, ast.Pow):
+                    exponent = node.right
+                    if not isinstance(exponent, ast.Constant) or isinstance(exponent.value, bool) or not isinstance(exponent.value, int) or abs(exponent.value) > 12:
+                        return "constraint_power_out_of_range"
+                left_error = visit(node.left, depth + 1)
+                return left_error or visit(node.right, depth + 1)
+            if isinstance(node, ast.UnaryOp):
+                if not isinstance(node.op, (ast.UAdd, ast.USub)):
+                    return "constraint_unary_operator_unsupported"
+                return visit(node.operand, depth + 1)
+            if isinstance(node, ast.Call):
+                if not isinstance(node.func, ast.Name) or node.func.id not in _ALLOWED_FUNCTIONS:
+                    return "constraint_function_not_allowlisted"
+                if node.keywords or not 1 <= len(node.args) <= 3:
+                    return "constraint_function_arity_invalid"
+                for argument in node.args:
+                    error = visit(argument, depth + 1)
+                    if error:
+                        return error
+                return None
+            return "constraint_ast_node_unsupported"
+
+        return visit(tree)
+
+    for part in parts:
+        error = parse_side(part)
+        if error:
+            return None, error
+    if discovered != expected_symbols:
+        return None, "constraint_variable_reference_mismatch"
+    return discovered, None
+
+
 def validate_typed_ir_v2(
     ir: TypedMathIRV2,
     source_length: int | None = None,
@@ -294,6 +399,7 @@ def validate_typed_ir_v2(
     if any(ref not in variable_ids for ref in ir.unknowns):
         errors.append("unknown_variable_reference")
 
+    variable_by_id = {item.id: item.symbol for item in ir.variables}
     for item in ir.constraints:
         if item.kind not in {"equation", "inequality", "expression"}:
             errors.append("unsupported_constraint_kind")
@@ -303,6 +409,21 @@ def validate_typed_ir_v2(
             errors.append("duplicate_constraint_variable_reference")
         if any(ref not in variable_ids for ref in item.variable_refs):
             errors.append("constraint_variable_reference_unresolved")
+            continue
+        expected_symbols = {variable_by_id[ref] for ref in item.variable_refs}
+        comparison = _COMPARISON.search(item.expression)
+        if item.kind == "expression" and comparison:
+            errors.append("expression_constraint_must_not_contain_comparison")
+            continue
+        if item.kind == "equation" and (comparison is None or comparison.group(1) not in {"=", "=="}):
+            errors.append("equation_constraint_requires_equality")
+            continue
+        if item.kind == "inequality" and (comparison is None or comparison.group(1) not in {"<", "<=", ">", ">=", "!="}):
+            errors.append("inequality_constraint_requires_comparison")
+            continue
+        _, parse_error = _constraint_names(item.expression, expected_symbols)
+        if parse_error:
+            errors.append(parse_error)
 
     spans = list(ir.source_spans) + [
         item.source_span for item in ir.quantities + ir.relations + ir.constraints
