@@ -151,6 +151,73 @@ _RULES: dict[str, dict[str, str]] = {
         "sample_size": "integer_1_1e7", "successes": "integer_nonnegative",
         "confidence": "confidence_90_95_99"
     },
+
+    "arithmetic.evaluate": {"expression":"safe_expression"},
+    "algebra.polynomial.simplify": {"expression":"safe_expression"},
+    "algebra.polynomial.derivative": {"expression":"safe_expression"},
+    "algebra.polynomial.evaluate": {"expression":"safe_expression","at":"number"},
+    "algebra.polynomial.solve": {"equation":"equality_relation"},
+    "algebra.inequality.solve": {"inequality":"inequality_relation"},
+    "calculus.derivative": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "calculus.integral": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "calculus.limit": {"expression":"safe_expression","variable":"symbol_1_3","point":"limit_point"},
+    "calculus.series": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "calculus.polynomial.integral": {"expression":"safe_expression"},
+    "calculus.polynomial.definite_integral": {"expression":"safe_expression","lower":"number","upper":"number"},
+    "symbolic.apart": {"expression":"safe_expression"},
+    "symbolic.cancel": {"expression":"safe_expression"},
+    "symbolic.expand": {"expression":"safe_expression"},
+    "symbolic.factor": {"expression":"safe_expression"},
+    "symbolic.simplify": {"expression":"safe_expression"},
+    "proof.verify_identity": {"left":"safe_expression","right":"safe_expression"},
+    "trigonometry.special_angle": {"angle_degrees":"integer_-360_360","function":"trig_function"},
+    "school.solve_equation": {"equation":"equality_relation"},
+    "school.solve_inequality": {"inequality":"inequality_relation"},
+    "school.solve_system": {"equations":"equation_list_1_6","variables":"symbol_list_1_3"},
+    "school.function_domain": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "school.function_range": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "school.evaluate_function": {"expression":"safe_expression","substitutions":"numeric_substitution_map"},
+    "optimization.stationary_points": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "optimization.minimize_interval": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "optimization.maximize_interval": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "linear_algebra.characteristic_polynomial": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.diagonalize": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.eigenvalues": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.eigenvectors": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.nullspace": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.rank": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.rref": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.trace": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.determinant": {"matrix":"exact_square_matrix_1_8"},
+    "linear_algebra.inverse": {"matrix":"exact_square_matrix_1_8"},
+    "linear_algebra.solve_system": {"matrix":"exact_matrix_1_8","vector":"number_list_1_8"},
+    "complex.add": {"a":"complex_pair","b":"complex_pair"},
+    "complex.subtract": {"a":"complex_pair","b":"complex_pair"},
+    "complex.multiply": {"a":"complex_pair","b":"complex_pair"},
+    "complex.divide": {"a":"complex_pair","b":"complex_pair"},
+    "complex.conjugate": {"value":"complex_pair"},
+    "complex.modulus": {"value":"complex_pair"},
+    "complex.power_integer": {"value":"complex_pair","exponent":"integer_-100_100"},
+    "logic.truth_table": {"expression":"logic_expression"},
+    "multivariable.gradient": {"expression":"safe_expression","variables":"symbol_list_1_3"},
+    "multivariable.hessian": {"expression":"safe_expression","variables":"symbol_list_1_3"},
+    "multivariable.laplacian": {"expression":"safe_expression","variables":"symbol_list_1_3"},
+    "multivariable.critical_points": {"expression":"safe_expression","variables":"symbol_list_1_3"},
+    "multivariable.jacobian": {"expressions":"expression_list_1_6","variables":"symbol_list_1_4"},
+    "multivariable.divergence": {"components":"expression_list_2_3","variables":"symbol_list_2_3"},
+    "multivariable.curl": {"components":"expression_list_3","variables":"symbol_list_3"},
+    "multivariable.double_integral": {"expression":"safe_expression","variables":"symbol_list_2","bounds":"bounds_list_2"},
+    "differential_equations.solve_linear_ode": {"independent":"symbol_1_3","dependent":"symbol_1_3","rhs":"safe_expression","terms":"ode_terms_1_6"},
+    "probability.distribution_summary": {"distribution":"distribution_name","parameters":"distribution_parameters"},
+    "numerical.bisection": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "numerical.newton": {"expression":"safe_expression","variable":"symbol_1_3","initial":"number"},
+    "numerical.simpson_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "numerical.trapezoid_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "numerical.adaptive_simpson_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "numerical.rk4_ivp": {"rhs":"safe_expression","independent":"symbol_1_3","dependent":"symbol_1_3","x0":"number","y0":"number","x_end":"number","steps":"integer_1_1200"},
+    "numerical.linear_solve": {"matrix":"number_square_matrix_1_8","vector":"number_list_1_8"},
+    "numerical.newton_system": {"equations":"expression_list_2_3","variables":"symbol_list_2_3","initial":"numeric_substitution_map"},
+    "visualization.sample_function_2d": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
 }
 
 
@@ -167,6 +234,8 @@ def _list_error(value: Any, rule: str, field: str) -> str | None:
         minimum, maximum = 1, 16
     elif rule == "integer_list_1_16_1_1e18":
         minimum, maximum = 1, 16
+    elif rule == "number_list_1_8":
+        minimum, maximum = 1, 8
     elif rule == "number_list_1_1000":
         minimum, maximum = 1, 1000
     elif rule == "number_list_2_1000":
@@ -212,7 +281,159 @@ def _list_error(value: Any, rule: str, field: str) -> str | None:
     return None
 
 
+
+def _safe_expression(value: Any, field: str) -> str | None:
+    if not isinstance(value, str) or not value.strip() or len(value) > 420:
+        return field + ":invalid_expression_length_or_type"
+    try:
+        from .advanced_math import parse_expr_safe
+        parse_expr_safe(value)
+    except Exception:
+        return field + ":expression_outside_safe_symbolic_grammar"
+    return None
+
+
+def _relation_error(value: Any, field: str, inequality: bool) -> str | None:
+    if not isinstance(value, str) or len(value) > 420:
+        return field + ":invalid_relation"
+    matches = list(re.finditer(r"(<=|>=|==|!=|=|<|>)", value))
+    if len(matches) != 1:
+        return field + ":requires_exactly_one_comparison"
+    operator = matches[0].group(1)
+    if inequality and operator not in {"<", "<=", ">", ">=", "!="}:
+        return field + ":inequality_operator_required"
+    if not inequality and operator not in {"=", "=="}:
+        return field + ":equality_operator_required"
+    left = value[:matches[0].start()].strip()
+    right = value[matches[0].end():].strip()
+    if not left or not right:
+        return field + ":missing_relation_operand"
+    return _safe_expression(left, field) or _safe_expression(right, field)
+
+
+def _symbol(value: Any, field: str) -> str | None:
+    return None if isinstance(value, str) and re.fullmatch(r"[A-Za-z]{1,3}", value) else field + ":invalid_symbol"
+
+
+def _matrix_error(value: Any, field: str, exact: bool, square: bool = True) -> str | None:
+    if not isinstance(value, list) or not 1 <= len(value) <= 8:
+        return field + ":invalid_row_count"
+    if any(not isinstance(row, list) or not 1 <= len(row) <= 8 for row in value):
+        return field + ":invalid_column_count"
+    if len({len(row) for row in value}) != 1:
+        return field + ":ragged_matrix"
+    if square and len(value) != len(value[0]):
+        return field + ":square_matrix_required"
+    for row_index, row in enumerate(value):
+        for column_index, item in enumerate(row):
+            if exact:
+                if _exact(item) is None:
+                    return f"{field}[{row_index}][{column_index}]:must_be_exact_number"
+            else:
+                issue = _safe_expression(str(item), f"{field}[{row_index}][{column_index}]")
+                if issue:
+                    return issue
+    return None
+
+
+def _expression_list_error(value: Any, field: str, minimum: int, maximum: int) -> str | None:
+    if not isinstance(value, list) or not minimum <= len(value) <= maximum:
+        return field + f":must_be_list_{minimum}_{maximum}"
+    for index, item in enumerate(value):
+        issue = _safe_expression(item, f"{field}[{index}]")
+        if issue:
+            return issue
+    return None
+
+
 def _field_error(value: Any, rule: str, field: str) -> str | None:
+    if rule == "safe_expression":
+        return _safe_expression(value, field)
+    if rule == "equality_relation":
+        return _relation_error(value, field, inequality=False)
+    if rule == "inequality_relation":
+        return _relation_error(value, field, inequality=True)
+    if rule == "symbol_1_3":
+        return _symbol(value, field)
+    if rule == "integer_-360_360" or rule == "integer_-100_100" or rule == "integer_1_1200":
+        number = _integer(value)
+        if number is None:
+            return field + ":must_be_exact_integer"
+        bounds = {"integer_-360_360":(-360,360),"integer_-100_100":(-100,100),"integer_1_1200":(1,1200)}
+        low, high = bounds[rule]
+        return None if low <= number <= high else field + ":out_of_range"
+    if rule == "trig_function":
+        return None if isinstance(value,str) and value in {"sin","cos","tan"} else field + ":unsupported_trigonometric_function"
+    if rule == "limit_point":
+        if isinstance(value,str) and value.strip().lower() in {"inf","+inf","oo","infinity","-inf","-oo","-infinity"}:
+            return None
+        return None if _exact(value) is not None or _safe_expression(str(value),field) is None else field + ":invalid_limit_point"
+    if rule in {"symbol_list_1_3","symbol_list_1_4","symbol_list_2_3","symbol_list_2","symbol_list_3"}:
+        low,high={"symbol_list_1_3":(1,3),"symbol_list_1_4":(1,4),"symbol_list_2_3":(2,3),"symbol_list_2":(2,2),"symbol_list_3":(3,3)}[rule]
+        if not isinstance(value,list) or not low <= len(value) <= high:
+            return field + f":must_be_list_{low}_{high}"
+        if any(_symbol(item,field) for item in value):
+            return field + ":contains_invalid_symbol"
+        return None if len(set(value)) == len(value) else field + ":duplicate_symbol"
+    if rule in {"expression_list_1_6","expression_list_2_3","expression_list_3"}:
+        low,high={"expression_list_1_6":(1,6),"expression_list_2_3":(2,3),"expression_list_3":(3,3)}[rule]
+        return _expression_list_error(value,field,low,high)
+    if rule in {"symbolic_matrix_1_8","exact_square_matrix_1_8","exact_matrix_1_8","number_square_matrix_1_8"}:
+        return _matrix_error(value,field,exact=rule!="symbolic_matrix_1_8",square=rule!="exact_matrix_1_8")
+    if rule == "number_list_1_8":
+        return _list_error(value,"number_list_1_8",field)
+    if rule == "complex_pair":
+        if not isinstance(value,dict) or set(value)!={"real","imaginary"}:
+            return field + ":must_be_real_imaginary_object"
+        return None if _exact(value["real"]) is not None and _exact(value["imaginary"]) is not None else field + ":components_must_be_exact_numbers"
+    if rule == "equation_list_1_6":
+        if not isinstance(value,list) or not 1 <= len(value) <= 6:
+            return field + ":must_be_list_1_6"
+        for index,item in enumerate(value):
+            issue=_relation_error(item,f"{field}[{index}]",False)
+            if issue: return issue
+        return None
+    if rule == "numeric_substitution_map":
+        if not isinstance(value,dict) or not 1 <= len(value) <= 4:
+            return field + ":must_be_object_with_1_4_items"
+        for key,item in value.items():
+            if _symbol(key,field) or _exact(item) is None:
+                return field + ":contains_invalid_symbol_or_value"
+        return None
+    if rule == "bounds_list_2":
+        if not isinstance(value,list) or len(value)!=2:
+            return field + ":must_have_two_bounds"
+        for bound in value:
+            if not isinstance(bound,list) or len(bound)!=2 or any(_exact(item) is None for item in bound):
+                return field + ":each_bound_must_be_exact_pair"
+            if _exact(bound[1]) <= _exact(bound[0]):
+                return field + ":upper_bound_must_exceed_lower"
+        return None
+    if rule == "ode_terms_1_6":
+        if not isinstance(value,list) or not 1 <= len(value) <= 6:
+            return field + ":must_be_list_1_6"
+        for index,term in enumerate(value):
+            if not isinstance(term,dict) or set(term)!={"order","coefficient"}:
+                return field + f"[{index}]:invalid_ode_term_fields"
+            order=_integer(term["order"])
+            if order is None or not 0 <= order <= 4:
+                return field + f"[{index}]:order_out_of_range"
+            if _safe_expression(str(term["coefficient"]),field+f"[{index}].coefficient"):
+                return field + f"[{index}]:invalid_coefficient_expression"
+        return None
+    if rule == "distribution_name":
+        return None if isinstance(value,str) and value in {"binomial","poisson","normal","uniform","exponential"} else field + ":unsupported_distribution"
+    if rule == "distribution_parameters":
+        return None if isinstance(value,dict) and len(value)<=4 else field + ":invalid_parameter_object"
+    if rule == "logic_expression":
+        if not isinstance(value,str) or not 1 <= len(value) <= 240:
+            return field + ":invalid_logic_expression_length"
+        try:
+            from .phase_d import _LogicParser
+            _LogicParser(value).parse()
+        except Exception:
+            return field + ":outside_bounded_logic_grammar"
+        return None
     if rule == "true":
         return None if value is True else field + ":must_be_true_boolean"
     if rule == "shape_name":
@@ -228,7 +449,7 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
     if rule == "confidence_90_95_99":
         number = _exact(value)
         return None if number in {Fraction(9,10),Fraction(19,20),Fraction(99,100)} else field + ":invalid_confidence"
-    if rule.startswith(("integer_list_", "number_list_")) or rule in {"number_list_exact_2","positive_list_exact_3","point_list_3_150"}:
+    if rule.startswith(("integer_list_", "number_list_")) or rule in {"number_list_exact_2","positive_list_exact_3","point_list_3_150","number_list_1_8"}:
         return _list_error(value, rule, field)
     if rule == "integer":
         n = _integer(value)
