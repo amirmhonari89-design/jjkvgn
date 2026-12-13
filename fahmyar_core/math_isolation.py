@@ -104,17 +104,27 @@ def _worker_process_entry(connection) -> None:
             pass
 
 
-def execute_isolated_math_request(payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+def execute_isolated_math_request(
+    payload: dict[str, Any],
+    *,
+    typed_ir_v2_fingerprint: str | None = None,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Run solver and verifier together in a resource-bounded child process.
 
-    The semaphore is per application process. Excess work is rejected, not
-    queued without bound. A timed-out or resource-killed worker never yields a
-    computed answer.
+    The optional IR-v2 digest is re-created and checked inside the worker before
+    legacy handler dispatch. The semaphore is per application process. Excess
+    work is rejected, not queued without bound.
     """
     if not isinstance(payload, dict):
         raise MathIsolationInputError("invalid_math_request")
+    worker_payload = dict(payload)
+    if typed_ir_v2_fingerprint is not None:
+        if (not isinstance(typed_ir_v2_fingerprint, str) or len(typed_ir_v2_fingerprint) != 64
+                or any(ch not in "0123456789abcdef" for ch in typed_ir_v2_fingerprint)):
+            raise MathIsolationInputError("invalid_typed_ir_v2_fingerprint")
+        worker_payload["typed_ir_v2_fingerprint"] = typed_ir_v2_fingerprint
     try:
-        encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        encoded = json.dumps(worker_payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
     except (TypeError, ValueError, OverflowError) as exc:
         raise MathIsolationInputError("invalid_math_request") from exc
     if len(encoded) > MAX_WORKER_INPUT_BYTES:
@@ -198,6 +208,16 @@ def execute_isolated_math_request(payload: dict[str, Any]) -> tuple[dict[str, An
             raise MathIsolationError("math_worker_cpu_measurement_unavailable")
         if verification.get("status") not in {"pass", "fail", "unknown", "not_run"}:
             raise MathIsolationError("math_worker_verification_status_invalid")
+        if typed_ir_v2_fingerprint is not None:
+            ir_gate = result.get("typed_ir_v2_execution")
+            if (not isinstance(ir_gate, dict) or ir_gate.get("status") != "PASS"
+                    or ir_gate.get("schema_version") != "2.0"
+                    or ir_gate.get("binding") != "operation_data_to_ir_v2_digest"
+                    or ir_gate.get("solver_adapter") != "legacy_structured_arguments"):
+                raise MathIsolationError("math_worker_typed_ir_v2_gate_failed")
+            controls["typed_ir_v2_worker_gate"] = "PASS"
+        else:
+            controls["typed_ir_v2_worker_gate"] = "NOT_REQUESTED"
         controls["global_admission_scope"] = admission_scope
         controls["cross_replica_global_limit_enforced"] = False
         return solver_output, verification, controls
@@ -248,4 +268,5 @@ def public_execution_controls(controls: dict[str, Any]) -> dict[str, Any]:
         "worker_duration_seconds": controls.get("worker_duration_seconds"),
         "global_admission_scope": controls.get("global_admission_scope", "per_process_semaphore_only"),
         "cross_replica_global_limit_enforced": controls.get("cross_replica_global_limit_enforced") is True,
+        "typed_ir_v2_worker_gate": controls.get("typed_ir_v2_worker_gate", "NOT_REQUESTED"),
     }

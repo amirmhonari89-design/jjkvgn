@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
+import hashlib
+import json
 import re
 
 from .typed_ir_v2 import (
@@ -34,6 +36,17 @@ class IRV2BridgeError(ValueError):
     def __init__(self, code: str, errors: tuple[str, ...] = ()):
         self.code, self.errors = code, errors
         super().__init__(code)
+
+
+def typed_ir_v2_fingerprint(ir: TypedMathIRV2) -> str:
+    """Return a canonical SHA-256 binding without exporting IR source content."""
+    if not isinstance(ir, TypedMathIRV2):
+        raise TypeError("typed_ir_v2_fingerprint_requires_ir")
+    canonical = json.dumps(
+        ir.to_dict(), ensure_ascii=False, sort_keys=True,
+        separators=(",", ":"), allow_nan=False,
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 @dataclass(frozen=True)

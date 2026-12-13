@@ -468,8 +468,22 @@ def solve_math_route(payload: MathSolveRequest) -> dict:
         if preflight.get("status") == "internal_error":
             raise HTTPException(status_code=503, detail="قرارداد ورودی موتور ریاضی در دسترس نیست؛ اجرا متوقف شد.")
         raise HTTPException(status_code=422, detail="اعتبارسنجی ساختاری و معنایی ورودی موفق نبود؛ اجرا متوقف شد.")
+    ir_v2_fingerprint = None
+    if preflight.get("status") == "planned":
+        try:
+            from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
+            ir_v2_fingerprint = typed_ir_v2_fingerprint(
+                build_operation_ir_v2(payload.operation, payload.data).ir
+            )
+        except Exception as exc:
+            raise HTTPException(
+                status_code=422,
+                detail="ساختار میانی نسخهٔ دوم در مرز اجرای حل‌گر قابل بازتولید نبود؛ اجرا متوقف شد.",
+            ) from exc
     try:
-        output, verification, execution_controls = execute_isolated_math_request(payload.model_dump())
+        output, verification, execution_controls = execute_isolated_math_request(
+            payload.model_dump(), typed_ir_v2_fingerprint=ir_v2_fingerprint
+        )
     except MathIsolationBusy as exc:
         raise HTTPException(status_code=503, detail="ظرفیت هم‌زمان موتور ریاضی تکمیل است؛ کمی بعد درخواست را تکرار کنید.") from exc
     except MathIsolationTimeout as exc:

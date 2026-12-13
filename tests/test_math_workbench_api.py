@@ -168,4 +168,5 @@ def test_math_solve_api_validates_and_reports_redacted_typed_ir_v2_gate():
     assert gate['validation_status'] == 'PASS'
     assert gate['constraint_count'] == 1
     assert gate['raw_text_present'] is False
+    assert output['execution_isolation']['typed_ir_v2_worker_gate'] == 'PASS'
     assert source not in response.text

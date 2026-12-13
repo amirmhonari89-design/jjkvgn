@@ -18,6 +18,7 @@ def test_chat_proposal_then_confirmed_execution():
     assert p.status_code == 200
     proposal = p.json()
     assert proposal['status'] == 'proposal_ready'
+    assert proposal['plan']['typed_math_ir_v2']['schema_version'] == '2.0'
     assert proposal['execution_performed'] is False
     body = {k: proposal[k] for k in ('proposal_id','operation','data','ir')}
     body['confirmed'] = True
@@ -28,6 +29,7 @@ def test_chat_proposal_then_confirmed_execution():
     assert output['verification']['status'] == 'pass'
     assert output['answer']['solutions'] == ['4']
     controls = output['provenance']['execution_isolation']
+    assert controls['typed_ir_v2_worker_gate'] == 'PASS'
     assert controls['cpu_limit_seconds'] == 8
     assert controls['memory_limit_bytes'] == 768 * 1024 * 1024
     assert controls['wall_timeout_seconds'] == 12

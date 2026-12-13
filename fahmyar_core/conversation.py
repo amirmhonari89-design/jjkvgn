@@ -209,7 +209,8 @@ def propose_chat_turn(text: str) -> dict[str, Any]:
             "ir_validation":{"status":"PASS", "warnings":list(validation.warnings)},
             "plan":{"status":plan.get("status"), "solver_plan":plan.get("solver_plan"),
                     "verification_plan":plan.get("verification_plan"),
-                    "planner_dag":plan.get("planner_dag"), "ir":plan.get("ir")},
+                    "planner_dag":plan.get("planner_dag"), "ir":plan.get("ir"),
+            "typed_math_ir_v2":plan.get("typed_math_ir_v2")},
             "requires_confirmation":True, "execution_performed":False,
             "persistence":"disabled", "provider":"none"}
 
@@ -248,8 +249,11 @@ def execute_chat_proposal(payload: dict[str, Any]) -> dict[str, Any]:
         execute_isolated_math_request, public_execution_controls,
     )
     try:
+        from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
+        v2_fingerprint = typed_ir_v2_fingerprint(build_operation_ir_v2(operation, data).ir)
         output, verification, execution_controls = execute_isolated_math_request(
-            {"operation": operation, "data": data}
+            {"operation": operation, "data": data},
+            typed_ir_v2_fingerprint=v2_fingerprint,
         )
     except MathIsolationBusy as exc:
         raise ProposalError("math_worker_busy", "ظرفیت پردازش ریاضی تکمیل است؛ درخواست اجرا نشد.") from exc
@@ -257,6 +261,8 @@ def execute_chat_proposal(payload: dict[str, Any]) -> dict[str, Any]:
         raise ProposalError("math_worker_timeout", "محاسبه از سقف زمان مجاز عبور کرد؛ نتیجه‌ای منتشر نشد.") from exc
     except (MathIsolationError, MathIsolationInputError) as exc:
         raise ProposalError("math_worker_unavailable", "پردازش ایزولهٔ موتور ریاضی در دسترس نیست؛ نتیجه‌ای منتشر نشد.") from exc
+    except Exception as exc:
+        raise ProposalError("typed_ir_v2_worker_gate_failed", "بازبینی IR نسخهٔ دوم در مرز اجرای حل‌گر موفق نبود؛ اجرا متوقف شد.") from exc
     solver_status = output.get("status", "unknown")
     from .math_result_policy import assess_math_result
 
@@ -290,6 +296,7 @@ def execute_chat_proposal(payload: dict[str, Any]) -> dict[str, Any]:
         "explanation":explanation, "limitations":limitations,
         "provenance":{"product_version":__version__, "math_engine_version":ENGINE_VERSION,
           "operation":operation, "ir_schema_version":IR_SCHEMA_VERSION,
+          "typed_math_ir_v2_schema_version":"2.0",
           "planner_version":plan.get("planner_version", "0.2.0"), "provider":"none",
           "persistence":"disabled", "execution_isolation":public_execution_controls(execution_controls)},
         "execution_performed":True, "persistence":"disabled"}

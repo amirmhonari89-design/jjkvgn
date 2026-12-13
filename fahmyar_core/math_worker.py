@@ -7,6 +7,7 @@ submitted expressions or raw exceptions.
 from __future__ import annotations
 
 import json
+import hmac
 import os
 import sys
 from typing import Any
@@ -182,22 +183,51 @@ def _resource_usage() -> dict[str, Any]:
 
 
 def _run(payload: dict[str, Any]) -> dict[str, Any]:
-    if set(payload) != {"operation", "data"}:
+    base_keys = {"operation", "data"}
+    has_ir_v2_binding = "typed_ir_v2_fingerprint" in payload
+    expected_keys = base_keys | ({"typed_ir_v2_fingerprint"} if has_ir_v2_binding else set())
+    if set(payload) != expected_keys:
         raise ValueError("invalid_worker_request_shape")
     operation = payload.get("operation")
     data = payload.get("data")
     if not isinstance(operation, str) or not 1 <= len(operation) <= 80 or not isinstance(data, dict):
         raise ValueError("invalid_worker_request_fields")
 
+    ir_v2_execution = None
+    if has_ir_v2_binding:
+        supplied_fingerprint = payload.get("typed_ir_v2_fingerprint")
+        if (not isinstance(supplied_fingerprint, str) or len(supplied_fingerprint) != 64
+                or any(ch not in "0123456789abcdef" for ch in supplied_fingerprint)):
+            raise ValueError("invalid_typed_ir_v2_fingerprint")
+        # Rebuild the IR inside the isolated worker. The digest binds the parent
+        # preflight to this exact operation/data pair; no source-bearing IR is
+        # sent through a second IPC copy or written to logs.
+        from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
+        rebuilt_ir = build_operation_ir_v2(operation, data).ir
+        actual_fingerprint = typed_ir_v2_fingerprint(rebuilt_ir)
+        if not hmac.compare_digest(actual_fingerprint, supplied_fingerprint):
+            raise ValueError("typed_ir_v2_execution_binding_mismatch")
+        ir_v2_execution = {
+            "status": "PASS",
+            "schema_version": rebuilt_ir.schema_version,
+            "binding": "operation_data_to_ir_v2_digest",
+            "solver_adapter": "legacy_structured_arguments",
+        }
+
     from .math_workbench import solve_math_request
     from .verification import verify_math_result
 
+    # Compatibility boundary: the IR-v2 gate must pass in this worker before
+    # the current versioned handler registry receives its structured payload.
     solver_output = solve_math_request({"operation": operation, "data": data})
     verification = verify_math_result(operation, data, solver_output)
-    return {
+    result = {
         "solver_output": solver_output,
         "verification": verification.to_dict(),
     }
+    if ir_v2_execution is not None:
+        result["typed_ir_v2_execution"] = ir_v2_execution
+    return result
 
 
 def main() -> int:
