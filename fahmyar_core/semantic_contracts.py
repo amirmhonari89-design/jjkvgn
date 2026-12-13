@@ -228,7 +228,7 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
     if rule == "confidence_90_95_99":
         number = _exact(value)
         return None if number in {Fraction(9,10),Fraction(19,20),Fraction(99,100)} else field + ":invalid_confidence"
-    if rule.startswith(("integer_list_", "number_list_")) or rule == "number_list_exact_2":
+    if rule.startswith(("integer_list_", "number_list_")) or rule in {"number_list_exact_2","positive_list_exact_3","point_list_3_150"}:
         return _list_error(value, rule, field)
     if rule == "integer":
         n = _integer(value)
@@ -301,7 +301,7 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
         if not isinstance(value,list) or len(value)>maximum:
             return field + ":invalid_edge_count"
         for index,edge in enumerate(value):
-            allowed_lengths = {2,3} if rule == "weighted_or_unweighted_graph_edges_240" else {3}
+            allowed_lengths = {2,3} if rule in {"weighted_or_unweighted_graph_edges_240","graph_edges_500"} else {3}
             if not isinstance(edge,list) or len(edge) not in allowed_lengths:
                 return field+f"[{index}]:invalid_edge_shape"
             if any(isinstance(item,bool) or not isinstance(item,(str,int)) or item=="" for item in edge[:2]):
