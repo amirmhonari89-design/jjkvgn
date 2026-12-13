@@ -81,6 +81,9 @@ class SemanticOperationContractTests(unittest.TestCase):
         self.assertEqual(validate_operation_semantics("arithmetic.sqrt",{"value":"-1"}).status,"FAIL")
         self.assertEqual(validate_operation_semantics("fraction.simplify",{"numerator":1,"denominator":0}).status,"FAIL")
     def test_unimplemented_is_not_claimed_validated(self):
-        self.assertEqual(validate_operation_semantics("vectors.add",{"a":[1,2],"b":[3,4]}).status,"NOT_IMPLEMENTED")
+        self.assertEqual(validate_operation_semantics("vectors.add",{"a":[1,2],"b":[3,4]}).status,"PASS")
+        self.assertEqual(validate_operation_semantics("symbolic.expand",{"expression":"(x+1)^2"}).status,"NOT_IMPLEMENTED")
+        self.assertEqual(validate_operation_semantics("ratio.simplify",{"values":[0,0]}).status,"FAIL")
+        self.assertEqual(validate_operation_semantics("geometry.point_in_polygon",{"vertices":[[0,0],[1,0],[1,1]]}).status,"FAIL")
 
 if __name__=="__main__": unittest.main()
