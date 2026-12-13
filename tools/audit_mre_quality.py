@@ -51,10 +51,17 @@ def build_quality_report() -> dict[str, Any]:
         from fahmyar_core.semantic_contracts import semantic_contract_coverage
         semantic = semantic_contract_coverage()
         semantic_coverage = {
-            "status": "PARTIAL" if semantic["semantic_contract_not_implemented_count"] else "PASS",
+            "status": "PASS" if semantic.get("required_field_coverage_status") == "PASS" else "PARTIAL",
             "implemented": semantic["semantic_contract_implemented_count"],
             "not_implemented": semantic["semantic_contract_not_implemented_count"],
             "total": semantic["operation_count"],
+            "unexpected_semantic_rules": semantic.get("unexpected_semantic_rules", []),
+            "unexpected_rule_fields": semantic.get("unexpected_rule_fields", {}),
+            "required_field_coverage_status": semantic.get("required_field_coverage_status", "UNKNOWN"),
+            "missing_required_operations": sorted(
+                name for name, item in semantic["operations"].items()
+                if item["missing_required_fields"]
+            ),
         }
     else:
         semantic_coverage = {
@@ -72,6 +79,14 @@ def build_quality_report() -> dict[str, Any]:
         "typed_ir_schema_valid": True,
         "typed_ir_schema_forbids_raw_text": schema["properties"]["raw_text_present"].get("const") is False,
         "typed_ir_decimal_schema_accepts_12_5": schema_accepts_decimal,
+        "semantic_required_fields_covered": (
+            semantic_coverage["status"] == "PASS"
+            and semantic_coverage["implemented"] == len(operations)
+            and semantic_coverage["not_implemented"] == 0
+            and not semantic_coverage.get("unexpected_semantic_rules", [])
+            and not semantic_coverage.get("unexpected_rule_fields", {})
+            and not semantic_coverage.get("missing_required_operations", [])
+        ),
     }
     return {
         "schema": "fahmyar.mre_quality_audit",
@@ -97,7 +112,7 @@ def build_quality_report() -> dict[str, Any]:
         "non_claims": [
             "this static report does not execute all 126 solver operations",
             "verifier route membership does not prove each verifier is mathematically independent",
-            "semantic contract coverage only counts explicit reviewed rules",
+            "semantic contract coverage checks required and unexpected field coverage but does not prove handler correctness",
             "no cloud host, distributed replica, or external provider is exercised",
             "passing CI is not a release or security certification",
         ],
