@@ -18,6 +18,12 @@ def _try_acquire_slot_from_process(args):
     return store.acquire_worker_slot(limit, expires_at, now) is not None
 
 
+def _try_consume_receipt_from_process(args):
+    path, nonce, expires_at, now = args
+    store = SQLiteAtomicStateStore(path)
+    return store.consume_receipt_once(nonce, expires_at, now)
+
+
 class AtomicAdmissionAndReceiptTests(unittest.TestCase):
     def test_worker_slots_are_atomic_and_released(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -39,6 +45,37 @@ class AtomicAdmissionAndReceiptTests(unittest.TestCase):
             ) as pool:
                 admitted = list(pool.map(_try_acquire_slot_from_process, arguments))
             self.assertEqual(sum(admitted), 2)
+
+    def test_receipt_nonce_is_consumed_once_across_processes_on_one_host(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = str(Path(directory) / "receipt-race.db")
+            SQLiteAtomicStateStore(database)  # Initialize before simultaneous workers.
+            arguments = [
+                (database, "shared-receipt-nonce-00000001", 1000, 100)
+                for _ in range(16)
+            ]
+            with ProcessPoolExecutor(
+                max_workers=4,
+                mp_context=multiprocessing.get_context("spawn"),
+            ) as pool:
+                decisions = list(pool.map(_try_consume_receipt_from_process, arguments))
+            self.assertEqual(sum(decisions), 1)
+
+    def test_receipt_storage_failure_fails_closed_without_backend_detail(self):
+        from unittest.mock import Mock
+        context = ConsentContext(
+            "principal", "session", hashlib.sha256(b"payload").hexdigest(),
+            "https://provider.example", "provider", "model", "purpose", ("operation_id",),
+        )
+        token = issue_consent_receipt(context, b"x" * 32, now=100, ttl_seconds=60)
+        broken_store = Mock()
+        broken_store.consume_receipt_once.side_effect = RuntimeError("private database detail")
+        decision = verify_and_consume_consent_receipt(
+            token, context, b"x" * 32, broken_store, now=110,
+        )
+        self.assertFalse(decision.authorized)
+        self.assertEqual(decision.reason, "atomic_nonce_store_unavailable")
+        self.assertNotIn("private database detail", decision.reason)
 
     def test_global_admission_store_failure_is_safe_and_releases_local_slot(self):
         from unittest.mock import Mock, patch

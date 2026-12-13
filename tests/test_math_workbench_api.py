@@ -195,3 +195,16 @@ def test_capabilities_publish_explicit_v1_compatibility_policy():
     assert capabilities['typed_math_ir_v1_compatibility'] == (
         'preserved_until_separately_versioned_deprecation'
     )
+    assert capabilities['typed_math_ir_v2_active_paths'] == [
+        'math_plan_preflight',
+        'math_solve_preflight',
+        'math_solve_worker_revalidation',
+        'chat_proposal_preflight',
+        'chat_execute_worker_revalidation',
+    ]
+    assert capabilities['typed_math_ir_v2_kernel_consumption'] == (
+        'legacy_structured_arguments_after_worker_validation'
+    )
+    assert capabilities['typed_math_ir_v2_mapping_completeness'] == (
+        'PARTIAL_OPERATION_SEMANTICS'
+    )
