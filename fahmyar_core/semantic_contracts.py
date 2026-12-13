@@ -896,20 +896,22 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
 
 def semantic_contract_coverage() -> dict[str,Any]:
     registry=load_operation_contract_registry()["operations"]
-    custom_required_fields={"discrete.shortest_path":set()}
     operations={}
     for name,contract in sorted(registry.items()):
         field_rules=set(_RULES.get(name,{}))
-        custom=custom_required_fields.get(name,set())
-        missing=sorted(set(contract["required"])-field_rules-custom)
-        has_rule=name in _RULES and not missing
+        allowed_fields=set(contract["required"]) | set(contract["optional"])
+        missing=sorted(set(contract["required"])-field_rules)
+        unexpected=sorted(field_rules-allowed_fields)
+        has_rule=name in _RULES and not missing and not unexpected
         operations[name]={
             "status":"IMPLEMENTED" if has_rule else "NOT_IMPLEMENTED",
             "fields":_RULES.get(name,{}),
             "missing_required_fields":missing,
+            "unexpected_rule_fields":unexpected,
         }
     implemented=sum(item["status"]=="IMPLEMENTED" for item in operations.values())
     unexpected_rules=sorted(set(_RULES)-set(registry))
+    unexpected_fields={name:item["unexpected_rule_fields"] for name,item in operations.items() if item["unexpected_rule_fields"]}
     return {
         "schema":"fahmyar.semantic_operation_contract_coverage",
         "version":"1.0.0",
@@ -917,7 +919,8 @@ def semantic_contract_coverage() -> dict[str,Any]:
         "semantic_contract_implemented_count":implemented,
         "semantic_contract_not_implemented_count":len(registry)-implemented,
         "unexpected_semantic_rules":unexpected_rules,
-        "required_field_coverage_status":"PASS" if implemented==len(registry) and not unexpected_rules else "FAIL",
+        "unexpected_rule_fields":unexpected_fields,
+        "required_field_coverage_status":"PASS" if implemented==len(registry) and not unexpected_rules and not unexpected_fields else "FAIL",
         "operations":operations,
         "non_claims":[
             "field validation is not a mathematical correctness proof",
