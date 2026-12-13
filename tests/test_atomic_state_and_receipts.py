@@ -2,11 +2,19 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
 
 from fahmyar_core.atomic_state import SQLiteAtomicStateStore
 from fahmyar_core.security_receipts import (
     ConsentContext, issue_consent_receipt, verify_and_consume_consent_receipt,
 )
+
+
+def _try_acquire_slot_from_process(args):
+    path, limit, expires_at, now = args
+    store = SQLiteAtomicStateStore(path)
+    return store.acquire_worker_slot(limit, expires_at, now) is not None
 
 
 class AtomicAdmissionAndReceiptTests(unittest.TestCase):
@@ -18,6 +26,18 @@ class AtomicAdmissionAndReceiptTests(unittest.TestCase):
             self.assertIsNone(store.acquire_worker_slot(1,200,now=100))
             store.release_worker_slot(first)
             self.assertIsNotNone(store.acquire_worker_slot(1,200,now=100))
+
+    def test_worker_limit_is_atomic_across_processes_sharing_one_host_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = str(Path(directory) / "shared.db")
+            SQLiteAtomicStateStore(database)  # Initialize schema before process fan-out.
+            arguments = [(database, 2, 1000, 100) for _ in range(16)]
+            with ProcessPoolExecutor(
+                max_workers=4,
+                mp_context=multiprocessing.get_context("spawn"),
+            ) as pool:
+                admitted = list(pool.map(_try_acquire_slot_from_process, arguments))
+            self.assertEqual(sum(admitted), 2)
 
     def test_expired_worker_lease_is_pruned(self):
         with tempfile.TemporaryDirectory() as directory:
