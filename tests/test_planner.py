@@ -14,6 +14,21 @@ client = TestClient(app)
 
 def _sample_data_for_contract(required: list[str], operation: str | None = None) -> dict:
     semantic_samples = {
+        "arithmetic.sqrt": {"value":"4"},
+        "percentage.of": {"percent":"25","value":"80"},
+        "percentage.change": {"old":"40","new":"50"},
+        "fraction.simplify": {"numerator":3,"denominator":4},
+        "combinatorics.factorial": {"n":5},
+        "combinatorics.permutation": {"n":5,"r":2},
+        "combinatorics.combination": {"n":5,"r":2},
+        "probability.classical": {"favorable":2,"total":5},
+        "probability.complement": {"p":"1/3"},
+        "probability.union": {"p_a":"1/2","p_b":"1/3","p_intersection":"1/6"},
+        "probability.independent_product": {"p_a":"1/2","p_b":"1/3","independent":True},
+        "probability.conditional": {"p_intersection":"1/6","p_b":"1/3"},
+        "ratio.simplify": {"values":[2,4]},
+        "ratio.split": {"values":[1,2],"total":30},
+        "statistics.describe": {"values":[1,2,3]},
         "combinatorics.integer_partitions": {"n":5},
         "number_theory.gcd": {"values":[12,18]},
         "number_theory.lcm": {"values":[12,18]},
