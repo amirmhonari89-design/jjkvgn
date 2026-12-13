@@ -102,6 +102,28 @@ class SemanticOperationContractTests(unittest.TestCase):
             "linear_algebra.determinant", {"matrix":[["1","2","3"],["2","4","6"]]}
         ).status,"FAIL")
 
+    def test_valid_symbol_cancellation_identity_and_autonomous_ode(self):
+        identity=validate_operation_semantics(
+            "proof.verify_identity", {"left":"0","right":"x-x"}
+        )
+        self.assertEqual(identity.status,"PASS")
+        autonomous=validate_operation_semantics(
+            "differential_equations.solve_linear_ode",
+            {"independent":"x","dependent":"y","rhs":"y",
+             "terms":[{"order":1,"coefficient":"1"},{"order":0,"coefficient":"-1"}]}
+        )
+        self.assertEqual(autonomous.status,"PASS")
+
+    def test_equation_systems_reject_undeclared_symbols_without_requiring_square_systems(self):
+        good=validate_operation_semantics(
+            "school.solve_system", {"equations":["x+y=3","x-y=1"],"variables":["x","y"]}
+        )
+        self.assertEqual(good.status,"PASS")
+        bad=validate_operation_semantics(
+            "school.solve_system", {"equations":["x+z=3"],"variables":["x","y"]}
+        )
+        self.assertEqual(bad.status,"FAIL")
+
     def test_sqrt_and_fraction_guards(self):
         self.assertEqual(validate_operation_semantics("arithmetic.sqrt",{"value":"-1"}).status,"FAIL")
         self.assertEqual(validate_operation_semantics("fraction.simplify",{"numerator":1,"denominator":0}).status,"FAIL")
