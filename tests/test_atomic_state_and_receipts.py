@@ -76,7 +76,9 @@ class AtomicAdmissionAndReceiptTests(unittest.TestCase):
             context=ConsentContext("p","s",hashlib.sha256(b"a").hexdigest(),
                 "https://provider.example","provider-x","model-x","purpose",("operation_id",))
             token=issue_consent_receipt(context,b"s"*32,now=10,ttl_seconds=10)
-            altered=token[:-1]+("A" if token[-1]!="A" else "B")
+            payload, signature = token.split(".", 1)
+            changed_payload = ("A" if payload[0] != "A" else "B") + payload[1:]
+            altered = changed_payload + "." + signature
             self.assertFalse(verify_and_consume_consent_receipt(altered,context,b"s"*32,store,now=11).authorized)
             self.assertFalse(verify_and_consume_consent_receipt(token,context,b"s"*32,store,now=20).authorized)
 
