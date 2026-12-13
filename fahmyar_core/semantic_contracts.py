@@ -216,7 +216,7 @@ _RULES: dict[str, dict[str, str]] = {
     "numerical.adaptive_simpson_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
     "numerical.rk4_ivp": {"rhs":"safe_expression","independent":"symbol_1_3","dependent":"symbol_1_3","x0":"number","y0":"number","x_end":"number","steps":"integer_1_1200"},
     "numerical.linear_solve": {"matrix":"number_matrix_1_8","vector":"number_list_1_8"},
-    "numerical.newton_system": {"equations":"equation_list_1_6","variables":"symbol_list_2_3","initial":"numeric_substitution_map"},
+    "numerical.newton_system": {"equations":"residual_expression_list_2_3","variables":"symbol_list_2_3","initial":"numeric_substitution_map"},
     "visualization.sample_function_2d": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
 }
 
@@ -405,6 +405,14 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
         for index,item in enumerate(value):
             issue=_relation_error(item,f"{field}[{index}]",False)
             if issue: return issue
+        return None
+    if rule == "residual_expression_list_2_3":
+        if not isinstance(value, list) or not 2 <= len(value) <= 3:
+            return field + ":must_be_residual_expression_list_2_3"
+        for index, item in enumerate(value):
+            issue = _safe_expression(item, f"{field}[{index}]")
+            if issue:
+                return issue
         return None
     if rule == "numeric_substitution_map":
         if not isinstance(value,dict) or not 1 <= len(value) <= 4:
@@ -750,17 +758,19 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
         if tol is None or not tol.is_finite() or not Decimal("1e-14")<=tol<=Decimal("0.1"):
             errors.append("tolerance_out_of_range")
     if operation=="numerical.newton_system":
-        variables,initial,equations=data.get("variables"),data.get("initial"),data.get("equations")
-        allowed=set(variables or [])
-        if isinstance(variables,list) and isinstance(initial,dict) and set(variables)!=set(initial):
+        variables, initial, equations = data.get("variables"), data.get("initial"), data.get("equations")
+        allowed = set(variables) if isinstance(variables, list) else set()
+        if isinstance(variables, list) and isinstance(initial, dict) and set(variables) != set(initial):
             errors.append("initial_keys_must_match_variables")
-        if isinstance(variables,list) and isinstance(equations,list):
-            for equation in equations:
-                symbols=set()
-                for side in re.split(r"(?<![<>=!])=(?!=)",equation):
-                    side_symbols=_safe_symbols(side)
-                    if side_symbols is not None: symbols.update(side_symbols)
-                if symbols and not symbols.issubset(allowed):
+        if isinstance(variables, list) and isinstance(equations, list):
+            if len(equations) != len(variables):
+                errors.append("newton_system_equation_variable_count_mismatch")
+            for expression in equations:
+                symbols = _safe_symbols(expression)
+                if symbols is None:
+                    errors.append("newton_system_residual_expression_invalid")
+                    break
+                if not symbols.issubset(allowed):
                     errors.append("newton_system_uses_undeclared_variable")
                     break
     if operation=="numerical.rk4_ivp":

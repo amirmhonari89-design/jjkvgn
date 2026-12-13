@@ -144,7 +144,7 @@ def _parse_expression_fields(
                 or len(raw_variables) not in {2, 3}
                 or any(
                     not isinstance(item, str)
-                    or not __import__("re").fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,2}", item)
+                    or not __import__("re").fullmatch(r"[A-Za-z]{1,3}", item)
                     for item in raw_variables
                 )
                 or len(set(raw_variables)) != len(raw_variables)

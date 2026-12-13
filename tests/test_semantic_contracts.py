@@ -148,3 +148,37 @@ class SemanticOperationContractTests(unittest.TestCase):
         self.assertEqual(validate_operation_semantics("geometry.point_in_polygon",{"vertices":[[0,0],[1,0],[1,1]]}).status,"FAIL")
 
 if __name__=="__main__": unittest.main()
+
+
+def test_newton_system_uses_residual_expression_contract_not_relation_contract():
+    from fahmyar_core.semantic_contracts import validate_operation_semantics
+
+    valid = {
+        "equations": ["x^2 + y^2 - 4", "x - y"],
+        "variables": ["x", "y"],
+        "initial": {"x": "1", "y": "1"},
+    }
+    assert validate_operation_semantics("numerical.newton_system", valid).status == "PASS"
+
+    invalid_relation = {
+        **valid,
+        "equations": ["x^2 + y^2 = 4", "x - y"],
+    }
+    rejected = validate_operation_semantics("numerical.newton_system", invalid_relation)
+    assert rejected.status == "FAIL"
+
+    invalid_symbol = {
+        **valid,
+        "equations": ["x + z", "x - y"],
+    }
+    rejected = validate_operation_semantics("numerical.newton_system", invalid_symbol)
+    assert rejected.status == "FAIL"
+    assert "newton_system_uses_undeclared_variable" in rejected.errors
+
+    mismatched = {
+        **valid,
+        "equations": ["x + y"],
+    }
+    rejected = validate_operation_semantics("numerical.newton_system", mismatched)
+    assert rejected.status == "FAIL"
+    assert "newton_system_equation_variable_count_mismatch" in rejected.errors
