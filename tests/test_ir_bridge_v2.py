@@ -91,3 +91,40 @@ def test_newton_system_residuals_become_explicit_zero_equalities_in_ir_v2():
     assert "newton_residuals_interpreted_as_zero_equalities" in bridge.ir.assumptions
     summary = json.dumps(bridge.redacted_summary(), ensure_ascii=False)
     assert all(raw not in summary for raw in raw_residuals)
+
+
+def test_v2_bridge_connects_structured_value_unit_to_typed_quantity_and_entity():
+    bridge = build_operation_ir_v2(
+        "physics.measurement",
+        {"measurement": {"value": "2.5", "unit": "cm"}},
+    )
+    quantity = bridge.ir.quantities[0]
+    entity = bridge.ir.entities[0]
+    assert quantity.value == "2.5"
+    assert quantity.unit == "cm"
+    assert dict(quantity.dimension) == {"L": 1}
+    assert entity.kind == "measurement"
+    assert entity.quantity_refs == (quantity.id,)
+    assert quantity.source_span is not None
+    assert quantity.source_span.source_id in {
+        span.source_id for span in bridge.ir.source_spans
+    }
+    assert bridge.redacted_summary()["raw_text_present"] is False
+
+
+def test_v2_bridge_unknown_unit_is_ambiguous_without_echoing_unit_text():
+    unknown_unit = "secret_private_unit_label"
+    bridge = build_operation_ir_v2(
+        "physics.measurement",
+        {"measurement": {"value": "12", "unit": unknown_unit}},
+    )
+    quantity = bridge.ir.quantities[0]
+    assert quantity.value == "12"
+    assert quantity.unit is None
+    assert quantity.dimension == ()
+    summary = json.dumps(bridge.redacted_summary(), ensure_ascii=False)
+    assert unknown_unit not in summary
+    assert bridge.redacted_summary()["ambiguity_flags"] == [
+        "unrecognized_unit_for_structured_quantity"
+    ]
+    assert "clarification_required" in bridge.redacted_summary()["warnings"]

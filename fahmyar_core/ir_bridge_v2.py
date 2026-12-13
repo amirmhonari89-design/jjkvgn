@@ -17,7 +17,7 @@ import re
 from .typed_ir_v2 import (
     IR_SCHEMA_V2_VERSION, IRV2Constraint, IRV2Entity, IRV2Quantity,
     IRV2Relation, IRV2SourceSpan, IRV2Variable, TypedMathIRV2,
-    format_exact_number, parse_exact_number, validate_typed_ir_v2,
+    format_exact_number, parse_exact_number, unit_dimension, validate_typed_ir_v2,
 )
 
 _RELATION = re.compile(r"(<=|>=|!=|==|(?<![<>=!])=(?!=)|(?<![<>=!])<(?!=)|(?<![<>=!])>(?!=))")
@@ -56,6 +56,7 @@ class IRV2BridgeResult:
     mapped_scalar_count: int
     skipped_scalar_count: int
     validation_warnings: tuple[str, ...] = ()
+    ambiguity_flags: tuple[str, ...] = ()
 
     def redacted_summary(self) -> dict[str, Any]:
         return {
@@ -74,6 +75,8 @@ class IRV2BridgeResult:
             "unknown_count": len(self.ir.unknowns),
             "source_span_count": len(self.ir.source_spans),
             "raw_text_present": False,
+            "ambiguity_flag_count": len(self.ambiguity_flags),
+            "ambiguity_flags": list(self.ambiguity_flags),
             "warnings": list(self.validation_warnings),
         }
 
@@ -106,16 +109,61 @@ def _canonical_scalar(value: Any) -> str | None:
     return candidate if exact is not None and format_exact_number(exact) == candidate else None
 
 
-def _collect_scalar_inputs(data: dict[str, Any], expression_fields: set[str]):
+def _collect_scalar_inputs(
+    data: dict[str, Any],
+    expression_fields: set[str],
+) -> tuple[list[IRV2Quantity], list[IRV2Entity], int, list[str], list[IRV2SourceSpan], dict[str, int]]:
     quantities: list[IRV2Quantity] = []
     entities: list[IRV2Entity] = []
+    ambiguities: list[str] = []
+    source_spans: list[IRV2SourceSpan] = []
+    source_lengths: dict[str, int] = {}
     skipped = 0
+
+    def add_quantity(value: Any, unit: Any = None) -> None:
+        nonlocal skipped
+        canonical = _canonical_scalar(value)
+        if canonical is None:
+            skipped += 1
+            return
+        index = len(quantities) + 1
+        quantity_id, entity_id = f"q_input_{index}", f"e_input_{index}"
+        source_id = f"src_quantity_{index}"
+        span = IRV2SourceSpan(source_id, 0, len(canonical))
+        source_spans.append(span)
+        source_lengths[source_id] = len(canonical)
+
+        unit_value: str | None = None
+        dimension: tuple[tuple[str, int], ...] = ()
+        if isinstance(unit, str) and unit:
+            parsed_dimension = unit_dimension(unit)
+            if parsed_dimension is None:
+                # Do not echo or persist an unknown unit string in diagnostics.
+                ambiguities.append("unrecognized_unit_for_structured_quantity")
+            else:
+                unit_value, dimension = unit, parsed_dimension
+
+        quantities.append(IRV2Quantity(quantity_id, canonical, unit_value, dimension, span))
+        entities.append(IRV2Entity(
+            entity_id,
+            f"structured input {index}",
+            "measurement" if unit is not None else "other",
+            (quantity_id,),
+        ))
 
     def visit(value: Any, depth: int) -> None:
         nonlocal skipped
         if depth > 4 or len(quantities) >= 200:
             return
         if isinstance(value, dict):
+            # A bounded value/unit pair is a single semantic Quantity. Its
+            # unit is attached only when present in the reviewed unit catalog.
+            if "value" in value and "unit" in value:
+                add_quantity(value["value"], value["unit"])
+                for key, child in sorted(value.items(), key=lambda item: str(item[0])):
+                    if key not in {"value", "unit"}:
+                        visit(child, depth + 1)
+                return
             for _, child in sorted(value.items(), key=lambda item: str(item[0])):
                 visit(child, depth + 1)
         elif isinstance(value, list):
@@ -126,18 +174,14 @@ def _collect_scalar_inputs(data: dict[str, Any], expression_fields: set[str]):
         else:
             canonical = _canonical_scalar(value)
             if canonical is not None:
-                index = len(quantities) + 1
-                quantity_id, entity_id = f"q_input_{index}", f"e_input_{index}"
-                quantities.append(IRV2Quantity(quantity_id, canonical, None, ()))
-                # Generated labels do not contain input values or prompt text.
-                entities.append(IRV2Entity(entity_id, f"structured input {index}", "other", (quantity_id,)))
+                add_quantity(value)
             elif isinstance(value, str) and re.search(r"\d", value):
                 skipped += 1
 
     for key in sorted(data):
         if key not in expression_fields:
             visit(data[key], 0)
-    return quantities, entities, skipped
+    return quantities, entities, skipped, sorted(set(ambiguities)), source_spans, source_lengths
 
 
 def _relation_side_refs(expr, side: str, variable_ids: dict[str, str],
@@ -231,7 +275,11 @@ def build_operation_ir_v2(operation: str, data: dict[str, Any]) -> IRV2BridgeRes
     variables = tuple(IRV2Variable(f"v_{i}", symbol, domain)
                       for i, symbol in enumerate(sorted(all_symbols), start=1))
     variable_ids = {item.symbol:item.id for item in variables}
-    quantities, entities, skipped = _collect_scalar_inputs(data, expression_fields)
+    quantities, entities, skipped, scalar_ambiguities, scalar_spans, scalar_source_lengths = (
+        _collect_scalar_inputs(data, expression_fields)
+    )
+    source_spans.extend(scalar_spans)
+    source_lengths.update(scalar_source_lengths)
     constraints: list[IRV2Constraint] = []
     relations: list[IRV2Relation] = []
 
@@ -265,10 +313,13 @@ def build_operation_ir_v2(operation: str, data: dict[str, Any]) -> IRV2BridgeRes
               if operation == "numerical.newton_system" else ()),
         ),
         source_spans=tuple(spans),
-        ambiguity_flags=(),
+        ambiguity_flags=tuple(scalar_ambiguities),
         raw_text_present=False,
     )
     validation = validate_typed_ir_v2(ir, source_lengths=source_lengths)
     if not validation.valid:
         raise IRV2BridgeError("typed_ir_v2_validation_failed", validation.errors)
-    return IRV2BridgeResult(ir, len(parsed), len(entities), skipped, validation.warnings)
+    return IRV2BridgeResult(
+        ir, len(parsed), len(entities), skipped,
+        validation.warnings, tuple(scalar_ambiguities),
+    )
