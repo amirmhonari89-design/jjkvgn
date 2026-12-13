@@ -111,7 +111,10 @@ _RULES: dict[str, dict[str, str]] = {
     "graph.strongly_connected_components": {"nodes": "node_list_1_100_any", "edges": "graph_edges_500"},
     "graph.maximum_flow": {"nodes": "node_list_1_100_any", "edges": "graph_edges_500"},
     # Phase D graph contract uses string IDs and at most 60 nodes/240 edges.
-    "graph.dijkstra": {"nodes": "string_list_1_60", "edges": "graph_edges_240"},
+    "graph.dijkstra": {
+        "nodes": "string_list_1_60", "edges": "graph_edges_240",
+        "start": "node_identifier", "goal": "node_identifier",
+    },
     "graph.minimum_spanning_tree": {"nodes": "string_list_1_60", "edges": "graph_edges_240"},
     "discrete.shortest_path": {"nodes": "string_list_1_60", "edges": "weighted_or_unweighted_graph_edges_240", "start":"node_identifier", "goal":"node_identifier"},
 

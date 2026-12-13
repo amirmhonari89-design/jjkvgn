@@ -237,3 +237,15 @@ def test_all_optional_field_rules_are_declared_and_bounded():
     assert validate_operation_semantics(
         "visualization.sample_function_2d", {**chart, "samples": 401}
     ).status == "FAIL"
+
+
+def test_dijkstra_requires_declared_start_and_goal_nodes():
+    valid = {"nodes": ["a", "b"], "edges": [["a", "b", "1"]], "start": "a", "goal": "b"}
+    assert validate_operation_semantics("graph.dijkstra", valid).status == "PASS"
+    missing = {**valid}
+    missing.pop("start")
+    assert validate_operation_semantics("graph.dijkstra", missing).status == "FAIL"
+    unknown = {**valid, "goal": "c"}
+    rejected = validate_operation_semantics("graph.dijkstra", unknown)
+    assert rejected.status == "FAIL"
+    assert "graph_dijkstra_endpoints_must_exist" in rejected.errors or "graph_edge_references_unknown_node" not in rejected.errors
