@@ -356,10 +356,7 @@ def _number_theory(data: dict[str, Any], operation: str) -> dict[str, Any]:
 
 
 def _graph(data: dict[str, Any], operation: str) -> dict[str, Any]:
-    if operation == "graph.dijkstra":
-        _keys(data, {"nodes", "edges", "start", "goal"})
-    else:
-        _keys(data, {"nodes", "edges"})
+    _keys(data, {"nodes", "edges", "start", "goal"} if operation == "graph.dijkstra" else {"nodes", "edges"})
     nodes, edges = data["nodes"], data["edges"]
     if not isinstance(nodes, list) or not 1 <= len(nodes) <= 60:
         _err("invalid_graph_nodes", "فهرست گره‌ها باید ۱ تا ۶۰ شناسه داشته باشد.")
@@ -377,6 +374,7 @@ def _graph(data: dict[str, Any], operation: str) -> dict[str, Any]:
         weight = _decimal(edge[2], "edge.weight", minimum=Decimal("0"), maximum=Decimal("1e12"))
         parsed.append((edge[0], edge[1], float(weight)))
     if operation == "graph.dijkstra":
+        _keys(data, {"nodes", "edges", "start", "goal"})
         if data["start"] not in index or data["goal"] not in index:
             _err("unknown_graph_node", "مبدأ و مقصد باید در فهرست گره‌ها باشند.")
         adjacency = defaultdict(list)
