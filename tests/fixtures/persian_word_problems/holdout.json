@@ -1,0 +1,69 @@
+{
+  "schema": "fahmyar.persian_word_problem_eval",
+  "split": "holdout",
+  "version": "1.0",
+  "synthetic_only": true,
+  "sealed_for_evaluation_only": true,
+  "cases": [
+    {
+      "id": "hold-sum-01",
+      "text": "مجموع ۱۲ و ۸ چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_two_quantities"
+    },
+    {
+      "id": "hold-sum-02",
+      "text": "مجموع ۵ نفر و ۲ نفر چقدر می‌شود؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_two_quantities"
+    },
+    {
+      "id": "hold-diff-01",
+      "text": "تفاضل ۲ از ۷ چقدر می‌شود؟",
+      "expected_status": "candidate_ready",
+      "template": "subtract_first_from_second"
+    },
+    {
+      "id": "hold-diff-02",
+      "text": "تفاضل ۳ کیلوگرم از ۹ کیلوگرم چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "subtract_first_from_second"
+    },
+    {
+      "id": "hold-prod-01",
+      "text": "ضرب ۷ در ۸ چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "multiply_two_quantities"
+    },
+    {
+      "id": "hold-pct-01",
+      "text": "۱۵ درصد از ۲۰۰ چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "percentage_of_quantity"
+    },
+    {
+      "id": "hold-ratio-01",
+      "text": "نسبت ۱۰ به ۱۵ را ساده کن.",
+      "expected_status": "candidate_ready",
+      "template": "simplify_ratio"
+    },
+    {
+      "id": "hold-entities-01",
+      "text": "مریم ۴ کتاب دارد و سارا ۲ کتاب دارد؛ روی هم چند کتاب دارند؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_quantities_of_two_entities"
+    },
+    {
+      "id": "hold-clarify-01",
+      "text": "مجموع ۲ متر و ۳۰ سانتی متر چیست؟",
+      "expected_status": "clarification_required",
+      "template": null
+    },
+    {
+      "id": "hold-outside-01",
+      "text": "مشتق x^2 را نسبت به x حساب کن",
+      "expected_status": "not_interpreted",
+      "template": null
+    }
+  ]
+}
