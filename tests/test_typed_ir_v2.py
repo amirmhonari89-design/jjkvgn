@@ -198,7 +198,7 @@ class TypedMathIRV2Tests(unittest.TestCase):
             "2.0", "malformed",
             constraints=(IRV2Constraint("c1", "equation", "x + = 2", ()),),
         )
-        self.assertIn("equation_constraint_requires_equality", validate_typed_ir_v2(malformed).errors)
+        self.assertIn("constraint_expression_syntax_invalid", validate_typed_ir_v2(malformed).errors)
 
     def test_v1_adapter_migrates_without_raw_source_text(self):
         span = SourceSpan("legacy", 0, 2)
