@@ -254,7 +254,20 @@ def build_report() -> dict[str, Any]:
             "domain": metadata["domain"],
             "runtime_solver_smoke_test": "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_valid_samples_reach_real_solver_and_no_verifier_fails" in (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED",
             "empty_payload_rejection_test": "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_registered_handlers_reject_empty_payloads" in (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED",
-            "test_matrix_scope": "valid_runtime_sample_and_empty_payload_only; boundary_and_inconsistent_cases_still_partial",
+            "test_matrix_scope": (
+                "valid_runtime_sample; empty_payload; required_field_missing_and_null; "
+                "optional_field_null; unexpected_field; mathematical_boundary_and_inconsistent_cases_partial"
+            ),
+            "required_field_null_rejection_test": (
+                "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_required_fields_reject_null_values" in
+                (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED"
+            ),
+            "optional_field_null_rejection_test": (
+                "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_required_and_optional_field_guards" in
+                (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else
+                "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_required_optional_and_unknown_field_guards" in
+                (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED"
+            ),
             "phase": metadata["phase"],
             "handler_registry": handler,
             "handler_callable": handler_callable["callable"],
@@ -310,6 +323,12 @@ def build_report() -> dict[str, Any]:
         "operations_with_complete_test_matrix": 0,
         "operations_with_runtime_solver_smoke_test": sum(r["runtime_solver_smoke_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()),
         "operations_with_empty_payload_rejection_test": sum(r["empty_payload_rejection_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()),
+        "operations_with_required_field_null_rejection_test": sum(
+            r["required_field_null_rejection_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()
+        ),
+        "operations_with_optional_field_null_rejection_test": sum(
+            r["optional_field_null_rejection_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()
+        ),
     }
     hard_pass = (
         len(rows) == 126 and names == contract_names and not (names - handler_names)
@@ -359,7 +378,8 @@ def _markdown(report: dict[str, Any]) -> str:
         "",
         "- نام تابع و مسیر خط سورس برای هر handler ثبت می‌شود، اما این traceability جایگزین ممیزی دستی پیش‌شرط/پس‌شرط نیست.",
         "- پیش‌شرط و پس‌شرط اختصاصی handlerها هنوز برای همهٔ عملیات بازبینی مستقل نشده است.",
-        "- ماتریس معتبر، مرزی، نامعتبر و ناسازگار برای هر عملیات هنوز کامل نیست.",
+        "- تست‌های عمومی حذف/Null فیلدهای الزامی و Null فیلدهای اختیاری برای همهٔ ۱۲۶ عملیات ثبت شده‌اند؛ این تست‌ها جایگزین ماتریس ریاضی دامنه‌ای و موارد ناسازگار نیستند.",
+        "- ماتریس معتبر، مرزی، نامعتبر و ناسازگار ریاضی برای هر عملیات هنوز کامل نیست.",
         "- مسیرهای verifier فقط شواهد مسیریابی ایستا هستند؛ نتیجهٔ runtime می‌تواند UNKNOWN بماند.",
         "- این گزارش تأیید صحت همهٔ ۱۲۶ عملیات نیست.",
         "",

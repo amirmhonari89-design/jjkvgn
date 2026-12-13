@@ -480,3 +480,22 @@ def test_integral_optional_bounds_reject_non_numeric_null_values():
     ):
         verdict = validate_operation_semantics("calculus.integral", {**base, **invalid})
         assert verdict.status == "FAIL", invalid
+
+
+def test_all_126_required_fields_reject_null_values():
+    from fahmyar_core.semantic_contracts import validate_operation_semantics
+    from fahmyar_core.math_workbench import supported_math_operations
+
+    contracts = load_operation_contract_registry()["operations"]
+    operations = supported_math_operations()
+    assert len(operations) == 126
+
+    for item in operations:
+        operation = item["operation"]
+        contract = contracts[operation]
+        sample = _sample_data_for_contract(contract["required"], operation)
+        for field in contract["required"]:
+            damaged = dict(sample)
+            damaged[field] = None
+            verdict = validate_operation_semantics(operation, damaged)
+            assert verdict.status == "FAIL", (operation, "required_null", field, verdict)
