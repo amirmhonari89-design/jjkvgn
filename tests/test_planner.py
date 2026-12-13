@@ -208,7 +208,7 @@ def test_planner_dag_edges_are_acyclic_and_topologically_ordered():
 
 def test_planner_dag_marks_non_expression_operations_without_claiming_parse():
     output = plan_math_request({
-        "operation": "statistics.mean",
+        "operation": "statistics.describe",
         "data": {"values": [1, 2, 3]},
     })
     assert output["status"] == "planned"
