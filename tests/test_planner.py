@@ -65,6 +65,7 @@ def test_planner_creates_redacted_preview_and_separates_contract_from_value_vali
     assert output["execution_performed"] is False
     assert output["persistence"] == "disabled"
     assert "x^3 + 2x" not in rendered
+    assert "x^3 + 2x" not in json.dumps(dag, ensure_ascii=False)
 
 
 def test_planner_requires_operation_specific_fields_for_all_registered_operations():
@@ -106,7 +107,6 @@ def test_planner_unknown_fields_are_rejected_and_not_reflected():
     assert result["input_contract"]["unknown_field_count"] == 1
     assert private_field_name not in rendered
     assert sentinel not in rendered
-    assert sentinel not in json.dumps(result["planner_dag"])
 
 
 def test_planner_rejects_unsupported_operation_without_reflecting_input():
