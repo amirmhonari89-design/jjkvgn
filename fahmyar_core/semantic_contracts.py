@@ -663,18 +663,28 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
         if "domain" in data and data["domain"] not in {"real","integer","natural","rational"}:
             errors.append("domain_invalid")
     if operation=="school.solve_system":
-        declared=set(data.get("variables",[]))
-        for equation in data.get("equations",[]):
-            symbols=set()
-            for side in re.split(r"(?<![<>=!])=(?!=)",equation):
-                side_symbols=_safe_symbols(side)
-                if side_symbols is None:
+        raw_variables = data.get("variables", [])
+        declared = set(raw_variables) if isinstance(raw_variables, list) and all(
+            isinstance(item, str) for item in raw_variables
+        ) else set()
+        raw_equations = data.get("equations", [])
+        if not isinstance(raw_equations, list):
+            errors.append("system_equations_must_be_list")
+        else:
+            for equation in raw_equations:
+                if not isinstance(equation, str):
                     errors.append("system_equation_symbol_parse_failed")
                     break
-                symbols.update(side_symbols)
-            if not symbols.issubset(declared):
-                errors.append("system_uses_undeclared_variable")
-                break
+                symbols=set()
+                for side in re.split(r"(?<![<>=!])=(?!=)",equation):
+                    side_symbols=_safe_symbols(side)
+                    if side_symbols is None:
+                        errors.append("system_equation_symbol_parse_failed")
+                        break
+                    symbols.update(side_symbols)
+                if not symbols.issubset(declared):
+                    errors.append("system_uses_undeclared_variable")
+                    break
     # Declared symbol sets must cover every symbol used by the bounded expression.
     if operation in {"calculus.derivative","calculus.integral","calculus.limit",
                      "calculus.series","optimization.stationary_points",
@@ -721,18 +731,24 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
                     break
     if operation=="school.solve_equation" and "variable" in data:
         relation=data.get("equation","")
-        symbols=set()
-        for side in re.split(r"(?<![<>=!])=(?!=)",relation):
-            side_symbols=_safe_symbols(side)
-            if side_symbols is not None: symbols.update(side_symbols)
-        if symbols and symbols!={data["variable"]}: errors.append("equation_uses_undeclared_variable")
+        if not isinstance(relation, str):
+            errors.append("equation_relation_invalid")
+        else:
+            symbols=set()
+            for side in re.split(r"(?<![<>=!])=(?!=)",relation):
+                side_symbols=_safe_symbols(side)
+                if side_symbols is not None: symbols.update(side_symbols)
+            if symbols and symbols!={data["variable"]}: errors.append("equation_uses_undeclared_variable")
     if operation=="school.solve_inequality" and "variable" in data:
         relation=data.get("inequality","")
-        symbols=set()
-        for side in re.split(r"<=|>=|!=|<|>",relation):
-            side_symbols=_safe_symbols(side)
-            if side_symbols is not None: symbols.update(side_symbols)
-        if symbols and symbols!={data["variable"]}: errors.append("inequality_uses_undeclared_variable")
+        if not isinstance(relation, str):
+            errors.append("inequality_relation_invalid")
+        else:
+            symbols=set()
+            for side in re.split(r"<=|>=|!=|<|>",relation):
+                side_symbols=_safe_symbols(side)
+                if side_symbols is not None: symbols.update(side_symbols)
+            if symbols and symbols!={data["variable"]}: errors.append("inequality_uses_undeclared_variable")
     if operation=="differential_equations.solve_linear_ode":
         symbols=_safe_symbols(data.get("rhs"))
         allowed={data.get("independent"),data.get("dependent")}
