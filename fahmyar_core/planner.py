@@ -366,7 +366,13 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
             "persistence": "disabled",
         }
 
-    expressions, expression_issues = _parse_expression_fields(data)
+    # Boolean logic has its own bounded propositional grammar; do not send
+    # its operators through the arithmetic/symbolic expression parser.
+    preflight_data = (
+        {key: value for key, value in data.items() if key != "expression"}
+        if operation == "logic.truth_table" else data
+    )
+    expressions, expression_issues = _parse_expression_fields(preflight_data)
     if expression_issues:
         return {
             "status": "invalid_input",
