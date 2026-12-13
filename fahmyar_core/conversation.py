@@ -178,6 +178,10 @@ def _proposal_fingerprint(operation: str, data: dict[str, Any], ir: dict[str, An
 
 def propose_chat_turn(text: str) -> dict[str, Any]:
     normalized = normalize_math_text(text)
+    from .persian_word_problems import parse_persian_word_problem
+    word_problem = parse_persian_word_problem(normalized)
+    if word_problem.get("status") != "not_interpreted":
+        return word_problem
     parsed = _candidate_from_text(normalized)
     if parsed.get("status") != "proposal_ready":
         return {"status":"not_interpreted", "message":parsed.get("message"),
