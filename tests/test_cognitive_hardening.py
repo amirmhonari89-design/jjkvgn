@@ -118,7 +118,8 @@ def test_provider_disabled_general_chat_does_not_make_network_calls():
     agent = build_default_agent()
     result = agent.turn("سلام، امروز چه خبر؟")
     assert result["status"] == "provider_error"
-    assert result["diagnostic"] == "provider_disabled"
+    assert result["diagnostic"] == "external_provider_disabled_by_project_policy"
+    assert agent.provider is None
 
 
 def test_arithmetic_verifier_checks_exact_division_and_power():
