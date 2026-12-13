@@ -63,3 +63,32 @@ class PersianWordProblemParserTests(unittest.TestCase):
 
 
 if __name__=="__main__": unittest.main()
+
+
+def test_two_unknowns_are_linked_to_two_explicit_relations_without_execution():
+    source = "عدد اول ۳ واحد بیشتر از عدد دوم است و مجموع آن ها ۱۱ است. دو عدد چیست؟"
+    result = parse_persian_word_problem(source)
+    assert result["status"] == "candidate_ready"
+    assert result["matched_template"] == "two_unknowns_difference_and_sum"
+    ir = result["ir"]
+    assert ir["unknowns"] == ["v_first", "v_second"]
+    assert len(ir["constraints"]) == 2
+    assert {item["predicate"] for item in ir["relations"]} == {"difference_of", "sum_of"}
+    assert ir["constraints"][0]["expression"] == "x - y = 3"
+    assert ir["constraints"][1]["expression"] == "x + y = 11"
+    assert result["execution_performed"] is False
+    assert result["persistence"] == "disabled"
+    assert source not in str(ir)
+
+
+def test_two_unknowns_reverse_subtraction_only_when_direction_is_explicit():
+    result = parse_persian_word_problem(
+        "عدد اول ۳ واحد کمتر از عدد دوم است و مجموع آن ها ۱۱ است."
+    )
+    assert result["status"] == "candidate_ready"
+    assert result["ir"]["constraints"][0]["expression"] == "y - x = 3"
+
+
+def test_ambiguous_absolute_difference_is_not_promoted_to_two_unknowns():
+    result = parse_persian_word_problem("مجموع دو عدد ۱۱ و اختلافشان ۳ است.")
+    assert result["status"] == "not_interpreted"

@@ -72,10 +72,24 @@ def evaluate_split(split: str) -> dict[str, Any]:
 
     count = len(seen)
     correct = count - len(mismatches)
+    expected_candidates = sum(1 for case in data.get("cases", []) if case.get("expected_status") == "candidate_ready")
+    predicted_candidates = statuses.get("candidate_ready", 0)
+    true_positive_candidates = sum(
+        1 for case in data.get("cases", [])
+        if case.get("expected_status") == "candidate_ready"
+        and parse_persian_word_problem(case["text"]).get("status") == "candidate_ready"
+        and parse_persian_word_problem(case["text"]).get("matched_template") == case.get("template")
+    )
     return {
         "case_count": count,
         "correct_count": correct,
         "accuracy": correct / count if count else 0.0,
+        "candidate_precision_template_match": true_positive_candidates / predicted_candidates if predicted_candidates else 0.0,
+        "candidate_recall_template_match": true_positive_candidates / expected_candidates if expected_candidates else 0.0,
+        "candidate_rate": predicted_candidates / count if count else 0.0,
+        "abstain_rate": (statuses.get("not_interpreted", 0) + statuses.get("clarification_required", 0)) / count if count else 0.0,
+        "clarification_rate": statuses.get("clarification_required", 0) / count if count else 0.0,
+        "metric_scope": "synthetic_exact_status_and_template_labels_only",
         "statuses": dict(sorted(statuses.items())),
         "templates": dict(sorted(templates.items())),
         "mismatches": mismatches,

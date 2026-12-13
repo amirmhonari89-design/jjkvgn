@@ -1,0 +1,247 @@
+"""Evidence matrix for each registered solver operation.
+
+Static routing evidence is deliberately distinct from demonstrated mathematical proof.
+Optional-field gaps and missing per-operation test categories remain visible.
+"""
+from __future__ import annotations
+import argparse
+import ast
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from fahmyar_core.advanced_math import ADVANCED_OPERATIONS
+from fahmyar_core.contracts import load_operation_contract_registry
+from fahmyar_core.math_workbench import OPERATIONS, supported_math_operations
+from fahmyar_core.semantic_contracts import _RULES
+
+VERIFY_PATH = ROOT / "fahmyar_core" / "verification.py"
+BATCH11_PATH = ROOT / "fahmyar_core" / "verification_batch11.py"
+
+
+def _literal_operation_names(node: ast.AST) -> set[str]:
+    names: set[str] = set()
+    for item in ast.walk(node):
+        if not isinstance(item, ast.Compare) or not isinstance(item.left, ast.Name):
+            continue
+        if item.left.id != "operation":
+            continue
+        for comparator in item.comparators:
+            try:
+                value = ast.literal_eval(comparator)
+            except Exception:
+                continue
+            if isinstance(value, str):
+                names.add(value)
+            elif isinstance(value, (tuple, list, set)):
+                names.update(part for part in value if isinstance(part, str))
+    return names
+
+
+def _verification_routes() -> dict[str, str]:
+    tree = ast.parse(VERIFY_PATH.read_text(encoding="utf-8"))
+    functions = {
+        node.name: node for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    routes: dict[str, str] = {}
+    for name, node in functions.items():
+        if name.startswith("_verify_batch"):
+            for operation in _literal_operation_names(node):
+                routes.setdefault(operation, name.removeprefix("_verify_"))
+    try:
+        batch11_tree = ast.parse(BATCH11_PATH.read_text(encoding="utf-8"))
+        for node in batch11_tree.body:
+            if isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                if any(isinstance(target, ast.Name) and target.id == "SUPPORTED_OPERATIONS" for target in targets):
+                    value = ast.literal_eval(node.value)
+                    for operation in value:
+                        routes.setdefault(operation, "batch11")
+    except Exception:
+        pass
+    router = functions.get("verify_math_result")
+    if router is not None:
+        for operation in _literal_operation_names(router):
+            routes.setdefault(operation, "router_fallback")
+    return routes
+
+
+def _cross_field_operation_names() -> set[str]:
+    tree = ast.parse((ROOT / "fahmyar_core" / "semantic_contracts.py").read_text(encoding="utf-8"))
+    function = next(
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "validate_operation_semantics"
+    )
+    names: set[str] = set()
+    for item in ast.walk(function):
+        if isinstance(item, ast.Compare) and isinstance(item.left, ast.Name) and item.left.id == "operation":
+            for value in item.comparators:
+                try:
+                    literal = ast.literal_eval(value)
+                except Exception:
+                    continue
+                if isinstance(literal, str):
+                    names.add(literal)
+                elif isinstance(literal, (tuple, list, set)):
+                    names.update(part for part in literal if isinstance(part, str))
+    return names
+
+
+def _test_literal_signals(operation_names: set[str]) -> dict[str, int]:
+    counts = {name: 0 for name in operation_names}
+    for path in sorted((ROOT / "tests").rglob("*.py")):
+        try:
+            source = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for name in operation_names:
+            if re.search(r"['\"]" + re.escape(name) + r"['\"]", source):
+                counts[name] += 1
+    return counts
+
+
+def build_report() -> dict[str, Any]:
+    operation_records = {item["operation"]: item for item in supported_math_operations()}
+    contracts = load_operation_contract_registry()["operations"]
+    core = set(OPERATIONS)
+    advanced = set(ADVANCED_OPERATIONS)
+    routes = _verification_routes()
+    cross_field = _cross_field_operation_names()
+    test_signals = _test_literal_signals(set(operation_records))
+    rows: dict[str, Any] = {}
+
+    for name, metadata in sorted(operation_records.items()):
+        contract = contracts[name]
+        required = set(contract["required"])
+        optional = set(contract["optional"])
+        rules = set(_RULES.get(name, {}))
+        missing_required = sorted(required - rules)
+        missing_optional = sorted(optional - rules)
+        unexpected = sorted(rules - required - optional)
+        handler = (
+            "math_workbench.OPERATIONS" if name in core
+            else "advanced_math.ADVANCED_OPERATIONS" if name in advanced
+            else "MISSING"
+        )
+        route = routes.get(name)
+        rows[name] = {
+            "domain": metadata["domain"],
+            "phase": metadata["phase"],
+            "handler_registry": handler,
+            "required_fields": sorted(required),
+            "optional_fields": sorted(optional),
+            "fields_with_semantic_rules": sorted(rules),
+            "missing_required_field_rules": missing_required,
+            "missing_optional_field_rules": missing_optional,
+            "unexpected_semantic_rule_fields": unexpected,
+            "cross_field_rule_static_signal": name in cross_field,
+            "verifier_route_static_signal": route or "NO_STATIC_ROUTE_UNKNOWN",
+            "verifier_evidence_level": (
+                "ROUTER_MEMBERSHIP_ONLY_NOT_PROOF" if route else "UNKNOWN_REQUIRES_RUNTIME_CASES"
+            ),
+            "test_file_literal_signal_count": test_signals[name],
+            "per_operation_valid_boundary_invalid_inconsistent_test_matrix": "NOT_PROVEN",
+            "handler_preconditions_postconditions_review": "NOT_COMPLETE",
+            "review_status": "PARTIAL",
+        }
+
+    names = set(operation_records)
+    contract_names = set(contracts)
+    handler_names = core | advanced
+    summary = {
+        "operation_count": len(rows),
+        "handler_count": len(handler_names),
+        "handler_missing_count": len(names - handler_names),
+        "contract_registry_missing_count": len(names - contract_names),
+        "operations_with_missing_required_rules": sum(bool(r["missing_required_field_rules"]) for r in rows.values()),
+        "operations_with_missing_optional_rules": sum(bool(r["missing_optional_field_rules"]) for r in rows.values()),
+        "operations_with_cross_field_static_signal": sum(bool(r["cross_field_rule_static_signal"]) for r in rows.values()),
+        "operations_with_verifier_route_static_signal": sum(r["verifier_route_static_signal"] != "NO_STATIC_ROUTE_UNKNOWN" for r in rows.values()),
+        "operations_with_no_test_literal_signal": sum(r["test_file_literal_signal_count"] == 0 for r in rows.values()),
+        "operations_with_complete_test_matrix": 0,
+    }
+    hard_pass = (
+        len(rows) == 126 and names == contract_names and not (names - handler_names)
+        and not any(r["unexpected_semantic_rule_fields"] for r in rows.values())
+    )
+    return {
+        "schema": "fahmyar.operation_evidence_matrix",
+        "version": "1.0.0",
+        "overall_status": "PARTIAL_NOT_RELEASE_READY",
+        "hard_registry_invariants": "PASS" if hard_pass else "FAIL",
+        "summary": summary,
+        "interpretation": {
+            "semantic_rule_coverage": "A rule key is not proof that optional values, handler branches or postconditions are covered.",
+            "verifier_route": "A static route does not prove that every runtime input returns PASS.",
+            "test_literal_signal": "A literal operation name in a test file is only a traceability hint, not a test-case matrix.",
+            "unknown_policy": "Unproven verifier branches must remain UNKNOWN; do not promote them to PASS.",
+        },
+        "operations": rows,
+    }
+
+
+def _markdown(report: dict[str, Any]) -> str:
+    lines = [
+        "# ماتریس شواهد ممیزی ۱۲۶ عملیات",
+        "",
+        f"وضعیت کلی: **{report['overall_status']}**",
+        "",
+        "این ماتریس، مسیر handler و verifier را از اثبات صحت ریاضی جدا می‌کند. وجود مسیر در کد یا نام عملیات در تست، به‌تنهایی اثبات مستقل نیست.",
+        "",
+        "| عملیات | Handler | قواعد الزامی جاافتاده | قواعد optional جاافتاده | مسیر verifier | شاهد cross-field | تست دارای نام عملیات | وضعیت |",
+        "|---|---|---:|---:|---|---|---:|---|",
+    ]
+    for name, row in report["operations"].items():
+        lines.append(
+            f"| {name} | {row['handler_registry']} | {len(row['missing_required_field_rules'])} "
+            f"| {len(row['missing_optional_field_rules'])} | {row['verifier_route_static_signal']} "
+            f"| {'بله' if row['cross_field_rule_static_signal'] else 'خیر'} "
+            f"| {row['test_file_literal_signal_count']} | **{row['review_status']}** |"
+        )
+    lines.extend(["", "## خلاصه", ""])
+    for key, value in report["summary"].items():
+        lines.append(f"- {key}: {value}")
+    lines.extend([
+        "",
+        "## محدودیت شواهد",
+        "",
+        "- پیش‌شرط و پس‌شرط اختصاصی handlerها هنوز برای همهٔ عملیات بازبینی مستقل نشده است.",
+        "- ماتریس معتبر، مرزی، نامعتبر و ناسازگار برای هر عملیات هنوز کامل نیست.",
+        "- مسیرهای verifier فقط شواهد مسیریابی ایستا هستند؛ نتیجهٔ runtime می‌تواند UNKNOWN بماند.",
+        "- این گزارش تأیید صحت همهٔ ۱۲۶ عملیات نیست.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    report = build_report()
+    out_json = ROOT / "reports" / "MATH_OPERATION_EVIDENCE_MATRIX_v1.0.json"
+    out_md = ROOT / "reports" / "MATH_OPERATION_EVIDENCE_MATRIX_v1.0_FA.md"
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    out_md.write_text(_markdown(report), encoding="utf-8")
+    summary = report["summary"]
+    print(
+        "OPERATION_EVIDENCE_MATRIX:"
+        f"ops={summary['operation_count']};"
+        f"required_rule_gaps={summary['operations_with_missing_required_rules']};"
+        f"optional_rule_gaps={summary['operations_with_missing_optional_rules']};"
+        f"verifier_route_signals={summary['operations_with_verifier_route_static_signal']};"
+        "test_matrices=0/126;status=PARTIAL_NOT_RELEASE_READY"
+    )
+    return 0 if report["hard_registry_invariants"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

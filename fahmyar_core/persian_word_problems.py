@@ -53,6 +53,9 @@ _PATTERNS = {
     "two_entities": re.compile(
         rf"^(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='a')}\s+(?P<ua>{_UNIT_PATTERN})\s+دارد\s+و\s+(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='b')}\s+(?P<ub>{_UNIT_PATTERN})\s+دارد[؛،.]?\s*(?:روی\s*هم|در\s*مجموع|مجموعاً)\s*(?:چند|چقدر)\s*(?:{_UNIT_PATTERN}\s*)?(?:دارد|دارند)?[.!؟?]?$"
     ),
+    "two_unknowns": re.compile(
+        rf"^عدد\s+اول\s+{_NUM.format(name='difference')}\s*(?:واحد\s+)?(?P<direction>بیشتر|کمتر)\s+از\s+عدد\s+دوم\s+است\s+و\s+مجموع\s+(?:آن\s+ها|آنها|شان)\s+{_NUM.format(name='total')}\s+است(?:[.!؟?]\s*(?:دو\s+عدد\s+را\s+پیدا\s+کن|دو\s+عدد\s+چیست))?[.!؟?]?$"
+    ),
 }
 
 
@@ -281,6 +284,66 @@ def parse_persian_word_problem(source: str) -> dict[str, Any]:
             "ir_validation":{"status":"PASS","warnings":list(validation.warnings)},
             "requires_confirmation":True,"execution_performed":False,"persistence":"disabled",
             "provider":"none","message":"دو موجودیت و مقدارهایشان استخراج شدند؛ هیچ حل‌گری اجرا نشده است."}
+
+    # Two unknowns and two explicitly ordered relations. "More/less" defines
+    # which subtraction is intended, avoiding an ambiguous absolute difference.
+    match = _PATTERNS["two_unknowns"].fullmatch(text)
+    if match:
+        difference = _canonical_decimal(match.group("difference"))
+        total = _canonical_decimal(match.group("total"))
+        difference_span = _span("request", match, "difference")
+        total_span = _span("request", match, "total")
+        first_minus_second = (
+            "x - y" if match.group("direction") == "بیشتر" else "y - x"
+        )
+        quantities = (
+            IRV2Quantity("q_difference", difference, None, (), difference_span),
+            IRV2Quantity("q_total", total, None, (), total_span),
+        )
+        entities = (
+            IRV2Entity("e_first", "عدد اول", "measurement", ()),
+            IRV2Entity("e_second", "عدد دوم", "measurement", ()),
+            IRV2Entity("e_difference", "اختلاف", "measurement", ("q_difference",)),
+            IRV2Entity("e_total", "مجموع", "measurement", ("q_total",)),
+        )
+        variables = (
+            IRV2Variable("v_first", "x", "real"),
+            IRV2Variable("v_second", "y", "real"),
+        )
+        relations = (
+            IRV2Relation("r_difference", "difference_of", ("e_difference",), ("e_first", "e_second")),
+            IRV2Relation("r_sum", "sum_of", ("e_total",), ("e_first", "e_second")),
+        )
+        constraints = (
+            IRV2Constraint("c_difference", "equation",
+                f"{first_minus_second} = {difference}", ("v_first", "v_second")),
+            IRV2Constraint("c_sum", "equation",
+                f"x + y = {total}", ("v_first", "v_second")),
+        )
+        ir = TypedMathIRV2(
+            IR_SCHEMA_V2_VERSION, "solve_two_unknowns_from_ordered_difference_and_sum",
+            variables, quantities, entities, relations, ("v_first", "v_second"),
+            constraints,
+            ("bounded_persian_grammar", "difference_direction_explicit",
+             "no_unit_conversion_performed"),
+            (difference_span, total_span), (), False,
+        )
+        validation = validate_typed_ir_v2(ir, source_lengths={"request": len(text)})
+        if not validation.valid:
+            return {"status":"parser_internal_validation_failed","errors":list(validation.errors),
+                    "execution_performed":False,"persistence":"disabled"}
+        return {
+            "status":"candidate_ready",
+            "parser_version":PARSER_VERSION,
+            "matched_template":"two_unknowns_difference_and_sum",
+            "ir":ir.to_dict(),
+            "ir_validation":{"status":"PASS","warnings":list(validation.warnings)},
+            "requires_confirmation":True,
+            "execution_performed":False,
+            "persistence":"disabled",
+            "provider":"none",
+            "message":"دو مجهول و دو رابطهٔ صریح استخراج شدند؛ این فقط پیشنهاد ساختاری است و هنوز اجرا نمی‌شود.",
+        }
 
     # Incomplete units/relations should trigger clarification rather than a guess.
     if (

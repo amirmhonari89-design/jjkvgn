@@ -141,3 +141,134 @@ def verify_and_consume_consent_receipt(
     if not consumed:
         return ReceiptDecision(False, "receipt_replayed_or_expired")
     return ReceiptDecision(True, "authorized", expected.principal_id)
+
+
+# Key-ring receipt format. The existing v1 single-secret API remains available
+# for backward compatibility; new issuers can opt into this v2 key-id format.
+from dataclasses import field
+from types import MappingProxyType
+from typing import Mapping
+
+
+@dataclass(frozen=True)
+class ReceiptKeyRing:
+    """Server-side signing keys; keep old keys only for the maximum receipt TTL.
+
+    Key material is excluded from repr. The ring is supplied by the host's secret
+    manager at construction time; this module does not persist or provision keys.
+    """
+    active_key_id: str
+    keys: Mapping[str, bytes] = field(repr=False)
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.keys, Mapping) or not self.keys:
+            raise ValueError("receipt_key_ring_empty")
+        copied = dict(self.keys)
+        if not isinstance(self.active_key_id, str) or self.active_key_id not in copied:
+            raise ValueError("receipt_active_key_missing")
+        for key_id, secret in copied.items():
+            if not isinstance(key_id, str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,48}", key_id):
+                raise ValueError("receipt_key_id_invalid")
+            if not isinstance(secret, bytes) or len(secret) < 32:
+                raise ValueError("receipt_key_material_too_short")
+        object.__setattr__(self, "keys", MappingProxyType(copied))
+
+
+def issue_consent_receipt_with_keyring(
+    context: ConsentContext,
+    keyring: ReceiptKeyRing,
+    now: int | None = None,
+    ttl_seconds: int = 180,
+) -> str:
+    """Issue a v2 receipt signed by the active key and tagged with its key ID."""
+    _validate_context(context)
+    if type(ttl_seconds) is not int or not 1 <= ttl_seconds <= _MAX_TTL_SECONDS:
+        raise ValueError("receipt_ttl_out_of_range")
+    issued = int(time.time()) if now is None else int(now)
+    claims = {
+        "version": 2,
+        "key_id": keyring.active_key_id,
+        **asdict(context),
+        "data_fields": sorted(set(context.data_fields)),
+        "issued_at": issued,
+        "expires_at": issued + ttl_seconds,
+        "nonce": secrets.token_urlsafe(24),
+    }
+    payload = json.dumps(claims, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    signature = hmac.new(keyring.keys[keyring.active_key_id], payload, hashlib.sha256).digest()
+    return _b64(payload) + "." + _b64(signature)
+
+
+def verify_and_consume_consent_receipt_with_keyring(
+    token: str,
+    expected: ConsentContext,
+    keyring: ReceiptKeyRing,
+    store: AtomicNonceStore,
+    now: int | None = None,
+    legacy_secret: bytes | None = None,
+) -> ReceiptDecision:
+    """Verify v2 receipts and, during migration only, optionally verify legacy v1.
+
+    A retiring key must remain in the ring for at least the maximum receipt TTL
+    plus deployment clock-skew allowance. Removing it immediately invalidates
+    its outstanding receipts. Nonce consumption remains delegated to an
+    atomic store and inherits that store's scope (SQLite is single-host only).
+    """
+    try:
+        _validate_context(expected)
+    except ValueError:
+        return ReceiptDecision(False, "expected_context_invalid")
+    if not isinstance(token, str) or len(token) > 8192:
+        return ReceiptDecision(False, "receipt_or_secret_invalid")
+    try:
+        encoded_payload, encoded_signature = token.split(".", 1)
+        payload, signature = _unb64(encoded_payload), _unb64(encoded_signature)
+        claims = json.loads(payload.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+        return ReceiptDecision(False, "receipt_format_invalid")
+    if not isinstance(claims, dict):
+        return ReceiptDecision(False, "receipt_format_invalid")
+
+    version = claims.get("version")
+    if version == 2:
+        key_id = claims.get("key_id")
+        signing_key = keyring.keys.get(key_id) if isinstance(key_id, str) else None
+        if signing_key is None:
+            return ReceiptDecision(False, "receipt_key_unknown")
+    elif version == 1:
+        if not isinstance(legacy_secret, bytes) or len(legacy_secret) < 32:
+            return ReceiptDecision(False, "legacy_receipt_key_unavailable")
+        signing_key = legacy_secret
+    else:
+        return ReceiptDecision(False, "receipt_version_unsupported")
+
+    expected_signature = hmac.new(signing_key, payload, hashlib.sha256).digest()
+    if not hmac.compare_digest(signature, expected_signature):
+        return ReceiptDecision(False, "receipt_signature_invalid")
+
+    issued, expires = claims.get("issued_at"), claims.get("expires_at")
+    current = int(time.time()) if now is None else int(now)
+    if type(issued) is not int or type(expires) is not int:
+        return ReceiptDecision(False, "receipt_time_invalid")
+    if issued > current or expires <= current or expires - issued > _MAX_TTL_SECONDS:
+        return ReceiptDecision(False, "receipt_expired_or_time_invalid")
+
+    expected_claims = asdict(expected)
+    expected_claims["data_fields"] = sorted(set(expected.data_fields))
+    for key, value in expected_claims.items():
+        claim_value = claims.get(key)
+        if key == "data_fields":
+            claim_value = sorted(claim_value) if isinstance(claim_value, list) else claim_value
+        if claim_value != value:
+            return ReceiptDecision(False, "receipt_request_binding_mismatch")
+
+    nonce = claims.get("nonce")
+    if not isinstance(nonce, str) or len(nonce) < 20:
+        return ReceiptDecision(False, "receipt_nonce_invalid")
+    try:
+        consumed = store.consume_receipt_once(nonce, expires, current)
+    except Exception:
+        return ReceiptDecision(False, "atomic_nonce_store_unavailable")
+    if not consumed:
+        return ReceiptDecision(False, "receipt_replayed_or_expired")
+    return ReceiptDecision(True, "authorized", expected.principal_id)

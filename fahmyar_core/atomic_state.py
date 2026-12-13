@@ -10,8 +10,11 @@ import sqlite3
 import time
 import uuid
 
+from .state_store import AtomicStateBackend
 
-class SQLiteAtomicStateStore:
+
+class SQLiteAtomicStateStore(AtomicStateBackend):
+    backend_scope = "single_host_sqlite"
     def __init__(self, path: str | Path, timeout_seconds: float = 2.0):
         self.path = Path(path).expanduser().resolve()
         self.timeout_seconds = timeout_seconds

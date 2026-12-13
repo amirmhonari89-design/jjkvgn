@@ -27,8 +27,12 @@ _DIMENSION_AXES = {"L", "M", "T", "I", "Theta", "N", "J", "count", "angle"}
 _UNIT_DIMENSIONS: dict[str, dict[str, int]] = {
     "1": {}, "%": {}, "percent": {},
     "m": {"L": 1}, "cm": {"L": 1}, "mm": {"L": 1}, "km": {"L": 1},
-    "s": {"T": 1}, "sec": {"T": 1}, "min": {"T": 1}, "h": {"T": 1},
+    "dm": {"L": 1}, "um": {"L": 1}, "µm": {"L": 1}, "nm": {"L": 1},
+    "ft": {"L": 1}, "in": {"L": 1}, "yd": {"L": 1}, "mi": {"L": 1},
+    "s": {"T": 1}, "sec": {"T": 1}, "ms": {"T": 1}, "us": {"T": 1}, "ns": {"T": 1},
+    "min": {"T": 1}, "h": {"T": 1}, "day": {"T": 1}, "week": {"T": 1},
     "kg": {"M": 1}, "g": {"M": 1}, "mg": {"M": 1}, "tonne": {"M": 1},
+    "lb": {"M": 1}, "oz": {"M": 1}, "stone": {"M": 1},
     "A": {"I": 1}, "K": {"Theta": 1}, "degC": {"Theta": 1}, "degF": {"Theta": 1}, "mol": {"N": 1}, "cd": {"J": 1},
     "m^2": {"L": 2}, "cm^2": {"L": 2}, "mm^2": {"L": 2},
     "m^3": {"L": 3}, "cm^3": {"L": 3}, "mm^3": {"L": 3}, "L": {"L": 3}, "mL": {"L": 3},
@@ -36,25 +40,58 @@ _UNIT_DIMENSIONS: dict[str, dict[str, int]] = {
     "m/s^2": {"L": 1, "T": -2}, "rad": {"angle": 1}, "deg": {"angle": 1},
     "Hz": {"T": -1}, "N": {"M": 1, "L": 1, "T": -2},
     "J": {"M": 1, "L": 2, "T": -2}, "W": {"M": 1, "L": 2, "T": -3},
+    "Pa": {"M": 1, "L": -1, "T": -2}, "kPa": {"M": 1, "L": -1, "T": -2},
+    "MPa": {"M": 1, "L": -1, "T": -2}, "bar": {"M": 1, "L": -1, "T": -2},
+    "atm": {"M": 1, "L": -1, "T": -2},
+    "kWh": {"M": 1, "L": 2, "T": -2}, "cal": {"M": 1, "L": 2, "T": -2},
+    "kcal": {"M": 1, "L": 2, "T": -2}, "kW": {"M": 1, "L": 2, "T": -3},
     "item": {"count": 1}, "items": {"count": 1},
     "person": {"count": 1}, "people": {"count": 1},
 }
 
 # Exact scales to SI base units. Offset/irrational units (for example Celsius,
 # Fahrenheit, and radians) are deliberately not convertible in this version.
+# Exact rational scales to SI base units. Temperature uses separate affine
+# mappings; angular degree/radian conversion is intentionally not approximated.
 _UNIT_TO_BASE: dict[str, Fraction] = {
     "1": Fraction(1), "%": Fraction(1, 100), "percent": Fraction(1, 100),
     "m": Fraction(1), "cm": Fraction(1, 100), "mm": Fraction(1, 1000), "km": Fraction(1000),
-    "s": Fraction(1), "sec": Fraction(1), "min": Fraction(60), "h": Fraction(3600),
-    "kg": Fraction(1), "g": Fraction(1, 1000), "mg": Fraction(1, 1000000), "tonne": Fraction(1000),
+    "dm": Fraction(1, 10), "um": Fraction(1, 1000000), "µm": Fraction(1, 1000000),
+    "nm": Fraction(1, 1000000000),
+    "ft": Fraction(381, 1250), "in": Fraction(127, 5000),
+    "yd": Fraction(1143, 1250), "mi": Fraction(201168, 125),
+    "s": Fraction(1), "sec": Fraction(1), "ms": Fraction(1, 1000),
+    "us": Fraction(1, 1000000), "ns": Fraction(1, 1000000000),
+    "min": Fraction(60), "h": Fraction(3600), "day": Fraction(86400),
+    "week": Fraction(604800),
+    "kg": Fraction(1), "g": Fraction(1, 1000), "mg": Fraction(1, 1000000),
+    "tonne": Fraction(1000), "lb": Fraction(45359237, 100000000),
+    "oz": Fraction(45359237, 1600000000), "stone": Fraction(317514659, 50000000),
     "m^2": Fraction(1), "cm^2": Fraction(1, 10000), "mm^2": Fraction(1, 1000000),
     "m^3": Fraction(1), "L": Fraction(1, 1000), "mL": Fraction(1, 1000000),
     "cm^3": Fraction(1, 1000000), "mm^3": Fraction(1, 1000000000),
     "m/s": Fraction(1), "km/h": Fraction(5, 18), "m/s^2": Fraction(1),
-    "A": Fraction(1), "K": Fraction(1), "mol": Fraction(1), "cd": Fraction(1),
+    "A": Fraction(1), "mol": Fraction(1), "cd": Fraction(1),
     "Hz": Fraction(1), "N": Fraction(1), "J": Fraction(1), "W": Fraction(1),
+    "kW": Fraction(1000), "kWh": Fraction(3600000),
+    "cal": Fraction(523, 125), "kcal": Fraction(4184),
+    "Pa": Fraction(1), "kPa": Fraction(1000), "MPa": Fraction(1000000),
+    "bar": Fraction(100000), "atm": Fraction(101325),
     "item": Fraction(1), "items": Fraction(1), "person": Fraction(1), "people": Fraction(1),
 }
+
+# Exact affine transforms to kelvin: kelvin = value * scale + offset.
+_AFFINE_TO_BASE: dict[str, tuple[Fraction, Fraction]] = {
+    "K": (Fraction(1), Fraction(0)),
+    "degC": (Fraction(1), Fraction(27315, 100)),
+    "degF": (Fraction(5, 9), Fraction(45967, 180)),
+}
+_SAME_UNIT_ONLY = {"rad", "deg"}
+_COUNT_UNIT_GROUP = {
+    "item": "item", "items": "item",
+    "person": "person", "people": "person",
+}
+
 
 
 @dataclass(frozen=True)
@@ -211,7 +248,7 @@ def _dimension_dict(dimension: tuple[tuple[str, int], ...]) -> dict[str, int]:
 
 
 def convert_exact_quantity(value: str | Fraction | Decimal | int, source_unit: str, target_unit: str) -> str:
-    """Explicit, exact unit conversion; refuses unknown or unreviewed transforms."""
+    """Convert exact numeric quantities with reviewed rational or affine transforms."""
     if isinstance(value, bool) or isinstance(value, float):
         raise TypeError("conversion_requires_exact_numeric_input")
     if isinstance(value, str):
@@ -228,12 +265,30 @@ def convert_exact_quantity(value: str | Fraction | Decimal | int, source_unit: s
         amount = value
     else:
         raise TypeError("conversion_numeric_type_unsupported")
+
     source_dimension = unit_dimension(source_unit)
     target_dimension = unit_dimension(target_unit)
     if source_dimension is None or target_dimension is None:
         raise ValueError("conversion_unit_unknown")
     if source_dimension != target_dimension:
         raise ValueError("conversion_dimension_mismatch")
+    if source_unit == target_unit:
+        return format_exact_number(amount)
+
+    source_group = _COUNT_UNIT_GROUP.get(source_unit)
+    target_group = _COUNT_UNIT_GROUP.get(target_unit)
+    if source_group is not None and target_group is not None and source_group != target_group:
+        raise ValueError("conversion_semantic_mismatch")
+
+    if source_unit in _SAME_UNIT_ONLY or target_unit in _SAME_UNIT_ONLY:
+        raise ValueError("conversion_not_explicitly_supported")
+
+    if source_unit in _AFFINE_TO_BASE and target_unit in _AFFINE_TO_BASE:
+        source_scale, source_offset = _AFFINE_TO_BASE[source_unit]
+        target_scale, target_offset = _AFFINE_TO_BASE[target_unit]
+        base_value = amount * source_scale + source_offset
+        return format_exact_number((base_value - target_offset) / target_scale)
+
     source_scale = _UNIT_TO_BASE.get(source_unit)
     target_scale = _UNIT_TO_BASE.get(target_unit)
     if source_scale is None or target_scale is None:

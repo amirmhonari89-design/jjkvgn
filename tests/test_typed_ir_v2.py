@@ -62,13 +62,21 @@ class TypedMathIRV2Tests(unittest.TestCase):
         self.assertEqual(convert_exact_quantity("1", "km/h", "m/s"), "5/18")
         self.assertEqual(convert_exact_quantity("3/4", "kg", "g"), "750")
         self.assertEqual(convert_exact_quantity("1", "L", "mL"), "1000")
+        self.assertEqual(convert_exact_quantity("20", "degC", "K"), "293.15")
+        self.assertEqual(convert_exact_quantity("32", "degF", "K"), "273.15")
+        self.assertEqual(convert_exact_quantity("212", "degF", "degC"), "100")
+        self.assertEqual(convert_exact_quantity("-40", "degC", "degF"), "-40")
+        self.assertEqual(convert_exact_quantity("1", "mi", "km"), "1.609344")
+        self.assertEqual(convert_exact_quantity("1", "atm", "Pa"), "101325")
 
     def test_unit_conversion_refuses_guessing_and_incompatible_dimensions(self):
         from fahmyar_core.typed_ir_v2 import convert_exact_quantity
         with self.assertRaisesRegex(ValueError, "conversion_dimension_mismatch"):
             convert_exact_quantity("1", "m", "s")
         with self.assertRaisesRegex(ValueError, "conversion_not_explicitly_supported"):
-            convert_exact_quantity("20", "degC", "K")
+            convert_exact_quantity("180", "deg", "rad")
+        with self.assertRaisesRegex(ValueError, "conversion_semantic_mismatch"):
+            convert_exact_quantity("1", "item", "person")
         with self.assertRaisesRegex(TypeError, "conversion_requires_exact_numeric_input"):
             convert_exact_quantity(0.1, "m", "cm")
 

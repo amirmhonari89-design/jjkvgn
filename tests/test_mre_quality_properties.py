@@ -2,12 +2,17 @@ from __future__ import annotations
 
 import random
 import unittest
+from fractions import Fraction
+
+import pytest
+from hypothesis import given, settings, strategies as st
 
 from jsonschema import Draft202012Validator
 
 from fahmyar_core.typed_ir_v2 import (
     IRV2Entity, IRV2Quantity, IRV2SourceSpan, IRV2Variable,
     TypedMathIRV2, IR_V2_SCHEMA_PATH, validate_typed_ir_v2,
+    convert_exact_quantity, format_exact_number, parse_exact_number,
 )
 
 
@@ -69,3 +74,35 @@ class MREQualityPropertyTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+
+@settings(max_examples=150, deadline=None)
+@given(
+    numerator=st.integers(min_value=-10**9, max_value=10**9),
+    denominator=st.integers(min_value=1, max_value=10**6),
+)
+def test_property_exact_cm_m_conversion_round_trip(numerator, denominator):
+    original = Fraction(numerator, denominator)
+    text = format_exact_number(original)
+    metres = convert_exact_quantity(text, "cm", "m")
+    restored = convert_exact_quantity(metres, "m", "cm")
+    assert parse_exact_number(restored) == original
+
+
+@settings(max_examples=75, deadline=None)
+@given(value=st.floats(allow_nan=False, allow_infinity=False, width=64))
+def test_property_unit_conversion_never_accepts_binary_float(value):
+    with pytest.raises(TypeError, match="conversion_requires_exact_numeric_input"):
+        convert_exact_quantity(value, "m", "cm")
+
+
+@settings(max_examples=100, deadline=None)
+@given(value=st.text(alphabet="abcdefghijklmnopqrstuvwxyz!@#$%^&*", min_size=1, max_size=32))
+def test_property_non_numeric_quantity_text_is_rejected(value):
+    ir = TypedMathIRV2(
+        "2.0", "property_invalid_text",
+        quantities=(IRV2Quantity("q_property", value),),
+    )
+    result = validate_typed_ir_v2(ir)
+    assert not result.valid
+    assert "quantity_value_not_canonical_exact_number" in result.errors

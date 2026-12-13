@@ -405,15 +405,34 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
             "persistence": "disabled",
         }
 
+    # Build and validate the active Typed Math IR v2 envelope. The summary is
+    # deliberately redacted; the original field strings never leave this function.
+    from .ir_bridge_v2 import IRV2BridgeError, build_operation_ir_v2
+    try:
+        typed_ir_v2 = build_operation_ir_v2(operation, data)
+    except IRV2BridgeError as exc:
+        return {
+            "status": "invalid_input",
+            "code": "typed_math_ir_v2_rejected",
+            "message": "ساختار میانی نسخهٔ دوم نتوانست ورودی را به‌صورت امن نمایش دهد؛ اجرا متوقف شد.",
+            "typed_ir_v2_validation": {"status": "FAIL", "code": exc.code, "errors": list(exc.errors)},
+            "planner_version": PLANNER_VERSION,
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    typed_ir_v2_summary = typed_ir_v2.redacted_summary()
+
     planner_dag = _build_planner_dag(
         expressions, solver_family, execution_mode, resource_profile, verifier_method
     )
     planner_dag["nodes"][0]["semantic_validation_status"] = semantic_result.status
+    planner_dag["nodes"][0]["typed_math_ir_v2_status"] = "PASS"
 
     return {
         "status": "planned",
         "planner_version": PLANNER_VERSION,
         "product_version": __version__,
+        "typed_math_ir_v2": typed_ir_v2_summary,
         "ir": {
             "schema": "fahmyar.math_ir.preview",
             "version": IR_VERSION,

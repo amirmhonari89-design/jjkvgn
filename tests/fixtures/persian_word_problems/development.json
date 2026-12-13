@@ -75,6 +75,18 @@
       "text": "یک معادله پیچیده با چند مجهول بساز",
       "expected_status": "not_interpreted",
       "template": null
+    },
+    {
+      "id": "dev-two-unknowns-01",
+      "text": "عدد اول ۳ واحد بیشتر از عدد دوم است و مجموع آن ها ۱۱ است. دو عدد چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "two_unknowns_difference_and_sum"
+    },
+    {
+      "id": "dev-two-unknowns-02",
+      "text": "عدد اول ۳ واحد کمتر از عدد دوم است و مجموع آن ها ۱۱ است.",
+      "expected_status": "candidate_ready",
+      "template": "two_unknowns_difference_and_sum"
     }
   ]
 }

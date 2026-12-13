@@ -337,6 +337,9 @@ def math_capabilities() -> dict:
         "phase_counts": phase_counts,
         "planner_version": PLANNER_VERSION,
         "math_ir_preview_version": IR_VERSION,
+        "typed_math_ir_schema_version": "2.0",
+        "typed_math_ir_v2_active_paths": ["math_plan", "math_solve", "chat_proposal_preflight"],
+        "typed_math_ir_v1_compatibility": "preserved_until_separately_versioned_deprecation",
         "domains": {domain: sorted(names) for domain, names in sorted(by_domain.items())},
         "solver_mode": "closed_deterministic_registry",
         "math_execution_isolation": "one_shot_resource_bounded_process",
@@ -459,7 +462,12 @@ def plan_math_route(payload: MathPlanRequest) -> dict:
 
 @app.post("/api/math/solve")
 def solve_math_route(payload: MathSolveRequest) -> dict:
-    """Solve and verify in a bounded worker process; never run untrusted math in the API process."""
+    """Validate the typed IR v2 boundary, then solve in a bounded worker process."""
+    preflight = plan_math_request(payload.model_dump())
+    if preflight.get("status") not in {"planned", "unsupported_scope"}:
+        if preflight.get("status") == "internal_error":
+            raise HTTPException(status_code=503, detail="قرارداد ورودی موتور ریاضی در دسترس نیست؛ اجرا متوقف شد.")
+        raise HTTPException(status_code=422, detail="اعتبارسنجی ساختاری و معنایی ورودی موفق نبود؛ اجرا متوقف شد.")
     try:
         output, verification, execution_controls = execute_isolated_math_request(payload.model_dump())
     except MathIsolationBusy as exc:
@@ -474,6 +482,8 @@ def solve_math_route(payload: MathSolveRequest) -> dict:
     from .math_result_policy import build_api_policy_fields
     output.update(build_api_policy_fields(output, verification))
     output["execution_isolation"] = public_execution_controls(execution_controls)
+    if preflight.get("status") == "planned":
+        output["typed_math_ir_v2"] = preflight.get("typed_math_ir_v2")
     schema_errors = list(MATH_SCHEMA_VALIDATOR.iter_errors(output))
     if schema_errors:
         # Do not expose validator details or submitted values.

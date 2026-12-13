@@ -41,10 +41,67 @@ jobs:
         run: python tools/extract_operation_contracts.py --check
       - name: Audit verifier coverage
         run: python tools/audit_verifier_coverage.py
+      - name: Build and check 126-operation evidence matrix
+        run: python tools/audit_operation_evidence_matrix.py --check
+      - name: Audit version metadata consistency
+        run: python tools/audit_version_metadata.py --check
       - name: Audit Math IR and MRE quality gates
         run: python tools/audit_mre_quality.py --check
       - name: Audit Persian word-problem development and holdout splits
         run: python tools/audit_persian_word_problem_eval.py --check
+      - name: Upload operation evidence matrix and version inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: operation-evidence-matrix-linux
+          path: |
+            reports/MATH_OPERATION_EVIDENCE_MATRIX_v1.0.json
+            reports/MATH_OPERATION_EVIDENCE_MATRIX_v1.0_FA.md
+            reports/VERSION_METADATA_INVENTORY_v1.0.json
+
+  windows-native:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+      - name: Run full native Windows Python suite
+        run: python -m pytest -q
+      - name: Compile Python sources
+        run: python -m compileall -q fahmyar_core tools verify_corpus.py
+      - name: Validate operation contract registry
+        run: python tools/extract_operation_contracts.py --check
+      - name: Build and check 126-operation evidence matrix
+        run: python tools/audit_operation_evidence_matrix.py --check
+      - name: Audit version metadata consistency
+        run: python tools/audit_version_metadata.py --check
+      - name: Audit verifier coverage
+        run: python tools/audit_verifier_coverage.py
+      - name: Audit Math IR and MRE quality gates
+        run: python tools/audit_mre_quality.py --check
+      - name: Audit Persian word-problem development and holdout splits
+        run: python tools/audit_persian_word_problem_eval.py --check
+      - name: Probe native Windows Job Object CPU and memory limits
+        run: python tools/probe_windows_job_object_batch20.py
+      - name: Upload native Windows evidence reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-windows-evidence
+          path: |
+            reports/MATH_OPERATION_EVIDENCE_MATRIX_v1.0.json
+            reports/MATH_OPERATION_EVIDENCE_MATRIX_v1.0_FA.md
+            reports/VERSION_METADATA_INVENTORY_v1.0.json
+            reports/g1_windows_job_object_probe_batch20.json
 
   web-tests:
     runs-on: ubuntu-latest

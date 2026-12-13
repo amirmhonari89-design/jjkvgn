@@ -153,3 +153,19 @@ def test_math_capabilities_disclose_process_isolation_budget():
     assert payload['math_worker_memory_limit_mib'] == 768
     assert payload['math_worker_wall_timeout_seconds'] == 12
     assert payload['math_worker_overload_policy'] == 'reject_without_queue'
+
+
+def test_math_solve_api_validates_and_reports_redacted_typed_ir_v2_gate():
+    source = "x^2 - 5*x + 6 = 0"
+    response = client.post('/api/math/solve', json={
+        'operation': 'algebra.polynomial.solve',
+        'data': {'equation': source},
+    })
+    assert response.status_code == 200
+    output = response.json()
+    gate = output['typed_math_ir_v2']
+    assert gate['schema_version'] == '2.0'
+    assert gate['validation_status'] == 'PASS'
+    assert gate['constraint_count'] == 1
+    assert gate['raw_text_present'] is False
+    assert source not in response.text
