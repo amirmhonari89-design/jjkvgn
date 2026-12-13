@@ -139,7 +139,7 @@ def _sample_data_for_contract(required: list[str], operation: str | None = None)
         "numerical.adaptive_simpson_integral": {"expression":"x^2","variable":"x","lower":"0","upper":"1","tolerance":"0.000001","max_depth":12},
         "numerical.rk4_ivp": {"rhs":"x+y","independent":"x","dependent":"y","x0":"0","y0":"1","x_end":"1","steps":20},
         "numerical.linear_solve": {"matrix":[[2,1],[1,-1]],"vector":[5,1]},
-        "numerical.newton_system": {"equations":["x^2+y^2-4","x-y"],"variables":["x","y"],"initial":{"x":"1","y":"1"}},
+        "numerical.newton_system": {"equations":["x^2+y^2=4","x-y=0"],"variables":["x","y"],"initial":{"x":"1","y":"1"}},
         "visualization.sample_function_2d": {"expression":"x^2","variable":"x","lower":"-2","upper":"2","samples":50},
     }
     if operation in semantic_samples:
