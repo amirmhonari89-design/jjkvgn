@@ -43,6 +43,8 @@ jobs:
         run: python tools/audit_verifier_coverage.py
       - name: Audit Math IR and MRE quality gates
         run: python tools/audit_mre_quality.py --check
+      - name: Audit Persian word-problem development and holdout splits
+        run: python tools/audit_persian_word_problem_eval.py --check
 
   web-tests:
     runs-on: ubuntu-latest
