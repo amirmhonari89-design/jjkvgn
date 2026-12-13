@@ -131,7 +131,7 @@ def _sample_data_for_contract(required: list[str], operation: str | None = None)
         "multivariable.divergence": {"components":["x^2","y^2"],"variables":["x","y"]},
         "multivariable.curl": {"components":["y","z","x"],"variables":["x","y","z"]},
         "multivariable.double_integral": {"expression":"x+y","variables":["x","y"],"bounds":[["0","1"],["0","2"]]},
-        "differential_equations.solve_linear_ode": {"independent":"x","dependent":"y","rhs":"x+y","terms":[{"order":2,"coefficient":"1"},{"order":0,"coefficient":"1"}]},
+        "differential_equations.solve_linear_ode": {"independent":"x","dependent":"y","rhs":"x","terms":[{"order":2,"coefficient":"1"},{"order":0,"coefficient":"1"}]},
         "probability.distribution_summary": {"distribution":"binomial","parameters":{"n":10,"p":"0.4"},"at":"3"},
         "numerical.bisection": {"expression":"x^2-2","variable":"x","lower":"1","upper":"2"},
         "numerical.newton": {"expression":"x^2-2","variable":"x","initial":"1"},
