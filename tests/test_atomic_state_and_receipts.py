@@ -39,6 +39,23 @@ class AtomicAdmissionAndReceiptTests(unittest.TestCase):
                 admitted = list(pool.map(_try_acquire_slot_from_process, arguments))
             self.assertEqual(sum(admitted), 2)
 
+    def test_global_admission_store_failure_is_safe_and_releases_local_slot(self):
+        from unittest.mock import Mock, patch
+        from fahmyar_core.math_isolation import (
+            MathIsolationError, _WORKER_SLOTS, execute_isolated_math_request,
+        )
+        broken_store=Mock()
+        broken_store.acquire_worker_slot.side_effect=RuntimeError("private database detail")
+        with patch(
+            "fahmyar_core.math_isolation.configured_global_admission",
+            return_value=(broken_store,1,"shared_host_sqlite"),
+        ):
+            with self.assertRaisesRegex(MathIsolationError,"math_global_admission_unavailable"):
+                execute_isolated_math_request({"operation":"not-executed"})
+        # The local semaphore must be released even though admission failed.
+        self.assertTrue(_WORKER_SLOTS.acquire(blocking=False))
+        _WORKER_SLOTS.release()
+
     def test_expired_worker_lease_is_pruned(self):
         with tempfile.TemporaryDirectory() as directory:
             store=SQLiteAtomicStateStore(Path(directory)/"state.db")
