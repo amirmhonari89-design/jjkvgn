@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
-PLANNER_VERSION = "0.2.0"
+PLANNER_VERSION = "0.3.0"
 IR_VERSION = "1.1"
 CONTRACT_VERSION = "1.0.0"
 
@@ -193,6 +193,83 @@ def _verifier_profile(operation: str, solver_family: str) -> tuple[str, str]:
     return "operation_specific_independent_or_invariant_check", "NOT_RUN"
 
 
+def _build_planner_dag(
+    expressions: list[dict[str, Any]],
+    solver_family: str,
+    execution_mode: str,
+    resource_profile: str,
+    verifier_method: str,
+) -> dict[str, Any]:
+    """Build a redacted single-operation dependency DAG; never execute its nodes."""
+    nodes = [
+        {
+            "node_id": "contract_validation",
+            "node_type": "input_contract_validation",
+            "status": "PASS",
+            "scope": "required_optional_field_names_only",
+        },
+        {
+            "node_id": "expression_preflight",
+            "node_type": "safe_expression_preflight",
+            "status": "PASS" if expressions else "NOT_APPLICABLE",
+            "parsed_expression_count": len(expressions),
+            "parsed_field_names": sorted({
+                item["field"] for item in expressions
+                if isinstance(item, dict) and isinstance(item.get("field"), str)
+            }),
+        },
+        {
+            "node_id": "solver_dispatch",
+            "node_type": "closed_registry_solver_dispatch",
+            "status": "NOT_RUN",
+            "solver_family": solver_family,
+            "execution_mode": execution_mode,
+            "resource_profile": resource_profile,
+        },
+        {
+            "node_id": "independent_verification",
+            "node_type": "result_verification",
+            "status": "NOT_RUN",
+            "method": verifier_method,
+        },
+        {
+            "node_id": "explanation_rendering",
+            "node_type": "evidence_bound_explanation",
+            "status": "NOT_RUN",
+            "evidence_policy": "verified_solver_trace_only",
+        },
+    ]
+    edges = [
+        {"from": "contract_validation", "to": "expression_preflight"},
+        {"from": "expression_preflight", "to": "solver_dispatch"},
+        {"from": "solver_dispatch", "to": "independent_verification"},
+        {"from": "independent_verification", "to": "explanation_rendering"},
+    ]
+    return {
+        "schema": "fahmyar.planner_dag",
+        "version": "1.0",
+        "status": "PREVIEW_ONLY",
+        "scope": "single_operation",
+        "multi_operation_decomposition": "NOT_IMPLEMENTED",
+        "nodes": nodes,
+        "edges": edges,
+        "topological_order": [
+            "contract_validation",
+            "expression_preflight",
+            "solver_dispatch",
+            "independent_verification",
+            "explanation_rendering",
+        ],
+        "resource_assessment": {
+            "profile": resource_profile,
+            "basis": "static_operation_family_mapping",
+            "measured_for_request": False,
+            "enforcement": "math_isolation_at_execution",
+        },
+        "execution_performed": False,
+    }
+
+
 def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
     """Build a redacted Math IR preview and execution plan; never execute math."""
     if not isinstance(payload, dict) or set(payload) != {"operation", "data"}:
@@ -309,6 +386,9 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
     ]
     solver_family, execution_mode, resource_profile = _solver_profile(operation, metadata["domain"], metadata["phase"])
     verifier_method, verifier_status = _verifier_profile(operation, solver_family)
+    planner_dag = _build_planner_dag(
+        expressions, solver_family, execution_mode, resource_profile, verifier_method
+    )
 
     return {
         "status": "planned",
@@ -348,6 +428,7 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
             "status": verifier_status,
             "independence_note": "این پاسخ فقط روش پیشنهادی را معرفی می‌کند؛ اجرای verifier مستقل در این endpoint انجام نمی‌شود.",
         },
+        "planner_dag": planner_dag,
         "execution_performed": False,
         "persistence": "disabled",
         "privacy_note": "مقادیر ورودی در خروجی تکرار نمی‌شوند و این endpoint دادهٔ مسئله را ذخیره نمی‌کند.",

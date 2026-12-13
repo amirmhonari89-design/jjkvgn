@@ -204,7 +204,8 @@ def propose_chat_turn(text: str) -> dict[str, Any]:
             "operation":operation, "data":data, "ir":ir_dict,
             "ir_validation":{"status":"PASS", "warnings":list(validation.warnings)},
             "plan":{"status":plan.get("status"), "solver_plan":plan.get("solver_plan"),
-                    "verification_plan":plan.get("verification_plan"), "ir":plan.get("ir")},
+                    "verification_plan":plan.get("verification_plan"),
+                    "planner_dag":plan.get("planner_dag"), "ir":plan.get("ir")},
             "requires_confirmation":True, "execution_performed":False,
             "persistence":"disabled", "provider":"none"}
 

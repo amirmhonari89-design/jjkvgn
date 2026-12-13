@@ -38,7 +38,7 @@ def test_planner_creates_redacted_preview_and_separates_contract_from_value_vali
     output = plan_math_request(payload)
     rendered = json.dumps(output, ensure_ascii=False)
     assert output["status"] == "planned"
-    assert output["planner_version"] == "0.2.0"
+    assert output["planner_version"] == "0.3.0"
     assert output["ir"]["operation"] == "calculus.derivative"
     assert output["ir"]["phase"] == "C"
     assert output["ir"]["assumptions"] == []
@@ -49,9 +49,23 @@ def test_planner_creates_redacted_preview_and_separates_contract_from_value_vali
     assert output["solver_plan"]["solver_family"] == "symbolic"
     assert output["solver_plan"]["execution_status"] == "NOT_RUN"
     assert output["verification_plan"]["status"] == "NOT_RUN"
+    dag = output["planner_dag"]
+    assert dag["schema"] == "fahmyar.planner_dag"
+    assert dag["version"] == "1.0"
+    assert dag["status"] == "PREVIEW_ONLY"
+    assert dag["scope"] == "single_operation"
+    assert dag["multi_operation_decomposition"] == "NOT_IMPLEMENTED"
+    assert dag["execution_performed"] is False
+    assert [node["node_id"] for node in dag["nodes"]] == dag["topological_order"]
+    assert len(dag["edges"]) == len(dag["nodes"]) - 1
+    assert all(node["status"] in {"PASS", "NOT_RUN", "NOT_APPLICABLE"} for node in dag["nodes"])
+    assert dag["nodes"][2]["status"] == "NOT_RUN"
+    assert dag["nodes"][3]["status"] == "NOT_RUN"
+    assert dag["resource_assessment"]["measured_for_request"] is False
     assert output["execution_performed"] is False
     assert output["persistence"] == "disabled"
     assert "x^3 + 2x" not in rendered
+    assert "x^3 + 2x" not in json.dumps(dag, ensure_ascii=False)
 
 
 def test_planner_requires_operation_specific_fields_for_all_registered_operations():
@@ -75,6 +89,8 @@ def test_planner_requires_operation_specific_fields_for_all_registered_operation
         assert complete["ir"]["operation"] == operation["operation"]
         assert complete["ir"]["phase"] == operation["phase"]
         assert complete["input_contract"]["status"] == "FIELD_SET_PASS"
+        assert complete["planner_dag"]["status"] == "PREVIEW_ONLY"
+        assert complete["planner_dag"]["execution_performed"] is False
         assert complete["execution_performed"] is False
 
 
@@ -162,3 +178,43 @@ def test_operation_contract_registry_matches_current_source():
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "CONTRACT_REGISTRY_MATCH:126" in result.stdout
+
+
+def test_planner_dag_edges_are_acyclic_and_topologically_ordered():
+    output = plan_math_request({
+        "operation": "school.solve_equation",
+        "data": {"equation": "2*x + 1 = 9", "variable": "x"},
+    })
+    dag = output["planner_dag"]
+    order = dag["topological_order"]
+    position = {node_id: index for index, node_id in enumerate(order)}
+    node_ids = {node["node_id"] for node in dag["nodes"]}
+
+    assert len(node_ids) == len(dag["nodes"])
+    assert len(position) == len(order)
+    assert node_ids == set(position)
+    for edge in dag["edges"]:
+        assert edge["from"] in node_ids
+        assert edge["to"] in node_ids
+        assert position[edge["from"]] < position[edge["to"]]
+
+    assert dag["edges"] == [
+        {"from": "contract_validation", "to": "expression_preflight"},
+        {"from": "expression_preflight", "to": "solver_dispatch"},
+        {"from": "solver_dispatch", "to": "independent_verification"},
+        {"from": "independent_verification", "to": "explanation_rendering"},
+    ]
+
+
+def test_planner_dag_marks_non_expression_operations_without_claiming_parse():
+    output = plan_math_request({
+        "operation": "statistics.describe",
+        "data": {"values": [1, 2, 3]},
+    })
+    assert output["status"] == "planned"
+    node = next(
+        item for item in output["planner_dag"]["nodes"]
+        if item["node_id"] == "expression_preflight"
+    )
+    assert node["status"] == "NOT_APPLICABLE"
+    assert node["parsed_expression_count"] == 0
