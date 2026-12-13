@@ -559,6 +559,165 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
             if issue:
                 errors.append(issue)
 
+    # Cross-field invariants and bounded optional parameters.
+    if operation in {"calculus.integral","calculus.polynomial.definite_integral",
+                     "numerical.bisection","numerical.simpson_integral",
+                     "numerical.trapezoid_integral","numerical.adaptive_simpson_integral",
+                     "optimization.minimize_interval","optimization.maximize_interval",
+                     "visualization.sample_function_2d"}:
+        if "lower" in data and "upper" in data:
+            lower, upper = _exact(data["lower"]), _exact(data["upper"])
+            if lower is not None and upper is not None:
+                if operation in {"numerical.simpson_integral","numerical.trapezoid_integral",
+                                 "numerical.adaptive_simpson_integral","calculus.integral"}:
+                    if lower == upper: errors.append("integration_bounds_must_differ")
+                elif lower >= upper:
+                    errors.append("upper_bound_must_exceed_lower")
+    if operation=="calculus.integral" and (("lower" in data) != ("upper" in data)):
+        errors.append("integral_bounds_must_be_provided_together")
+    if operation in {"calculus.derivative","algebra.polynomial.derivative","calculus.series"} and "order" in data:
+        order=_integer(data["order"])
+        low,high=(2,14) if operation=="calculus.series" else (1,8) if operation=="calculus.derivative" else (1,12)
+        if order is None or not low<=order<=high: errors.append("order_out_of_range")
+    if operation=="calculus.limit" and "direction" in data and data["direction"] not in {"both","+","-"}:
+        errors.append("invalid_limit_direction")
+    if operation=="school.solve_equation":
+        issue=_relation_error(data.get("equation"),"equation",False)
+        if issue: errors.append(issue)
+        if "variable" in data and _symbol(data["variable"],"variable"): errors.append("variable_invalid")
+        if "domain" in data and data["domain"] not in {"real","complex","integer","natural","rational"}:
+            errors.append("domain_invalid")
+    if operation=="school.solve_inequality":
+        issue=_relation_error(data.get("inequality"),"inequality",True)
+        if issue: errors.append(issue)
+        if "variable" in data and _symbol(data["variable"],"variable"): errors.append("variable_invalid")
+        if "domain" in data and data["domain"] not in {"real","integer","natural","rational"}:
+            errors.append("domain_invalid")
+    if operation=="school.function_range" and "domain" in data:
+        domain=data["domain"]
+        if not isinstance(domain,list) or len(domain)!=2 or any(_exact(item) is None for item in domain):
+            errors.append("domain_must_be_two_exact_bounds")
+        elif _exact(domain[0])>=_exact(domain[1]):
+            errors.append("domain_upper_must_exceed_lower")
+    if operation=="school.solve_system":
+        equations,variables=data.get("equations"),data.get("variables")
+        if isinstance(equations,list) and isinstance(variables,list) and len(equations)!=len(variables):
+            errors.append("equation_variable_count_mismatch")
+    if operation=="trigonometry.special_angle":
+        angle=_integer(data.get("angle_degrees"))
+        if angle is not None:
+            normalized=angle%360
+            reference=normalized if normalized<=90 else 180-normalized if normalized<=180 else normalized-180 if normalized<=270 else 360-normalized
+            if reference not in {0,30,45,60,90}: errors.append("angle_not_supported_special")
+            if data.get("function")=="tan" and normalized in {90,270}:
+                errors.append("tangent_undefined_at_angle")
+    if operation=="complex.divide":
+        value=data.get("b")
+        if isinstance(value,dict) and _exact(value.get("real"))==0 and _exact(value.get("imaginary"))==0:
+            errors.append("complex_division_by_zero")
+    if operation=="complex.power_integer":
+        exponent=_integer(data.get("exponent")); value=data.get("value")
+        if exponent is not None and exponent<0 and isinstance(value,dict):
+            if _exact(value.get("real"))==0 and _exact(value.get("imaginary"))==0:
+                errors.append("negative_power_of_complex_zero")
+    if operation in {"multivariable.divergence","multivariable.curl"}:
+        components,variables=data.get("components"),data.get("variables")
+        if isinstance(components,list) and isinstance(variables,list) and len(components)!=len(variables):
+            errors.append("component_variable_count_mismatch")
+    if operation=="multivariable.double_integral":
+        bounds=data.get("bounds")
+        if isinstance(bounds,list) and len(bounds)==2:
+            for index,bound in enumerate(bounds):
+                if isinstance(bound,list) and len(bound)==2:
+                    lower,upper=_exact(bound[0]),_exact(bound[1])
+                    if lower is not None and upper is not None and lower>=upper:
+                        errors.append("double_integral_bounds_must_increase")
+                        break
+    if operation=="differential_equations.solve_linear_ode":
+        if data.get("independent")==data.get("dependent"):
+            errors.append("ode_independent_dependent_must_differ")
+        if "initial_conditions" in data:
+            conditions=data["initial_conditions"]
+            if not isinstance(conditions,list) or len(conditions)>4:
+                errors.append("initial_conditions_invalid")
+            else:
+                seen=set()
+                for item in conditions:
+                    if not isinstance(item,dict) or set(item)!={"order","point","value"}:
+                        errors.append("initial_condition_shape_invalid"); break
+                    order=_integer(item["order"])
+                    if order is None or not 0<=order<=4 or order in seen:
+                        errors.append("initial_condition_order_invalid"); break
+                    seen.add(order)
+                    if _safe_expression(str(item["point"]),"initial_condition.point") or _safe_expression(str(item["value"]),"initial_condition.value"):
+                        errors.append("initial_condition_expression_invalid"); break
+    if operation in {"numerical.simpson_integral","numerical.trapezoid_integral"}:
+        n=_integer(data.get("subintervals",200))
+        if n is None or not 2<=n<=2048: errors.append("subintervals_out_of_range")
+        elif operation=="numerical.simpson_integral" and n%2: errors.append("simpson_requires_even_subintervals")
+    if operation=="numerical.adaptive_simpson_integral":
+        tol=_exact(data.get("tolerance","1e-9"))
+        depth=_integer(data.get("max_depth",16))
+        # Decimal scientific notation is valid for this approximate numeric input.
+        try:
+            from decimal import Decimal
+            decimal_tol=Decimal(str(data.get("tolerance","1e-9")))
+        except Exception:
+            decimal_tol=None
+        if decimal_tol is None or not decimal_tol.is_finite() or not Decimal("1e-12")<=decimal_tol<=Decimal("0.1"):
+            errors.append("adaptive_tolerance_out_of_range")
+        if depth is None or not 4<=depth<=18: errors.append("adaptive_depth_out_of_range")
+    if operation in {"numerical.bisection","numerical.newton"}:
+        maximum=_integer(data.get("max_iterations",80))
+        tolerance=data.get("tolerance","1e-10")
+        try:
+            from decimal import Decimal
+            tol=Decimal(str(tolerance))
+        except Exception:
+            tol=None
+        if maximum is None or not 1<=maximum<=120: errors.append("max_iterations_out_of_range")
+        if tol is None or not tol.is_finite() or not Decimal("1e-14")<=tol<=Decimal("0.1"):
+            errors.append("tolerance_out_of_range")
+    if operation=="numerical.newton_system":
+        variables,initial,equations=data.get("variables"),data.get("initial"),data.get("equations")
+        if isinstance(variables,list) and isinstance(initial,dict) and set(variables)!=set(initial):
+            errors.append("initial_keys_must_match_variables")
+        if isinstance(variables,list) and isinstance(equations,list) and len(variables)!=len(equations):
+            errors.append("equation_variable_count_mismatch")
+    if operation=="numerical.rk4_ivp":
+        if data.get("independent")==data.get("dependent"):
+            errors.append("ode_independent_dependent_must_differ")
+        x0,y0,xend=(_exact(data.get(key)) for key in ("x0","y0","x_end"))
+        if None not in (x0,y0,xend) and abs(x0)>10**12 or None not in (x0,y0,xend) and abs(y0)>10**12 or None not in (x0,y0,xend) and abs(xend)>10**12:
+            errors.append("initial_state_out_of_range")
+    if operation=="linear_algebra.solve_system":
+        matrix,vector=data.get("matrix"),data.get("vector")
+        if isinstance(matrix,list) and isinstance(vector,list):
+            if len(matrix)!=len(vector): errors.append("matrix_vector_row_mismatch")
+            elif matrix and isinstance(matrix[0],list) and len(matrix[0])!=len(vector):
+                errors.append("matrix_vector_column_mismatch")
+    if operation=="probability.distribution_summary":
+        family,params=data.get("distribution"),data.get("parameters")
+        expected={"binomial":{"n","p"},"poisson":{"rate"},"normal":{"mean","standard_deviation"},
+                  "uniform":{"lower","upper"},"exponential":{"rate"}}.get(family)
+        if expected is not None and isinstance(params,dict) and set(params)!=expected:
+            errors.append("distribution_parameter_keys_mismatch")
+        if isinstance(params,dict) and family=="binomial":
+            n,p=_integer(params.get("n")),_exact(params.get("p"))
+            if n is None or not 0<=n<=200: errors.append("binomial_n_out_of_range")
+            if p is None or not 0<=p<=1: errors.append("binomial_p_out_of_range")
+        if isinstance(params,dict) and family in {"poisson","exponential"}:
+            rate=_exact(params.get("rate"))
+            if rate is None or rate<=0: errors.append("distribution_rate_must_be_positive")
+        if isinstance(params,dict) and family=="normal":
+            sd=_exact(params.get("standard_deviation"))
+            if sd is None or sd<=0: errors.append("normal_sd_must_be_positive")
+        if isinstance(params,dict) and family=="uniform":
+            lo,hi=_exact(params.get("lower")),_exact(params.get("upper"))
+            if lo is None or hi is None or hi<=lo: errors.append("uniform_upper_must_exceed_lower")
+    if operation=="probability.distribution_summary" and "at" in data:
+        at=data["at"]
+        if _safe_expression(str(at),"at"): errors.append("distribution_at_invalid")
     if operation=="probability.classical":
         favorable,total=_integer(data.get("favorable")),_integer(data.get("total"))
         if favorable is not None and total is not None and favorable>total:
