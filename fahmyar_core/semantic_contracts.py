@@ -293,6 +293,17 @@ def _safe_expression(value: Any, field: str) -> str | None:
     return None
 
 
+
+def _safe_symbols(value: Any) -> set[str] | None:
+    if not isinstance(value,str) or not value.strip() or len(value)>420:
+        return None
+    try:
+        from .advanced_math import parse_expr_safe
+        return {str(symbol) for symbol in parse_expr_safe(value).free_symbols}
+    except Exception:
+        return None
+
+
 def _relation_error(value: Any, field: str, inequality: bool) -> str | None:
     if not isinstance(value, str) or len(value) > 420:
         return field + ":invalid_relation"
@@ -595,16 +606,66 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
         if "variable" in data and _symbol(data["variable"],"variable"): errors.append("variable_invalid")
         if "domain" in data and data["domain"] not in {"real","integer","natural","rational"}:
             errors.append("domain_invalid")
+    # Declared symbol sets must cover every symbol used by the bounded expression.
+    if operation in {"calculus.derivative","calculus.integral","calculus.limit",
+                     "calculus.series","optimization.stationary_points",
+                     "optimization.minimize_interval","optimization.maximize_interval",
+                     "numerical.bisection","numerical.newton",
+                     "numerical.simpson_integral","numerical.trapezoid_integral",
+                     "numerical.adaptive_simpson_integral","visualization.sample_function_2d",
+                     "school.function_domain","school.function_range"}:
+        symbols=_safe_symbols(data.get("expression"))
+        variable=data.get("variable")
+        if symbols is not None and isinstance(variable,str) and not symbols.issubset({variable}):
+            errors.append("expression_uses_undeclared_variable")
+    if operation=="school.evaluate_function":
+        symbols=_safe_symbols(data.get("expression"))
+        substitutions=data.get("substitutions")
+        if symbols is not None and isinstance(substitutions,dict) and not symbols.issubset(set(substitutions)):
+            errors.append("function_substitution_missing_variable")
+    if operation in {"multivariable.gradient","multivariable.hessian","multivariable.laplacian",
+                     "multivariable.critical_points","multivariable.jacobian",
+                     "multivariable.divergence","multivariable.curl"}:
+        variables=set(data.get("variables",[]))
+        fields=("expression",) if "expression" in data else ("expressions",) if "expressions" in data else ("components",)
+        for field in fields:
+            values=data.get(field,[])
+            if isinstance(values,str): values=[values]
+            for expression in values:
+                symbols=_safe_symbols(expression)
+                if symbols is not None and not symbols.issubset(variables):
+                    errors.append("multivariable_expression_uses_undeclared_variable")
+                    break
+    if operation=="proof.verify_identity":
+        left,right=_safe_symbols(data.get("left")),_safe_symbols(data.get("right"))
+        if left is not None and right is not None and left!=right:
+            errors.append("identity_symbol_sets_must_match")
+    if operation=="school.solve_equation" and "variable" in data:
+        relation=data.get("equation","")
+        symbols=set()
+        for side in re.split(r"(?<![<>=!])=(?!=)",relation):
+            side_symbols=_safe_symbols(side)
+            if side_symbols is not None: symbols.update(side_symbols)
+        if symbols and symbols!={data["variable"]}: errors.append("equation_uses_undeclared_variable")
+    if operation=="school.solve_inequality" and "variable" in data:
+        relation=data.get("inequality","")
+        symbols=set()
+        for side in re.split(r"<=|>=|!=|<|>",relation):
+            side_symbols=_safe_symbols(side)
+            if side_symbols is not None: symbols.update(side_symbols)
+        if symbols and symbols!={data["variable"]}: errors.append("inequality_uses_undeclared_variable")
+    if operation=="differential_equations.solve_linear_ode":
+        symbols=_safe_symbols(data.get("rhs"))
+        independent=data.get("independent")
+        if symbols is not None and independent not in symbols:
+            # Constant RHS is valid; otherwise only the independent variable is allowed.
+            if symbols: errors.append("ode_rhs_uses_undeclared_variable")
     if operation=="school.function_range" and "domain" in data:
         domain=data["domain"]
         if not isinstance(domain,list) or len(domain)!=2 or any(_exact(item) is None for item in domain):
             errors.append("domain_must_be_two_exact_bounds")
         elif _exact(domain[0])>=_exact(domain[1]):
             errors.append("domain_upper_must_exceed_lower")
-    if operation=="school.solve_system":
-        equations,variables=data.get("equations"),data.get("variables")
-        if isinstance(equations,list) and isinstance(variables,list) and len(equations)!=len(variables):
-            errors.append("equation_variable_count_mismatch")
     if operation=="trigonometry.special_angle":
         angle=_integer(data.get("angle_degrees"))
         if angle is not None:
