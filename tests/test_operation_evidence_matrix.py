@@ -10,3 +10,13 @@ def test_operation_evidence_matrix_covers_exact_registry_and_reports_partial_tru
     assert report["summary"]["operations_with_complete_test_matrix"] == 0
     assert all(row["review_status"] == "PARTIAL" for row in report["operations"].values())
     assert all(row["verifier_evidence_level"] != "INDEPENDENT_PROOF" for row in report["operations"].values())
+
+
+def test_operation_evidence_matrix_counts_optional_fields_checked_in_manual_branches():
+    report = build_report()
+    derivative = report["operations"]["calculus.derivative"]
+    assert "order" in derivative["optional_fields_with_manual_branch_checks"]
+    bisection = report["operations"]["numerical.bisection"]
+    assert "tolerance" in bisection["optional_fields_with_manual_branch_checks"]
+    assert "max_iterations" in bisection["optional_fields_with_manual_branch_checks"]
+    assert report["summary"]["optional_fields_with_detectable_validation_total"] >= 30

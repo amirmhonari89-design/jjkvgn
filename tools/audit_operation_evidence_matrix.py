@@ -94,6 +94,76 @@ def _cross_field_operation_names() -> set[str]:
     return names
 
 
+
+
+def _operation_branch_field_usage() -> dict[str, set[str]]:
+    """Collect data-field accesses occurring inside operation-specific branches."""
+    tree = ast.parse((ROOT / "fahmyar_core" / "semantic_contracts.py").read_text(encoding="utf-8"))
+    function = next(
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "validate_operation_semantics"
+    )
+
+    def operation_literals(expression: ast.AST) -> set[str]:
+        values: set[str] = set()
+        for item in ast.walk(expression):
+            if not isinstance(item, ast.Compare) or not isinstance(item.left, ast.Name):
+                continue
+            if item.left.id != "operation":
+                continue
+            for comparator in item.comparators:
+                try:
+                    value = ast.literal_eval(comparator)
+                except Exception:
+                    continue
+                if isinstance(value, str):
+                    values.add(value)
+                elif isinstance(value, (tuple, list, set)):
+                    values.update(part for part in value if isinstance(part, str))
+        return values
+
+    def data_fields(node: ast.AST) -> set[str]:
+        found: set[str] = set()
+        for item in ast.walk(node):
+            if isinstance(item, ast.Subscript) and isinstance(item.value, ast.Name) and item.value.id == "data":
+                try:
+                    value = ast.literal_eval(item.slice)
+                except Exception:
+                    value = None
+                if isinstance(value, str):
+                    found.add(value)
+            if isinstance(item, ast.Call) and isinstance(item.func, ast.Attribute):
+                if isinstance(item.func.value, ast.Name) and item.func.value.id == "data" and item.func.attr == "get" and item.args:
+                    try:
+                        value = ast.literal_eval(item.args[0])
+                    except Exception:
+                        value = None
+                    if isinstance(value, str):
+                        found.add(value)
+            if isinstance(item, ast.Compare):
+                expressions = [item.left, *item.comparators]
+                if any(isinstance(expr, ast.Name) and expr.id == "data" for expr in expressions):
+                    for expr in expressions:
+                        try:
+                            value = ast.literal_eval(expr)
+                        except Exception:
+                            value = None
+                        if isinstance(value, str):
+                            found.add(value)
+        return found
+
+    usage: dict[str, set[str]] = {}
+    for item in ast.walk(function):
+        if isinstance(item, ast.If):
+            operations = operation_literals(item.test)
+            if not operations:
+                continue
+            fields = data_fields(item)
+            for operation in operations:
+                usage.setdefault(operation, set()).update(fields)
+    return usage
+
+
 def _test_literal_signals(operation_names: set[str]) -> dict[str, int]:
     counts = {name: 0 for name in operation_names}
     for path in sorted((ROOT / "tests").rglob("*.py")):
@@ -115,6 +185,7 @@ def build_report() -> dict[str, Any]:
     routes = _verification_routes()
     cross_field = _cross_field_operation_names()
     test_signals = _test_literal_signals(set(operation_records))
+    branch_field_usage = _operation_branch_field_usage()
     rows: dict[str, Any] = {}
 
     for name, metadata in sorted(operation_records.items()):
@@ -123,7 +194,10 @@ def build_report() -> dict[str, Any]:
         optional = set(contract["optional"])
         rules = set(_RULES.get(name, {}))
         missing_required = sorted(required - rules)
-        missing_optional = sorted(optional - rules)
+        manual_fields = set(branch_field_usage.get(name, set()))
+        optional_with_rules = sorted(optional & rules)
+        optional_with_manual_checks = sorted(optional - rules & manual_fields)
+        missing_optional = sorted(optional - rules - manual_fields)
         unexpected = sorted(rules - required - optional)
         handler = (
             "math_workbench.OPERATIONS" if name in core
@@ -140,6 +214,10 @@ def build_report() -> dict[str, Any]:
             "fields_with_semantic_rules": sorted(rules),
             "missing_required_field_rules": missing_required,
             "missing_optional_field_rules": missing_optional,
+            "optional_fields_with_field_rules": optional_with_rules,
+            "optional_fields_with_manual_branch_checks": optional_with_manual_checks,
+            "optional_fields_missing_detectable_validation": missing_optional,
+            "operation_branch_data_field_accesses": sorted(manual_fields),
             "unexpected_semantic_rule_fields": unexpected,
             "cross_field_rule_static_signal": name in cross_field,
             "verifier_route_static_signal": route or "NO_STATIC_ROUTE_UNKNOWN",
@@ -162,6 +240,9 @@ def build_report() -> dict[str, Any]:
         "contract_registry_missing_count": len(names - contract_names),
         "operations_with_missing_required_rules": sum(bool(r["missing_required_field_rules"]) for r in rows.values()),
         "operations_with_missing_optional_rules": sum(bool(r["missing_optional_field_rules"]) for r in rows.values()),
+        "operations_with_optional_fields_missing_detectable_validation": sum(bool(r["optional_fields_missing_detectable_validation"]) for r in rows.values()),
+        "optional_field_total": sum(len(r["optional_fields"]) for r in rows.values()),
+        "optional_fields_with_detectable_validation_total": sum(len(r["optional_fields_with_field_rules"]) + len(r["optional_fields_with_manual_branch_checks"]) for r in rows.values()),
         "operations_with_cross_field_static_signal": sum(bool(r["cross_field_rule_static_signal"]) for r in rows.values()),
         "operations_with_verifier_route_static_signal": sum(r["verifier_route_static_signal"] != "NO_STATIC_ROUTE_UNKNOWN" for r in rows.values()),
         "operations_with_no_test_literal_signal": sum(r["test_file_literal_signal_count"] == 0 for r in rows.values()),
@@ -201,7 +282,7 @@ def _markdown(report: dict[str, Any]) -> str:
     for name, row in report["operations"].items():
         lines.append(
             f"| {name} | {row['handler_registry']} | {len(row['missing_required_field_rules'])} "
-            f"| {len(row['missing_optional_field_rules'])} | {row['verifier_route_static_signal']} "
+            f"| {len(row['optional_fields_missing_detectable_validation'])} | {row['verifier_route_static_signal']} "
             f"| {'بله' if row['cross_field_rule_static_signal'] else 'خیر'} "
             f"| {row['test_file_literal_signal_count']} | **{row['review_status']}** |"
         )

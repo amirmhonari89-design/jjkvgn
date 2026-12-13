@@ -18,7 +18,7 @@ from .typed_ir_v2 import (
     format_exact_number, unit_dimension, validate_typed_ir_v2,
 )
 
-PARSER_VERSION = "fa-word-problem-grammar/0.1.0"
+PARSER_VERSION = "fa-word-problem-grammar/0.2.0"
 MAX_SOURCE_CHARS = 500
 _DIGITS = str.maketrans({
     **{chr(0x06F0+i): str(i) for i in range(10)},
