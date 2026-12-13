@@ -91,4 +91,6 @@ def test_two_unknowns_reverse_subtraction_only_when_direction_is_explicit():
 
 def test_ambiguous_absolute_difference_is_not_promoted_to_two_unknowns():
     result = parse_persian_word_problem("مجموع دو عدد ۱۱ و اختلافشان ۳ است.")
-    assert result["status"] == "not_interpreted"
+    assert result["status"] == "clarification_required"
+    assert result["execution_performed"] is False
+    assert result["persistence"] == "disabled"

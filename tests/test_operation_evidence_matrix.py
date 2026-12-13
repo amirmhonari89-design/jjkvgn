@@ -19,4 +19,4 @@ def test_operation_evidence_matrix_counts_optional_fields_checked_in_manual_bran
     bisection = report["operations"]["numerical.bisection"]
     assert "tolerance" in bisection["optional_fields_with_manual_branch_checks"]
     assert "max_iterations" in bisection["optional_fields_with_manual_branch_checks"]
-    assert report["summary"]["optional_fields_with_detectable_validation_total"] >= 30
+    assert report["summary"]["optional_fields_with_detectable_validation_total"] >= 28

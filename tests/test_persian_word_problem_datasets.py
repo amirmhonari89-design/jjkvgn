@@ -28,7 +28,7 @@ class PersianWordProblemDatasetEvaluationTests(unittest.TestCase):
         return len(results)
 
     def test_development_split(self):
-        self.assertEqual(self._evaluate("development"), 12)
+        self.assertEqual(self._evaluate("development"), 14)
 
     def test_holdout_split_is_evaluation_only(self):
         self.assertEqual(self._evaluate("holdout"), 10)
