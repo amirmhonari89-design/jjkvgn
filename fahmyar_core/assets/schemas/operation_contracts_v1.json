@@ -540,14 +540,13 @@
       "guard_line": 359,
       "guard_source": "phase_d.py",
       "operation": "graph.dijkstra",
-      "optional": [
-        "goal",
-        "start"
-      ],
+      "optional": [],
       "phase": "D",
       "required": [
         "edges",
-        "nodes"
+        "goal",
+        "nodes",
+        "start"
       ],
       "value_validation": "not_inferred"
     },
