@@ -11,6 +11,8 @@ class SemanticOperationContractTests(unittest.TestCase):
         self.assertEqual(report["semantic_contract_not_implemented_count"],0)
         self.assertTrue(all(item["status"] == "IMPLEMENTED" for item in report["operations"].values()))
         self.assertEqual(report["unexpected_semantic_rules"],[])
+        self.assertEqual(report["unexpected_rule_fields"],{})
+        self.assertTrue(all(not item["missing_required_fields"] for item in report["operations"].values()))
         self.assertEqual(report["required_field_coverage_status"],"PASS")
     def test_probability_bounds(self):
         self.assertEqual(validate_operation_semantics("probability.complement",{"p":"1/3"}).status,"PASS")
