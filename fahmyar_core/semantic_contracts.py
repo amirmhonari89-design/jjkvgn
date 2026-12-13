@@ -632,12 +632,13 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
                      "visualization.sample_function_2d"}:
         if "lower" in data and "upper" in data:
             lower, upper = _exact(data["lower"]), _exact(data["upper"])
-            if lower is not None and upper is not None:
-                if operation in {"numerical.simpson_integral","numerical.trapezoid_integral",
-                                 "numerical.adaptive_simpson_integral","calculus.integral"}:
-                    if lower == upper: errors.append("integration_bounds_must_differ")
-                elif lower >= upper:
-                    errors.append("upper_bound_must_exceed_lower")
+            if lower is None or upper is None:
+                errors.append("integration_bounds_must_be_exact_numbers")
+            elif operation in {"numerical.simpson_integral","numerical.trapezoid_integral",
+                               "numerical.adaptive_simpson_integral","calculus.integral"}:
+                if lower == upper: errors.append("integration_bounds_must_differ")
+            elif lower >= upper:
+                errors.append("upper_bound_must_exceed_lower")
     if operation=="calculus.integral" and (("lower" in data) != ("upper" in data)):
         errors.append("integral_bounds_must_be_provided_together")
     if operation in {"calculus.derivative","algebra.polynomial.derivative","calculus.series"} and "order" in data:

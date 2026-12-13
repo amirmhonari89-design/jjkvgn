@@ -438,3 +438,45 @@ def test_newton_system_preflight_rejects_relation_text_and_invalid_variable_shap
     })
     assert invalid_variables["status"] == "invalid_input"
     assert invalid_variables["code"] == "expression_preflight_rejected"
+
+
+def test_all_126_required_optional_and_unknown_field_guards():
+    from fahmyar_core.semantic_contracts import validate_operation_semantics
+
+    contracts = load_operation_contract_registry()["operations"]
+    operations = supported_math_operations()
+    assert len(operations) == 126
+
+    for item in operations:
+        operation = item["operation"]
+        contract = contracts[operation]
+        sample = _sample_data_for_contract(contract["required"], operation)
+
+        for field in contract["required"]:
+            damaged = dict(sample)
+            damaged.pop(field, None)
+            verdict = validate_operation_semantics(operation, damaged)
+            assert verdict.status == "FAIL", (operation, "missing_required", field, verdict)
+
+        for field in contract["optional"]:
+            damaged = dict(sample)
+            damaged[field] = None
+            verdict = validate_operation_semantics(operation, damaged)
+            assert verdict.status == "FAIL", (operation, "invalid_optional_null", field, verdict)
+
+        damaged = {**sample, "__unexpected_contract_field__": "not-allowed"}
+        verdict = validate_operation_semantics(operation, damaged)
+        assert verdict.status == "FAIL", (operation, "unexpected_field", verdict)
+
+
+def test_integral_optional_bounds_reject_non_numeric_null_values():
+    from fahmyar_core.semantic_contracts import validate_operation_semantics
+
+    base = {"expression": "x^2", "variable": "x"}
+    for invalid in (
+        {"lower": None, "upper": "1"},
+        {"lower": "0", "upper": None},
+        {"lower": None, "upper": None},
+    ):
+        verdict = validate_operation_semantics("calculus.integral", {**base, **invalid})
+        assert verdict.status == "FAIL", invalid

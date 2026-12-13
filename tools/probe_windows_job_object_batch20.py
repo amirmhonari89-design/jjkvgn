@@ -143,11 +143,19 @@ def main() -> int:
         child.close()
         armed = _receive(parent, 10)
         if armed and armed.get("status") == "armed":
-            cpu_process.join(timeout=5)
+            # Job Object time limits are checked periodically in user-mode
+            # CPU accounting. Allow slow/oversubscribed hosted runners enough
+            # wall time to accrue the one-second test CPU budget.
+            cpu_process.join(timeout=30)
             if cpu_process.is_alive():
                 cpu_process.terminate()
                 cpu_process.join(timeout=1)
-                report["cpu_probe"] = {"status": "fail", "reason": "cpu_job_limit_not_triggered", "armed_profile": armed}
+                report["cpu_probe"] = {
+                    "status": "fail",
+                    "reason": "cpu_job_limit_not_triggered",
+                    "wall_timeout_seconds": 30,
+                    "armed_profile": armed,
+                }
             else:
                 report["cpu_probe"] = {
                     "status": "pass" if cpu_process.exitcode not in (None, 0) else "fail",
