@@ -191,5 +191,10 @@ def test_wheel_runtime_assets_match_development_sources():
     assert normalized_json_bytes(root / "schemas" / "runtime_output_v1.json") == (
         normalized_json_bytes(package_assets / "schemas" / "runtime_output_v1.json")
     )
+    def normalized_text_bytes(path: Path) -> bytes:
+        return path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
     for name in ("index.html", "app.js", "style.css"):
-        assert (root / "web" / name).read_bytes() == (package_assets / "web" / name).read_bytes()
+        assert normalized_text_bytes(root / "web" / name) == (
+            normalized_text_bytes(package_assets / "web" / name)
+        )
