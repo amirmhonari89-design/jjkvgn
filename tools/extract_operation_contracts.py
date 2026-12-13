@@ -175,8 +175,38 @@ def main() -> int:
     registry = build_contract_registry()
     rendered = json.dumps(registry, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
     if args.check:
-        if not args.output.exists() or args.output.read_text(encoding="utf-8") != rendered:
+        stored = None
+        if args.output.exists():
+            try:
+                stored = json.loads(args.output.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                stored = None
+        if stored != registry:
             print("CONTRACT_REGISTRY_DRIFT")
+            if not isinstance(stored, dict):
+                print("DRIFT_DETAIL:stored_registry_unreadable")
+            else:
+                stored_hashes = stored.get("source_sha256", {})
+                for source_name in SOURCE_FILES:
+                    expected_hash = registry["source_sha256"].get(source_name)
+                    actual_hash = stored_hashes.get(source_name) if isinstance(stored_hashes, dict) else None
+                    if actual_hash != expected_hash:
+                        print(f"DRIFT_SOURCE_SHA256:{source_name}:stored={actual_hash}:expected={expected_hash}")
+                stored_operations = stored.get("operations", {})
+                if not isinstance(stored_operations, dict):
+                    print("DRIFT_DETAIL:stored_operations_invalid")
+                else:
+                    for operation in sorted(set(stored_operations) | set(registry["operations"])):
+                        before = stored_operations.get(operation)
+                        after = registry["operations"].get(operation)
+                        if before != after:
+                            before = before if isinstance(before, dict) else {}
+                            after = after if isinstance(after, dict) else {}
+                            changed_keys = sorted(
+                                key for key in set(before) | set(after)
+                                if before.get(key) != after.get(key)
+                            )
+                            print(f"DRIFT_OPERATION:{operation}:keys={','.join(changed_keys)}")
             return 1
         print(f"CONTRACT_REGISTRY_MATCH:{registry['operation_count']}")
         return 0
