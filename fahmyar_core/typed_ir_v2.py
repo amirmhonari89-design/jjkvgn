@@ -28,14 +28,32 @@ _UNIT_DIMENSIONS: dict[str, dict[str, int]] = {
     "1": {}, "%": {}, "percent": {},
     "m": {"L": 1}, "cm": {"L": 1}, "mm": {"L": 1}, "km": {"L": 1},
     "s": {"T": 1}, "sec": {"T": 1}, "min": {"T": 1}, "h": {"T": 1},
-    "kg": {"M": 1}, "g": {"M": 1}, "A": {"I": 1}, "K": {"Theta": 1},
-    "mol": {"N": 1}, "cd": {"J": 1},
-    "m^2": {"L": 2}, "cm^2": {"L": 2}, "m^3": {"L": 3}, "L": {"L": 3},
-    "m/s": {"L": 1, "T": -1}, "m/s^2": {"L": 1, "T": -2},
+    "kg": {"M": 1}, "g": {"M": 1}, "mg": {"M": 1}, "tonne": {"M": 1},
+    "A": {"I": 1}, "K": {"Theta": 1}, "mol": {"N": 1}, "cd": {"J": 1},
+    "m^2": {"L": 2}, "cm^2": {"L": 2}, "mm^2": {"L": 2},
+    "m^3": {"L": 3}, "cm^3": {"L": 3}, "mm^3": {"L": 3}, "L": {"L": 3}, "mL": {"L": 3},
+    "m/s": {"L": 1, "T": -1}, "km/h": {"L": 1, "T": -1},
+    "m/s^2": {"L": 1, "T": -2},
     "Hz": {"T": -1}, "N": {"M": 1, "L": 1, "T": -2},
     "J": {"M": 1, "L": 2, "T": -2}, "W": {"M": 1, "L": 2, "T": -3},
     "item": {"count": 1}, "items": {"count": 1},
     "person": {"count": 1}, "people": {"count": 1},
+}
+
+# Exact scales to SI base units. Offset/irrational units (for example Celsius,
+# Fahrenheit, and radians) are deliberately not convertible in this version.
+_UNIT_TO_BASE: dict[str, Fraction] = {
+    "1": Fraction(1), "%": Fraction(1, 100), "percent": Fraction(1, 100),
+    "m": Fraction(1), "cm": Fraction(1, 100), "mm": Fraction(1, 1000), "km": Fraction(1000),
+    "s": Fraction(1), "sec": Fraction(1), "min": Fraction(60), "h": Fraction(3600),
+    "kg": Fraction(1), "g": Fraction(1, 1000), "mg": Fraction(1, 1000000), "tonne": Fraction(1000),
+    "m^2": Fraction(1), "cm^2": Fraction(1, 10000), "mm^2": Fraction(1, 1000000),
+    "m^3": Fraction(1), "L": Fraction(1, 1000), "mL": Fraction(1, 1000000),
+    "cm^3": Fraction(1, 1000000), "mm^3": Fraction(1, 1000000000),
+    "m/s": Fraction(1), "km/h": Fraction(5, 18), "m/s^2": Fraction(1),
+    "A": Fraction(1), "K": Fraction(1), "mol": Fraction(1), "cd": Fraction(1),
+    "Hz": Fraction(1), "N": Fraction(1), "J": Fraction(1), "W": Fraction(1),
+    "item": Fraction(1), "items": Fraction(1), "person": Fraction(1), "people": Fraction(1),
 }
 
 
@@ -190,6 +208,37 @@ def unit_dimension(unit: str | None) -> tuple[tuple[str, int], ...] | None:
 
 def _dimension_dict(dimension: tuple[tuple[str, int], ...]) -> dict[str, int]:
     return {axis: power for axis, power in dimension}
+
+
+def convert_exact_quantity(value: str | Fraction | Decimal | int, source_unit: str, target_unit: str) -> str:
+    """Explicit, exact unit conversion; refuses unknown or unreviewed transforms."""
+    if isinstance(value, bool) or isinstance(value, float):
+        raise TypeError("conversion_requires_exact_numeric_input")
+    if isinstance(value, str):
+        amount = parse_exact_number(value)
+        if amount is None or not _is_canonical_exact_number(value, amount):
+            raise ValueError("conversion_value_not_canonical")
+    elif isinstance(value, int):
+        amount = Fraction(value)
+    elif isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("conversion_value_not_finite")
+        amount = Fraction(value)
+    elif isinstance(value, Fraction):
+        amount = value
+    else:
+        raise TypeError("conversion_numeric_type_unsupported")
+    source_dimension = unit_dimension(source_unit)
+    target_dimension = unit_dimension(target_unit)
+    if source_dimension is None or target_dimension is None:
+        raise ValueError("conversion_unit_unknown")
+    if source_dimension != target_dimension:
+        raise ValueError("conversion_dimension_mismatch")
+    source_scale = _UNIT_TO_BASE.get(source_unit)
+    target_scale = _UNIT_TO_BASE.get(target_unit)
+    if source_scale is None or target_scale is None:
+        raise ValueError("conversion_not_explicitly_supported")
+    return format_exact_number(amount * source_scale / target_scale)
 
 
 _ALLOWED_FUNCTIONS = {

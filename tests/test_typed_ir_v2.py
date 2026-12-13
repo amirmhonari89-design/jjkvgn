@@ -56,6 +56,22 @@ class TypedMathIRV2Tests(unittest.TestCase):
         self.assertEqual(format_exact_number(Fraction(1, 3)), "1/3")
         self.assertEqual(format_exact_number(Decimal("12.50")), "12.5")
 
+    def test_explicit_unit_conversions_are_exact(self):
+        from fahmyar_core.typed_ir_v2 import convert_exact_quantity
+        self.assertEqual(convert_exact_quantity("150", "cm", "m"), "1.5")
+        self.assertEqual(convert_exact_quantity("1", "km/h", "m/s"), "5/18")
+        self.assertEqual(convert_exact_quantity("3/4", "kg", "g"), "750")
+        self.assertEqual(convert_exact_quantity("1", "L", "mL"), "1000")
+
+    def test_unit_conversion_refuses_guessing_and_incompatible_dimensions(self):
+        from fahmyar_core.typed_ir_v2 import convert_exact_quantity
+        with self.assertRaisesRegex(ValueError, "conversion_dimension_mismatch"):
+            convert_exact_quantity("1", "m", "s")
+        with self.assertRaisesRegex(ValueError, "conversion_not_explicitly_supported"):
+            convert_exact_quantity("20", "degC", "K")
+        with self.assertRaisesRegex(TypeError, "conversion_requires_exact_numeric_input"):
+            convert_exact_quantity(0.1, "m", "cm")
+
     def test_leading_zero_and_signed_zero_are_rejected(self):
         for value in ("01", "-0", "1.0", "1e3", "NaN"):
             with self.subTest(value=value):

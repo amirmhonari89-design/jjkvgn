@@ -124,6 +124,12 @@ class SemanticOperationContractTests(unittest.TestCase):
         )
         self.assertEqual(bad.status,"FAIL")
 
+    def test_system_rejects_undeclared_symbol_with_diagnostic(self):
+        result=validate_operation_semantics(
+            "school.solve_system", {"equations":["x+z=3"],"variables":["x","y"]}
+        )
+        self.assertIn("system_uses_undeclared_variable",result.errors)
+
     def test_sqrt_and_fraction_guards(self):
         self.assertEqual(validate_operation_semantics("arithmetic.sqrt",{"value":"-1"}).status,"FAIL")
         self.assertEqual(validate_operation_semantics("fraction.simplify",{"numerator":1,"denominator":0}).status,"FAIL")

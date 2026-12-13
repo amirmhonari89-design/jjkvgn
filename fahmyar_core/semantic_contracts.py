@@ -606,6 +606,19 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
         if "variable" in data and _symbol(data["variable"],"variable"): errors.append("variable_invalid")
         if "domain" in data and data["domain"] not in {"real","integer","natural","rational"}:
             errors.append("domain_invalid")
+    if operation=="school.solve_system":
+        declared=set(data.get("variables",[]))
+        for equation in data.get("equations",[]):
+            symbols=set()
+            for side in re.split(r"(?<![<>=!])=(?!=)",equation):
+                side_symbols=_safe_symbols(side)
+                if side_symbols is None:
+                    errors.append("system_equation_symbol_parse_failed")
+                    break
+                symbols.update(side_symbols)
+            if not symbols.issubset(declared):
+                errors.append("system_uses_undeclared_variable")
+                break
     # Declared symbol sets must cover every symbol used by the bounded expression.
     if operation in {"calculus.derivative","calculus.integral","calculus.limit",
                      "calculus.series","optimization.stationary_points",
