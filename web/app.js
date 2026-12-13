@@ -997,26 +997,49 @@ function addChatMessage(role, text, state = '') {
 function addProposalCard(proposal) {
   const article = document.createElement('article');
   article.className = 'chat-message assistant';
-  const name = document.createElement('span'); name.className = 'chat-role'; name.textContent = 'پیشنهاد قابل بازبینی';
-  const paragraph = document.createElement('p'); paragraph.textContent = proposal.message || 'پیشنهاد آمادهٔ بازبینی است.';
-  const badge = document.createElement('span'); badge.className = 'chat-proposal-label'; badge.textContent = 'هنوز اجرا نشده';
+  const candidateOnly = proposal.status === 'candidate_ready';
+  const name = document.createElement('span');
+  name.className = 'chat-role';
+  name.textContent = candidateOnly ? 'پیشنهاد ساختاری فارسی' : 'پیشنهاد قابل بازبینی';
+  const paragraph = document.createElement('p');
+  paragraph.textContent = proposal.message || 'پیشنهاد آمادهٔ بازبینی است.';
+  const badge = document.createElement('span');
+  badge.className = 'chat-proposal-label';
+  badge.textContent = candidateOnly ? 'ساختار استخراج شد؛ اجرا پشتیبانی نمی‌شود' : 'هنوز اجرا نشده';
   const expressionPreview = document.createElement('p');
   expressionPreview.className = 'chat-expression-preview';
   expressionPreview.dir = 'ltr';
   expressionPreview.textContent = proposal.operation === 'arithmetic.evaluate'
     ? `عبارت تفسیرشده: ${proposal.data?.expression || ''}` : '';
   if (proposal.operation !== 'arithmetic.evaluate') expressionPreview.hidden = true;
-  const pre = document.createElement('pre'); pre.dir = 'ltr';
-  pre.textContent = JSON.stringify({operation: proposal.operation, data: proposal.data, typed_math_ir: proposal.ir}, null, 2);
+  const pre = document.createElement('pre');
+  pre.dir = 'ltr';
+  pre.textContent = JSON.stringify({
+    matched_template: proposal.matched_template || null,
+    operation: proposal.operation || null,
+    data: proposal.data || null,
+    typed_math_ir_v2: proposal.ir || null,
+    validation: proposal.ir_validation || null,
+    execution_performed: proposal.execution_performed === true,
+    persistence: proposal.persistence || 'unknown',
+  }, null, 2);
   const details = document.createElement('details');
-  const summary = document.createElement('summary'); summary.textContent = 'نمایش Typed Math IR و دادهٔ استخراج‌شده';
+  const summary = document.createElement('summary');
+  summary.textContent = candidateOnly
+    ? 'نمایش ساختار معنایی استخراج‌شده (IR v2)'
+    : 'نمایش Typed Math IR و دادهٔ استخراج‌شده';
   details.append(summary, pre);
-  const confirm = document.createElement('button'); confirm.type = 'button'; confirm.className = 'primary chat-confirm';
-  confirm.textContent = 'تأیید پیشنهاد و اجرای محاسبه';
-  confirm.addEventListener('click', () => confirmChatProposal(confirm, proposal));
   article.append(name, paragraph, badge);
   if (!expressionPreview.hidden) article.append(expressionPreview);
-  article.append(details, confirm);
+  article.append(details);
+  if (!candidateOnly) {
+    const confirm = document.createElement('button');
+    confirm.type = 'button';
+    confirm.className = 'primary chat-confirm';
+    confirm.textContent = 'تأیید پیشنهاد و اجرای محاسبه';
+    confirm.addEventListener('click', () => confirmChatProposal(confirm, proposal));
+    article.append(confirm);
+  }
   chatMessages.appendChild(article);
   trimChatMessages();
   scrollChatToBottom();
@@ -1104,6 +1127,11 @@ async function submitChatText(text) {
       pendingChatProposal = payload;
       addProposalCard(payload);
       chatHint.textContent = 'پیشنهاد آماده است؛ اجرای آن به تأیید صریح تو نیاز دارد.';
+    } else if (payload.status === 'candidate_ready') {
+      // IR v2 word-problem candidates are display-only: no execution control is rendered.
+      pendingChatProposal = null;
+      addProposalCard(payload);
+      chatHint.textContent = 'ساختار معنایی استخراج شد، اما هنوز به حل‌گر متصل نیست؛ هیچ محاسبه‌ای انجام نشده است.';
     } else {
       addChatMessage('assistant', payload.message || 'برای این متن پیشنهاد امنی ساخته نشد.');
       chatHint.textContent = 'در صورت نیاز از میزکار ساختاریافته استفاده کن.';
