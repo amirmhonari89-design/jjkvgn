@@ -9,6 +9,13 @@ from .provider import OpenAICompatibleProvider
 from .tools import make_math_tool
 
 
+# Project safety gate: remote inference must remain unavailable until the
+# authenticated-session consent receipt and zero-mandatory-cost release gates
+# are integrated and separately approved. Environment variables cannot
+# override this source-controlled policy.
+EXTERNAL_PROVIDER_RELEASE_ENABLED = False
+
+
 def _load_operation_contracts() -> dict[str, dict[str, object]]:
     path = Path(__file__).resolve().parents[1] / "assets" / "schemas" / "operation_contracts_v1.json"
     try:
@@ -22,8 +29,12 @@ def _load_operation_contracts() -> dict[str, dict[str, object]]:
 def build_default_agent() -> CognitiveAgent:
     """Build a provider-optional agent over the complete closed math registry."""
     config = ProviderConfig.from_env()
-    ready, reason = config.readiness()
-    provider = OpenAICompatibleProvider(config) if ready else None
+    if EXTERNAL_PROVIDER_RELEASE_ENABLED:
+        ready, reason = config.readiness()
+        provider = OpenAICompatibleProvider(config) if ready else None
+    else:
+        provider = None
+        reason = "external_provider_disabled_by_project_policy"
 
     from ..math_workbench import solve_math_request, supported_math_operations
     from ..verification import verify_math_result

@@ -359,3 +359,30 @@ def test_reset_waits_for_active_session_turn_lock():
     assert store.snapshot(sid) == []
     assert store.reset(sid) is True
     assert store.snapshot(sid) == []
+
+
+
+def test_default_agent_cannot_enable_external_provider_from_environment(monkeypatch):
+    from fahmyar_core.cognitive import factory
+
+    for key, value in {
+        "FAHMYAR_LLM_ENABLED": "1",
+        "FAHMYAR_LLM_CONSENT": "1",
+        "FAHMYAR_LLM_BASE_URL": "https://provider.example/v1",
+        "FAHMYAR_LLM_API_KEY": "test-key-not-used",
+        "FAHMYAR_LLM_MODEL": "test-model",
+        "FAHMYAR_LLM_ZERO_COST_VERIFIED": "1",
+        "FAHMYAR_LLM_REGION_VERIFIED": "1",
+        "FAHMYAR_LLM_DATA_POLICY_VERIFIED": "1",
+        "FAHMYAR_LLM_TERMS_VERIFIED": "1",
+    }.items():
+        monkeypatch.setenv(key, value)
+
+    def forbidden_provider_construction(_config):
+        raise AssertionError("external provider construction must remain blocked")
+
+    monkeypatch.setattr(factory, "OpenAICompatibleProvider", forbidden_provider_construction)
+    agent = factory.build_default_agent()
+    assert agent.provider is None
+    assert agent.provider_status == "external_provider_disabled_by_project_policy"
+    assert factory.EXTERNAL_PROVIDER_RELEASE_ENABLED is False
