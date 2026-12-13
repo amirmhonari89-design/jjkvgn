@@ -117,9 +117,9 @@ def test_math_capabilities_exposes_bounded_scope_and_phase_counts():
 def test_health_and_capabilities_disclose_planner_versions():
     health = client.get('/api/health').json()
     capabilities = client.get('/api/math/capabilities').json()
-    assert health['math_planner_version'] == '0.2.0'
+    assert health['math_planner_version'] == '0.3.0'
     assert health['math_ir_preview_version'] == '1.1'
-    assert capabilities['planner_version'] == '0.2.0'
+    assert capabilities['planner_version'] == '0.3.0'
     assert capabilities['math_ir_preview_version'] == '1.1'
 
 
