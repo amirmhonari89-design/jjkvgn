@@ -1,0 +1,80 @@
+{
+  "schema": "fahmyar.persian_word_problem_eval",
+  "split": "development",
+  "version": "1.0",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "id": "dev-sum-01",
+      "text": "مجموع ۳ و ۵ چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_two_quantities"
+    },
+    {
+      "id": "dev-sum-02",
+      "text": "جمع ۲ و ۳ چقدر می‌شود؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_two_quantities"
+    },
+    {
+      "id": "dev-sum-03",
+      "text": "مجموع ۱٫۵ متر و ۲٫۵ متر چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_two_quantities"
+    },
+    {
+      "id": "dev-diff-01",
+      "text": "تفاضل ۳ از ۹ چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "subtract_first_from_second"
+    },
+    {
+      "id": "dev-product-01",
+      "text": "حاصل ضرب ۴ در ۶ چیست؟",
+      "expected_status": "candidate_ready",
+      "template": "multiply_two_quantities"
+    },
+    {
+      "id": "dev-percent-01",
+      "text": "۲۰ درصد از ۵۰ چقدر می‌شود؟",
+      "expected_status": "candidate_ready",
+      "template": "percentage_of_quantity"
+    },
+    {
+      "id": "dev-ratio-01",
+      "text": "نسبت ۶ به ۹ را ساده کن",
+      "expected_status": "candidate_ready",
+      "template": "simplify_ratio"
+    },
+    {
+      "id": "dev-entities-01",
+      "text": "علی ۳ سیب دارد و رضا ۲ سیب دارد؛ روی هم چند سیب دارند؟",
+      "expected_status": "candidate_ready",
+      "template": "sum_quantities_of_two_entities"
+    },
+    {
+      "id": "dev-clarify-01",
+      "text": "مجموع ۳ متر و ۵ سانتی متر چیست؟",
+      "expected_status": "clarification_required",
+      "template": null
+    },
+    {
+      "id": "dev-clarify-02",
+      "text": "نسبت ۲ به چیست؟",
+      "expected_status": "clarification_required",
+      "template": null
+    },
+    {
+      "id": "dev-outside-01",
+      "text": "بهترین روش مطالعه چیست؟",
+      "expected_status": "not_interpreted",
+      "template": null
+    },
+    {
+      "id": "dev-outside-02",
+      "text": "یک معادله پیچیده با چند مجهول بساز",
+      "expected_status": "not_interpreted",
+      "template": null
+    }
+  ]
+}
