@@ -95,6 +95,14 @@ class TypedMathIRV2Tests(unittest.TestCase):
         )
         self.assertIn("duplicate_ir_object_id", validate_typed_ir_v2(ir).errors)
 
+    def test_schema_rejects_malformed_object_identifier(self):
+        import json
+        from jsonschema import Draft202012Validator
+        from fahmyar_core.typed_ir_v2 import IR_V2_SCHEMA_PATH
+        schema = json.loads(IR_V2_SCHEMA_PATH.read_text(encoding="utf-8"))
+        payload = TypedMathIRV2("2.0", "id_test", variables=(IRV2Variable("bad id", "x"),)).to_dict()
+        self.assertTrue(list(Draft202012Validator(schema).iter_errors(payload)))
+
     def test_duplicate_variable_symbols_fail(self):
         ir = TypedMathIRV2(
             "2.0", "duplicate",
