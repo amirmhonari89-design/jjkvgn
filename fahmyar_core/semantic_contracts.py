@@ -636,10 +636,6 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
                 if symbols is not None and not symbols.issubset(variables):
                     errors.append("multivariable_expression_uses_undeclared_variable")
                     break
-    if operation=="proof.verify_identity":
-        left,right=_safe_symbols(data.get("left")),_safe_symbols(data.get("right"))
-        if left is not None and right is not None and left!=right:
-            errors.append("identity_symbol_sets_must_match")
     if operation=="school.solve_equation" and "variable" in data:
         relation=data.get("equation","")
         symbols=set()
@@ -656,10 +652,9 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
         if symbols and symbols!={data["variable"]}: errors.append("inequality_uses_undeclared_variable")
     if operation=="differential_equations.solve_linear_ode":
         symbols=_safe_symbols(data.get("rhs"))
-        independent=data.get("independent")
-        if symbols is not None and independent not in symbols:
-            # Constant RHS is valid; otherwise only the independent variable is allowed.
-            if symbols: errors.append("ode_rhs_uses_undeclared_variable")
+        allowed={data.get("independent"),data.get("dependent")}
+        if symbols is not None and not symbols.issubset(allowed):
+            errors.append("ode_rhs_uses_undeclared_variable")
     if operation=="school.function_range" and "domain" in data:
         domain=data["domain"]
         if not isinstance(domain,list) or len(domain)!=2 or any(_exact(item) is None for item in domain):
@@ -743,10 +738,18 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
             errors.append("tolerance_out_of_range")
     if operation=="numerical.newton_system":
         variables,initial,equations=data.get("variables"),data.get("initial"),data.get("equations")
+        allowed=set(variables or [])
         if isinstance(variables,list) and isinstance(initial,dict) and set(variables)!=set(initial):
             errors.append("initial_keys_must_match_variables")
-        if isinstance(variables,list) and isinstance(equations,list) and len(variables)!=len(equations):
-            errors.append("equation_variable_count_mismatch")
+        if isinstance(variables,list) and isinstance(equations,list):
+            for equation in equations:
+                symbols=set()
+                for side in re.split(r"(?<![<>=!])=(?!=)",equation):
+                    side_symbols=_safe_symbols(side)
+                    if side_symbols is not None: symbols.update(side_symbols)
+                if symbols and not symbols.issubset(allowed):
+                    errors.append("newton_system_uses_undeclared_variable")
+                    break
     if operation=="numerical.rk4_ivp":
         if data.get("independent")==data.get("dependent"):
             errors.append("ode_independent_dependent_must_differ")
