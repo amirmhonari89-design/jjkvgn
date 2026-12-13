@@ -39,6 +39,10 @@ jobs:
         run: python -m compileall -q fahmyar_core tools verify_corpus.py
       - name: Validate operation contract registry
         run: python tools/extract_operation_contracts.py --check
+      - name: Audit verifier coverage
+        run: python tools/audit_verifier_coverage.py
+      - name: Audit Math IR and MRE quality gates
+        run: python tools/audit_mre_quality.py --check
 
   web-tests:
     runs-on: ubuntu-latest
