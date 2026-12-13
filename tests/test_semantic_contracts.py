@@ -6,7 +6,9 @@ class SemanticOperationContractTests(unittest.TestCase):
         report=semantic_contract_coverage()
         self.assertEqual(report["operation_count"],126)
         self.assertEqual(report["semantic_contract_implemented_count"]+report["semantic_contract_not_implemented_count"],126)
-        self.assertEqual(report["operations"]["vectors.add"]["status"],"NOT_IMPLEMENTED")
+        self.assertEqual(report["operations"]["vectors.add"]["status"],"IMPLEMENTED")
+        self.assertEqual(report["semantic_contract_implemented_count"],60)
+        self.assertEqual(report["semantic_contract_not_implemented_count"],66)
     def test_probability_bounds(self):
         self.assertEqual(validate_operation_semantics("probability.complement",{"p":"1/3"}).status,"PASS")
         self.assertEqual(validate_operation_semantics("probability.complement",{"p":"4/3"}).status,"FAIL")
@@ -19,6 +21,62 @@ class SemanticOperationContractTests(unittest.TestCase):
         self.assertEqual(validate_operation_semantics("combinatorics.combination",{"n":8,"r":3}).status,"PASS")
         self.assertEqual(validate_operation_semantics("combinatorics.combination",{"n":3,"r":8}).status,"FAIL")
         self.assertEqual(validate_operation_semantics("combinatorics.combination",{"n":3.0,"r":1}).status,"FAIL")
+    def test_sequences_and_vectors_enforce_exact_shapes(self):
+        self.assertEqual(validate_operation_semantics(
+            "sequences.arithmetic", {"first":"2/3","difference":"1/3","n":10}
+        ).status, "PASS")
+        self.assertEqual(validate_operation_semantics(
+            "sequences.geometric", {"first":2,"ratio":"1/2","n":5}
+        ).status, "PASS")
+        self.assertEqual(validate_operation_semantics(
+            "vectors.add", {"a":[1,2],"b":[3,4,5]}
+        ).status, "FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "vectors.dot", {"a":[1,2],"b":[3,4]}
+        ).status, "PASS")
+
+    def test_number_theory_ranges_and_crt_invariants(self):
+        self.assertEqual(validate_operation_semantics(
+            "number_theory.modular_power", {"base":-2,"exponent":10,"modulus":17}
+        ).status, "PASS")
+        self.assertEqual(validate_operation_semantics(
+            "number_theory.modular_power", {"base":2,"exponent":-1,"modulus":7}
+        ).status, "FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "number_theory.modular_inverse", {"value":6,"modulus":9}
+        ).status, "FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "number_theory.chinese_remainder", {"remainders":[2,3],"moduli":[4,6]}
+        ).status, "FAIL")
+
+    def test_statistical_samples_and_graph_references(self):
+        self.assertEqual(validate_operation_semantics(
+            "statistics.correlation", {"x":[1,2,3],"y":[2,4,6]}
+        ).status, "PASS")
+        self.assertEqual(validate_operation_semantics(
+            "statistics.correlation", {"x":[1,2],"y":[3]}
+        ).status, "FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "graph.dijkstra", {"nodes":["a","b"],"edges":[["a","b",1]],"start":"a","goal":"b"}
+        ).status, "PASS")
+        self.assertEqual(validate_operation_semantics(
+            "graph.dijkstra", {"nodes":["a","b"],"edges":[["a","z",1]],"start":"a","goal":"b"}
+        ).status, "FAIL")
+
+    def test_geometry_dimension_and_triangle_rules(self):
+        self.assertEqual(validate_operation_semantics(
+            "geometry.area", {"shape":"rectangle","dimensions":{"length":4,"width":3}}
+        ).status, "PASS")
+        self.assertEqual(validate_operation_semantics(
+            "geometry.area", {"shape":"rectangle","dimensions":{"radius":3}}
+        ).status, "FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "geometry.triangle_classify", {"sides":[2,3,9]}
+        ).status, "FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "geometry.polygon_area", {"vertices":[[0,0],[4,0],[4,3]]}
+        ).status, "PASS")
+
     def test_sqrt_and_fraction_guards(self):
         self.assertEqual(validate_operation_semantics("arithmetic.sqrt",{"value":"-1"}).status,"FAIL")
         self.assertEqual(validate_operation_semantics("fraction.simplify",{"numerator":1,"denominator":0}).status,"FAIL")
