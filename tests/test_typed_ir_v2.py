@@ -187,6 +187,21 @@ class TypedMathIRV2Tests(unittest.TestCase):
         )
         self.assertIn("constraint_symbol_unresolved", validate_typed_ir_v2(unknown).errors)
 
+    def test_constraint_parser_bounds_nesting_and_allows_bounded_negative_powers(self):
+        valid = TypedMathIRV2(
+            "2.0", "negative_power",
+            variables=(IRV2Variable("v_x", "x"),),
+            constraints=(IRV2Constraint("c1", "equation", "x^-2 = 1", ("v_x",)),),
+        )
+        self.assertTrue(validate_typed_ir_v2(valid).valid)
+        deep = "(" * 60 + "x" + ")" * 60 + " = 1"
+        invalid = TypedMathIRV2(
+            "2.0", "deep",
+            variables=(IRV2Variable("v_x", "x"),),
+            constraints=(IRV2Constraint("c1", "equation", deep, ("v_x",)),),
+        )
+        self.assertIn("constraint_expression_complexity_exceeded", validate_typed_ir_v2(invalid).errors)
+
     def test_constraint_kind_and_reference_consistency(self):
         mismatch = TypedMathIRV2(
             "2.0", "mismatch",
