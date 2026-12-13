@@ -113,7 +113,7 @@ _RULES: dict[str, dict[str, str]] = {
     # Phase D graph contract uses string IDs and at most 60 nodes/240 edges.
     "graph.dijkstra": {"nodes": "string_list_1_60", "edges": "graph_edges_240"},
     "graph.minimum_spanning_tree": {"nodes": "string_list_1_60", "edges": "graph_edges_240"},
-    "discrete.shortest_path": {"nodes": "string_list_1_60", "edges": "weighted_or_unweighted_graph_edges_240"},
+    "discrete.shortest_path": {"nodes": "string_list_1_60", "edges": "weighted_or_unweighted_graph_edges_240", "start":"node_identifier", "goal":"node_identifier"},
 
     # Geometry: exact positive dimensions and bounded simple-polygon inputs.
     "geometry.area": {"shape": "shape_name", "dimensions": "positive_dimension_map"},
@@ -184,9 +184,9 @@ _RULES: dict[str, dict[str, str]] = {
     "linear_algebra.diagonalize": {"matrix":"symbolic_matrix_1_8"},
     "linear_algebra.eigenvalues": {"matrix":"symbolic_matrix_1_8"},
     "linear_algebra.eigenvectors": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.nullspace": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.rank": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.rref": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.nullspace": {"matrix":"symbolic_rectangular_matrix_1_8"},
+    "linear_algebra.rank": {"matrix":"symbolic_rectangular_matrix_1_8"},
+    "linear_algebra.rref": {"matrix":"symbolic_rectangular_matrix_1_8"},
     "linear_algebra.trace": {"matrix":"symbolic_matrix_1_8"},
     "linear_algebra.determinant": {"matrix":"exact_square_matrix_1_8"},
     "linear_algebra.inverse": {"matrix":"exact_square_matrix_1_8"},
@@ -355,6 +355,8 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
         return _relation_error(value, field, inequality=True)
     if rule == "symbol_1_3":
         return _symbol(value, field)
+    if rule == "node_identifier":
+        return None if isinstance(value,str) and 1<=len(value)<=40 else field+":invalid_node_identifier"
     if rule == "integer_-360_360" or rule == "integer_-100_100" or rule == "integer_1_1200":
         number = _integer(value)
         if number is None:
@@ -378,8 +380,8 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
     if rule in {"expression_list_1_6","expression_list_2_3","expression_list_3"}:
         low,high={"expression_list_1_6":(1,6),"expression_list_2_3":(2,3),"expression_list_3":(3,3)}[rule]
         return _expression_list_error(value,field,low,high)
-    if rule in {"symbolic_matrix_1_8","exact_square_matrix_1_8","exact_matrix_1_8","number_square_matrix_1_8"}:
-        return _matrix_error(value,field,exact=rule!="symbolic_matrix_1_8",square=rule!="exact_matrix_1_8")
+    if rule in {"symbolic_matrix_1_8","symbolic_rectangular_matrix_1_8","exact_square_matrix_1_8","exact_matrix_1_8","number_square_matrix_1_8"}:
+        return _matrix_error(value,field,exact=rule not in {"symbolic_matrix_1_8","symbolic_rectangular_matrix_1_8"},square=rule not in {"exact_matrix_1_8","symbolic_rectangular_matrix_1_8"})
     if rule == "number_list_1_8":
         return _list_error(value,"number_list_1_8",field)
     if rule == "complex_pair":
@@ -833,21 +835,29 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
 
 def semantic_contract_coverage() -> dict[str,Any]:
     registry=load_operation_contract_registry()["operations"]
-    implemented=set(registry)&set(_RULES)
+    custom_required_fields={"discrete.shortest_path":set()}
+    operations={}
+    for name,contract in sorted(registry.items()):
+        field_rules=set(_RULES.get(name,{}))
+        custom=custom_required_fields.get(name,set())
+        missing=sorted(set(contract["required"])-field_rules-custom)
+        has_rule=name in _RULES and not missing
+        operations[name]={
+            "status":"IMPLEMENTED" if has_rule else "NOT_IMPLEMENTED",
+            "fields":_RULES.get(name,{}),
+            "missing_required_fields":missing,
+        }
+    implemented=sum(item["status"]=="IMPLEMENTED" for item in operations.values())
     return {
         "schema":"fahmyar.semantic_operation_contract_coverage",
         "version":"1.0.0",
         "operation_count":len(registry),
-        "semantic_contract_implemented_count":len(implemented),
-        "semantic_contract_not_implemented_count":len(registry)-len(implemented),
-        "operations":{
-            name:{"status":"IMPLEMENTED" if name in implemented else "NOT_IMPLEMENTED",
-                  "fields":_RULES.get(name,{})}
-            for name in sorted(registry)
-        },
+        "semantic_contract_implemented_count":implemented,
+        "semantic_contract_not_implemented_count":len(registry)-implemented,
+        "operations":operations,
         "non_claims":[
-            "NOT_IMPLEMENTED operations are not semantically validated",
-            "implemented contracts are not mathematical correctness proofs",
+            "field validation is not a mathematical correctness proof",
+            "semantic preconditions do not replace independent result verification",
             "solver execution and independent verification remain separate",
         ],
     }
