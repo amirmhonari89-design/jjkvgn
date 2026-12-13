@@ -18,7 +18,7 @@ from .typed_ir_v2 import (
     format_exact_number, parse_exact_number, validate_typed_ir_v2,
 )
 
-_RELATION = re.compile(r"(<=|>=|!=|==|(?<![<>=!])=(?!=)|(?<![<>=!])<(?!=)|(?<![<>=!])>(?!=)")
+_RELATION = re.compile(r"(<=|>=|!=|==|(?<![<>=!])=(?!=)|(?<![<>=!])<(?!=)|(?<![<>=!])>(?!=))")
 _PREDICATES = {"=":"equals", "==":"equals", "!=":"not_equals",
                "<":"less_than", "<=":"less_or_equal",
                ">":"greater_than", ">=":"greater_or_equal"}
