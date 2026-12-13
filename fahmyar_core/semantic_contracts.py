@@ -155,7 +155,9 @@ _RULES: dict[str, dict[str, str]] = {
 
 
 def _list_error(value: Any, rule: str, field: str) -> str | None:
-    if rule == "integer_list_2_100":
+    if rule == "nonnegative_list_2_20":
+        minimum, maximum = 2, 20
+    elif rule == "integer_list_2_100":
         minimum, maximum = 2, 100
     elif rule == "integer_list_2_8_signed_1e20":
         minimum, maximum = 2, 8
@@ -428,6 +430,8 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
             expected=allowed.get(shape)
             if expected is None or set(dims)!=expected:
                 errors.append("geometry_shape_dimension_contract_mismatch")
+    if operation=="geometry.point_in_polygon" and "point" not in data:
+        errors.append("point_in_polygon_point_required")
     if operation=="geometry.triangle_classify":
         sides=data.get("sides")
         if isinstance(sides,list) and len(sides)==3:
