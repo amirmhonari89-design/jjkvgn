@@ -178,7 +178,10 @@ def build_operation_ir_v2(operation: str, data: dict[str, Any]) -> IRV2BridgeRes
             raise IRV2BridgeError("expression_list_shape_invalid")
         for index, value in enumerate(values):
             if isinstance(value, str):
-                sources.append((f"{field}_{index}", value, "relation" if field == "equations" else "expression"))
+                if field == "equations" and operation == "numerical.newton_system":
+                    sources.append((f"{field}_{index}", value, "residual"))
+                else:
+                    sources.append((f"{field}_{index}", value, "relation" if field == "equations" else "expression"))
     if operation == "proof.verify_identity" and isinstance(data.get("left"), str) and isinstance(data.get("right"), str):
         sources.append(("identity_relation", data["left"] + " = " + data["right"], "relation"))
     if len(sources) > 120:
@@ -204,6 +207,15 @@ def build_operation_ir_v2(operation: str, data: dict[str, Any]) -> IRV2BridgeRes
             symbols = {str(s) for s in left.free_symbols | right.free_symbols}
             parsed.append({"field":field, "kind":"equation" if operator in {"=", "=="} else "inequality",
                            "canonical":f"{left_text} {operator} {right_text}", "operator":operator,
+                           "left":left, "right":right, "span":span})
+        elif kind == "residual":
+            # The Newton-system kernel accepts residuals f_i(x)=0, not relation
+            # strings. Encode that implicit zero equality explicitly in IR v2.
+            left, left_text = _parse_expression(raw)
+            right, right_text = _parse_expression("0")
+            symbols = {str(s) for s in left.free_symbols}
+            parsed.append({"field":field, "kind":"equation",
+                           "canonical":f"{left_text} = {right_text}", "operator":"=",
                            "left":left, "right":right, "span":span})
         else:
             expr, canonical = _parse_expression(raw)
@@ -247,7 +259,11 @@ def build_operation_ir_v2(operation: str, data: dict[str, Any]) -> IRV2BridgeRes
         relations=tuple(relations),
         unknowns=unknowns,
         constraints=tuple(constraints),
-        assumptions=("structured_request_only", "no_unit_inference", "source_text_not_retained"),
+        assumptions=(
+            "structured_request_only", "no_unit_inference", "source_text_not_retained",
+            *(("newton_residuals_interpreted_as_zero_equalities",)
+              if operation == "numerical.newton_system" else ()),
+        ),
         source_spans=tuple(spans),
         ambiguity_flags=(),
         raw_text_present=False,

@@ -69,3 +69,25 @@ def test_planner_exposes_redacted_v2_validation_and_never_echoes_expression():
     assert output["typed_math_ir_v2"]["validation_status"] == "PASS"
     assert "x^3 + 2*x" not in rendered
     assert secret not in rendered
+
+
+
+def test_newton_system_residuals_become_explicit_zero_equalities_in_ir_v2():
+    raw_residuals = ["x^2 + y^2 - 4", "x - y"]
+    bridge = build_operation_ir_v2(
+        "numerical.newton_system",
+        {
+            "equations": raw_residuals,
+            "variables": ["x", "y"],
+            "initial": {"x": "1", "y": "1"},
+        },
+    )
+    assert bridge.redacted_summary()["validation_status"] == "PASS"
+    assert len(bridge.ir.constraints) == 2
+    assert {item.kind for item in bridge.ir.constraints} == {"equation"}
+    assert len(bridge.ir.relations) == 2
+    assert {item.predicate for item in bridge.ir.relations} == {"equals"}
+    assert all(item.expression.endswith(" = 0") for item in bridge.ir.constraints)
+    assert "newton_residuals_interpreted_as_zero_equalities" in bridge.ir.assumptions
+    summary = json.dumps(bridge.redacted_summary(), ensure_ascii=False)
+    assert all(raw not in summary for raw in raw_residuals)
