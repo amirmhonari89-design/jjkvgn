@@ -231,9 +231,24 @@ def _constraint_names(expression: str, expected_symbols: set[str]) -> tuple[set[
 
     def parse_side(source: str) -> str | None:
         nonlocal total_nodes
+        # Bound nesting before invoking the parser to avoid pathological
+        # recursive parse work on attacker-controlled expressions.
+        nesting = 0
+        for char in source:
+            if char == "(":
+                nesting += 1
+                if nesting > 48:
+                    return "constraint_expression_complexity_exceeded"
+            elif char == ")":
+                nesting -= 1
+                if nesting < 0:
+                    return "constraint_expression_syntax_invalid"
+        if nesting != 0:
+            return "constraint_expression_syntax_invalid"
+        normalized_source = source.replace("^", "**")
         try:
-            tree = ast.parse(source.replace("^", "**"), mode="eval")
-        except (SyntaxError, ValueError, TypeError):
+            tree = ast.parse(normalized_source, mode="eval")
+        except (SyntaxError, ValueError, TypeError, RecursionError):
             return "constraint_expression_syntax_invalid"
 
         def visit(node: ast.AST, depth: int = 0) -> str | None:
@@ -246,7 +261,7 @@ def _constraint_names(expression: str, expected_symbols: set[str]) -> tuple[set[
             if isinstance(node, ast.Constant):
                 if isinstance(node.value, bool) or not isinstance(node.value, (int, float)):
                     return "constraint_literal_type_unsupported"
-                segment = ast.get_source_segment(source.replace("^", "**"), node)
+                segment = ast.get_source_segment(normalized_source, node)
                 try:
                     value = Decimal(segment or str(node.value))
                 except (InvalidOperation, ValueError):
@@ -266,7 +281,16 @@ def _constraint_names(expression: str, expected_symbols: set[str]) -> tuple[set[
                     return "constraint_operator_unsupported"
                 if isinstance(node.op, ast.Pow):
                     exponent = node.right
-                    if not isinstance(exponent, ast.Constant) or isinstance(exponent.value, bool) or not isinstance(exponent.value, int) or abs(exponent.value) > 12:
+                    if isinstance(exponent, ast.UnaryOp) and isinstance(exponent.op, (ast.UAdd, ast.USub)):
+                        literal = exponent.operand
+                        if not isinstance(literal, ast.Constant) or isinstance(literal.value, bool) or not isinstance(literal.value, int):
+                            return "constraint_power_out_of_range"
+                        power = -literal.value if isinstance(exponent.op, ast.USub) else literal.value
+                    elif isinstance(exponent, ast.Constant) and not isinstance(exponent.value, bool) and isinstance(exponent.value, int):
+                        power = exponent.value
+                    else:
+                        return "constraint_power_out_of_range"
+                    if abs(power) > 12:
                         return "constraint_power_out_of_range"
                 left_error = visit(node.left, depth + 1)
                 return left_error or visit(node.right, depth + 1)
