@@ -161,7 +161,10 @@ _RULES: dict[str, dict[str, str]] = {
     "calculus.derivative": {"expression":"safe_expression","variable":"symbol_1_3"},
     "calculus.integral": {"expression":"safe_expression","variable":"symbol_1_3"},
     "calculus.limit": {"expression":"safe_expression","variable":"symbol_1_3","point":"limit_point"},
-    "calculus.series": {"expression":"safe_expression","variable":"symbol_1_3"},
+    "calculus.series": {
+        "expression":"safe_expression", "variable":"symbol_1_3",
+        "point":"finite_constant_expression", "order":"integer_2_14",
+    },
     "calculus.polynomial.integral": {"expression":"safe_expression"},
     "calculus.polynomial.definite_integral": {"expression":"safe_expression","lower":"number","upper":"number"},
     "symbolic.apart": {"expression":"safe_expression"},
@@ -180,14 +183,14 @@ _RULES: dict[str, dict[str, str]] = {
     "optimization.stationary_points": {"expression":"safe_expression","variable":"symbol_1_3"},
     "optimization.minimize_interval": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
     "optimization.maximize_interval": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
-    "linear_algebra.characteristic_polynomial": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.diagonalize": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.eigenvalues": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.eigenvectors": {"matrix":"symbolic_matrix_1_8"},
-    "linear_algebra.nullspace": {"matrix":"symbolic_rectangular_matrix_1_8"},
-    "linear_algebra.rank": {"matrix":"symbolic_rectangular_matrix_1_8"},
-    "linear_algebra.rref": {"matrix":"symbolic_rectangular_matrix_1_8"},
-    "linear_algebra.trace": {"matrix":"symbolic_matrix_1_8"},
+    "linear_algebra.characteristic_polynomial": {"matrix":"symbolic_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.diagonalize": {"matrix":"symbolic_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.eigenvalues": {"matrix":"symbolic_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.eigenvectors": {"matrix":"symbolic_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.nullspace": {"matrix":"symbolic_rectangular_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.rank": {"matrix":"symbolic_rectangular_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.rref": {"matrix":"symbolic_rectangular_matrix_1_8","variable":"symbol_1_3"},
+    "linear_algebra.trace": {"matrix":"symbolic_matrix_1_8","variable":"symbol_1_3"},
     "linear_algebra.determinant": {"matrix":"exact_square_matrix_1_8"},
     "linear_algebra.inverse": {"matrix":"exact_square_matrix_1_8"},
     "linear_algebra.solve_system": {"matrix":"exact_matrix_1_8","vector":"number_list_1_8"},
@@ -216,8 +219,15 @@ _RULES: dict[str, dict[str, str]] = {
     "numerical.adaptive_simpson_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
     "numerical.rk4_ivp": {"rhs":"safe_expression","independent":"symbol_1_3","dependent":"symbol_1_3","x0":"number","y0":"number","x_end":"number","steps":"integer_1_1200"},
     "numerical.linear_solve": {"matrix":"number_matrix_1_8","vector":"number_list_1_8"},
-    "numerical.newton_system": {"equations":"residual_expression_list_2_3","variables":"symbol_list_2_3","initial":"numeric_substitution_map"},
-    "visualization.sample_function_2d": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
+    "numerical.newton_system": {
+        "equations":"residual_expression_list_2_3", "variables":"symbol_list_2_3",
+        "initial":"numeric_substitution_map", "tolerance":"positive_decimal_1e_13_1e_2",
+        "max_iterations":"integer_1_60",
+    },
+    "visualization.sample_function_2d": {
+        "expression":"safe_expression", "variable":"symbol_1_3", "lower":"number",
+        "upper":"number", "samples":"integer_20_400",
+    },
 }
 
 
@@ -360,6 +370,40 @@ def _expression_list_error(value: Any, field: str, minimum: int, maximum: int) -
 def _field_error(value: Any, rule: str, field: str) -> str | None:
     if rule == "safe_expression":
         return _safe_expression(value, field)
+    if rule == "finite_constant_expression":
+        if isinstance(value, bool) or value is None:
+            return field + ":must_be_finite_constant_expression"
+        if _exact(value) is not None:
+            return None
+        if not isinstance(value, str) or not value.strip() or len(value) > 120:
+            return field + ":must_be_finite_constant_expression"
+        try:
+            from .advanced_math import parse_expr_safe
+            parsed = parse_expr_safe(value)
+            if parsed.free_symbols or parsed.is_finite is not True:
+                return field + ":must_be_finite_constant_expression"
+            return None
+        except Exception:
+            return field + ":must_be_finite_constant_expression"
+    if rule == "positive_decimal_1e_13_1e_2":
+        try:
+            decimal_value = Decimal(str(value))
+        except Exception:
+            return field + ":must_be_decimal_in_range"
+        if not decimal_value.is_finite() or not Decimal("1e-13") <= decimal_value <= Decimal("1e-2"):
+            return field + ":must_be_decimal_in_range"
+        return None
+    if rule in {"integer_2_14", "integer_1_60", "integer_20_400"}:
+        number = _integer(value)
+        if number is None:
+            return field + ":must_be_exact_integer"
+        bounds = {
+            "integer_2_14": (2, 14),
+            "integer_1_60": (1, 60),
+            "integer_20_400": (20, 400),
+        }
+        low, high = bounds[rule]
+        return None if low <= number <= high else field + ":out_of_range"
     if rule == "equality_relation":
         return _relation_error(value, field, inequality=False)
     if rule == "inequality_relation":

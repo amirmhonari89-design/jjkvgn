@@ -182,3 +182,58 @@ def test_newton_system_uses_residual_expression_contract_not_relation_contract()
     rejected = validate_operation_semantics("numerical.newton_system", mismatched)
     assert rejected.status == "FAIL"
     assert "newton_system_equation_variable_count_mismatch" in rejected.errors
+
+
+def test_all_optional_field_rules_are_declared_and_bounded():
+    from fahmyar_core.semantic_contracts import validate_operation_semantics
+
+    # Series point and order are both checked rather than merely accepted.
+    base = {"expression": "x^2", "variable": "x"}
+    assert validate_operation_semantics("calculus.series", {**base, "point": "1/2", "order": 10}).status == "PASS"
+    assert validate_operation_semantics("calculus.series", {**base, "order": 15}).status == "FAIL"
+    assert validate_operation_semantics("calculus.series", {**base, "point": "x", "order": 6}).status == "FAIL"
+
+    # Every advanced matrix operation accepts only a bounded symbol when supplied.
+    matrix_operations = (
+        "linear_algebra.characteristic_polynomial",
+        "linear_algebra.diagonalize",
+        "linear_algebra.eigenvalues",
+        "linear_algebra.eigenvectors",
+        "linear_algebra.nullspace",
+        "linear_algebra.rank",
+        "linear_algebra.rref",
+        "linear_algebra.trace",
+    )
+    for operation in matrix_operations:
+        valid = validate_operation_semantics(operation, {"matrix": [[1]], "variable": "t"})
+        assert valid.status == "PASS", (operation, valid.errors)
+        invalid = validate_operation_semantics(operation, {"matrix": [[1]], "variable": "t_very_long"})
+        assert invalid.status == "FAIL", operation
+
+    # Match the Newton-system kernel's actual tolerance and iteration bounds.
+    newton = {
+        "equations": ["x + y - 2", "x - y"],
+        "variables": ["x", "y"],
+        "initial": {"x": "1", "y": "1"},
+    }
+    assert validate_operation_semantics(
+        "numerical.newton_system",
+        {**newton, "tolerance": "1e-9", "max_iterations": 60},
+    ).status == "PASS"
+    assert validate_operation_semantics(
+        "numerical.newton_system",
+        {**newton, "tolerance": "1e-14"},
+    ).status == "FAIL"
+    assert validate_operation_semantics(
+        "numerical.newton_system",
+        {**newton, "max_iterations": 61},
+    ).status == "FAIL"
+
+    # Visualization sample bounds mirror phase_f._sample_function.
+    chart = {"expression": "x", "variable": "x", "lower": "0", "upper": "1"}
+    assert validate_operation_semantics(
+        "visualization.sample_function_2d", {**chart, "samples": 20}
+    ).status == "PASS"
+    assert validate_operation_semantics(
+        "visualization.sample_function_2d", {**chart, "samples": 401}
+    ).status == "FAIL"
