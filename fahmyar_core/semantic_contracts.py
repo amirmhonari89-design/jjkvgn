@@ -391,8 +391,8 @@ def _field_error(value: Any, rule: str, field: str) -> str | None:
     if rule in {"expression_list_1_6","expression_list_2_3","expression_list_3"}:
         low,high={"expression_list_1_6":(1,6),"expression_list_2_3":(2,3),"expression_list_3":(3,3)}[rule]
         return _expression_list_error(value,field,low,high)
-    if rule in {"symbolic_matrix_1_8","symbolic_rectangular_matrix_1_8","exact_square_matrix_1_8","exact_matrix_1_8","number_square_matrix_1_8"}:
-        return _matrix_error(value,field,exact=rule not in {"symbolic_matrix_1_8","symbolic_rectangular_matrix_1_8"},square=rule not in {"exact_matrix_1_8","symbolic_rectangular_matrix_1_8"})
+    if rule in {"symbolic_matrix_1_8","symbolic_rectangular_matrix_1_8","exact_square_matrix_1_8","exact_matrix_1_8","number_square_matrix_1_8","number_matrix_1_8"}:
+        return _matrix_error(value,field,exact=rule not in {"symbolic_matrix_1_8","symbolic_rectangular_matrix_1_8"},square=rule not in {"exact_matrix_1_8","symbolic_rectangular_matrix_1_8","number_matrix_1_8"})
     if rule == "number_list_1_8":
         return _list_error(value,"number_list_1_8",field)
     if rule == "complex_pair":
