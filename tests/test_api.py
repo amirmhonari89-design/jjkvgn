@@ -183,8 +183,13 @@ def test_body_limit_rejects_chunked_request_without_content_length():
 def test_wheel_runtime_assets_match_development_sources():
     root = Path(__file__).resolve().parents[1]
     package_assets = root / "fahmyar_core" / "assets"
-    assert (root / "schemas" / "runtime_output_v1.json").read_bytes() == (
-        package_assets / "schemas" / "runtime_output_v1.json"
-    ).read_bytes()
+    # JSON semantics are independent of LF versus CRLF. Normalize only
+    # line endings so wheel parity stays exact across Windows/Linux runners.
+    def normalized_json_bytes(path: Path) -> bytes:
+        return path.read_bytes().replace(b"\r\n", b"\n")
+
+    assert normalized_json_bytes(root / "schemas" / "runtime_output_v1.json") == (
+        normalized_json_bytes(package_assets / "schemas" / "runtime_output_v1.json")
+    )
     for name in ("index.html", "app.js", "style.css"):
         assert (root / "web" / name).read_bytes() == (package_assets / "web" / name).read_bytes()
