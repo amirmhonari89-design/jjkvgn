@@ -90,7 +90,9 @@ def _parse_relation_summary(source: Any, field: str) -> dict[str, Any]:
     return _expr_summary(left - right, field).__dict__
 
 
-def _parse_expression_fields(data: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, str]]:
+def _parse_expression_fields(
+    data: dict[str, Any], *, operation: str | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, str]]:
     from .advanced_math import AdvancedMathError, parse_expr_safe
 
     parsed: list[dict[str, Any]] = []
@@ -133,15 +135,37 @@ def _parse_expression_fields(data: dict[str, Any]) -> tuple[list[dict[str, Any]]
         if not isinstance(values, list) or not 1 <= len(values) <= 80:
             issues[field] = "expression_list_shape_invalid"
             continue
+
+        residual_variables: set[str] | None = None
+        if field == "equations" and operation == "numerical.newton_system":
+            raw_variables = data.get("variables")
+            if (
+                not isinstance(raw_variables, list)
+                or len(raw_variables) not in {2, 3}
+                or any(
+                    not isinstance(item, str)
+                    or not __import__("re").fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,2}", item)
+                    for item in raw_variables
+                )
+                or len(set(raw_variables)) != len(raw_variables)
+                or len(values) != len(raw_variables)
+            ):
+                issues[field] = "newton_system_variable_shape_invalid"
+                continue
+            residual_variables = set(raw_variables)
+
         for index, value in enumerate(values):
             label = f"{field}[{index}]"
             try:
-                if field == "equations":
+                if field == "equations" and residual_variables is None:
                     summary = _parse_relation_summary(value, label)
                 else:
-                    if not isinstance(value, str):
-                        raise ValueError("expression_item_must_be_text")
+                    if not isinstance(value, str) or len(value) > 420:
+                        raise ValueError("expression_item_must_be_bounded_text")
                     summary = asdict(_expr_summary(parse_expr_safe(value), label))
+                    if residual_variables is not None and not set(summary["symbols"]).issubset(residual_variables):
+                        issues[label] = "newton_system_undeclared_variable"
+                        continue
                 summary["symbols"] = list(summary["symbols"])
                 summary["operator_types"] = list(summary["operator_types"])
                 parsed.append(summary)
@@ -372,7 +396,7 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
         {key: value for key, value in data.items() if key != "expression"}
         if operation == "logic.truth_table" else data
     )
-    expressions, expression_issues = _parse_expression_fields(preflight_data)
+    expressions, expression_issues = _parse_expression_fields(preflight_data, operation=operation)
     if expression_issues:
         return {
             "status": "invalid_input",

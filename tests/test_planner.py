@@ -379,3 +379,62 @@ def test_all_126_registered_handlers_reject_empty_payloads():
         operation = item["operation"]
         result = solve_math_request({"operation": operation, "data": {}})
         assert result.get("status") != "solved", operation
+
+
+def test_newton_system_preflight_accepts_residual_expressions_and_declared_symbols():
+    output = plan_math_request({
+        "operation": "numerical.newton_system",
+        "data": {
+            "equations": ["x^2 + y^2 - 4", "x - y"],
+            "variables": ["x", "y"],
+            "initial": {"x": "1", "y": "1"},
+        },
+    })
+    assert output["status"] == "planned"
+    node = next(
+        item for item in output["planner_dag"]["nodes"]
+        if item["node_id"] == "expression_preflight"
+    )
+    assert node["status"] == "PASS"
+    assert node["parsed_expression_count"] == 2
+    assert node["parsed_field_names"] == ["equations[0]", "equations[1]"]
+
+
+def test_newton_system_preflight_rejects_undeclared_residual_symbols():
+    output = plan_math_request({
+        "operation": "numerical.newton_system",
+        "data": {
+            "equations": ["x + z", "x - y"],
+            "variables": ["x", "y"],
+            "initial": {"x": "1", "y": "1"},
+        },
+    })
+    assert output["status"] == "invalid_input"
+    assert output["code"] == "expression_preflight_rejected"
+    assert output["expression_issues"] == {
+        "equations[0]": "newton_system_undeclared_variable"
+    }
+
+
+def test_newton_system_preflight_rejects_relation_text_and_invalid_variable_shape():
+    relation = plan_math_request({
+        "operation": "numerical.newton_system",
+        "data": {
+            "equations": ["x + y = 4", "x - y"],
+            "variables": ["x", "y"],
+            "initial": {"x": "1", "y": "1"},
+        },
+    })
+    assert relation["status"] == "invalid_input"
+    assert relation["code"] == "expression_preflight_rejected"
+
+    invalid_variables = plan_math_request({
+        "operation": "numerical.newton_system",
+        "data": {
+            "equations": ["x + y", "x - y"],
+            "variables": ["x", "x"],
+            "initial": {"x": "1"},
+        },
+    })
+    assert invalid_variables["status"] == "invalid_input"
+    assert invalid_variables["code"] == "expression_preflight_rejected"
