@@ -1,0 +1,94 @@
+import hashlib
+import tempfile
+import unittest
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
+
+from fahmyar_core.atomic_state import SQLiteAtomicStateStore
+from fahmyar_core.security_receipts import (
+    ConsentContext, issue_consent_receipt, verify_and_consume_consent_receipt,
+)
+
+
+def _try_acquire_slot_from_process(args):
+    path, limit, expires_at, now = args
+    store = SQLiteAtomicStateStore(path)
+    return store.acquire_worker_slot(limit, expires_at, now) is not None
+
+
+class AtomicAdmissionAndReceiptTests(unittest.TestCase):
+    def test_worker_slots_are_atomic_and_released(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store=SQLiteAtomicStateStore(Path(directory)/"state.db")
+            first=store.acquire_worker_slot(1,200,now=100)
+            self.assertIsNotNone(first)
+            self.assertIsNone(store.acquire_worker_slot(1,200,now=100))
+            store.release_worker_slot(first)
+            self.assertIsNotNone(store.acquire_worker_slot(1,200,now=100))
+
+    def test_worker_limit_is_atomic_across_processes_sharing_one_host_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = str(Path(directory) / "shared.db")
+            SQLiteAtomicStateStore(database)  # Initialize schema before process fan-out.
+            arguments = [(database, 2, 1000, 100) for _ in range(16)]
+            with ProcessPoolExecutor(
+                max_workers=4,
+                mp_context=multiprocessing.get_context("spawn"),
+            ) as pool:
+                admitted = list(pool.map(_try_acquire_slot_from_process, arguments))
+            self.assertEqual(sum(admitted), 2)
+
+    def test_expired_worker_lease_is_pruned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store=SQLiteAtomicStateStore(Path(directory)/"state.db")
+            self.assertIsNotNone(store.acquire_worker_slot(1,101,now=100))
+            self.assertIsNotNone(store.acquire_worker_slot(1,200,now=102))
+
+    def test_receipt_is_bound_and_one_use(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store=SQLiteAtomicStateStore(Path(directory)/"state.db")
+            context=ConsentContext("principal-1","session-1",hashlib.sha256(b"math").hexdigest(),
+                "https://provider.example/api","provider-x","model-x","math reasoning",
+                ("typed_math_ir","operation_id"))
+            secret=b"x"*32
+            token=issue_consent_receipt(context,secret,now=100,ttl_seconds=60)
+            self.assertTrue(verify_and_consume_consent_receipt(token,context,secret,store,now=110).authorized)
+            replay=verify_and_consume_consent_receipt(token,context,secret,store,now=111)
+            self.assertFalse(replay.authorized)
+            self.assertEqual(replay.reason,"receipt_replayed_or_expired")
+
+    def test_changed_destination_or_content_invalidates_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store=SQLiteAtomicStateStore(Path(directory)/"state.db")
+            context=ConsentContext("p","s",hashlib.sha256(b"a").hexdigest(),
+                "https://provider.example","provider-x","model-x","purpose",("operation_id",))
+            token=issue_consent_receipt(context,b"s"*32,now=10)
+            changed=ConsentContext("p","s",hashlib.sha256(b"b").hexdigest(),
+                "https://provider.example","provider-x","model-x","purpose",("operation_id",))
+            result=verify_and_consume_consent_receipt(token,changed,b"s"*32,store,now=11)
+            self.assertFalse(result.authorized)
+            self.assertEqual(result.reason,"receipt_request_binding_mismatch")
+
+    def test_tampering_and_expiration_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store=SQLiteAtomicStateStore(Path(directory)/"state.db")
+            context=ConsentContext("p","s",hashlib.sha256(b"a").hexdigest(),
+                "https://provider.example","provider-x","model-x","purpose",("operation_id",))
+            token=issue_consent_receipt(context,b"s"*32,now=10,ttl_seconds=10)
+            altered=token[:-1]+("A" if token[-1]!="A" else "B")
+            self.assertFalse(verify_and_consume_consent_receipt(altered,context,b"s"*32,store,now=11).authorized)
+            self.assertFalse(verify_and_consume_consent_receipt(token,context,b"s"*32,store,now=20).authorized)
+
+    def test_short_secret_and_unapproved_field_are_rejected(self):
+        context=ConsentContext("p","s",hashlib.sha256(b"a").hexdigest(),
+            "https://provider.example","provider-x","model-x","purpose",("raw_prompt",))
+        with self.assertRaises(ValueError):
+            issue_consent_receipt(context,b"short",now=1)
+        approved=ConsentContext("p","s",hashlib.sha256(b"a").hexdigest(),
+            "https://provider.example","provider-x","model-x","purpose",("operation_id",))
+        with self.assertRaises(ValueError):
+            issue_consent_receipt(approved,b"x"*32,now=1,ttl_seconds=301)
+
+
+if __name__=="__main__": unittest.main()
