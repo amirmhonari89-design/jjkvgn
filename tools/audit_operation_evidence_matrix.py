@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import inspect
 from pathlib import Path
 import re
 import sys
@@ -164,6 +165,44 @@ def _operation_branch_field_usage() -> dict[str, set[str]]:
     return usage
 
 
+def _runtime_handler_map() -> dict[str, Any]:
+    """Resolve each public operation to its actual registered Python callable."""
+    handlers: dict[str, Any] = {}
+    for operation, (_domain, handler) in OPERATIONS.items():
+        handlers[operation] = handler
+    for operation, (_domain, _phase, handler) in ADVANCED_OPERATIONS.items():
+        if operation in handlers:
+            raise RuntimeError("duplicate_runtime_handler_registration")
+        handlers[operation] = handler
+    return handlers
+
+
+def _handler_source_evidence(handler: Any) -> dict[str, Any]:
+    """Capture source traceability, not a claim that the handler was reviewed."""
+    callable_name = getattr(handler, "__qualname__", getattr(handler, "__name__", type(handler).__name__))
+    module_name = getattr(handler, "__module__", "unknown")
+    code = getattr(handler, "__code__", None)
+    source_file = None
+    try:
+        candidate = inspect.getsourcefile(handler)
+        if candidate:
+            source_file = str(Path(candidate).resolve().relative_to(ROOT))
+    except (OSError, TypeError, ValueError):
+        source_file = None
+    return {
+        "callable": callable_name,
+        "module": module_name,
+        "source_file": source_file,
+        "source_line": getattr(code, "co_firstlineno", None),
+        "implementation_kind": (
+            "registered_lambda_adapter"
+            if getattr(handler, "__name__", "") == "<lambda>"
+            else "named_python_callable"
+        ),
+        "evidence_scope": "runtime_registry_and_source_location_only",
+    }
+
+
 def _test_literal_signals(operation_names: set[str]) -> dict[str, int]:
     counts = {name: 0 for name in operation_names}
     for path in sorted((ROOT / "tests").rglob("*.py")):
@@ -182,6 +221,7 @@ def build_report() -> dict[str, Any]:
     contracts = load_operation_contract_registry()["operations"]
     core = set(OPERATIONS)
     advanced = set(ADVANCED_OPERATIONS)
+    runtime_handlers = _runtime_handler_map()
     routes = _verification_routes()
     cross_field = _cross_field_operation_names()
     test_signals = _test_literal_signals(set(operation_records))
@@ -204,6 +244,11 @@ def build_report() -> dict[str, Any]:
             else "advanced_math.ADVANCED_OPERATIONS" if name in advanced
             else "MISSING"
         )
+        handler_callable = _handler_source_evidence(runtime_handlers[name]) if name in runtime_handlers else {
+            "callable": None, "module": None, "source_file": None,
+            "source_line": None, "implementation_kind": "MISSING",
+            "evidence_scope": "runtime_registry_and_source_location_only",
+        }
         route = routes.get(name)
         rows[name] = {
             "domain": metadata["domain"],
@@ -212,6 +257,12 @@ def build_report() -> dict[str, Any]:
             "test_matrix_scope": "valid_runtime_sample_and_empty_payload_only; boundary_and_inconsistent_cases_still_partial",
             "phase": metadata["phase"],
             "handler_registry": handler,
+            "handler_callable": handler_callable["callable"],
+            "handler_module": handler_callable["module"],
+            "handler_source_file": handler_callable["source_file"],
+            "handler_source_line": handler_callable["source_line"],
+            "handler_implementation_kind": handler_callable["implementation_kind"],
+            "handler_source_evidence_scope": handler_callable["evidence_scope"],
             "required_fields": sorted(required),
             "optional_fields": sorted(optional),
             "fields_with_semantic_rules": sorted(rules),
@@ -235,11 +286,18 @@ def build_report() -> dict[str, Any]:
 
     names = set(operation_records)
     contract_names = set(contracts)
-    handler_names = core | advanced
+    handler_names = set(runtime_handlers)
     summary = {
         "operation_count": len(rows),
         "handler_count": len(handler_names),
         "handler_missing_count": len(names - handler_names),
+        "operations_with_runtime_callable_source": sum(
+            bool(r["handler_callable"] and r["handler_source_file"] and r["handler_source_line"])
+            for r in rows.values()
+        ),
+        "operations_with_lambda_adapter": sum(
+            r["handler_implementation_kind"] == "registered_lambda_adapter" for r in rows.values()
+        ),
         "contract_registry_missing_count": len(names - contract_names),
         "operations_with_missing_required_rules": sum(bool(r["missing_required_field_rules"]) for r in rows.values()),
         "operations_with_missing_optional_rules": sum(bool(r["missing_optional_field_rules"]) for r in rows.values()),
@@ -267,6 +325,7 @@ def build_report() -> dict[str, Any]:
             "semantic_rule_coverage": "A rule key is not proof that optional values, handler branches or postconditions are covered.",
             "verifier_route": "A static route does not prove that every runtime input returns PASS.",
             "test_literal_signal": "A literal operation name in a test file is only a traceability hint, not a test-case matrix.",
+            "handler_source_evidence": "Runtime callable names and source locations establish traceability only; they do not prove that every handler branch or invariant was manually reviewed.",
             "unknown_policy": "Unproven verifier branches must remain UNKNOWN; do not promote them to PASS.",
         },
         "operations": rows,
@@ -281,15 +340,15 @@ def _markdown(report: dict[str, Any]) -> str:
         "",
         "این ماتریس، مسیر handler و verifier را از اثبات صحت ریاضی جدا می‌کند. وجود مسیر در کد یا نام عملیات در تست، به‌تنهایی اثبات مستقل نیست.",
         "",
-        "| عملیات | Handler | قواعد الزامی جاافتاده | قواعد optional جاافتاده | مسیر verifier | شاهد cross-field | تست دارای نام عملیات | وضعیت |",
-        "|---|---|---:|---:|---|---|---:|---|",
+        "| عملیات | Handler | تابع واقعی | محل سورس | قواعد الزامی جاافتاده | optional جاافتاده | verifier | وضعیت |",
+        "|---|---|---|---|---:|---:|---|---|",
     ]
     for name, row in report["operations"].items():
         lines.append(
-            f"| {name} | {row['handler_registry']} | {len(row['missing_required_field_rules'])} "
+            f"| {name} | {row['handler_registry']} | {row['handler_callable']} "
+            f"| {row['handler_source_file']}:{row['handler_source_line']} | {len(row['missing_required_field_rules'])} "
             f"| {len(row['optional_fields_missing_detectable_validation'])} | {row['verifier_route_static_signal']} "
-            f"| {'بله' if row['cross_field_rule_static_signal'] else 'خیر'} "
-            f"| {row['test_file_literal_signal_count']} | **{row['review_status']}** |"
+            f"| **{row['review_status']}** |"
         )
     lines.extend(["", "## خلاصه", ""])
     for key, value in report["summary"].items():
@@ -298,6 +357,7 @@ def _markdown(report: dict[str, Any]) -> str:
         "",
         "## محدودیت شواهد",
         "",
+        "- نام تابع و مسیر خط سورس برای هر handler ثبت می‌شود، اما این traceability جایگزین ممیزی دستی پیش‌شرط/پس‌شرط نیست.",
         "- پیش‌شرط و پس‌شرط اختصاصی handlerها هنوز برای همهٔ عملیات بازبینی مستقل نشده است.",
         "- ماتریس معتبر، مرزی، نامعتبر و ناسازگار برای هر عملیات هنوز کامل نیست.",
         "- مسیرهای verifier فقط شواهد مسیریابی ایستا هستند؛ نتیجهٔ runtime می‌تواند UNKNOWN بماند.",
