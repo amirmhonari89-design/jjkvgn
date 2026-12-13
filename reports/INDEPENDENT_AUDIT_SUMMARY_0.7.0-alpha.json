@@ -1,0 +1,45 @@
+{
+  "audit_id": "FAHMYAR-INDEPENDENT-AUDIT-SUMMARY-0.7.0-alpha",
+  "status": "PARTIAL",
+  "phase_bc": {
+    "checks": 2080,
+    "mismatches": 0,
+    "status": "PASS",
+    "fresh_execution": "PASS"
+  },
+  "phase_d": {
+    "checks": 10000,
+    "mismatches": 0,
+    "status": "PASS",
+    "fresh_execution": "PASS",
+    "scope_qualifier": "within audited scope"
+  },
+  "phase_e": {
+    "prior_checks": 1690,
+    "prior_mismatches": 0,
+    "prior_status": "PASS_WITHIN_AUDITED_SCOPE",
+    "fresh_execution": "NOT_RUN",
+    "carryforward_only": true,
+    "note": "Resource/time limit prevented current rerun; prior evidence is carry-forward only."
+  },
+  "phase_f_learning": {
+    "checks": 5000,
+    "fingerprints": 10000,
+    "mismatches": 0,
+    "status": "PASS",
+    "fresh_execution": "PASS",
+    "scope_qualifier": "within audited scope"
+  },
+  "planner": {
+    "checks": 135,
+    "failures": 0,
+    "status": "PASS",
+    "fresh_execution": "PASS",
+    "scope_qualifier": "structural audit only"
+  },
+  "limitations": [
+    "These audits cover selected mathematical families and synthetic inputs, not all operations or all edge cases.",
+    "No blind custody, external reviewer, generalization or classroom impact evidence.",
+    "Phase E was not re-executed in this turn."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "task_id": "KMX-FAHMYAR-20261209-002",
+  "product": "Fahmyar Core MVP",
+  "product_version": "0.1.3-alpha",
+  "date_utc": "2026-12-09",
+  "release_status": "PARTIAL_INTERNAL_ALPHA",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "build_method": "pip wheel --no-build-isolation --no-deps",
+    "no_network_build_isolation": true
+  },
+  "source_inputs": {
+    "task010_source_archive": "source_parts/FAHMYAR_TASK010_SOURCE_8PARTS.original.zip",
+    "sha256": "b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124",
+    "source_parts": 8,
+    "dataset_records": 27,
+    "vector_records": 154,
+    "total_records": 181,
+    "reconstruction": "PASS",
+    "reconstructed_dataset_deep_equal": true,
+    "reconstructed_vectors_deep_equal": true
+  },
+  "tests": {
+    "pytest_total": 124,
+    "pytest_passed": 124,
+    "pytest_failed": 0,
+    "status": "PASS",
+    "v6_targeted": {
+      "passed": 6,
+      "failed": 0,
+      "deselected": 37,
+      "status": "PASS"
+    },
+    "ab_targeted": {
+      "passed": 13,
+      "failed": 0,
+      "deselected": 30,
+      "status": "PASS"
+    },
+    "independent_first_error_test_module": {
+      "passed": 14,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "core_red_team_input_tests": {
+      "passed": 4,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "precedence_matrix": {
+      "tested": 12,
+      "passed": 12,
+      "basis": "10 pairwise precedence cases across L1-L5 plus L0 and L0.5 boundary cases",
+      "status": "PASS"
+    },
+    "node_syntax_check": "PASS"
+  },
+  "corpus_verification": {
+    "dataset": 27,
+    "vectors": 154,
+    "total": 181,
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "runtime_schema_valid": 181,
+    "runtime_schema_errors": 0,
+    "semantic_rules_executed": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11"
+    ],
+    "semantic_issue_count": 0,
+    "v12_independent_source_solution_oracle": {
+      "checked": 181,
+      "matched": 181,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    "v12_independent_first_error_oracle": {
+      "checked": 181,
+      "matched": 181,
+      "definite_errors_reproduced": 37,
+      "mismatches": 0,
+      "unresolved": 0,
+      "status": "PASS"
+    },
+    "v12_full_status": "PARTIAL",
+    "reason": "evidence_coverage curator rubric has not been independently recomputed; no automatic annotation changes allowed"
+  },
+  "wheel": {
+    "path": "dist/fahmyar_core-0.1.3a0-py3-none-any.whl",
+    "sha256": "d46f86f90a6e04991bc0c8b6cfaca09dc3c7297f512239cc0a41299cc6dd8443",
+    "installed_outside_source_tree": true,
+    "smoke_http": {
+      "GET /api/health": 200,
+      "GET /": 200,
+      "GET /static/app.js": 200,
+      "GET /static/style.css": 200,
+      "POST /api/analyze": 200
+    },
+    "analyze_case": {
+      "equation": "3(x-4)=21",
+      "status": "correct",
+      "answer_candidate": "11"
+    },
+    "status": "PASS"
+  },
+  "data_integrity": {
+    "dataset_version": "0.3.3-R1",
+    "vectors_version": "0.1.6-R1",
+    "record_labels_modified": false,
+    "D_USR_003_modified": false,
+    "open_inconsistency_01": "OPEN / PENDING_HUMAN_ADJUDICATION",
+    "record_sha256_claims": "Preserved as source null / NOT_RUN; file manifest hashes do not replace record hashes"
+  },
+  "gates": {
+    "G0": "PARTIAL / UNKNOWN",
+    "G1": "PARTIAL",
+    "G2": "NOT_RUN",
+    "G3": "BLOCKED",
+    "G4": "NOT_RUN",
+    "festival_acceptance": "BLOCKED"
+  },
+  "not_run_or_blocked": {
+    "independent_evidence_coverage_rubric": "NOT_RUN",
+    "blind_or_generalization_test": "NOT_RUN",
+    "classroom_or_learning_effect": "NOT_RUN",
+    "human_adjudication_usr003": "PENDING_HUMAN_ADJUDICATION",
+    "two_fresh_independent_external_audits": "NOT_RUN",
+    "cloud_deployment": "NOT_RUN",
+    "zero_mandatory_cost_no_card_region_and_quota_verification": "UNKNOWN / NOT_RUN",
+    "host_logging_retention_and_data_transfer_audit": "NOT_RUN",
+    "official_current_festival_rules_and_scoring_rubric": "NOT_RUN",
+    "license_review": "NOT_RUN",
+    "full_agentic_red_team_suite": "NOT_RUN / NOT_APPLICABLE_TO_CURRENT_NO-AGENT_CORE"
+  },
+  "privacy_and_distribution": {
+    "contains_private_regression_fixtures": true,
+    "public_release_allowed": false,
+    "reason": "Contains private project/user-source regression records; retain as private audit artifact until privacy, permission, and license review are complete"
+  },
+  "claims_not_made": [
+    "No claim of full V12 PASS",
+    "No claim of G1-G4 acceptance",
+    "No claim of Cloud-only deployment or zero-cost hosting verified",
+    "No claim of blind/generalization/classroom performance",
+    "No claim of festival acceptance or readiness"
+  ],
+  "wheel_sha256": "d46f86f90a6e04991bc0c8b6cfaca09dc3c7297f512239cc0a41299cc6dd8443"
+}

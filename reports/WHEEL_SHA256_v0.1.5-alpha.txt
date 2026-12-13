@@ -1,0 +1,1 @@
+29942cec76f17de1122de8d7fe1958dd6cd3037396237dde2fbc4acc217763db  dist/fahmyar_core-0.1.5a0-py3-none-any.whl

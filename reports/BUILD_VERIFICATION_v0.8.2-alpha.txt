@@ -1,0 +1,44 @@
+FAHMYAR BUILD VERIFICATION — 0.8.2-alpha
+Date: 2026-12-10
+Parent archive SHA-256: 19d4e203fc64d58da5da0e5d3ca1ab3d142ba779e9dfa0369330cd1851401b65
+
+FRESH TESTS
+pytest -q: 488 passed, 0 failed.
+operation contract registry: 126/126 PASS.
+planner contract audit: 262/262 PASS.
+API smoke: 18/18 PASS.
+compileall: PASS.
+Node --check web/app.js: PASS.
+Root/package assets: 3/3 byte-identical PASS.
+B/C independent selected cases: 2,080; mismatch 0.
+Phase D: 10,000 cases; mismatch 0; PASS_WITHIN_AUDITED_SCOPE.
+Phase E: 1,690 cases; mismatch 0; PASS_WITHIN_AUDITED_SCOPE.
+Learning: 5,000 checks / 10,000 fingerprints; mismatch 0; PASS_WITHIN_AUDITED_SCOPE.
+TASK-010 frozen corpus: 181 records; 2,634 field comparisons; mismatch 0.
+V12 solution oracle: 181/181; first-error oracle: 181/181; 37 definite errors reproduced.
+R6 structural audit: 70 non-atomization records; mismatch 0.
+Blind fixture: 2 development / 2 holdout; structure only; blindness unverifiable; custodian NOT_RUN.
+Wheel: 148,372 bytes; SHA-256 51f3fa600969b9ca45c251b84db31365c331d24336d17c1315f0bce60b98a128.
+Wheel smoke: 8/8 PASS after --no-deps install to separate target; chat propose/execute verified; 16 API routes.
+Web asset parity utility: 3/3 PASS.
+
+ENVIRONMENT LIMITATION
+Observed FastAPI 0.128.2; required >=0.163.2.
+Observed Pydantic 2.13.5; required >=2.14.2.
+Runtime dependency preflight therefore FAIL as designed. No upgraded dependency stack or clean-room install was run.
+No vulnerability database scan / pip-audit, full hash-lock, signing, or external review performed.
+
+PRODUCT LIMITATIONS
+Chat parser is deterministic and template-based, not an LLM.
+Chat verifier uses SymPy and covers only seven selected operations; this is not a general proof system or independent external oracle.
+No provider, network data transfer, OCR, PDF/image, audio, persistent memory, user accounts, Cloud deployment, browser E2E or PowerShell-on-Windows test.
+No user labels changed. D:USR-003 and OPEN-INCONSISTENCY-01 remain BLOCKED.
+
+GATES
+G0 PARTIAL/UNKNOWN
+G1 PARTIAL
+G2 NOT_RUN
+G3 BLOCKED
+G4 NOT_RUN
+Project license NOT_SET.
+Release state PARTIAL_INTERNAL_ALPHA.

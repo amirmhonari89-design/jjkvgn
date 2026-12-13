@@ -1,0 +1,47 @@
+{
+  "report_id": "FAHMYAR-WHEEL-SMOKE-0.8.0-alpha",
+  "wheel_file": "fahmyar_core-0.8.0a0-py3-none-any.whl",
+  "wheel_sha256": "bc369a9e18c2ab8695bbbaedd4c1d2848f10852cb430a1c8023f8ed3439f856b",
+  "install_target": "/tmp/fahmyar_v08_wheel_target",
+  "install_mode": "pip install --no-deps --target; dependencies resolved from shared interpreter",
+  "observed_dependencies": {
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "sympy": "1.14.0",
+    "starlette": "0.50.0"
+  },
+  "checks": [
+    {
+      "check": "wheel imports product version",
+      "status": "PASS",
+      "observed": "0.8.0-alpha"
+    },
+    {
+      "check": "GET /api/health with product_version",
+      "status": "PASS"
+    },
+    {
+      "check": "GET /api/math/capabilities exposes 126 operations",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /api/math/plan rejects missing required fields",
+      "status": "PASS"
+    },
+    {
+      "check": "POST /api/math/solve arithmetic smoke",
+      "status": "PASS"
+    },
+    {
+      "check": "GET / and /static/app.js assets",
+      "status": "PASS"
+    }
+  ],
+  "pass_count": 6,
+  "fail_count": 0,
+  "limitations": [
+    "This is not a clean-room dependency installation.",
+    "The patched FastAPI/Pydantic stack was not installed in this offline environment.",
+    "No Cloud or public deployment test was performed."
+  ]
+}

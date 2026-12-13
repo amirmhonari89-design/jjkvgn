@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fahmyar:math_workbench_output:v1",
+  "title": "Fahmyar Multi-domain Math Workbench Output v1",
+  "type": "object",
+  "required": ["engine", "engine_version", "status"],
+  "properties": {
+    "engine": {"const": "fahmyar_math_workbench"},
+    "engine_version": {"type": "string", "minLength": 1},
+    "operation": {"type": "string", "maxLength": 80},
+    "domain": {"type": "string", "maxLength": 40},
+    "status": {"enum": ["solved", "invalid_input", "unsupported_scope"]},
+    "code": {"type": "string", "maxLength": 80},
+    "message": {"type": "string", "maxLength": 500},
+    "result": {"type": "object"},
+    "limitations": {"type": "array", "items": {"type": "string", "maxLength": 500}, "maxItems": 10}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "solved"}}, "required": ["status"]},
+      "then": {"required": ["operation", "domain", "result", "limitations"]}
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["invalid_input", "unsupported_scope"]}}, "required": ["status"]},
+      "then": {"required": ["code", "message"]}
+    }
+  ],
+  "additionalProperties": true
+}

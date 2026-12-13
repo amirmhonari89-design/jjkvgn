@@ -1,0 +1,93 @@
+﻿operation,phase,domain,ui_group,ui_label_fa,execution_engine,runtime_status
+algebra.inequality.solve,B,algebra,جبر و چندجمله‌ای,حل نامعادلهٔ تا درجهٔ دو,legacy_fraction,IMPLEMENTED_TESTED
+algebra.polynomial.derivative,B,calculus,جبر و چندجمله‌ای,مشتق چندجمله‌ای,legacy_fraction,IMPLEMENTED_TESTED
+algebra.polynomial.evaluate,B,algebra,جبر و چندجمله‌ای,مقداردهی چندجمله‌ای,legacy_fraction,IMPLEMENTED_TESTED
+algebra.polynomial.simplify,B,algebra,جبر و چندجمله‌ای,ساده‌سازی چندجمله‌ای,legacy_fraction,IMPLEMENTED_TESTED
+algebra.polynomial.solve,B,algebra,جبر و چندجمله‌ای,حل معادله تا درجهٔ دو,legacy_fraction,IMPLEMENTED_TESTED
+arithmetic.evaluate,B,arithmetic,حساب، کسر، درصد و نسبت,محاسبهٔ عبارت عددی,legacy_fraction,IMPLEMENTED_TESTED
+arithmetic.sqrt,B,arithmetic,حساب، کسر، درصد و نسبت,ریشهٔ دوم دقیق/تقریبی,legacy_fraction,IMPLEMENTED_TESTED
+calculus.derivative,C,calculus,فاز C · آنالیز و حسابان دانشگاهی,مشتق تابع عمومی,bounded_sympy_ast,IMPLEMENTED_TESTED
+calculus.integral,C,calculus,فاز C · آنالیز و حسابان دانشگاهی,انتگرال نامعین/معین عمومی,bounded_sympy_ast,IMPLEMENTED_TESTED
+calculus.limit,C,calculus,فاز C · آنالیز و حسابان دانشگاهی,حد چپ، راست و دوطرفه,bounded_sympy_ast,IMPLEMENTED_TESTED
+calculus.polynomial.definite_integral,B,calculus,حسابان پایه,انتگرال معین چندجمله‌ای,legacy_fraction,IMPLEMENTED_TESTED
+calculus.polynomial.integral,B,calculus,حسابان پایه,انتگرال نامعین چندجمله‌ای,legacy_fraction,IMPLEMENTED_TESTED
+calculus.series,C,calculus,فاز C · آنالیز و حسابان دانشگاهی,بسط سری تیلور,bounded_sympy_ast,IMPLEMENTED_TESTED
+combinatorics.combination,B,discrete_math,نظریهٔ اعداد و ریاضیات گسسته,ترکیب,legacy_fraction,IMPLEMENTED_TESTED
+combinatorics.factorial,B,discrete_math,نظریهٔ اعداد و ریاضیات گسسته,فاکتوریل,legacy_fraction,IMPLEMENTED_TESTED
+combinatorics.permutation,B,discrete_math,نظریهٔ اعداد و ریاضیات گسسته,جایگشت,legacy_fraction,IMPLEMENTED_TESTED
+complex.add,B,complex_numbers,اعداد مختلط,جمع اعداد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+complex.conjugate,B,complex_numbers,اعداد مختلط,مزدوج عدد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+complex.divide,B,complex_numbers,اعداد مختلط,تقسیم اعداد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+complex.modulus,B,complex_numbers,اعداد مختلط,اندازهٔ عدد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+complex.multiply,B,complex_numbers,اعداد مختلط,ضرب اعداد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+complex.power_integer,B,complex_numbers,اعداد مختلط,توان صحیح عدد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+complex.subtract,B,complex_numbers,اعداد مختلط,تفریق اعداد مختلط,legacy_fraction,IMPLEMENTED_TESTED
+coordinate_geometry.distance,B,geometry,هندسه,فاصلهٔ دو نقطه,legacy_fraction,IMPLEMENTED_TESTED
+coordinate_geometry.midpoint,B,geometry,هندسه,نقطهٔ میانی,legacy_fraction,IMPLEMENTED_TESTED
+coordinate_geometry.slope,B,geometry,هندسه,شیب و معادلهٔ خط,legacy_fraction,IMPLEMENTED_TESTED
+differential_equations.solve_linear_ode,C,ordinary_differential_equations,فاز C · معادلات دیفرانسیل,حل ODE خطی با ضرایب تابعی,bounded_sympy_ast,IMPLEMENTED_TESTED
+discrete.shortest_path,B,graph_theory,فاز B · جبر نمادین و توابع عمومی,کوتاه‌ترین مسیر در گراف کوچک,bounded_sympy_ast,IMPLEMENTED_TESTED
+fraction.simplify,B,arithmetic,حساب، کسر، درصد و نسبت,ساده‌سازی کسر,legacy_fraction,IMPLEMENTED_TESTED
+geometry.area,B,geometry,هندسه,مساحت,legacy_fraction,IMPLEMENTED_TESTED
+geometry.perimeter,B,geometry,هندسه,محیط,legacy_fraction,IMPLEMENTED_TESTED
+geometry.surface_area,B,geometry,هندسه,مساحت کل سطح,legacy_fraction,IMPLEMENTED_TESTED
+geometry.volume,B,geometry,هندسه,حجم,legacy_fraction,IMPLEMENTED_TESTED
+linear_algebra.characteristic_polynomial,C,linear_algebra,فاز C · جبر خطی پیشرفته,چندجمله‌ای مشخصه,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.determinant,B,linear_algebra,جبر خطی و مثلثات,دترمینان ماتریس,legacy_fraction,IMPLEMENTED_TESTED
+linear_algebra.diagonalize,C,linear_algebra,فاز C · جبر خطی پیشرفته,قطری‌سازی ماتریس,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.eigenvalues,C,linear_algebra,فاز C · جبر خطی پیشرفته,مقادیر ویژه,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.eigenvectors,C,linear_algebra,فاز C · جبر خطی پیشرفته,بردارهای ویژه,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.inverse,B,linear_algebra,جبر خطی و مثلثات,وارون ماتریس,legacy_fraction,IMPLEMENTED_TESTED
+linear_algebra.nullspace,C,linear_algebra,فاز C · جبر خطی پیشرفته,فضای پوچ,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.rank,C,linear_algebra,فاز C · جبر خطی پیشرفته,رتبهٔ ماتریس,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.rref,C,linear_algebra,فاز C · جبر خطی پیشرفته,فرم پلکانی کاهش‌یافته,bounded_sympy_ast,IMPLEMENTED_TESTED
+linear_algebra.solve_system,B,linear_algebra,جبر خطی و مثلثات,حل دستگاه خطی,legacy_fraction,IMPLEMENTED_TESTED
+linear_algebra.trace,C,linear_algebra,فاز C · جبر خطی پیشرفته,رد ماتریس,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.critical_points,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,نقاط بحرانی چندمتغیره,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.curl,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,چرخش میدان برداری,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.divergence,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,واگرایی,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.double_integral,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,انتگرال دوگانهٔ مستطیلی,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.gradient,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,گرادیان,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.hessian,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,هسین,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.jacobian,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,ژاکوبین,bounded_sympy_ast,IMPLEMENTED_TESTED
+multivariable.laplacian,C,multivariable_calculus,فاز C · حسابان چندمتغیره و میدان‌ها,لاپلاسین,bounded_sympy_ast,IMPLEMENTED_TESTED
+number_theory.factorize,B,number_theory,نظریهٔ اعداد و ریاضیات گسسته,تجزیه به عوامل اول,legacy_fraction,IMPLEMENTED_TESTED
+number_theory.gcd,B,number_theory,نظریهٔ اعداد و ریاضیات گسسته,ب.م.م,legacy_fraction,IMPLEMENTED_TESTED
+number_theory.is_prime,B,number_theory,نظریهٔ اعداد و ریاضیات گسسته,آزمون اول بودن,legacy_fraction,IMPLEMENTED_TESTED
+number_theory.lcm,B,number_theory,نظریهٔ اعداد و ریاضیات گسسته,ک.م.م,legacy_fraction,IMPLEMENTED_TESTED
+optimization.maximize_interval,C,optimization,فاز C · بهینه‌سازی,بیشینهٔ تابع روی بازهٔ بسته,bounded_sympy_ast,IMPLEMENTED_TESTED
+optimization.minimize_interval,C,optimization,فاز C · بهینه‌سازی,کمینهٔ تابع روی بازهٔ بسته,bounded_sympy_ast,IMPLEMENTED_TESTED
+optimization.stationary_points,C,optimization,فاز C · بهینه‌سازی,نقاط مانا,bounded_sympy_ast,IMPLEMENTED_TESTED
+percentage.change,B,arithmetic,حساب، کسر، درصد و نسبت,درصد تغییر,legacy_fraction,IMPLEMENTED_TESTED
+percentage.of,B,arithmetic,حساب، کسر، درصد و نسبت,درصدِ یک مقدار,legacy_fraction,IMPLEMENTED_TESTED
+probability.classical,B,probability,آمار و احتمال,احتمال کلاسیک,legacy_fraction,IMPLEMENTED_TESTED
+probability.complement,B,probability,آمار و احتمال,احتمال متمم,legacy_fraction,IMPLEMENTED_TESTED
+probability.conditional,B,probability,آمار و احتمال,احتمال شرطی,legacy_fraction,IMPLEMENTED_TESTED
+probability.distribution_summary,C,probability_distributions,فاز C · آمار و احتمال استنباطی,خلاصهٔ توزیع‌های احتمال,bounded_sympy_ast,IMPLEMENTED_TESTED
+probability.independent_product,B,probability,آمار و احتمال,ضرب رویدادهای مستقل,legacy_fraction,IMPLEMENTED_TESTED
+probability.union,B,probability,آمار و احتمال,احتمال اجتماع,legacy_fraction,IMPLEMENTED_TESTED
+ratio.simplify,B,arithmetic,حساب، کسر، درصد و نسبت,ساده‌سازی نسبت,legacy_fraction,IMPLEMENTED_TESTED
+ratio.split,B,arithmetic,حساب، کسر، درصد و نسبت,تقسیم مقدار بر اساس نسبت,legacy_fraction,IMPLEMENTED_TESTED
+school.evaluate_function,B,school_mathematics,فاز B · جبر نمادین و توابع عمومی,مقدار تابع با جایگذاری,bounded_sympy_ast,IMPLEMENTED_TESTED
+school.function_domain,B,school_mathematics,فاز B · جبر نمادین و توابع عمومی,دامنهٔ تابع,bounded_sympy_ast,IMPLEMENTED_TESTED
+school.function_range,B,school_mathematics,فاز B · جبر نمادین و توابع عمومی,برد تابع روی بازه,bounded_sympy_ast,IMPLEMENTED_TESTED
+school.solve_equation,B,school_mathematics,فاز B · جبر نمادین و توابع عمومی,حل معادلهٔ عمومی تک‌متغیره,bounded_sympy_ast,IMPLEMENTED_TESTED
+school.solve_inequality,B,school_mathematics,فاز B · جبر نمادین و توابع عمومی,حل نامعادلهٔ عمومی تک‌متغیره,bounded_sympy_ast,IMPLEMENTED_TESTED
+school.solve_system,B,school_mathematics,فاز B · جبر نمادین و توابع عمومی,حل دستگاه معادلات,bounded_sympy_ast,IMPLEMENTED_TESTED
+sequences.arithmetic,B,discrete_math,حسابان پایه,دنباله و مجموع حسابی,legacy_fraction,IMPLEMENTED_TESTED
+sequences.geometric,B,discrete_math,حسابان پایه,دنباله و مجموع هندسی,legacy_fraction,IMPLEMENTED_TESTED
+statistics.correlation,C,inferential_statistics,فاز C · آمار و احتمال استنباطی,همبستگی پیرسون نمونه,bounded_sympy_ast,IMPLEMENTED_TESTED
+statistics.covariance,C,inferential_statistics,فاز C · آمار و احتمال استنباطی,کوواریانس نمونه,bounded_sympy_ast,IMPLEMENTED_TESTED
+statistics.describe,B,statistics,آمار و احتمال,آمار توصیفی,legacy_fraction,IMPLEMENTED_TESTED
+statistics.linear_regression,C,inferential_statistics,فاز C · آمار و احتمال استنباطی,رگرسیون خطی کمترین مربعات,bounded_sympy_ast,IMPLEMENTED_TESTED
+symbolic.apart,B,symbolic_algebra,فاز B · جبر نمادین و توابع عمومی,کسرهای جزئی,bounded_sympy_ast,IMPLEMENTED_TESTED
+symbolic.cancel,B,symbolic_algebra,فاز B · جبر نمادین و توابع عمومی,حذف عوامل مشترک,bounded_sympy_ast,IMPLEMENTED_TESTED
+symbolic.expand,B,symbolic_algebra,فاز B · جبر نمادین و توابع عمومی,بسط عبارت,bounded_sympy_ast,IMPLEMENTED_TESTED
+symbolic.factor,B,symbolic_algebra,فاز B · جبر نمادین و توابع عمومی,تجزیهٔ عبارت,bounded_sympy_ast,IMPLEMENTED_TESTED
+symbolic.simplify,B,symbolic_algebra,فاز B · جبر نمادین و توابع عمومی,ساده‌سازی نمادین,bounded_sympy_ast,IMPLEMENTED_TESTED
+trigonometry.special_angle,B,trigonometry,جبر خطی و مثلثات,نسبت مثلثاتی زاویهٔ ویژه,legacy_fraction,IMPLEMENTED_TESTED
+vectors.add,B,linear_algebra,جبر خطی و مثلثات,جمع بردارها,legacy_fraction,IMPLEMENTED_TESTED
+vectors.cross,B,linear_algebra,جبر خطی و مثلثات,ضرب برداری,legacy_fraction,IMPLEMENTED_TESTED
+vectors.dot,B,linear_algebra,جبر خطی و مثلثات,ضرب داخلی بردارها,legacy_fraction,IMPLEMENTED_TESTED
+vectors.magnitude,B,linear_algebra,جبر خطی و مثلثات,اندازهٔ بردار,legacy_fraction,IMPLEMENTED_TESTED
+vectors.subtract,B,linear_algebra,جبر خطی و مثلثات,تفریق بردارها,legacy_fraction,IMPLEMENTED_TESTED

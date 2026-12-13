@@ -1,0 +1,53 @@
+KHARAZMI_MAX_RUN
+PROTOCOL_VERSION: 3.0.0
+TASK_ID: KMX-FAHMYAR-20261209-005
+DATE_UTC: 2026-12-09
+INPUT_ARTIFACTS_AND_HASHES:
+  - MAX_KHWARAZMI_ACTIVATION_PROMPT_v3_0_FA.md SHA256: b281d7fa0e4ca0d595adc776769545a7778559e90466110a8efbac1c231ca62a
+  - Dataset v0.3.3-R1 SHA256: 49269dc32e651d61932e51055cb2e3ff923daa2261d8dbc629d6122f8704d1ad
+  - Vectors v0.1.6-R1 SHA256: 88d2719889ced3ec40811637ae29607bc1e2e95ceade04511c590ef3e8513c33
+  - TASK-010 8-part source ZIP SHA256: b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124
+SELECTED_EFFORT_LEVEL: E3
+SETTING_STATUS: NOT_OBSERVABLE (no hidden model/reasoning setting changed)
+EXECUTION_MODE: CODE_EXECUTED (local development and test only; not deployed)
+SCOPE: reconstruct sources; validate fixed corpus; complete R6 structural classes; prepare alpha build.
+
+HARD_CONSTRAINT_CHECK:
+  - No paid APIs/hosting/domain/hardware/subscription used in this build.
+  - Cloud-only remains mandatory for product runtime; local execution in this run was development/test only.
+  - No deployment, account creation, API token, payment method, or public release performed.
+  - No source Dataset/Vector annotation changed; D:USR-003 unchanged and human-pending.
+  - Source fixtures contain private project data and remain restricted to internal use.
+
+VERIFIED_FACTS:
+  - Reconstructed 27 Dataset + 154 Vector = 181 records from eight original source parts.
+  - Reconstructed JSON objects equal shipped product fixtures; 2,634 field comparisons, zero mismatches.
+  - Runtime schema valid 181/181; semantic rules V1-V11 zero issues.
+  - Independent V12 source_solution_set oracle 181/181; independent expected_first_error oracle 181/181, 37 definite errors reproduced, zero mismatch/unresolved.
+  - R6 structural classifier cross-checks 70/70 non-atomization records; no source label changed.
+  - R1-R5 atomization remains manual 110/111; D:USR-003 remains open.
+  - 142 tests pass; wheel external-target smoke: 4 GET + 1 POST all HTTP 200; sample answer 11.
+
+ACTIONS_ACTUALLY_EXECUTED:
+  - Full pytest, V6/AB targeted suites, independent first-error suite, R6 suite, red-team input suite.
+  - Source reconstruction and deep equality, corpus verifier, read-only R6 coverage audit.
+  - Offline wheel build, target install outside repository, TestClient smoke; Node syntax check.
+  - Cloudflare official docs review.
+
+UNKNOWN / NOT_RUN / BLOCKED:
+  - R1-R5 atomization not independently double-labeled; one D:USR-003 issue is human-pending.
+  - Blind/generalization/classroom/education-effect tests NOT_RUN.
+  - Cloud runtime benchmark/deployment BLOCKED; payment-card requirement UNKNOWN; region guarantee tied to Enterprise add-on.
+  - Festival official rules and license/IP status UNKNOWN/NOT_SET.
+  - Two external model audits on a final hash-locked package NOT_RUN.
+
+GATES:
+  G0_SCOPE_AND_RULES: PARTIAL / UNKNOWN
+  G1_CORE_CORRECTNESS: PARTIAL
+  G2_GENERALIZATION_AND_EDUCATION: NOT_RUN
+  G3_CLOUD_PRIVACY_AND_OPERATIONS: BLOCKED
+  G4_INDEPENDENT_COMPETITION_READINESS: NOT_RUN
+  FINAL_STATUS: PARTIAL (release artifact only); final acceptance BLOCKED.
+
+PROVISIONAL_MER_SCORE: 77/100 (self-assessment only; does not override gates).
+NEXT_SINGLE_BEST_ACTION: finish hash-locked 0.1.5 archive verification, then obtain a genuinely independent review of the identical hash without exposing reviewers to each other's reports.

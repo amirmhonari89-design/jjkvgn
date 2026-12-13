@@ -1,0 +1,92 @@
+{
+  "report_id": "FAHMYAR-DEPENDENCY-SECURITY-REVIEW-0.8.0-alpha",
+  "review_date": "2026-12-09",
+  "observed_environment": {
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "sympy": "1.14.0",
+    "starlette": "0.50.0"
+  },
+  "project_minimums": {
+    "fastapi": ">=0.163.2,<1.0",
+    "pydantic": ">=2.14.2,<3.0"
+  },
+  "preflight": {
+    "status": "FAIL",
+    "minimum_versions": {
+      "fastapi": "0.163.2",
+      "pydantic": "2.14.2"
+    },
+    "observed_versions": {
+      "fastapi": "0.128.2",
+      "pydantic": "2.13.5"
+    },
+    "per_package_status": {
+      "fastapi": "FAIL",
+      "pydantic": "FAIL"
+    },
+    "vulnerability_database_audit": "NOT_RUN",
+    "note": "نسخه‌های حداقلی اصلاح‌شده برای advisories بررسی‌شده هستند؛ این کنترل جایگزین اسکن کامل پایگاه آسیب‌پذیری نیست."
+  },
+  "advisories": [
+    {
+      "id": "GHSA-f56c-v883-vx8r",
+      "package": "fastapi",
+      "severity": "HIGH",
+      "published": "2026-11-17",
+      "affected": ">=0.123.2,<0.163.2",
+      "patched": "0.163.2",
+      "applicability": "Current installed FastAPI is in affected version range. Route declaration inspection found no query/header/form parameters in current /api endpoints; this narrows known vulnerable scenarios but does not waive dependency upgrade."
+    },
+    {
+      "id": "GHSA-gj4f-r7mf-jjxh",
+      "package": "pydantic",
+      "severity": "MODERATE",
+      "published": "2026-10-29",
+      "affected": ">=2.10.0,<2.14.0",
+      "patched": "2.14.0",
+      "applicability": "Installed Pydantic version is in affected range; this app does not define Pydantic Fraction fields in inspected request models."
+    },
+    {
+      "id": "GHSA-955g-x97g-8mcp",
+      "package": "pydantic",
+      "severity": "MODERATE",
+      "published": "2026-10-29",
+      "affected": ">=2.0.0,<2.14.0",
+      "patched": "2.14.0",
+      "applicability": "Installed version is in affected range; inspected request models do not use MultiHostUrl/PostgresDsn-style fields."
+    },
+    {
+      "id": "GHSA-qpmf-fgh3-ff25",
+      "package": "pydantic",
+      "severity": "MODERATE",
+      "published": "2026-10-29",
+      "affected": ">=2.13.0,<2.14.2",
+      "patched": "2.14.2",
+      "applicability": "Installed version is in affected range; observed product request models use extra=forbid rather than extra=allow."
+    },
+    {
+      "id": "GHSA-3r8g-cqwr-jr29",
+      "package": "pydantic",
+      "severity": "MODERATE",
+      "published": "2026-10-29",
+      "affected": "Pydantic V2 through 2.14.1 for affected TypedDict/dataclass extra/alias configurations",
+      "patched": "2.14.2",
+      "applicability": "Installed version is in affected range; inspected app models are BaseModel with extra=forbid, not the affected extra-allow TypedDict/dataclass configuration."
+    }
+  ],
+  "actions_taken": [
+    "Raised FastAPI minimum to 0.163.2",
+    "Raised Pydantic minimum to 2.14.2",
+    "Added runtime preflight minimum-version check"
+  ],
+  "not_run": [
+    "pip-audit/OSV vulnerability database scan",
+    "install patched versions",
+    "full regression on patched dependency stack",
+    "clean-room dependency resolution and hash lock",
+    "signature/provenance attestation"
+  ],
+  "network_limitation": "Package index DNS lookup failed in this environment; no dependency was downloaded or upgraded.",
+  "release_decision": "BLOCKED_FOR_DEPLOYMENT_UNTIL_PATCHED_STACK_AND_DATABASE_AUDIT"
+}

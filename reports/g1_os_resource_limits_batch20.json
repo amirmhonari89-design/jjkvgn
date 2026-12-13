@@ -1,0 +1,23 @@
+{
+  "schema": "fahmyar.g1.os-resource-primitives.v1",
+  "platform": "linux",
+  "production_limits_unchanged": true,
+  "memory_probe": {
+    "status": "pass",
+    "memory_limit_enforced": true,
+    "baseline_virtual_bytes": 326639616,
+    "test_address_space_limit_bytes": 360194048,
+    "exitcode": 0
+  },
+  "cpu_probe": {
+    "status": "pass",
+    "exitcode": -24,
+    "expected_exitcode": -24,
+    "signal": "SIGXCPU"
+  },
+  "limitations": [
+    "This checks the POSIX kernel primitives in disposable processes using lower test-only budgets.",
+    "It does not prove worst-case resource use of every FAHMYAR operation.",
+    "Windows Job Object enforcement requires a separate native Windows run."
+  ]
+}

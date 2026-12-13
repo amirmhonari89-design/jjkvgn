@@ -1,0 +1,5 @@
+FAHMYAR CORE 0.8.0-alpha wheel
+File: fahmyar_core-0.8.0a0-py3-none-any.whl
+Size: 131697 bytes
+SHA-256: bc369a9e18c2ab8695bbbaedd4c1d2848f10852cb430a1c8023f8ed3439f856b
+Build: pip wheel --no-build-isolation --no-deps

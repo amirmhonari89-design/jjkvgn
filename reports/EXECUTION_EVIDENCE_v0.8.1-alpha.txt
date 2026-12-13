@@ -1,0 +1,52 @@
+FAHMYAR CORE MVP 0.8.1-alpha — EXECUTION EVIDENCE
+Date UTC: 2026-12-09
+Source: /mnt/data/FAHMYAR_FINAL_STAGE_20261209/source/FAHMYAR_CORE_MVP_v0.8.1-alpha
+Python: 3.13.5
+Environment: Linux build container, local development/test only. No deployment.
+
+1) FULL TEST SUITE (fresh after final API smoke fix)
+Command: pytest -q
+Result: 462 passed in 5.93s; 0 failed.
+Status: PASS.
+
+2) STATIC / REPRODUCIBILITY
+- node --check web/app.js: PASS.
+- python -m compileall -q fahmyar_core tools verify_corpus.py: PASS.
+- python tools/extract_operation_contracts.py --check: CONTRACT_REGISTRY_MATCH:126.
+- Direct execution from the uninstalled source checkout supported by explicit repository-root bootstrap in the two affected tools.
+
+3) API / PLANNER
+- tools/api_smoke_0_8.py: 14 checks, 14 pass, 0 fail.
+- Runtime observed versions: FastAPI 0.128.2; Pydantic 2.13.5. API smoke checks accurate expected FAIL status for these floors; API behavior pass does not make dependency security pass.
+- operation registry / field-name contracts: 126/126.
+- Planner audit: 262 checks, 262 pass, 0 fail.
+- Planner remains a redacted preview. It does not execute solver/verifier; type/range/semantic validation remains NOT_RUN.
+
+4) INDEPENDENT SELECTED ORACLES
+- Phase B/C: 2,080 checks; 0 mismatches; PASS within audited scope.
+- Phase E: 1,690 checks; 3,380 fingerprints; 0 mismatches; PASS within audited scope.
+- Learning: 5,000 synthetic checks; 10,000 fingerprints; 0 mismatches; PASS within audited scope.
+- Phase D 10k: fresh v0.8.1 execution NOT_RUN_RESOURCE_LIMIT. Prior v0.8.0 report has 10,000 checks/0 mismatches and is CARRIED_FORWARD only; all five listed solver source files byte-identical v0.8.0/v0.8.1. Not a new v0.8.1 run.
+
+5) LEGACY / DATA / GENERALIZATION
+- TASK-010: 181 records; 2,634 field comparisons; zero mismatch; runtime schema 181/181; V12 solution 181/181; first-error 181/181; 37 definite errors reproduced.
+- reconstruction: Dataset=27, Vectors=154; exact equality with shipped fixtures confirmed in separate script.
+- R6: 70 structural classes; 0 mismatch; PASS (no adjudication).
+- blind split: PASS_STRUCTURE_ONLY (2 dev/2 holdout, no structural overlap); blindness NOT_VERIFIABLE_FROM_FILES; independent custody NOT_RUN.
+- R1-R5 coverage remains 110/111 PARTIAL; annotation changes 0; D:USR-003 / OPEN-INCONSISTENCY-01 unresolved.
+
+6) DEPENDENCY / RELEASE
+- build runtime FastAPI 0.128.2 < 0.163.2 and Pydantic 2.13.5 < 2.14.2: local security preflight FAIL.
+- patched dependency installation from PyPI: NOT_RUN (DNS/network unavailable).
+- pip-audit/OSV database scan: NOT_RUN.
+- hash lock / clean room / package signature: NOT_RUN.
+- wheel built for distribution but any no-deps smoke would reuse old shared interpreter and is not clean-room proof.
+- project license NOT_SET; IP/legal review incomplete.
+
+7) CLOUD / FESTIVAL / HUMAN
+- Cloud host/region/retention/TLS/auth/rate-limit/abuse/rollback/zero-mandatory-cost proof: BLOCKED; no deployment.
+- current official specialist programming/AI festival rubric: not authenticated; secondary reposts are not treated as authoritative.
+- human adjudication of D:USR-003 and OPEN-INCONSISTENCY-01: NOT_RUN.
+- student-led defense and independent reviewers: NOT_RUN.
+
+FINAL STATUS: PARTIAL_INTERNAL_ALPHA; not deploy-ready, not public-release-ready, not festival-approved, not G0-G4 complete.

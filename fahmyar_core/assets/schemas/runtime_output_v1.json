@@ -1,0 +1,716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fahmyar:runtime_output:linear_equations_1var_v0.2.4:r1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "first_error_step",
+    "abstain_step",
+    "error_type",
+    "evidence",
+    "explanation",
+    "answer_check",
+    "answer_candidate",
+    "answer_candidate_source",
+    "answer_candidates",
+    "answer_candidate_solution_set",
+    "answer_candidate_solution_sets",
+    "process_assessment",
+    "abstain_reason",
+    "scope_version"
+  ],
+  "$defs": {
+    "rational": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"
+    },
+    "role": {
+      "enum": [
+        "equation",
+        "arithmetic_check",
+        "substitution_check",
+        "answer_statement",
+        "unknown"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "answer_statement",
+        "terminal_solved_equation",
+        "substitution_check"
+      ]
+    },
+    "scalar_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "source_step",
+        "source_role",
+        "source_kind"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/rational"
+        },
+        "source_step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_role": {
+          "$ref": "#/$defs/role"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/kind"
+        }
+      }
+    },
+    "set_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solution_set",
+        "source_step",
+        "source_role",
+        "source_kind"
+      ],
+      "properties": {
+        "solution_set": {
+          "enum": [
+            "ALL_REAL",
+            "EMPTY"
+          ]
+        },
+        "source_step": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_role": {
+          "const": "answer_statement"
+        },
+        "source_kind": {
+          "const": "answer_statement"
+        }
+      }
+    },
+    "reason": {
+      "enum": [
+        "missing_context",
+        "unknown_character",
+        "ocr_unconfirmed_input",
+        "ambiguous_decimal_separator",
+        "whitespace_token_boundary",
+        "unsupported_adjacency",
+        "ambiguous_implicit_product_after_division",
+        "ambiguous_variable_product",
+        "line_role_undefined",
+        "line_role_structure_mismatch",
+        "answer_line_form_undefined",
+        "answer_statement_not_terminal",
+        "substitution_pattern_unrecognized",
+        "unsupported_scope",
+        "unsupported_power",
+        "unsupported_root",
+        "unsupported_absolute_value",
+        "unsupported_function",
+        "unsupported_variable",
+        "nonlinear_equation",
+        "nonlinear_product",
+        "variable_denominator",
+        "unsupported_operator",
+        "malformed_syntax",
+        "unbalanced_parentheses",
+        "missing_operand",
+        "invalid_numeric_literal",
+        "division_by_zero"
+      ]
+    },
+    "abstain_status": {
+      "enum": [
+        "abstain_missing_context",
+        "abstain_ambiguous_input",
+        "abstain_parse_failure",
+        "abstain_unsupported_scope",
+        "abstain_invalid_expression"
+      ]
+    }
+  },
+  "properties": {
+    "status": {
+      "enum": [
+        "correct",
+        "incorrect",
+        "incomplete_no_visible_error",
+        "abstain_missing_context",
+        "abstain_ambiguous_input",
+        "abstain_parse_failure",
+        "abstain_unsupported_scope",
+        "abstain_invalid_expression"
+      ]
+    },
+    "first_error_step": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "abstain_step": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "error_type": {
+      "enum": [
+        "arithmetic_error",
+        "substitution_check_failure",
+        "distributive_property",
+        "variable_transposition_sign",
+        "constant_sign_or_transposition_error",
+        "division_by_zero",
+        "equivalence_violation",
+        null
+      ]
+    },
+    "evidence": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "previous_expression",
+        "current_expression",
+        "previous_solution_set",
+        "current_solution_set",
+        "failed_assertion",
+        "line_role"
+      ],
+      "properties": {
+        "previous_expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "current_expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "previous_solution_set": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "current_solution_set": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "failed_assertion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line_role": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/role"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "explanation": {
+      "type": "string"
+    },
+    "answer_check": {
+      "enum": [
+        "correct",
+        "incorrect",
+        "not_available",
+        "not_verifiable"
+      ]
+    },
+    "answer_candidate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar_candidate"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "answer_candidate_source": {
+      "enum": [
+        "answer_statement",
+        "terminal_solved_equation",
+        "substitution_check",
+        "multiple_agreeing_candidates",
+        "conflicting_candidates",
+        "membership_witnesses_only",
+        null
+      ]
+    },
+    "answer_candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scalar_candidate"
+      }
+    },
+    "answer_candidate_solution_set": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/set_claim"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "answer_candidate_solution_sets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/set_claim"
+      }
+    },
+    "process_assessment": {
+      "enum": [
+        "visible_steps_verified",
+        "partially_verified",
+        "not_verifiable"
+      ]
+    },
+    "abstain_reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/reason"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scope_version": {
+      "const": "linear_equations_1var_v0.2.4"
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "A1 abstention nullness",
+      "if": {
+        "properties": {
+          "status": {
+            "$ref": "#/$defs/abstain_status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_reason": {
+            "not": {
+              "const": null
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "abstain_reason": {
+            "const": null
+          },
+          "abstain_step": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A2 error fields",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "incorrect"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "first_error_step": {
+            "not": {
+              "const": null
+            }
+          },
+          "error_type": {
+            "not": {
+              "const": null
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "first_error_step": {
+            "const": null
+          },
+          "error_type": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A3 missing_context pair",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "abstain_missing_context"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_reason": {
+            "enum": [
+              "missing_context"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A4 ambiguous_input pairs (12)",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "abstain_ambiguous_input"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_reason": {
+            "enum": [
+              "ocr_unconfirmed_input",
+              "unknown_character",
+              "ambiguous_decimal_separator",
+              "whitespace_token_boundary",
+              "unsupported_adjacency",
+              "ambiguous_implicit_product_after_division",
+              "ambiguous_variable_product",
+              "line_role_undefined",
+              "line_role_structure_mismatch",
+              "substitution_pattern_unrecognized",
+              "answer_line_form_undefined",
+              "answer_statement_not_terminal"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A5 parse_failure pairs (4)",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "abstain_parse_failure"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_reason": {
+            "enum": [
+              "malformed_syntax",
+              "unbalanced_parentheses",
+              "missing_operand",
+              "line_role_structure_mismatch"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A6 unsupported_scope pairs (10)",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "abstain_unsupported_scope"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_reason": {
+            "enum": [
+              "unsupported_scope",
+              "unsupported_power",
+              "unsupported_root",
+              "unsupported_absolute_value",
+              "unsupported_function",
+              "unsupported_variable",
+              "nonlinear_equation",
+              "nonlinear_product",
+              "variable_denominator",
+              "unsupported_operator"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A7 invalid_expression pairs (2)",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "abstain_invalid_expression"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_reason": {
+            "enum": [
+              "invalid_numeric_literal",
+              "division_by_zero"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A8 problem-level-only reasons",
+      "if": {
+        "properties": {
+          "abstain_reason": {
+            "enum": [
+              "missing_context",
+              "ocr_unconfirmed_input"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "abstain_step": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A9 scalar selected",
+      "if": {
+        "properties": {
+          "answer_candidate": {
+            "not": {
+              "const": null
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_candidate_solution_set": {
+            "const": null
+          },
+          "answer_candidate_solution_sets": {
+            "maxItems": 0
+          },
+          "answer_candidate_source": {
+            "enum": [
+              "answer_statement",
+              "terminal_solved_equation",
+              "substitution_check",
+              "multiple_agreeing_candidates"
+            ]
+          },
+          "answer_candidates": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A10 set selected",
+      "if": {
+        "properties": {
+          "answer_candidate_solution_set": {
+            "not": {
+              "const": null
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_candidate": {
+            "const": null
+          },
+          "answer_candidates": {
+            "maxItems": 0
+          },
+          "answer_candidate_source": {
+            "const": null
+          },
+          "answer_candidate_solution_sets": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A11 conflict / membership states",
+      "if": {
+        "properties": {
+          "answer_candidate_source": {
+            "enum": [
+              "conflicting_candidates",
+              "membership_witnesses_only"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_candidate": {
+            "const": null
+          },
+          "answer_check": {
+            "const": "not_verifiable"
+          },
+          "answer_candidates": {
+            "minItems": 2
+          },
+          "answer_candidate_solution_set": {
+            "const": null
+          },
+          "answer_candidate_solution_sets": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A12 null source => no scalar selection/occurrences",
+      "if": {
+        "properties": {
+          "answer_candidate_source": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_candidate": {
+            "const": null
+          },
+          "answer_candidates": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A13 visible => correct",
+      "if": {
+        "properties": {
+          "process_assessment": {
+            "const": "visible_steps_verified"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "correct"
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A14 not_available => empty candidate state + non-correct status",
+      "if": {
+        "properties": {
+          "answer_check": {
+            "const": "not_available"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "answer_candidate": {
+            "const": null
+          },
+          "answer_candidate_solution_set": {
+            "const": null
+          },
+          "answer_candidate_source": {
+            "const": null
+          },
+          "answer_candidates": {
+            "maxItems": 0
+          },
+          "answer_candidate_solution_sets": {
+            "maxItems": 0
+          },
+          "status": {
+            "enum": [
+              "incorrect",
+              "incomplete_no_visible_error",
+              "abstain_ambiguous_input",
+              "abstain_parse_failure"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "A15 evaluated answer => a selection exists",
+      "if": {
+        "properties": {
+          "answer_check": {
+            "enum": [
+              "correct",
+              "incorrect"
+            ]
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "answer_candidate": {
+                "not": {
+                  "const": null
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "answer_candidate_solution_set": {
+                "not": {
+                  "const": null
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

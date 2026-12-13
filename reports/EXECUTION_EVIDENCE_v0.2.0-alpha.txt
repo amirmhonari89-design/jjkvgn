@@ -1,0 +1,81 @@
+FAHMYAR CORE — 0.2.0-alpha EXECUTION EVIDENCE
+Date UTC: 2026-12-09
+
+1) FULL AUTOMATED SUITE
+Command: python -m pytest -q
+Raw output summary: 292 passed (0 failed)
+Result: PASS
+
+2) STATIC / SYNTAX CHECKS
+- python -m compileall -q fahmyar_core: PASS
+- node --check web/app.js: PASS
+- UI assets vs packaged assets: checked by test_wheel_runtime_assets_match_development_sources: PASS
+
+3) MULTI-DOMAIN OPERATION INVENTORY
+- Supported operation count: 52
+- Mathematical domains: 11
+- GET /api/math/operations exposes 52 entries.
+- Automated UI/API registry comparison: exact set equality; PASS.
+- One synthetic smoke fixture per operation: 52/52 returned status=solved and passed output schema validation.
+
+4) DEV-ONLY DIFFERENTIAL AUDIT
+Command: python tools/audit_math_engine_against_sympy_dev.py
+- SymPy: 1.14.0
+- Seed: 20261209
+- Polynomial evaluations: 1,000
+- Polynomial derivatives: 1,000
+- Rational arithmetic: 500
+- Random linear systems: 200
+- Quadratic inequality membership samples: 5,100
+- Complex arithmetic/power/modulus samples: 1,500
+- Matrix inverse samples: 100
+- Total: 9,400
+- Mismatches: 0
+- Status: PASS
+SymPy is development-only; not a runtime dependency. This is sampled differential evidence, not a proof.
+
+5) LEGACY TASK-010 REGRESSION / SOURCE CHECK
+- Reconstructed source parts: 8 exact parts; Dataset 27, Vectors 154, total 181.
+- Reconstructed JSON byte-equal to product fixtures: Dataset True; Vectors True.
+- Field comparisons: 2,634; mismatches 0.
+- Runtime JSON Schema: 181/181 valid.
+- V1-V11 semantic issues: 0.
+- Independent V12 source_solution_set oracle: 181/181, 0 mismatches.
+- Independent V12 expected_first_error_step oracle: 181/181, 37 definite errors reproduced, 0 mismatches, 0 unresolved.
+- R6 structural audit: 70/70 source class matches, 0 mismatch.
+- R1-R5 manual annotation audit: 110/111 assessable agreements; D:USR-003 remains open; annotation_changes=0.
+- No source label or user annotation changed.
+
+6) WHEEL BUILD AND INSTALL SMOKE
+Build command: python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist
+Wheel: fahmyar_core-0.2.0a0-py3-none-any.whl
+Wheel SHA-256: fe17dcc3ef709984aff64dccd74e95449f7d8bfeae4f3cbb965211bd1dc3c628
+Installed with --no-deps to a target outside source tree; this is not a blank-system provisioning test.
+HTTP smoke tests:
+- GET /api/health: 200; math_operation_count=52
+- GET /api/math/operations: 200; count=52
+- GET /: 200
+- GET /static/app.js: 200
+- GET /static/style.css: 200
+- POST /api/math/solve (complex.divide): 200; exact=1/10 + 7/10i
+- POST /api/math/solve (x^2-4!=0): 200; three correct open intervals
+- POST /api/analyze legacy (3(x-4)=21): 200; answer=11
+
+7) LIMITATIONS
+- 52 operations are not the entirety of mathematical science.
+- API input is structured JSON; UI shortcuts exist for seven single-expression operations; general free-form Persian interpretation is not implemented.
+- OCR/handwriting, advanced mathematical disciplines, formal proofs, blind/generalization, and educational impact remain NOT_RUN.
+- Cloud-only runtime, region, retention, logs, quotas and free-account eligibility remain BLOCKED/UNKNOWN.
+- IP/license remains NOT_SET.
+
+
+8) FINAL WHEEL INSTALL SMOKE (freshly rebuilt wheel)
+- Package version: 0.2.0a0; installed to /tmp/fahmyar_020_install_final outside source tree
+- GET /api/health: 200; math_engine_version=0.2.0-alpha; math_operation_count=52
+- GET /api/math/operations: 200; 52/52 operations returned
+- GET /, /static/app.js, /static/style.css: all 200
+- POST /api/math/solve complex.divide: 200; exact result 1/10 + 7/10i
+- POST /api/math/solve algebra.inequality.solve: 200; x^2-4!=0 returned three open intervals
+- POST /api/math/solve linear_algebra.solve_system: 200; solution [2,1]
+- POST legacy /api/analyze: 200; 3(x-4)=21 gives answer 11
+- Fresh wheel SHA-256: fe17dcc3ef709984aff64dccd74e95449f7d8bfeae4f3cbb965211bd1dc3c628

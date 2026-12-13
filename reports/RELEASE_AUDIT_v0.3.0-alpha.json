@@ -1,0 +1,89 @@
+{
+  "audit_id": "FAHMYAR-RELEASE-AUDIT-0.3.0-alpha",
+  "product": "Fahmyar Core Multi-domain Math Workbench",
+  "version": "0.3.0-alpha",
+  "status": "PARTIAL_INTERNAL_ALPHA",
+  "execution_mode": "CODE_EXECUTED",
+  "setting_status": "NOT_OBSERVABLE",
+  "catalog": {
+    "operations": 92,
+    "phase_B": 64,
+    "phase_C": 28,
+    "ui_registry_match": true
+  },
+  "tests": {
+    "pytest_total": 368,
+    "passed": 368,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "static_checks": {
+    "node_check": "PASS",
+    "python_compileall": "PASS",
+    "asset_parity": "5/5 PASS"
+  },
+  "phase_bc_oracle": {
+    "checks": 2080,
+    "mismatches": 0,
+    "status": "PASS_WITHIN_AUDITED_SCOPE",
+    "limitations": "does not independently random-audit all 92 operations"
+  },
+  "wheel": {
+    "file": "fahmyar_core-0.3.0a0-py3-none-any.whl",
+    "size_bytes": 78911,
+    "sha256": "49e1259efa6ec2a49da6f4c052b5c07aa0e801c0ee77c5eeddfc7da49211de8c",
+    "offline_build": "PASS",
+    "installed_outside_source": "PASS",
+    "blank_system_provisioning": "NOT_RUN"
+  },
+  "wheel_smoke": {
+    "get_routes": 5,
+    "post_operations": 5,
+    "all_http_200": true,
+    "status": "PASS"
+  },
+  "legacy_task010": {
+    "dataset": 27,
+    "vectors": 154,
+    "total": 181,
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "runtime_schema_valid": 181,
+    "v1_v11_issues": 0,
+    "v12_solution_set_matches": 181,
+    "v12_first_error_matches": 181,
+    "definite_errors_reproduced": 37,
+    "r6_structural": "70/70 PASS",
+    "coverage_r1_r5": "110/111 PARTIAL",
+    "usr003": "PENDING_HUMAN_ADJUDICATION",
+    "annotation_changes": 0
+  },
+  "dependency_audit": {
+    "components": 26,
+    "licenses_identified_from_metadata_or_distribution_level_license_files": 26,
+    "status": "PASS_WITHIN_SCOPE",
+    "pip_audit": "NOT_AVAILABLE",
+    "product_license": "NOT_SET",
+    "portable_lockfile": false,
+    "vulnerability_database_scan": "NOT_RUN"
+  },
+  "not_run_or_blocked": {
+    "legacy_9400_sympy_crosscheck": "NOT_RUN_RESOURCE_LIMIT; prior v0.2.0 result not inherited",
+    "blind_generalization": "NOT_RUN",
+    "educational_effect": "NOT_RUN",
+    "cloud_deployment": "BLOCKED",
+    "regional_privacy_retention_audit": "BLOCKED",
+    "external_independent_audits": "NOT_RUN",
+    "festival_rules": "UNKNOWN",
+    "public_release": "BLOCKED_LICENSE_STATUS_NOT_SET"
+  },
+  "claims_boundary": "92 bounded catalog operations across Phase B/C; not all mathematics, not proof-complete, not blind classroom performance.",
+  "red_team": {
+    "synthetic_parser_injection_inputs": 6,
+    "rejected": 6,
+    "side_effects": 0,
+    "status": "PASS_WITHIN_TESTED_SCOPE",
+    "report": "reports/RED_TEAM_SYMBOLIC_PARSER_INPUTS_v1.0.json",
+    "limitations": "not a comprehensive agentic security or penetration assessment"
+  }
+}

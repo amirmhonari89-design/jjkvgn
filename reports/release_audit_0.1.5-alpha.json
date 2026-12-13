@@ -1,0 +1,215 @@
+{
+  "document_id": "FAHMYAR-RELEASE-AUDIT-0.1.5-ALPHA",
+  "version": "0.1.5-alpha",
+  "date_utc": "2026-12-09",
+  "protocol": "KHARAZMI_MAX_v3.0.0",
+  "protocol_prompt_sha256": "b281d7fa0e4ca0d595adc776769545a7778559e90466110a8efbac1c231ca62a",
+  "execution_mode": "CODE_EXECUTED",
+  "selected_effort_level": "E3",
+  "setting_status": "NOT_OBSERVABLE",
+  "platform_setting_claim": "No hidden reasoning/model parameter was changed or claimed.",
+  "input_artifacts": {
+    "dataset": {
+      "path": "tests/fixtures/task010/Dataset_v0.3.3-R1.json",
+      "sha256": "49269dc32e651d61932e51055cb2e3ff923daa2261d8dbc629d6122f8704d1ad",
+      "records": 27
+    },
+    "vectors": {
+      "path": "tests/fixtures/task010/Vectors_v0.1.6-R1.json",
+      "sha256": "88d2719889ced3ec40811637ae29607bc1e2e95ceade04511c590ef3e8513c33",
+      "records": 154
+    },
+    "source_8parts_zip": {
+      "path": "source_parts/FAHMYAR_TASK010_SOURCE_8PARTS.original.zip",
+      "sha256": "b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124"
+    }
+  },
+  "build_artifacts": {
+    "wheel": {
+      "path": "dist/fahmyar_core-0.1.5a0-py3-none-any.whl",
+      "sha256": "29942cec76f17de1122de8d7fe1958dd6cd3037396237dde2fbc4acc217763db",
+      "bytes": 40829
+    },
+    "wheel_build_method": "python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist",
+    "wheel_install_target": "/tmp/fahmyar_wheel_install_015",
+    "zip": {
+      "path": "/mnt/data/FAHMYAR_CORE_MVP_v0.1.5-alpha.zip",
+      "status": "BUILT_AND_VERIFIED_AFTER_EXTRACTION",
+      "archive_entries": 96,
+      "manifest_payload_entries": 95,
+      "manifest_verified_entries": 95,
+      "sha256_location": "detached /mnt/data/FAHMYAR_CORE_MVP_v0.1.5-alpha.RELEASE_VALIDATION.txt",
+      "self_hash_in_package": false
+    }
+  },
+  "test_results": {
+    "full_pytest": {
+      "passed": 142,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "v6_registry": {
+      "passed": 6,
+      "deselected": 37,
+      "status": "PASS"
+    },
+    "ab_registry": {
+      "passed": 13,
+      "deselected": 30,
+      "status": "PASS"
+    },
+    "independent_first_error_oracle_tests": {
+      "passed": 24,
+      "status": "PASS"
+    },
+    "r6_structural_tests": {
+      "passed": 8,
+      "status": "PASS"
+    },
+    "core_red_team_input_tests": {
+      "passed": 4,
+      "status": "PASS",
+      "scope": "math/API input boundary only, not complete agentic red-team suite"
+    },
+    "precedence_pair_matrix": {
+      "passed": 21,
+      "status": "PASS",
+      "scope": "representative pairs across L0,L0.5,L1-L5; not exhaustive all syntax-role combinations"
+    },
+    "source_reconstruction": {
+      "dataset_records": 27,
+      "vector_records": 154,
+      "total_records": 181,
+      "dataset_deep_equal": true,
+      "vectors_deep_equal": true,
+      "status": "PASS"
+    },
+    "corpus_comparison": {
+      "field_comparisons": 2634,
+      "field_mismatches": 0,
+      "runtime_schema_validated": 181,
+      "runtime_schema_errors": 0,
+      "semantic_V1_V11_issues": 0,
+      "status": "PASS"
+    },
+    "v12_source_solution_oracle": {
+      "checked": 181,
+      "matches": 181,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    "v12_expected_first_error_oracle": {
+      "checked": 181,
+      "matches": 181,
+      "definite_errors_reproduced": 37,
+      "mismatches": 0,
+      "unresolved": 0,
+      "status": "PASS"
+    },
+    "r6_structural_review": {
+      "non_atomization_records_checked": 70,
+      "source_class_matches": 70,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    "r1_r5_atomization_review": {
+      "assessable_transitions": 111,
+      "manual_agreements": 110,
+      "compressed_agreements": "13/13",
+      "expanded_agreements": "97/98",
+      "status": "PARTIAL",
+      "known_dispute": "D:USR-003"
+    },
+    "wheel_http_smoke": {
+      "get_health": 200,
+      "get_index": 200,
+      "get_app_js": 200,
+      "get_style_css": 200,
+      "post_analyze": 200,
+      "sample_status": "correct",
+      "sample_answer": "11",
+      "status": "PASS"
+    },
+    "javascript_syntax": {
+      "command": "node --check web/app.js",
+      "status": "PASS"
+    },
+    "extracted_zip_smoke": {
+      "full_pytest_passed": 142,
+      "full_pytest_failed": 0,
+      "manifest_entries_verified": 95,
+      "manifest_mismatches": 0,
+      "r6_non_atomization_checked": 70,
+      "r6_class_matches": 70,
+      "r6_mismatches": 0,
+      "corpus_records": 181,
+      "field_comparisons": 2634,
+      "field_mismatches": 0,
+      "runtime_schema_valid": 181,
+      "v12_source_solution_matches": 181,
+      "v12_first_error_matches": 181,
+      "source_reconstruction_dataset_equal": true,
+      "source_reconstruction_vectors_equal": true,
+      "javascript_syntax": "PASS",
+      "wheel_install_from_archive": "PASS",
+      "wheel_smoke_http_successes": 5,
+      "status": "PASS"
+    }
+  },
+  "hard_constraints": {
+    "mandatory_spend_for_local_build_and_tests": "NONE_OBSERVED",
+    "paid_services_or_apis_used": false,
+    "cloud_only_product_runtime": "NOT_DEPLOYED; local execution was development/testing only",
+    "student_data_upload_to_external_model_or_host": false,
+    "D_USR_003_modified": false,
+    "source_annotations_modified": false,
+    "license_status": "NOT_SET",
+    "festival_rules": "UNKNOWN / NOT_VERIFIED"
+  },
+  "gates": {
+    "G0_SCOPE_AND_RULES": "PARTIAL / UNKNOWN",
+    "G1_CORE_CORRECTNESS": "PARTIAL",
+    "G2_GENERALIZATION_AND_EDUCATION": "NOT_RUN",
+    "G3_CLOUD_PRIVACY_AND_OPERATIONS": "BLOCKED",
+    "G4_INDEPENDENT_COMPETITION_READINESS": "NOT_RUN",
+    "final_acceptance": "BLOCKED"
+  },
+  "cloud_gate_summary": {
+    "candidate": "Cloudflare Workers / Python Workers",
+    "fastapi_technically_supported": true,
+    "free_plan_price": "$0/mo base price, as publicly documented",
+    "free_limits": "100,000 requests/day; 10 ms CPU/request; 128 MB memory",
+    "regional_services": "Enterprise add-on; not shown to meet zero mandatory spend",
+    "code_and_secrets": "Globally deployed even with regionalized execution",
+    "logs": "New Workers observability enabled by default; post-2026-12-01 account-level observability pricing; logs may be globally stored without Customer Metadata Boundary",
+    "payment_card_requirement": "UNKNOWN",
+    "workers_runtime_benchmark": "NOT_RUN",
+    "deployment": "NOT_RUN",
+    "source_report": "reports/CLOUD_GATE_RESEARCH_2026-12-09_FA_v1.1.md"
+  },
+  "limitations": [
+    "Frozen TASK-010 corpus is development/regression data, not blind or representative classroom evidence.",
+    "R6 structural audit does not count R1-R5 atomization operations.",
+    "R1-R5 atomization review remains model-assisted manual 110/111; D:USR-003 awaits human adjudication.",
+    "No external model cross-audit of this final 0.1.5-alpha hash was performed.",
+    "No blind generalization, educational impact study, inter-rater agreement or student-defense test was performed.",
+    "No Cloudflare worker execution/deployment, account creation, payment method, credential or live data request was made.",
+    "License/IP review and current official festival rule verification remain incomplete."
+  ],
+  "provisional_mer_score": {
+    "score": 77,
+    "label": "PROVISIONAL_SELF_ASSESSMENT_ONLY",
+    "basis": {
+      "technical_accuracy": 17,
+      "execution_evidence": 15,
+      "independent_verification_red_team": 13,
+      "agent_safety_privacy": 11,
+      "provenance_reproducibility": 9,
+      "festival_ip_compliance": 3,
+      "student_mastery_ownership": 4,
+      "cost_efficiency": 5
+    },
+    "warning": "This score cannot override blocked gates and is not an independent evaluation."
+  },
+  "status": "PARTIAL"
+}

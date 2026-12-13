@@ -1,0 +1,30 @@
+{
+  "audit_id": "FAHMYAR-PHASE-E-EVIDENCE-CARRYFORWARD-0.7.0-alpha",
+  "current_reexecution_status": "NOT_RUN",
+  "parent_report": {
+    "path": "reports/PHASE_E_INDEPENDENT_ORACLE_0.5.0-alpha.json",
+    "sha256": "bdad8f228498abcfee29a4a44fb5d2af259ae989f2c795867dfb2b211c507965",
+    "checks": 1690,
+    "mismatch_count": 0,
+    "version_in_report": "0.5.0-alpha",
+    "raw_status": "PASS_WITHIN_AUDITED_SCOPE"
+  },
+  "current_code_identity": {
+    "fahmyar_core/phase_e.py": "1060cbe55aa69fe20ba3f8588300f8d0b4a7d9f876ede038e91b740ed8690944",
+    "fahmyar_core/math_workbench.py": "fa0d9cde949c534dd964608bf4b382ec0214a747f15caf8dbc29be5492b819bf",
+    "fahmyar_core/advanced_math.py": "108cf3c05ec5629fc43f20a3043ea29df66d9d4933b39329418c54d0181e9900"
+  },
+  "parent_code_identity_matches": {
+    "fahmyar_core/phase_e.py": true,
+    "fahmyar_core/math_workbench.py": true,
+    "fahmyar_core/advanced_math.py": true
+  },
+  "reason": "The full Phase E independent oracle rerun did not complete within this turn execution budget. Do not report it as a fresh v0.7 run. The prior 1,690-case result is retained only as carry-forward evidence because the relevant solver files are byte-identical.",
+  "limitations": [
+    "No fresh Phase E oracle result was produced for v0.7.",
+    "A carry-forward report is not independent re-execution.",
+    "G1 remains PARTIAL."
+  ],
+  "status": "PARTIAL",
+  "current_reexecution_limitation": "resource/time limit"
+}

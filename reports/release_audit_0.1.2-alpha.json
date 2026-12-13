@@ -1,0 +1,140 @@
+{
+  "product_version": "0.1.2-alpha",
+  "task_id": "KMX-FAHMYAR-20261209-001",
+  "date_utc": "2026-12-09",
+  "execution_mode": "CODE_EXECUTED",
+  "setting_status": "NOT_OBSERVABLE",
+  "environment": {
+    "python": "3.13.5"
+  },
+  "source_artifacts": {
+    "task010_source_archive": "source_parts/FAHMYAR_TASK010_SOURCE_8PARTS.original.zip",
+    "task010_source_archive_sha256": "b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124",
+    "dataset_records": 27,
+    "vector_records": 154,
+    "total_records": 181
+  },
+  "executed_tests": {
+    "pytest_total": 110,
+    "pytest_passed": 110,
+    "pytest_failed": 0,
+    "v6_registry_targeted": {
+      "passed": 6,
+      "failed": 0
+    },
+    "ab_registry_targeted": {
+      "passed": 9,
+      "failed": 0
+    },
+    "core_red_team": {
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "corpus_verification": {
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "runtime_schema_valid": 181,
+    "runtime_schema_errors": 0,
+    "semantic_v1_v11_issues": 0,
+    "independent_v12_source_solution": {
+      "method": "separate recursive-descent affine parser + Fraction arithmetic; no production parser imports; no eval/exec",
+      "checked_records": 181,
+      "matches": 181,
+      "mismatches": 0,
+      "status": "PASS"
+    }
+  },
+  "unchanged_human_data": {
+    "usr_003_modified": false,
+    "open_inconsistency_01": "OPEN",
+    "human_adjudication": "PENDING"
+  },
+  "gates": {
+    "G0": "PARTIAL/UNKNOWN",
+    "G1": "PARTIAL",
+    "G2": "NOT_RUN",
+    "G3": "BLOCKED",
+    "G4": "NOT_RUN",
+    "festival_acceptance": "BLOCKED"
+  },
+  "not_run_or_incomplete": [
+    "complete L0-L5 pairwise precedence matrix",
+    "independent V12 expected_first_error_step recomputation for every fixture",
+    "independent evidence_coverage rubric audit",
+    "blind/generalization/classroom/inter-rater/educational-effect evaluation",
+    "cloud-only deployment, zero mandatory cost, payment-card, region, retention, logging, TLS and abuse-control checks",
+    "two fresh independent audits on final hash-locked package",
+    "formal festival rules and license/IP clearance",
+    "full KMX-RT-001..030 agentic threat suite (not applicable to all absent agent/tool capabilities; only 4 core-relevant tests run)"
+  ],
+  "source_corpus_verification_report": "reports/task010_r1_v12_independent_oracle.json",
+  "status": "PARTIAL",
+  "wheel": {
+    "filename": "dist/fahmyar_core-0.1.2a0-py3-none-any.whl",
+    "sha256": "c1adc7378529356d60355c8d73a899cfa074e8039c24ce05f57b8c1bd67a1f50",
+    "installed_outside_source_tree": true,
+    "smoke": {
+      "GET /api/health": {
+        "status_code": 200,
+        "result": "PASS"
+      },
+      "GET /": {
+        "status_code": 200,
+        "result": "PASS"
+      },
+      "GET /static/app.js": {
+        "status_code": 200,
+        "result": "PASS"
+      },
+      "GET /static/style.css": {
+        "status_code": 200,
+        "result": "PASS"
+      },
+      "POST /api/analyze": {
+        "status_code": 200,
+        "expected_status": "correct",
+        "candidate": "11",
+        "result": "PASS"
+      }
+    },
+    "size_bytes": 40190
+  },
+  "source_reconstruction": {
+    "tool": "tools/reconstruct_task010.py",
+    "source_parts": 8,
+    "dataset_records": 27,
+    "vector_records": 154,
+    "total_records": 181,
+    "rebuilt_dataset_exact_json_equal_to_fixture": true,
+    "rebuilt_vectors_exact_json_equal_to_fixture": true,
+    "result": "PASS"
+  },
+  "frontend_static_syntax": {
+    "command": "node --check web/app.js",
+    "result": "PASS"
+  },
+  "execution_log": "reports/EXECUTION_EVIDENCE_v0.1.2-alpha.txt",
+  "release_archive_verification": {
+    "archive_filename": "FAHMYAR_CORE_MVP_v0.1.2-alpha.zip",
+    "zip_integrity": "PASS",
+    "extracted_regular_files": 70,
+    "sha256_manifest_entries": 69,
+    "manifest_hash_and_size_checks": "69/69 PASS",
+    "extracted_pytest": {
+      "passed": 110,
+      "failed": 0,
+      "result": "PASS"
+    },
+    "extracted_corpus": {
+      "records": 181,
+      "field_comparisons": 2634,
+      "field_mismatches": 0,
+      "schema_valid": 181,
+      "v12_independent_solution_matches": 181,
+      "v12_independent_solution_mismatches": 0,
+      "result": "PASS_WITH_SCOPE_LIMITS"
+    },
+    "extracted_node_syntax": "PASS"
+  }
+}

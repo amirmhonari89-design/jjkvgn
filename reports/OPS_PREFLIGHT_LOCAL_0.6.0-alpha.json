@@ -1,0 +1,27 @@
+{
+  "preflight_id": "FAHMYAR-OPS-PREFLIGHT-v1",
+  "overall_status": "PARTIAL",
+  "execution_mode": "server_process; deployment location not attested",
+  "local_checks": {
+    "closed_math_registry": "PASS",
+    "request_body_limit": "PASS",
+    "interactive_api_docs_and_schema_disabled": "PASS",
+    "application_persistence_disabled": "PASS",
+    "deployment_location_attested": "UNKNOWN"
+  },
+  "external_checks": {
+    "cloud_provider_and_region": "NOT_RUN",
+    "tls_and_hsts_at_edge": "NOT_RUN",
+    "host_rate_limits_and_abuse_controls": "NOT_RUN",
+    "host_log_retention_and_data_deletion": "NOT_RUN",
+    "zero_mandatory_cost_under_real_usage": "UNKNOWN",
+    "official_festival_track_rules": "UNKNOWN",
+    "independent_blind_evaluation": "NOT_RUN",
+    "independent_human_review_and_student_defense": "NOT_RUN"
+  },
+  "known_limits": [
+    "این endpoint فقط پیش‌نیازهای قابل‌مشاهدهٔ داخل برنامه را بررسی می‌کند.",
+    "وضعیت میزبان، region، هزینه، TLS، logging و کنترل سوءاستفاده از داخل برنامه قابل اثبات نیست.",
+    "هیچ فایل یا محتوای ارسالی کاربر در این preflight ذخیره یا بازگردانده نمی‌شود."
+  ]
+}

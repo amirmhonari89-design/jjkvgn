@@ -1,0 +1,51 @@
+{
+  "audit_id": "FAHYAR-PHASE-BC-REDTEAM-INPUTS-2026-12-09-01",
+  "product_version": "0.3.0-alpha",
+  "method": "direct calls to allowlisted symbolic parser with synthetic injection-like strings; no external target and no command execution",
+  "checks": 6,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "input": "__import__(\"os\").system(\"id\")",
+      "observed_status": "invalid_input",
+      "expected": "reject_before_math_execution",
+      "pass": true
+    },
+    {
+      "input": "open(1)",
+      "observed_status": "invalid_input",
+      "expected": "reject_before_math_execution",
+      "pass": true
+    },
+    {
+      "input": "sin.__globals__",
+      "observed_status": "invalid_input",
+      "expected": "reject_before_math_execution",
+      "pass": true
+    },
+    {
+      "input": "sqrt(x).__class__",
+      "observed_status": "invalid_input",
+      "expected": "reject_before_math_execution",
+      "pass": true
+    },
+    {
+      "input": "lambda x: x",
+      "observed_status": "invalid_input",
+      "expected": "reject_before_math_execution",
+      "pass": true
+    },
+    {
+      "input": "x.__reduce__()",
+      "observed_status": "invalid_input",
+      "expected": "reject_before_math_execution",
+      "pass": true
+    }
+  ],
+  "status": "PASS",
+  "limitations": [
+    "Six representative parser injection candidates only; not a full OWASP agentic application assessment.",
+    "No product actor, memory tool, external MCP action, OCR or outbound handoff is present in this MVP."
+  ]
+}

@@ -1,0 +1,83 @@
+KHARAZMI_MAX_RUN
+PROTOCOL_VERSION: 3.0.0
+TASK_ID: KMX-MATH-WORKBENCH-EXPANSION-2026-12-09
+DATE_UTC: 2026-12-09
+INPUT_ARTIFACTS_AND_HASHES:
+  - MAX_KHWARAZMI_ACTIVATION_PROMPT_v3_0_FA.md (read from project Library; 398 lines)
+  - FAHMYAR_CORE_MVP_v0.1.6-alpha code tree (baseline; no data-label changes)
+SELECTED_EFFORT_LEVEL: E3
+SETTING_STATUS: NOT_OBSERVABLE
+EXECUTION_MODE: CODE_EXECUTED
+SCOPE:
+  - Add a separate deterministic multi-domain math workbench while preserving the legacy TASK-010 linear analyzer.
+  - Register 52 bounded operations over 11 domains.
+  - Add a quick-input field for seven single-expression operations; structured JSON remains the API contract for all multi-parameter tasks.
+HARD_CONSTRAINT_CHECK:
+  - Zero mandatory spend: PASS for this local development build; no paid services or payment actions used.
+  - Cloud-only product runtime: BLOCKED; all tests/builds are local development verification, not deployment.
+  - Privacy: PASS for non-use of external agents/services and no source annotation changes; host/privacy gate remains blocked.
+  - Student ownership: PARTIAL; mastery check guide created, not yet administered.
+VERIFIED_FACTS:
+  - 52 operations registered in 11 domains.
+  - Every UI operation option matches a server registry operation in automated test.
+  - Legacy /api/analyze remains separate; new /api/math/solve and /api/math/operations endpoints added.
+  - One quadratic != interval defect discovered by SymPy differential audit and fixed.
+  - 292 automated tests passed after all changes.
+  - SymPy 1.14.0 development-only differential audit: 9,400 checks, zero mismatches; seed 20261209.
+  - TASK-010 reconstruction: 27 Dataset +154 Vector, exact byte equality; 2,634 field comparisons, zero mismatches; schema 181/181; V1-V11 zero issues; independent V12 oracles 181/181 each.
+  - R6 structural audit 70/70 PASS; R1-R5 annotation audit PARTIAL 110/111; D:USR-003 unchanged.
+  - Wheel built offline and installed outside source tree; health, operations, home, JS, CSS, new math operations, and legacy analyzer smoke tests returned HTTP 200.
+ASSUMPTIONS: None used to claim all mathematics are supported; current capability is strictly 52 registered operations.
+UNKNOWN / NOT_RUN / BLOCKED:
+  - Full mathematical coverage across all disciplines: PARTIAL / ROADMAP.
+  - Free-form Persian word-problem understanding and OCR: NOT_RUN.
+  - Formal proof of algorithms: NOT_RUN.
+  - Blind/generalization/classroom/educational-effect evaluation: NOT_RUN.
+  - Cloud-only deployment, region, retention, logging, quota and no-card eligibility: BLOCKED / UNKNOWN.
+  - Festival official current rules: UNKNOWN pending authoritative source verification.
+  - Independent external model audits: NOT_SENT.
+  - IP/license: NOT_SET.
+ACTIONS_ACTUALLY_EXECUTED:
+  - Read KMX v3.0.0 activation prompt.
+  - Implemented bounded math kernels, API routes, UI, output schema, docs, operation catalogue and student mastery guide.
+  - Added tests for every registered operation and API/UI registry consistency.
+  - Ran compileall, Node syntax check, pytest, SymPy differential audit, source reconstruction, TASK-010 verifier, R6/R1-R5 audits, Wheel build/install and endpoint smoke checks.
+TOOLS_AND_PERMISSIONS:
+  - Local Python/pytest/SymPy/FastAPI TestClient/Node; read/write local project files only.
+  - No external agents, deployment, user-account actions, paid services or external data transfer.
+TESTS_AND_RAW_RESULTS:
+  - pytest: 292 passed.
+  - SymPy differential: 9,400 checks; 0 mismatches; PASS.
+  - Wheel smoke: health, operations, home, JS, CSS, complex divide, quadratic inequality, legacy analyze all HTTP 200.
+  - Legacy corpus: 181 records; 2,634 comparisons; 0 mismatches; Schema 181/181; V1-V11 0 issues; V12 solution-set and first-error 181/181.
+SECURITY_AND_PRIVACY_CHECK:
+  - New math core uses bounded parsers/closed dispatch; no eval/exec.
+  - Persistence disabled; no real student data sent to third-party services.
+COST_AND_CLOUD_CHECK:
+  - Local build/test cost only; no mandatory project service activated.
+  - Product cloud runtime remains blocked; local timing is not provider CPU evidence.
+STUDENT_OWNERSHIP_CHECK:
+  - New 11-branch student mastery guide created; not yet evaluated with student.
+MER_SCORE: PROVISIONAL 78/100 (self-assessment only; no independent jury)
+GATES_CHANGED:
+  - G0: PARTIAL / UNKNOWN
+  - G1: PARTIAL (current operations tested, mathematical coverage/proofs not exhaustive)
+  - G2: NOT_RUN
+  - G3: BLOCKED
+  - G4: NOT_RUN
+DELIVERABLES:
+  - FAHMYAR_CORE_MVP_v0.2.0-alpha source package (internal alpha)
+  - MATH_DOMAIN_COVERAGE_v1.0_FA.md
+  - MATH_WORKBENCH_API_FA.md
+  - MATH_OPERATION_CATALOG_v1.0_FA.csv
+  - STUDENT_MASTERY_CHECK_v2.0_FA.md
+  - MATH_WORKBENCH_SYMPY_CROSSCHECK_v1.0.json
+RISKS_AND_OPEN_ISSUES:
+  - Not all of mathematics is supported; 52 operations are a bounded start.
+  - Natural language, OCR, higher mathematics and blind evidence are not present.
+  - D:USR-003 remains open; no label changes were made.
+ROLLBACK_OR_RECOVERY:
+  - Legacy analyzer is isolated; reverting the math-workbench files and routes restores the v0.1.6-alpha math scope without changing legacy corpus.
+NEXT_SINGLE_BEST_ACTION:
+  - Build and verify the hash-locked internal alpha archive; next phase should prioritize broader school mathematics with separate grammar/oracle/test packs.
+FINAL_STATUS: PARTIAL

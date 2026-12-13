@@ -1,0 +1,56 @@
+{
+  "report_id": "FAHMYAR-WHEEL-SMOKE-0.8.1-alpha",
+  "install_method": "pip install --no-deps --target <temporary-directory> <wheel>",
+  "result": "PASS_WITHIN_SMOKE_SCOPE",
+  "checks": [
+    {
+      "path": "GET /api/health",
+      "status": "PASS"
+    },
+    {
+      "path": "GET /api/math/capabilities",
+      "status": "PASS"
+    },
+    {
+      "path": "GET /api/math/operations",
+      "status": "PASS",
+      "operation_count": 126
+    },
+    {
+      "path": "GET /api/ops/preflight",
+      "status": "PASS_ROUTE_ONLY",
+      "dependency_floor_result": "FAIL"
+    },
+    {
+      "path": "GET /",
+      "status": "PASS"
+    },
+    {
+      "path": "GET /static/app.js",
+      "status": "PASS"
+    },
+    {
+      "path": "GET /static/style.css",
+      "status": "PASS"
+    },
+    {
+      "path": "POST /api/math/solve arithmetic.evaluate",
+      "status": "PASS",
+      "example": "2+3 -> solved"
+    }
+  ],
+  "check_count": 8,
+  "pass_count": 8,
+  "fail_count": 0,
+  "runtime_versions_used": {
+    "product": "0.8.1-alpha",
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5"
+  },
+  "limitations": [
+    "--no-deps install used the active shared interpreter dependencies.",
+    "This was not a clean-room dependency install.",
+    "The installed FastAPI/Pydantic versions are below the declared security floors and must not be used for production/deployment.",
+    "Route smoke is not vulnerability assessment or Cloud deployment evidence."
+  ]
+}

@@ -1,0 +1,1796 @@
+{
+  "project": "Fahmyar",
+  "dataset_name": "Fahmyar controlled seed dataset — TASK-010 audit-corrected revision",
+  "version": "0.3.3",
+  "language": "fa",
+  "scope": "Linear equations in one variable; controlled seed dataset for first-error localization, false-positive resistance, and abstention behavior.",
+  "scope_version": "linear_equations_1var_v0.2.4",
+  "important_limitations": [
+    "Synthetic examples are not real student data.",
+    "Assistant-generated reference solutions are not student performance data.",
+    "This seed set is not a held-out test set if used during algorithm design or tuning.",
+    "The dataset tests only a narrow set of grade-level linear-equation transformations; no novelty or real-world accuracy claim.",
+    "correct means no invalidity detected in displayed, interpretable lines; it does not certify hidden reasoning.",
+    "Compensating errors preserving the solution set are not detectable without derivation evidence.",
+    "All 27 records remain development/regression fixtures, not blind tests.",
+    "Spec v0.2.4 (audit-corrected): fail-closed unknown-role convergence, substitution completion, membership witnesses, canonical L1-L5 precedence, rubric_v2_1 coverage.",
+    "The three user-submitted examples are single-review only; USR-003 coverage proposal is pending human adjudication and NOT applied.",
+    "All record_sha256 values are null pending canonical recomputation (hash_status=NOT_RUN); historical parent hashes are UNKNOWN."
+  ],
+  "schema": {
+    "sample_id": "Unique stable identifier, preserved across revisions; global key = D:<sample_id>.",
+    "source_type": "user_submitted | assistant_reference | synthetic_error | synthetic_hard_negative | synthetic_abstention | synthetic_process_coverage",
+    "equation": "Original equation; null means essential source context missing.",
+    "student_steps": "Ordered displayed steps (legacy field name); each item: step, expression, line_role.",
+    "line_role": "equation | arithmetic_check | substitution_check | answer_statement | unknown; one per step.",
+    "expected_status": "correct | incorrect | incomplete_no_visible_error | abstain_missing_context | abstain_ambiguous_input | abstain_parse_failure | abstain_unsupported_scope | abstain_invalid_expression",
+    "first_error_step": "First provably violating visible line; null when none established.",
+    "abstain_step": "Step of abstention; null for problem-level abstention or none.",
+    "error_type": "arithmetic_error | substitution_check_failure | distributive_property | variable_transposition_sign | constant_sign_or_transposition_error | division_by_zero | equivalence_violation | null",
+    "gold_answer": "Canonical exact rational for UNIQUE originals; null otherwise.",
+    "expected_solution_set": "Canonical solution set of the ORIGINAL equation: UNIQUE(q) | ALL_REAL | EMPTY | null.",
+    "expected_answer_check": "correct | incorrect | not_available | not_verifiable (Spec v0.2.4 §9.3).",
+    "expected_process_assessment": "visible_steps_verified | partially_verified | not_verifiable; partially_verified includes a verified prefix before step-level abstention.",
+    "template_family_id": "Stable equation-structure family for leakage-aware splitting.",
+    "diagnostic_note": "Evidence-bound explanation; never infer a mental misconception.",
+    "expected_abstain_reason": "Closed 28-value enum (Section 3); null for non-abstentions.",
+    "expected_evidence_coverage": "expanded | compressed | incomplete | ambiguous | missing_context | not_assessable; curator annotation only.",
+    "expected_scope_version": "linear_equations_1var_v0.2.4",
+    "source_provenance": "Non-identifying provenance; record_sha256 null + hash_status until canonical recomputation.",
+    "labeling_status": "synthetic_expected_label | assistant_reference | single_review_only",
+    "adjudication_status": "not_applicable_synthetic | not_independently_adjudicated | not_applicable_reference",
+    "expected_candidate_answer": "Selected exact rational scalar; null if absent, conflicting, membership-witnesses-only, or set-valued only.",
+    "input_mode": "typed | ocr_confirmed | ocr_unconfirmed",
+    "expected_candidate_source": "answer_statement | terminal_solved_equation | substitution_check | multiple_agreeing_candidates | conflicting_candidates | membership_witnesses_only | null",
+    "expected_candidate_step": "One-based source step of selected candidate; null if none/conflict/witnesses.",
+    "expected_candidate_answers": "All scalar occurrences: value, source_step, source_role, source_kind.",
+    "expected_candidate_solution_set": "ALL_REAL | EMPTY for an explicit set-valued conclusion; else null.",
+    "expected_candidate_solution_sets": "All set-valued claims with source step/role/kind.",
+    "expected_evidence_coverage_basis": "Curator rationale; not runtime output.",
+    "evidence_coverage_annotation_method": "Rubric version and adjudication provenance.",
+    "expected_candidate_solution_set_source": "Source role/kind of selected set claim, or null.",
+    "expected_candidate_solution_set_step": "One-based source step of selected set claim, or null.",
+    "annotation_review_history": "fahmyar:fixture_metadata:annotation_review_history:v1.2"
+  },
+  "examples": [
+    {
+      "sample_id": "USR-001",
+      "source_type": "user_submitted",
+      "equation": "3(x+2)=18",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x+6=18",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=12",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=4",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "4",
+      "diagnostic_note": "راه‌حل واقعیِ ارسال‌شده توسط کاربر؛ هر سه تبدیل درست‌اند.",
+      "template_family_id": "FAM-001",
+      "expected_solution_set": "UNIQUE(4)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "single_review_only",
+      "adjudication_status": "not_independently_adjudicated",
+      "source_provenance": {
+        "kind": "user_submitted_math_work",
+        "origin": "current_project_conversation; no personal identifiers included",
+        "sample_id": "USR-001",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "4",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "4",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v1; not independently adjudicated",
+      "annotation_review_history": [
+        {
+          "rubric_version": "rubric_v1",
+          "event": "original_provisional_annotation",
+          "review_status": "single_curator_provisional"
+        },
+        {
+          "rubric_version": "rubric_v2_1",
+          "event": "TASK-010_re_review",
+          "date": "2026-11-28",
+          "outcome": "expanded_label_confirmed",
+          "adjudication_status": "not_independently_adjudicated"
+        }
+      ]
+    },
+    {
+      "sample_id": "USR-002",
+      "source_type": "user_submitted",
+      "equation": "2(x-5)=14",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "2x-10=14",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "2x=24",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=12",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "12",
+      "diagnostic_note": "راه‌حل واقعیِ ارسال‌شده توسط کاربر؛ هر سه تبدیل درست‌اند.",
+      "template_family_id": "FAM-002",
+      "expected_solution_set": "UNIQUE(12)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "single_review_only",
+      "adjudication_status": "not_independently_adjudicated",
+      "source_provenance": {
+        "kind": "user_submitted_math_work",
+        "origin": "current_project_conversation; no personal identifiers included",
+        "sample_id": "USR-002",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "12",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "12",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v1; not independently adjudicated",
+      "annotation_review_history": [
+        {
+          "rubric_version": "rubric_v1",
+          "event": "original_provisional_annotation",
+          "review_status": "single_curator_provisional"
+        },
+        {
+          "rubric_version": "rubric_v2_1",
+          "event": "TASK-010_re_review",
+          "date": "2026-11-28",
+          "outcome": "expanded_label_confirmed",
+          "adjudication_status": "not_independently_adjudicated"
+        }
+      ]
+    },
+    {
+      "sample_id": "USR-003",
+      "source_type": "user_submitted",
+      "equation": "4x+8=2x+18",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "4x-2x=18-8",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "2x=10",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "5",
+      "diagnostic_note": "راه‌حل واقعیِ ارسال‌شده توسط کاربر؛ هر سه تبدیل درست‌اند.",
+      "template_family_id": "FAM-003",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "single_review_only",
+      "adjudication_status": "not_independently_adjudicated",
+      "source_provenance": {
+        "kind": "user_submitted_math_work",
+        "origin": "current_project_conversation; no personal identifiers included",
+        "sample_id": "USR-003",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "5",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v1; not independently adjudicated",
+      "annotation_review_history": [
+        {
+          "rubric_version": "rubric_v1",
+          "event": "original_provisional_annotation",
+          "review_status": "single_curator_provisional"
+        },
+        {
+          "rubric_version": "rubric_v2_1",
+          "event": "TASK-010_re_review",
+          "date": "2026-11-28",
+          "outcome": "compressed_proposal_recorded; shipped_label_remains_expanded",
+          "proposal_id": "PROPOSED-USR-003-ANN-01",
+          "adjudication_status": "pending_human_adjudication"
+        }
+      ]
+    },
+    {
+      "sample_id": "REF-T1",
+      "source_type": "assistant_reference",
+      "equation": "3(x-4)=21",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-12=21",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=33",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=11",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "11",
+      "diagnostic_note": "حل مرجع تولیدشده توسط دستیار؛ دادهٔ عملکرد دانش‌آموز نیست.",
+      "template_family_id": "FAM-004",
+      "expected_solution_set": "UNIQUE(11)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "assistant_reference",
+      "adjudication_status": "not_applicable_reference",
+      "source_provenance": {
+        "kind": "assistant_generated_reference_solution",
+        "origin": "TASK-002 reference answer set; generated by assistant",
+        "sample_id": "REF-T1",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "11",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "11",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "REF-T2",
+      "source_type": "assistant_reference",
+      "equation": "5(x+2)=35",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "5x+10=35",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "5x=25",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "5",
+      "diagnostic_note": "حل مرجع تولیدشده توسط دستیار؛ دادهٔ عملکرد دانش‌آموز نیست.",
+      "template_family_id": "FAM-005",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "assistant_reference",
+      "adjudication_status": "not_applicable_reference",
+      "source_provenance": {
+        "kind": "assistant_generated_reference_solution",
+        "origin": "TASK-002 reference answer set; generated by assistant",
+        "sample_id": "REF-T2",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "5",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "REF-T3",
+      "source_type": "assistant_reference",
+      "equation": "6x-7=2x+13",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "4x=20",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "x=5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "5",
+      "diagnostic_note": "حل مرجع تولیدشده توسط دستیار؛ یک مسیر فشرده با حذف نمایش عملیات میانی. فشردگی در evidence_coverage ثبت می‌شود؛ هیچ ادعایی دربارهٔ مراحل پنهان نشده است.",
+      "template_family_id": "FAM-006",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "assistant_reference",
+      "adjudication_status": "not_applicable_reference",
+      "source_provenance": {
+        "kind": "assistant_generated_reference_solution",
+        "origin": "TASK-002 reference answer set; generated by assistant",
+        "sample_id": "REF-T3",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 2,
+      "expected_candidate_answers": [
+        {
+          "value": "5",
+          "source_step": 2,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "REF-T4",
+      "source_type": "assistant_reference",
+      "equation": "2(3x-4)=16",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "6x-8=16",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "6x=24",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=4",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "4",
+      "diagnostic_note": "حل مرجع تولیدشده توسط دستیار؛ دادهٔ عملکرد دانش‌آموز نیست.",
+      "template_family_id": "FAM-007",
+      "expected_solution_set": "UNIQUE(4)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "assistant_reference",
+      "adjudication_status": "not_applicable_reference",
+      "source_provenance": {
+        "kind": "assistant_generated_reference_solution",
+        "origin": "TASK-002 reference answer set; generated by assistant",
+        "sample_id": "REF-T4",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "4",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "4",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "REF-T5",
+      "source_type": "assistant_reference",
+      "equation": "7x+5=3x-11",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "4x=-16",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "x=-4",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "-4",
+      "diagnostic_note": "حل مرجع تولیدشده توسط دستیار؛ یک مسیر فشرده با حذف نمایش عملیات میانی. فشردگی در evidence_coverage ثبت می‌شود؛ هیچ ادعایی دربارهٔ مراحل پنهان نشده است.",
+      "template_family_id": "FAM-008",
+      "expected_solution_set": "UNIQUE(-4)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "assistant_reference",
+      "adjudication_status": "not_applicable_reference",
+      "source_provenance": {
+        "kind": "assistant_generated_reference_solution",
+        "origin": "TASK-002 reference answer set; generated by assistant",
+        "sample_id": "REF-T5",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "-4",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 2,
+      "expected_candidate_answers": [
+        {
+          "value": "-4",
+          "source_step": 2,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-001",
+      "source_type": "synthetic_error",
+      "equation": "3(x-4)=21",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-4=21",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=25",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=25/3",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "distributive_property",
+      "gold_answer": "11",
+      "diagnostic_note": "ضریب ۳ در جملهٔ ثابتِ داخل پرانتز توزیع نشده است.",
+      "template_family_id": "FAM-004",
+      "expected_solution_set": "UNIQUE(11)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-001",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "25/3",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "25/3",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-002",
+      "source_type": "synthetic_error",
+      "equation": "3(x-4)=21",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-12=21",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=21+12=32",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=32/3",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 2,
+      "error_type": "arithmetic_error",
+      "gold_answer": "11",
+      "diagnostic_note": "عملیات معکوس درست انتخاب شده، اما ۲۱+۱۲ به‌اشتباه ۳۲ محاسبه شده است.",
+      "template_family_id": "FAM-004",
+      "expected_solution_set": "UNIQUE(11)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-002",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "32/3",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "32/3",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-003",
+      "source_type": "synthetic_error",
+      "equation": "5(x+2)=35",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "5x+2=35",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "5x=33",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=33/5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "distributive_property",
+      "gold_answer": "5",
+      "diagnostic_note": "ضریب ۵ در عدد ۲ ضرب نشده است.",
+      "template_family_id": "FAM-005",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-003",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "33/5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "33/5",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-004",
+      "source_type": "synthetic_error",
+      "equation": "5(x+2)=35",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "5x+10=35",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "5x=35+10=45",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=9",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 2,
+      "error_type": "constant_sign_or_transposition_error",
+      "gold_answer": "5",
+      "diagnostic_note": "برای حذف ۱۰ باید از دو طرف ۱۰ کم شود، نه اینکه ۱۰ اضافه شود.",
+      "template_family_id": "FAM-005",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-004",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "9",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "9",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-005",
+      "source_type": "synthetic_error",
+      "equation": "6x-7=2x+13",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "6x+2x=13+7",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "8x=20",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=2.5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "variable_transposition_sign",
+      "gold_answer": "5",
+      "diagnostic_note": "با انتقال ۲x به سمت چپ، باید از دو طرف ۲x کم شود؛ نه اینکه علامت آن مثبت شود.",
+      "template_family_id": "FAM-006",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-005",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5/2",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "5/2",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-006",
+      "source_type": "synthetic_error",
+      "equation": "6x-7=2x+13",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "6x-2x=13-7",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "4x=6",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=1.5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "constant_sign_or_transposition_error",
+      "gold_answer": "5",
+      "diagnostic_note": "با انتقال ۷- به سمت راست، باید ۷+ شود.",
+      "template_family_id": "FAM-006",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-006",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "3/2",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "3/2",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-007",
+      "source_type": "synthetic_error",
+      "equation": "2(3x-4)=16",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "6x-4=16",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "6x=20",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=10/3",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "distributive_property",
+      "gold_answer": "4",
+      "diagnostic_note": "ضریب ۲ در عدد ۴- ضرب نشده است؛ جملهٔ ثابت باید ۸- شود.",
+      "template_family_id": "FAM-007",
+      "expected_solution_set": "UNIQUE(4)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-007",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "10/3",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "10/3",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-008",
+      "source_type": "synthetic_error",
+      "equation": "2(3x-4)=16",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "6x-8=16",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "6x=16-8=8",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=4/3",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 2,
+      "error_type": "constant_sign_or_transposition_error",
+      "gold_answer": "4",
+      "diagnostic_note": "برای حذف ۸- باید ۸ به دو طرف اضافه شود.",
+      "template_family_id": "FAM-007",
+      "expected_solution_set": "UNIQUE(4)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-008",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "4/3",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "4/3",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-009",
+      "source_type": "synthetic_error",
+      "equation": "7x+5=3x-11",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "7x+3x=-11-5",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "10x=-16",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=-1.6",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "variable_transposition_sign",
+      "gold_answer": "-4",
+      "diagnostic_note": "با انتقال ۳x به سمت چپ، باید علامت آن منفی شود.",
+      "template_family_id": "FAM-008",
+      "expected_solution_set": "UNIQUE(-4)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-009",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "-8/5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "-8/5",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "SYN-010",
+      "source_type": "synthetic_error",
+      "equation": "7x+5=3x-11",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "7x-3x=-11+5",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "4x=-6",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=-1.5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "incorrect",
+      "first_error_step": 1,
+      "error_type": "constant_sign_or_transposition_error",
+      "gold_answer": "-4",
+      "diagnostic_note": "با انتقال ۵+ به سمت راست، باید ۵- شود.",
+      "template_family_id": "FAM-008",
+      "expected_solution_set": "UNIQUE(-4)",
+      "expected_answer_check": "incorrect",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "SYN-010",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "-3/2",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "-3/2",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "HN-001",
+      "source_type": "synthetic_hard_negative",
+      "equation": "3(x-4)=21",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "x-4=7",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "x=11",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "11",
+      "diagnostic_note": "روش صحیح جایگزین: ابتدا دو طرف بر ۳ تقسیم شده‌اند؛ باز کردن پرانتز الزامی نیست.",
+      "template_family_id": "FAM-004",
+      "expected_solution_set": "UNIQUE(11)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "HN-001",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "11",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 2,
+      "expected_candidate_answers": [
+        {
+          "value": "11",
+          "source_step": 2,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "HN-002",
+      "source_type": "synthetic_hard_negative",
+      "equation": "5(x+2)=35",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "x+2=7",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "x=5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "5",
+      "diagnostic_note": "روش صحیح جایگزین: ابتدا دو طرف بر ۵ تقسیم شده‌اند.",
+      "template_family_id": "FAM-005",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "HN-002",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 2,
+      "expected_candidate_answers": [
+        {
+          "value": "5",
+          "source_step": 2,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "HN-003",
+      "source_type": "synthetic_hard_negative",
+      "equation": "6x-7=2x+13",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "6x=2x+20",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "4x=20",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "5",
+      "diagnostic_note": "ابتدا به هر دو طرف ۷ اضافه شده؛ سپس ۲x از هر دو طرف کم شده است.",
+      "template_family_id": "FAM-006",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "HN-003",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "5",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "HN-004",
+      "source_type": "synthetic_hard_negative",
+      "equation": "7x+5=3x-11",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "7x=3x-16",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "4x=-16",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=-4",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "-4",
+      "diagnostic_note": "ابتدا از هر دو طرف ۵ کم شده؛ سپس از هر دو طرف ۳x کم شده است.",
+      "template_family_id": "FAM-008",
+      "expected_solution_set": "UNIQUE(-4)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "HN-004",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "-4",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "-4",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "HN-005",
+      "source_type": "synthetic_hard_negative",
+      "equation": "2(3x-4)=16",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-4=8",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=12",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=4",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "4",
+      "diagnostic_note": "روش صحیح جایگزین: ابتدا دو طرف بر ۲ تقسیم شده‌اند و سپس پرانتز باز نشده است.",
+      "template_family_id": "FAM-007",
+      "expected_solution_set": "UNIQUE(4)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "expanded",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "HN-005",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "4",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "4",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "AB-001",
+      "source_type": "synthetic_abstention",
+      "equation": null,
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-12=21",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=33",
+          "line_role": "equation"
+        },
+        {
+          "step": 3,
+          "expression": "x=11",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "abstain_missing_context",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": null,
+      "diagnostic_note": "معادلهٔ اولیه موجود نیست؛ درستی مسیر نسبت به خط اول قابل بررسی است، اما ارتباط آن با سؤال اصلی قابل تأیید نیست.",
+      "template_family_id": "FAM-MISSING-CONTEXT",
+      "expected_solution_set": null,
+      "expected_answer_check": "not_verifiable",
+      "expected_process_assessment": "not_verifiable",
+      "abstain_step": null,
+      "expected_evidence_coverage": "missing_context",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": "missing_context",
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "AB-001",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "11",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "11",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Original source problem is absent; relationship to a source equation cannot be checked.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "AB-002",
+      "source_type": "synthetic_abstention",
+      "equation": "3(x-4)=21",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-12=21",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "3x=3?",
+          "line_role": "unknown"
+        },
+        {
+          "step": 3,
+          "expression": "x=11",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "abstain_ambiguous_input",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "11",
+      "diagnostic_note": "نماد مرحلهٔ ۲ مبهم است؛ سامانه نباید از روی جواب پایانی، متن ناخوانا را حدس بزند. باید درخواست بازنویسی یا تصویر واضح‌تر کند.",
+      "template_family_id": "FAM-004",
+      "expected_solution_set": "UNIQUE(11)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": 2,
+      "expected_evidence_coverage": "ambiguous",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": "unknown_character",
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "AB-002",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "11",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 3,
+      "expected_candidate_answers": [
+        {
+          "value": "11",
+          "source_step": 3,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "AB-003",
+      "source_type": "synthetic_abstention",
+      "equation": "3(x-4)=21",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "3x-12=21",
+          "line_role": "equation"
+        }
+      ],
+      "expected_status": "incomplete_no_visible_error",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "11",
+      "diagnostic_note": "مرحلهٔ موجود صحیح است، اما حل ناتمام است؛ نبود پاسخ نهایی خطا محسوب نمی‌شود.",
+      "template_family_id": "FAM-004",
+      "expected_solution_set": "UNIQUE(11)",
+      "expected_answer_check": "not_available",
+      "expected_process_assessment": "partially_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "incomplete",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "AB-003",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": null,
+      "input_mode": "typed",
+      "expected_candidate_source": null,
+      "expected_candidate_step": null,
+      "expected_candidate_answers": [],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "The displayed prefix is parseable and no terminal solved result is supplied.",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    },
+    {
+      "sample_id": "AB-004",
+      "source_type": "synthetic_process_coverage",
+      "equation": "6x-7=2x+13",
+      "student_steps": [
+        {
+          "step": 1,
+          "expression": "4x=20",
+          "line_role": "equation"
+        },
+        {
+          "step": 2,
+          "expression": "x=5",
+          "line_role": "answer_statement"
+        }
+      ],
+      "expected_status": "correct",
+      "first_error_step": null,
+      "error_type": null,
+      "gold_answer": "5",
+      "diagnostic_note": "همان ورودی REF-T3 و FIN-002؛ مراحل نمایش‌داده‌شده از نظر مجموعهٔ جواب معتبرند. فشردگی فقط در evidence_coverage ثبت می‌شود و status جداگانه نمی‌سازد.",
+      "template_family_id": "FAM-006",
+      "expected_solution_set": "UNIQUE(5)",
+      "expected_answer_check": "correct",
+      "expected_process_assessment": "visible_steps_verified",
+      "abstain_step": null,
+      "expected_evidence_coverage": "compressed",
+      "expected_scope_version": "linear_equations_1var_v0.2.4",
+      "expected_abstain_reason": null,
+      "labeling_status": "synthetic_expected_label",
+      "adjudication_status": "not_applicable_synthetic",
+      "source_provenance": {
+        "kind": "synthetic_fixture",
+        "origin": "hand-authored controlled test fixture",
+        "sample_id": "AB-004",
+        "record_sha256": null,
+        "hash_status": "NOT_RUN_pending_canonical_recomputation",
+        "artifact_version": "Dataset v0.3.3",
+        "parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+      },
+      "expected_candidate_answer": "5",
+      "input_mode": "typed",
+      "expected_candidate_source": "answer_statement",
+      "expected_candidate_step": 2,
+      "expected_candidate_answers": [
+        {
+          "value": "5",
+          "source_step": 2,
+          "source_role": "answer_statement",
+          "source_kind": "answer_statement"
+        }
+      ],
+      "expected_candidate_solution_set": null,
+      "expected_candidate_solution_set_source": null,
+      "expected_candidate_solution_set_step": null,
+      "expected_candidate_solution_sets": [],
+      "expected_evidence_coverage_basis": "Provisional curator label: at least one displayed transition combines two or more independent elementary operations in the declared atomization rubric (rubric_v2_1).",
+      "evidence_coverage_annotation_method": "single_curator_provisional_rubric_v2_1; not independently adjudicated"
+    }
+  ],
+  "migration_from_v0_2": "{'source_sha256': '6116be204b3bfc370f9e8e4e1dbe5062231d5a8629dc911a5ba28467bb38bc32', 'changes': ['Removed answer_correct_process_unverifiable from status enum.', 'Re-labeled AB-004 as correct with process_assessment=visible_steps_verified and evidence_coverage=compressed (corrected stale prose that said partially_verified).', 'Kept REF-T3 and REF-T5 status=correct; marked their evidence as compressed.', 'Added line_role, answer_check, process_assessment, evidence_coverage, expected_solution_set, abstain_step, template_family_id.', 'Kept all 27 IDs and original source text; original v0.2 not overwritten.', 'v0.3.1: merged error taxonomy; abstain reason, coverage, scope version, provenance, labeling/adjudication fields.'], 'review_status': 'schema_migrated_pending_independent_audit'} v0.3.2 added input_mode, structured candidate fields, exact rational backfill, annotation metadata. v0.3.3 (TASK-010): scope v0.2.4; AB-002 process_assessment=partially_verified (verified prefix); SYN-005/006/009/010 coverage=compressed under rubric_v2_1; record_sha256 reset to null pending canonical recomputation; USR-001..003 source content and labels untouched (USR-003 compressed proposal PENDING human adjudication, not applied). R1 (2026-11-28): QP2A audit corrections; USR-001..003 gain annotation_review_history (metadata only; source content and shipped labels untouched); USR-003 compressed proposal remains PENDING.",
+  "source_provenance": {
+    "parent_file": "fahmyar_dataset_v0_3.json",
+    "derived_on": "2026-11-28",
+    "sha256_parent": "71a848a5e18028814ea9b179bf07fdfaab955399d5f137a0e5060078fbb0ddf9",
+    "revision": "TASK-010 v0.3.3; audit-corrected merge of Dataset v0.3.2 with adjudicated deltas.",
+    "parent_artifact": "fahmyar_dataset_v0_3_2.json (as embedded in FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt)",
+    "parent_sha256": "UNKNOWN_preimage_not_supplied",
+    "historical_hash_note": "Legacy parent hash strings are retained as historical claims only; verification UNKNOWN until exact parent artifacts are supplied."
+  }
+}

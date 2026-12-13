@@ -1,0 +1,62 @@
+KHARAZMI_MAX_RUN
+PROTOCOL_VERSION: 3.0.0
+TASK_ID: KH-MAX-FINAL-PRELAPTOP-20261209-001
+DATE_UTC: 2026-12-09
+INPUT_ARTIFACTS_AND_HASHES:
+- MAX_KHWARAZMI_ACTIVATION_PROMPT_v3_0_FA.md SHA256 b281d7fa0e4ca0d595adc776769545a7778559e90466110a8efbac1c231ca62a (verified)
+- Parent project continuation v0.8.0 SHA256 0e6dfec81e3d898fc3d45cde31abc4dc168c721cef83034027b314631802a403 (verified in parent bundle)
+SELECTED_EFFORT_LEVEL: E3
+SETTING_STATUS: NOT_OBSERVABLE
+EXECUTION_MODE: CODE_EXECUTED; LOCAL_TESTS_ONLY; NO_DEPLOYMENT
+SCOPE: final pre-laptop reproducibility fix, Windows handoff preparation, evidence reconciliation, defensive red-team scoping and Gate review.
+HARD_CONSTRAINT_CHECK:
+- mandatory spend zero: PASS (no paid service/account/card/credit enabled)
+- Cloud-only product runtime: PASS (local loopback explicitly dev/demo only)
+- privacy/minimization: PASS within local build (no user personal data or external-model handoff)
+- student ownership: PARTIAL (student defense still needed)
+- official festival rule compliance: UNKNOWN (specialist official guideline not authenticated)
+- unresolved human labels unchanged: PASS
+VERIFIED_FACTS:
+- base v0.8.0 solver files are hash-identical for five compared modules with v0.8.1.
+- API smoke assertion corrected to evaluate actual installed dependency floors.
+- full pytest 462/462, contract registry 126/126, planner 262/262, API 14/14.
+- B/C 2,080; E 1,690; learning 5,000, zero mismatch within audited scope.
+- TASK010 181 records / 2,634 comparisons / zero mismatches; R6 70/70.
+SOURCE_CLAIMS:
+- v0.8.1 includes two test-tool bootstrap fixes and API preflight smoke accuracy fix; solver source unchanged.
+ASSUMPTIONS:
+- Windows laptop has a supported 64-bit Python 3.11+ and can reach official PyPI for dependency installation. This must be verified on device.
+UNKNOWN / NOT_RUN / BLOCKED:
+- patched dependency install, vulnerability DB audit, clean-room resolver/hash lock, signature.
+- fresh D 10k in v0.8.1 NOT_RUN_RESOURCE_LIMIT; v0.8.0 D report is carry-forward only.
+- Cloud, blind holdout custody, educational study, license, external audits, student defense and official festival specialist rubric remain open.
+ACTIONS_ACTUALLY_EXECUTED:
+- read v3.0 activation protocol and relevant project state.
+- corrected source-checkout bootstrap and preflight API smoke expected-status logic.
+- executed full regression, static checks, planner, API smoke, selected independent oracles, legacy checks and corpus reconstruction.
+- prepared Windows preflight/install/verify/local-preview/dependency-audit scripts.
+TOOLS_AND_PERMISSIONS:
+- local file and shell tools only; web search only for public advisory and festival-rule verification.
+- no external account, payment, deployment or model handoff.
+TESTS_AND_RAW_RESULTS:
+- pytest 462 passed; operation contracts 126; planner 262; API 14; B/C 2,080; E 1,690; learning 5,000; TASK010 181/181; R6 70/70.
+SECURITY_AND_PRIVACY_CHECK:
+- dependency floor preflight FAIL in builder (FastAPI 0.128.2; Pydantic 2.13.5).
+- app-specific red-team is partial; 30-case KMX matrix not claimed fully executed.
+COST_AND_CLOUD_CHECK:
+- no required spend or cloud call; deployment BLOCKED and not attempted.
+STUDENT_OWNERSHIP_CHECK:
+- laptop handoff enables student-run install/tests; live code walk-through and defense NOT_RUN.
+MER_SCORE: PROVISIONAL; no independent score. Textual rubric only.
+GATES_CHANGED:
+- no gate closure. G0 PARTIAL/UNKNOWN; G1 PARTIAL; G2 NOT_RUN; G3 BLOCKED; G4 NOT_RUN.
+DELIVERABLES:
+- v0.8.1 code archive, wheel, Windows laptop handoff kit, source reports and checksums.
+RISKS_AND_OPEN_ISSUES:
+- package registry/network unavailable in builder; Windows dependency install still needs public PyPI reachability.
+- project license NOT_SET; unresolved annotations; official festival spec not authenticated.
+ROLLBACK_OR_RECOVERY:
+- retain v0.8.0 archive; do not overwrite baseline. If SHA or any regression check fails, stop and use only the verified source archive after diagnosis.
+NEXT_SINGLE_BEST_ACTION:
+- run 00 preflight and 01 prepare on Windows; only proceed after hash verification, dependency floors and pip check pass.
+FINAL_STATUS: PARTIAL

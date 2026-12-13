@@ -1,0 +1,72 @@
+{
+  "runtime_version": "0.5.0-alpha",
+  "scope_version": "linear_equations_1var_v0.2.4",
+  "dataset_count": 27,
+  "vector_count": 154,
+  "total_count": 181,
+  "field_comparisons": 2634,
+  "field_mismatch_count": 0,
+  "runtime_schema": {
+    "schema_id": "fahmyar:runtime_output:linear_equations_1var_v0.2.4:r1",
+    "validated_records": 181,
+    "errors": 0
+  },
+  "semantic_checks": {
+    "rules_executed": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11"
+    ],
+    "issues": 0
+  },
+  "v12_independent_source_solution_oracle": {
+    "method": "separate recursive-descent affine parser + Fraction arithmetic; no production parser imports; no eval/exec",
+    "checked_records": 181,
+    "matches": 181,
+    "mismatches": 0,
+    "status": "PASS"
+  },
+  "v12_independent_first_error_oracle": {
+    "method": "independent Fraction affine parser + independent role/precedence replay; no production parser imports; no eval/exec",
+    "checked_records": 181,
+    "definite_errors_reproduced": 37,
+    "assessed_records": 181,
+    "matched": 181,
+    "mismatches": 0,
+    "unresolved_records": 0,
+    "status": "PASS",
+    "details": []
+  },
+  "status_expected": {
+    "correct": 75,
+    "incorrect": 37,
+    "abstain_missing_context": 2,
+    "abstain_ambiguous_input": 36,
+    "incomplete_no_visible_error": 6,
+    "abstain_unsupported_scope": 18,
+    "abstain_parse_failure": 4,
+    "abstain_invalid_expression": 3
+  },
+  "status_actual": {
+    "correct": 75,
+    "incorrect": 37,
+    "abstain_missing_context": 2,
+    "abstain_ambiguous_input": 36,
+    "incomplete_no_visible_error": 6,
+    "abstain_unsupported_scope": 18,
+    "abstain_parse_failure": 4,
+    "abstain_invalid_expression": 3
+  },
+  "field_mismatches": [],
+  "schema_errors": [],
+  "semantic_issues": [],
+  "scope_warning": "Regression-only frozen seed corpus; not blind, representative, external, classroom, or competition performance evidence. The V12 source-solution and expected_first_error_step components now use a separate exact parser/replayer. The coverage-rubric check is not claimed as independently recomputed. evidence_coverage is curator metadata, not runtime output. Human adjudication and blind generalization remain NOT_RUN."
+}

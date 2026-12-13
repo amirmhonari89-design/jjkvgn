@@ -1,0 +1,23 @@
+{
+  "schema": "fahmyar.r1.session-lifecycle-patch.v1.1",
+  "timestamp_utc": "2026-12-12T09:32:23.454439+00:00",
+  "backup_directory": "C:\\FAHMYAR_v0.9.8\\backups\\R1_SESSION_LIFECYCLE_20261212_130223_385880",
+  "before_sha256": {
+    "session_store.py": "1fbc25e7fa19306d6afb6f31b28df3b2f1ea060d441f5568176a7dba02a28f0d",
+    "agent.py": "88beb54521a9e5aa0aa04bc93db542fcdf46750cc2a7a41c6501a92b1c627d9e",
+    "api.py": "f6d4146805bdedf9eebfb344c16d6cb70a2ca8ebffcbbb1e22c51f888744103b",
+    "PACKAGE_SHA256_MANIFEST.txt": "5a9984f6bcdd17929fa8feba394ba17d96cb82adde8f375b0254fda93493aa5c"
+  },
+  "after_sha256": {
+    "session_store.py": "c1060f42313f7885c5007ed58e46d7032ab463c7ac3dd4c660c918cd7ea368ad",
+    "agent.py": "f8e7529ce8e4a4ca30344033af036188a09dab34b74d95f513efcc57787e64dc",
+    "api.py": "169193be75cf52b2de49f487289ad07981f106919635b761f25459eb5d576ea8",
+    "test_session_store_lifecycle_r1.py": "f12ae9f8c913caad428012ecba8f84fe2b117098aafb2e88b5c718a38e26ac6e"
+  },
+  "focused_tests": "PASS",
+  "full_pytest": "PASS",
+  "compileall": "PASS",
+  "api_stream_disconnect_close": "IMPLEMENTED_AND_TESTED_BY_FOCUSED_TEST",
+  "reset_timeout_seconds_default": 30,
+  "network_calls": "NONE"
+}

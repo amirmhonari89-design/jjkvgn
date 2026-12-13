@@ -1,0 +1,216 @@
+{
+  "engine_version": "0.2.0-alpha",
+  "operation_count": 52,
+  "domain_count": 11,
+  "operations": [
+    {
+      "operation": "algebra.inequality.solve",
+      "domain": "algebra"
+    },
+    {
+      "operation": "algebra.polynomial.derivative",
+      "domain": "calculus"
+    },
+    {
+      "operation": "algebra.polynomial.evaluate",
+      "domain": "algebra"
+    },
+    {
+      "operation": "algebra.polynomial.simplify",
+      "domain": "algebra"
+    },
+    {
+      "operation": "algebra.polynomial.solve",
+      "domain": "algebra"
+    },
+    {
+      "operation": "arithmetic.evaluate",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "arithmetic.sqrt",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "calculus.polynomial.definite_integral",
+      "domain": "calculus"
+    },
+    {
+      "operation": "calculus.polynomial.integral",
+      "domain": "calculus"
+    },
+    {
+      "operation": "combinatorics.combination",
+      "domain": "discrete_math"
+    },
+    {
+      "operation": "combinatorics.factorial",
+      "domain": "discrete_math"
+    },
+    {
+      "operation": "combinatorics.permutation",
+      "domain": "discrete_math"
+    },
+    {
+      "operation": "complex.add",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "complex.conjugate",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "complex.divide",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "complex.modulus",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "complex.multiply",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "complex.power_integer",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "complex.subtract",
+      "domain": "complex_numbers"
+    },
+    {
+      "operation": "coordinate_geometry.distance",
+      "domain": "geometry"
+    },
+    {
+      "operation": "coordinate_geometry.midpoint",
+      "domain": "geometry"
+    },
+    {
+      "operation": "coordinate_geometry.slope",
+      "domain": "geometry"
+    },
+    {
+      "operation": "fraction.simplify",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "geometry.area",
+      "domain": "geometry"
+    },
+    {
+      "operation": "geometry.perimeter",
+      "domain": "geometry"
+    },
+    {
+      "operation": "geometry.surface_area",
+      "domain": "geometry"
+    },
+    {
+      "operation": "geometry.volume",
+      "domain": "geometry"
+    },
+    {
+      "operation": "linear_algebra.determinant",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "linear_algebra.inverse",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "linear_algebra.solve_system",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "number_theory.factorize",
+      "domain": "number_theory"
+    },
+    {
+      "operation": "number_theory.gcd",
+      "domain": "number_theory"
+    },
+    {
+      "operation": "number_theory.is_prime",
+      "domain": "number_theory"
+    },
+    {
+      "operation": "number_theory.lcm",
+      "domain": "number_theory"
+    },
+    {
+      "operation": "percentage.change",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "percentage.of",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "probability.classical",
+      "domain": "probability"
+    },
+    {
+      "operation": "probability.complement",
+      "domain": "probability"
+    },
+    {
+      "operation": "probability.conditional",
+      "domain": "probability"
+    },
+    {
+      "operation": "probability.independent_product",
+      "domain": "probability"
+    },
+    {
+      "operation": "probability.union",
+      "domain": "probability"
+    },
+    {
+      "operation": "ratio.simplify",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "ratio.split",
+      "domain": "arithmetic"
+    },
+    {
+      "operation": "sequences.arithmetic",
+      "domain": "discrete_math"
+    },
+    {
+      "operation": "sequences.geometric",
+      "domain": "discrete_math"
+    },
+    {
+      "operation": "statistics.describe",
+      "domain": "statistics"
+    },
+    {
+      "operation": "trigonometry.special_angle",
+      "domain": "trigonometry"
+    },
+    {
+      "operation": "vectors.add",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "vectors.cross",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "vectors.dot",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "vectors.magnitude",
+      "domain": "linear_algebra"
+    },
+    {
+      "operation": "vectors.subtract",
+      "domain": "linear_algebra"
+    }
+  ],
+  "catalog_source": "MATH_OPERATION_CATALOG_v1.0_FA.csv"
+}

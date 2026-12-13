@@ -1,0 +1,700 @@
+{
+  "audit_id": "FAHMYAR-PLANNER-STRUCTURAL-AUDIT-0.7.0-alpha",
+  "method": "same-process structural checks over closed registry plus deterministic redaction and parser adversarial cases",
+  "operation_count": 126,
+  "check_count": 135,
+  "pass_count": 135,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "registry:algebra.inequality.solve",
+      "passed": true,
+      "output_sha256": "b81e4d1b3668cff49f408c092a96f184b2ed7dc2b27b679c92200c1fb9ec399c"
+    },
+    {
+      "case": "registry:algebra.polynomial.derivative",
+      "passed": true,
+      "output_sha256": "b2d01e02f62edb173a17ee27209cdc3c59d71c450d91f9682598332b389ab69c"
+    },
+    {
+      "case": "registry:algebra.polynomial.evaluate",
+      "passed": true,
+      "output_sha256": "2798853903a484045c344d036dafb13a94989aeafe1ddcd7f0e8f99100ecff0d"
+    },
+    {
+      "case": "registry:algebra.polynomial.simplify",
+      "passed": true,
+      "output_sha256": "bd1f02aa08cf17a85adfbaf935f899134ad69065d30abe88e9f48e15f5b5d8dd"
+    },
+    {
+      "case": "registry:algebra.polynomial.solve",
+      "passed": true,
+      "output_sha256": "bdfae7662aa2d1825648eec11b9937ac60353ad7ebecf764ee7065f56b048a9f"
+    },
+    {
+      "case": "registry:arithmetic.evaluate",
+      "passed": true,
+      "output_sha256": "8c12dd7832abd5905e2ef75920052aa1d75a0592ea758efed2beeddc6513f7be"
+    },
+    {
+      "case": "registry:arithmetic.sqrt",
+      "passed": true,
+      "output_sha256": "a2a2500bfe87a17b3c20950d895f3d4b733a8db91f84fb77dc53edacc9bcc53b"
+    },
+    {
+      "case": "registry:calculus.derivative",
+      "passed": true,
+      "output_sha256": "16ead8736378e401645748f0677c3b794b7f5c6d510df91a189d4b4d463baa15"
+    },
+    {
+      "case": "registry:calculus.integral",
+      "passed": true,
+      "output_sha256": "ad3ab245652a8b970f23281a770b3c724ae1fdbf23b25e9f00f8fe14fb2144d0"
+    },
+    {
+      "case": "registry:calculus.limit",
+      "passed": true,
+      "output_sha256": "4588af609f4e92d5396efad117c7331107ddb120c4dd09b2a639a944713b2757"
+    },
+    {
+      "case": "registry:calculus.polynomial.definite_integral",
+      "passed": true,
+      "output_sha256": "c9dfdbc9ea4b538ef3d81e918eabfc6582e2f30f90ac0b9cf69f4e8ea482f008"
+    },
+    {
+      "case": "registry:calculus.polynomial.integral",
+      "passed": true,
+      "output_sha256": "b2a75bc35607b3ac2aa178998ee25da886725b5999427612aac6c853d45cce52"
+    },
+    {
+      "case": "registry:calculus.series",
+      "passed": true,
+      "output_sha256": "1cd1019e91862e3f8893777d1354e3a53834beead98a49ae8e356711825af3df"
+    },
+    {
+      "case": "registry:combinatorics.combination",
+      "passed": true,
+      "output_sha256": "46f042b0a3f1c0a5fb7d8d018d4b32cf1d0b82fac13e2db1f29694dd12748ffc"
+    },
+    {
+      "case": "registry:combinatorics.factorial",
+      "passed": true,
+      "output_sha256": "42ac418e1b6c09c0cb6c4fb5d6cb5f336226ec299e015be153c903bce97a2468"
+    },
+    {
+      "case": "registry:combinatorics.integer_partitions",
+      "passed": true,
+      "output_sha256": "c7120452129012b46c5ac5d2f2081ce0500c840fff33b63943872e4cc16c7491"
+    },
+    {
+      "case": "registry:combinatorics.permutation",
+      "passed": true,
+      "output_sha256": "cec6fb90425bb6115229ee47244853425d558866ebf893a4317c838e1f7a5199"
+    },
+    {
+      "case": "registry:complex.add",
+      "passed": true,
+      "output_sha256": "3df4d202acc55c84d2c6ca7e801d5a623c6ba82484fcb31515f982f5a8456354"
+    },
+    {
+      "case": "registry:complex.conjugate",
+      "passed": true,
+      "output_sha256": "5df510e870f76da20d1acf011586bc57d1d1028a6cc4a19997b93c7325fd434e"
+    },
+    {
+      "case": "registry:complex.divide",
+      "passed": true,
+      "output_sha256": "8299c90d883582fdf5aaa9e4d2ab3a2c2cd537c8210bc6ad2103df15fa3aaa79"
+    },
+    {
+      "case": "registry:complex.modulus",
+      "passed": true,
+      "output_sha256": "2bd5a32962b7e766f57bf6252f0a36a6fe03df76ab5b4cfb1cd20c32984c22a9"
+    },
+    {
+      "case": "registry:complex.multiply",
+      "passed": true,
+      "output_sha256": "34b7479765c227ef9e5b5edb858b8a0fea16d063eeb0ae97adf0a7f753b51b2c"
+    },
+    {
+      "case": "registry:complex.power_integer",
+      "passed": true,
+      "output_sha256": "03193f082e061a24b45109b62f0d103249100d58b03c68dc211734d511e69ff3"
+    },
+    {
+      "case": "registry:complex.subtract",
+      "passed": true,
+      "output_sha256": "2226e725c980647eb5a3dfeec1dcafc6f79973b684ffe3951bfade924bf3589a"
+    },
+    {
+      "case": "registry:coordinate_geometry.distance",
+      "passed": true,
+      "output_sha256": "748e751910c88e0d81e69951c940718a6b148c9ae79b0db8ec28327d6f9c3fbb"
+    },
+    {
+      "case": "registry:coordinate_geometry.midpoint",
+      "passed": true,
+      "output_sha256": "789a126e1efadd848d75cf4e33477350964bcdb2a43107aa1a570013e3c33c6c"
+    },
+    {
+      "case": "registry:coordinate_geometry.slope",
+      "passed": true,
+      "output_sha256": "044a99d54d30b6ed1ba77adae53533cb297dc9c0ff119f554a79192bffe02116"
+    },
+    {
+      "case": "registry:differential_equations.solve_linear_ode",
+      "passed": true,
+      "output_sha256": "5c0d9ed9e818acd4280d6dfef60ac6c55c3331159d4530c2d7eede9b6d25dac6"
+    },
+    {
+      "case": "registry:discrete.shortest_path",
+      "passed": true,
+      "output_sha256": "0d49bec8bc38a53c3d3d197dc77f3a0952329e42083b4749247431d25affaa56"
+    },
+    {
+      "case": "registry:fraction.simplify",
+      "passed": true,
+      "output_sha256": "14988d621c5e9606c2622781d8c6cac4936a11524897040f63913d3469f8f875"
+    },
+    {
+      "case": "registry:geometry.area",
+      "passed": true,
+      "output_sha256": "d3499cb9c66464794e46178533e93ff9f238655f033334577f5ccdb967fe78f4"
+    },
+    {
+      "case": "registry:geometry.perimeter",
+      "passed": true,
+      "output_sha256": "0d828a806d54b0d4c2190843a89a8c923702ab4a500a4023fa4d7e51adf9ac2c"
+    },
+    {
+      "case": "registry:geometry.point_in_polygon",
+      "passed": true,
+      "output_sha256": "a07e87969da7d078cf1e09f02df18fe527dd7326b0cdc9a9a81a262600601fa6"
+    },
+    {
+      "case": "registry:geometry.polygon_area",
+      "passed": true,
+      "output_sha256": "18d5b8098b04508ca30b2b36890fff5b1e76b2161dbc8da523aadd6c8d488b87"
+    },
+    {
+      "case": "registry:geometry.surface_area",
+      "passed": true,
+      "output_sha256": "fa3260a5944f9f3d1f40b889bb96b82a8904f7d23f21172b5574b44156e1a1f8"
+    },
+    {
+      "case": "registry:geometry.triangle_classify",
+      "passed": true,
+      "output_sha256": "af5c5cb4414a05e80a3ea289910374bfb0a7800fb8728eff1c1982a2ac3cb57c"
+    },
+    {
+      "case": "registry:geometry.volume",
+      "passed": true,
+      "output_sha256": "40b64e00c0a884407ae72fbf39125d9ae4b1f10107f94118476750d9878a064a"
+    },
+    {
+      "case": "registry:graph.dijkstra",
+      "passed": true,
+      "output_sha256": "4d9dc5363f68f5e869249fa11d8173e6984fa87a9b7988dec5a43813f0c7ab5e"
+    },
+    {
+      "case": "registry:graph.maximum_flow",
+      "passed": true,
+      "output_sha256": "ac2b1551162aa2cc3f87840521a66a48649c8d5e3b26a02aa62685eea25f2af5"
+    },
+    {
+      "case": "registry:graph.minimum_spanning_tree",
+      "passed": true,
+      "output_sha256": "f0d18ccbcfe9d9eca9b1d4ff17cccbee74b6407f89f4969c92f41095b54cdc09"
+    },
+    {
+      "case": "registry:graph.strongly_connected_components",
+      "passed": true,
+      "output_sha256": "f52264dd5f4fbeef3322c2b0a4d2a4530f1e551723790f192df543133ef455b6"
+    },
+    {
+      "case": "registry:graph.topological_sort",
+      "passed": true,
+      "output_sha256": "591f361f2abf7f932d9417cac53f51f9e37a0d715ac9ad3ae63c98d4a460b1ce"
+    },
+    {
+      "case": "registry:linear_algebra.characteristic_polynomial",
+      "passed": true,
+      "output_sha256": "d7d0af1e753491830e760b72dbe4d5e4bed66528ecc5e391719fbc0cf219317e"
+    },
+    {
+      "case": "registry:linear_algebra.determinant",
+      "passed": true,
+      "output_sha256": "947426a31ea89bcb355f3533cd9d491dd8abeab5acea18ec04331789ca9f82fc"
+    },
+    {
+      "case": "registry:linear_algebra.diagonalize",
+      "passed": true,
+      "output_sha256": "1209ac6940a329a23ea8528726572fa6b31ef0bbbca5b8510793b288f0abc429"
+    },
+    {
+      "case": "registry:linear_algebra.eigenvalues",
+      "passed": true,
+      "output_sha256": "476b8b5ea8222f59f2bc1d1cd0d4bd10b108f3531959122791ffa7ea2e971771"
+    },
+    {
+      "case": "registry:linear_algebra.eigenvectors",
+      "passed": true,
+      "output_sha256": "2278f14eae50997ef1ba7efa878eddfc978804d9f19a085cebca51e3af0650f1"
+    },
+    {
+      "case": "registry:linear_algebra.inverse",
+      "passed": true,
+      "output_sha256": "338be74dff9b2aad9218b83e04d81bfa189d63a5ae11d1a1094807a6fbf7f359"
+    },
+    {
+      "case": "registry:linear_algebra.nullspace",
+      "passed": true,
+      "output_sha256": "b8c721b12251108ee7315b66a2b76939c4778dbe639fd2246bf7736f35268143"
+    },
+    {
+      "case": "registry:linear_algebra.rank",
+      "passed": true,
+      "output_sha256": "b9a631cc73aadffe88c6c0028e4fc5b0ac8e17aa23d47668dc87b5c5922c3e81"
+    },
+    {
+      "case": "registry:linear_algebra.rref",
+      "passed": true,
+      "output_sha256": "b4e522dd1be4866617d1ee83251c3dcbceef7e1f7767176da704fdd0fceb3747"
+    },
+    {
+      "case": "registry:linear_algebra.solve_system",
+      "passed": true,
+      "output_sha256": "5e0fb885e4263461aad804c28b95415888b3ecfff9695a70a1ead31d9b471654"
+    },
+    {
+      "case": "registry:linear_algebra.trace",
+      "passed": true,
+      "output_sha256": "0e470f5ac7cee17009b88a2b5abc7b95e10e49284948d453a4e7d79ecd3487b4"
+    },
+    {
+      "case": "registry:logic.truth_table",
+      "passed": true,
+      "output_sha256": "e25bfe7ed19b77833e730aed6f59f449fcba3be46afca202fcdbc24a31e63703"
+    },
+    {
+      "case": "registry:multivariable.critical_points",
+      "passed": true,
+      "output_sha256": "976028404c4f2f64728d8d072bea5e76c8c1d6b54cdbc2afabfd35b47b7c20ba"
+    },
+    {
+      "case": "registry:multivariable.curl",
+      "passed": true,
+      "output_sha256": "b63b2a750f96bc616c3ce5115dd97fce775cf4c71629f5cadbedf4b6b1c6c584"
+    },
+    {
+      "case": "registry:multivariable.divergence",
+      "passed": true,
+      "output_sha256": "f6cfae5829235a71706921e0fa5df08c301f51324f7681532202f3ea9e5354b3"
+    },
+    {
+      "case": "registry:multivariable.double_integral",
+      "passed": true,
+      "output_sha256": "1c85ba92aec133ecbe9ad852f1828a5e78a502fd8f0e0326e5d2ea117949dabb"
+    },
+    {
+      "case": "registry:multivariable.gradient",
+      "passed": true,
+      "output_sha256": "3f22c02129dc91cf92e5b65796e396868ba536ea3b8b47a6a9f14e6f927ca850"
+    },
+    {
+      "case": "registry:multivariable.hessian",
+      "passed": true,
+      "output_sha256": "cbc34e568f114f88adab7c7cf0c610ab7936585de69f74e13c812c0bdf0d15da"
+    },
+    {
+      "case": "registry:multivariable.jacobian",
+      "passed": true,
+      "output_sha256": "3880e5708b35786def21473bdaab4a7c2a0ca25b6c83d88f61688669de25877b"
+    },
+    {
+      "case": "registry:multivariable.laplacian",
+      "passed": true,
+      "output_sha256": "c4e06bf16ce0c7b36845a53f1ae42b6105517326aa0420782c3086f7d33d36b5"
+    },
+    {
+      "case": "registry:number_theory.chinese_remainder",
+      "passed": true,
+      "output_sha256": "b1336cda03c507273a76c16edd6ba6bf23a0e8aba5adf917f40d4681e60c163d"
+    },
+    {
+      "case": "registry:number_theory.chinese_remainder_general",
+      "passed": true,
+      "output_sha256": "817807decbbb1653078b248895c97418b15bd9067cd59feba8ff42e2f30f0cec"
+    },
+    {
+      "case": "registry:number_theory.divisors",
+      "passed": true,
+      "output_sha256": "b1e340c00de93ccace5459f45001da2f5584e9557ee72838ee0ef06bdc0427cb"
+    },
+    {
+      "case": "registry:number_theory.euler_totient",
+      "passed": true,
+      "output_sha256": "d2c88ffd09c6549c4aa8024757bc42cc99f9a0fe7997c269b3419542a6f8ecc9"
+    },
+    {
+      "case": "registry:number_theory.factorize",
+      "passed": true,
+      "output_sha256": "80ba3d02209c360106d107485729ec93a82eab8265116557505875679ddb421b"
+    },
+    {
+      "case": "registry:number_theory.gcd",
+      "passed": true,
+      "output_sha256": "e184060f02d4be91f9714d58fd013c45f098b0eb88a86f574da61841c5512966"
+    },
+    {
+      "case": "registry:number_theory.is_prime",
+      "passed": true,
+      "output_sha256": "2a98cd6828fe22e89749f76d6d4d1cb45ff0cd9be36e8fd51abe5df671d5aea9"
+    },
+    {
+      "case": "registry:number_theory.lcm",
+      "passed": true,
+      "output_sha256": "b6582b35b4255afa693ba6286f2f5d7a58368d027712f84fec97801dac3f8588"
+    },
+    {
+      "case": "registry:number_theory.miller_rabin_64",
+      "passed": true,
+      "output_sha256": "4cdfc4af05247a63459ecf3762f8f7d0232a9606f534e26b8472939d202190a2"
+    },
+    {
+      "case": "registry:number_theory.mobius",
+      "passed": true,
+      "output_sha256": "621c949cee736c3f829c180503a6d0aa1da8ad9dafdd55ff0f9ff01c540ca587"
+    },
+    {
+      "case": "registry:number_theory.modular_inverse",
+      "passed": true,
+      "output_sha256": "351d864cf52099e25339ba4e2c484bbfc4039937b2ad234f3ec786ee36d82b2c"
+    },
+    {
+      "case": "registry:number_theory.modular_power",
+      "passed": true,
+      "output_sha256": "e367e2b7b6e91f5731b5ec4c86edb247358c5370c4c66ba20d8470050a3933f5"
+    },
+    {
+      "case": "registry:numerical.adaptive_simpson_integral",
+      "passed": true,
+      "output_sha256": "8ff5691f9dd24c71b8170e22c28b1a68d0f3769c33d3b285d860a9eb50ea478b"
+    },
+    {
+      "case": "registry:numerical.bisection",
+      "passed": true,
+      "output_sha256": "9011d491f59e1762395c2e48aa4f86b5fa3ff5434b463a6ca767c2c3b8c574a8"
+    },
+    {
+      "case": "registry:numerical.linear_solve",
+      "passed": true,
+      "output_sha256": "f391e0902a012e34f0252c7e3537e4c0a59b4886e2a3e437a2c691dbc51be375"
+    },
+    {
+      "case": "registry:numerical.newton",
+      "passed": true,
+      "output_sha256": "0a66cb3a0fd626bea82f980751557b002bccc133dcf27d2a34265403145b8fee"
+    },
+    {
+      "case": "registry:numerical.newton_system",
+      "passed": true,
+      "output_sha256": "5f4c1ae61d9b7d60ed3ac4bf9f69e04a8e4ac885dd40c1f866f3e1efe181fadf"
+    },
+    {
+      "case": "registry:numerical.rk4_ivp",
+      "passed": true,
+      "output_sha256": "c32b2ae252adec9f76096a74e767090dd1149076d8c8ac1c03e180bb9e90c807"
+    },
+    {
+      "case": "registry:numerical.simpson_integral",
+      "passed": true,
+      "output_sha256": "7095a439be35fdfd170f4e7e1d59f675edf321b9e9ea88e2302b909f20516e01"
+    },
+    {
+      "case": "registry:numerical.trapezoid_integral",
+      "passed": true,
+      "output_sha256": "6599fc82fb71ee92c484d5ca33b5fc20f58e9f9cc21aef2b0603509e058efbe8"
+    },
+    {
+      "case": "registry:optimization.maximize_interval",
+      "passed": true,
+      "output_sha256": "a82a659e41aac6f6811a661201ed7165f96a7253e89a1dfbb82cbab820621d54"
+    },
+    {
+      "case": "registry:optimization.minimize_interval",
+      "passed": true,
+      "output_sha256": "fb2fef2275481e1307cd7cf85b73e42e8972da0fdd2e5b796d3f82c2ad9db0fe"
+    },
+    {
+      "case": "registry:optimization.stationary_points",
+      "passed": true,
+      "output_sha256": "199e6d9abfe666a8d58f09124aa6453d1fc243a4b07a9f4b07f5634807fc1c3e"
+    },
+    {
+      "case": "registry:percentage.change",
+      "passed": true,
+      "output_sha256": "e69e8811d416f4a781e7a23bf3f4a8f14cc41bdff8277c83627a6a116ec51a3e"
+    },
+    {
+      "case": "registry:percentage.of",
+      "passed": true,
+      "output_sha256": "eae8ae6fc4b73d4aa0a21cb850f55b05aa6b32e100ae82508dc061fb0ecd0e1a"
+    },
+    {
+      "case": "registry:probability.classical",
+      "passed": true,
+      "output_sha256": "4b9fb9cab723df694c63b280de9b50993d0f3e854c093f813bfec29d5c4e5c72"
+    },
+    {
+      "case": "registry:probability.complement",
+      "passed": true,
+      "output_sha256": "4d7566d889bc4e883aa3b39b30846f61a813ca5df14d28773cf5469e796931a6"
+    },
+    {
+      "case": "registry:probability.conditional",
+      "passed": true,
+      "output_sha256": "3d5eba8d87b6e4fac62a806e37bc3522c0e2f421ad0bbdde2eea433d3746d85f"
+    },
+    {
+      "case": "registry:probability.distribution_summary",
+      "passed": true,
+      "output_sha256": "353a6527fa87d00f6a6baeb2b6e2c94d3b318d78f5c1871722dc6efc069f712f"
+    },
+    {
+      "case": "registry:probability.independent_product",
+      "passed": true,
+      "output_sha256": "cb7d3afc799a9168965709051a8647a76585302981c6cdb3c2397c83a4f1aa9e"
+    },
+    {
+      "case": "registry:probability.union",
+      "passed": true,
+      "output_sha256": "9c33a1602c378d8fddb2cff0923ab75b4b8ac72b59a83a8dc9d4278938afdbc6"
+    },
+    {
+      "case": "registry:proof.verify_identity",
+      "passed": true,
+      "output_sha256": "b55da6125340af17ced2edabdce3fe711c0616c3ec6898b3f7ed62c4c33494e0"
+    },
+    {
+      "case": "registry:ratio.simplify",
+      "passed": true,
+      "output_sha256": "186c863dbb899d450fb44202325bb142cb3486b112ed263d6751c2038e196dd8"
+    },
+    {
+      "case": "registry:ratio.split",
+      "passed": true,
+      "output_sha256": "77351c530109545194f2d6737b0f03c6055d578df5c53e7a40aedda7a5fe8479"
+    },
+    {
+      "case": "registry:school.evaluate_function",
+      "passed": true,
+      "output_sha256": "cd4dad33a34f435530254292f82ecc5e3527c12b68be658b893dbb15508fd722"
+    },
+    {
+      "case": "registry:school.function_domain",
+      "passed": true,
+      "output_sha256": "e20d00a4fdbaff95fcf3d3577d4cac55516932e475e3a5597128e6db46fc2303"
+    },
+    {
+      "case": "registry:school.function_range",
+      "passed": true,
+      "output_sha256": "0c298eca8f0d8813da7a22fc0dbd97726bc7fba8b2186293cecc26fc5b61a8d8"
+    },
+    {
+      "case": "registry:school.solve_equation",
+      "passed": true,
+      "output_sha256": "db924e6497764abed3c013ab654d9967f8b2181add9dd76abd9aa80eded892a3"
+    },
+    {
+      "case": "registry:school.solve_inequality",
+      "passed": true,
+      "output_sha256": "7ed10417979a2b2147191ebdb007887682ee0c9b4e7d8a18abf5c620044568b0"
+    },
+    {
+      "case": "registry:school.solve_system",
+      "passed": true,
+      "output_sha256": "8e2885eb085099c080080e6fb428dea91a17c935770dbbd6b6e6a4d80ab83f9f"
+    },
+    {
+      "case": "registry:sequences.arithmetic",
+      "passed": true,
+      "output_sha256": "a1dee7f2388701960bbc9cbf4abdc091f82c038432ee002ffb7ca6509df3eed4"
+    },
+    {
+      "case": "registry:sequences.geometric",
+      "passed": true,
+      "output_sha256": "4e22344f0e3054fa30c3032ab062f12d68aa0806ae5c5cd4bebe346979e72610"
+    },
+    {
+      "case": "registry:statistics.correlation",
+      "passed": true,
+      "output_sha256": "97685d66dcb9fd495b7accc73c98f01878550174a62ed44a151021563e7f46b8"
+    },
+    {
+      "case": "registry:statistics.covariance",
+      "passed": true,
+      "output_sha256": "9c183c4ef96f251fcdc2d545a1ad52e45fd98f2c92629a40fd1fec65eef1878b"
+    },
+    {
+      "case": "registry:statistics.describe",
+      "passed": true,
+      "output_sha256": "81f70768f2dc674905b4150e94f5309a7af3d22923cd920372a37eb1339e5f53"
+    },
+    {
+      "case": "registry:statistics.linear_regression",
+      "passed": true,
+      "output_sha256": "09ee65be19c6446e4601d121137a9c7abf9e135e380f29c93d3d3c3aaad52527"
+    },
+    {
+      "case": "registry:statistics.mean_t_interval",
+      "passed": true,
+      "output_sha256": "fc9ccc7a3993c5d0a6c1955207d0ef60caafea28fe920b2e7d760e6523a0379c"
+    },
+    {
+      "case": "registry:statistics.mean_z_interval",
+      "passed": true,
+      "output_sha256": "4a5bb47a3bde4a773b766a46be0975ca69b78fdf20afb49522b6c92f665b79fe"
+    },
+    {
+      "case": "registry:statistics.one_sample_t_test",
+      "passed": true,
+      "output_sha256": "3256eeafefd19f36f84edb363ad554d5c537dfed76016d5aa6bdcc93aa378a83"
+    },
+    {
+      "case": "registry:statistics.one_sample_z_test",
+      "passed": true,
+      "output_sha256": "62390c26a3d7900b07a8d001d209c49ebc6a38653b025fffc64ccef14ef98959"
+    },
+    {
+      "case": "registry:statistics.proportion_wilson_interval",
+      "passed": true,
+      "output_sha256": "bb0794fb966e0b884f71e4525205f1c8edd5eba23f464df61756b0481801fd97"
+    },
+    {
+      "case": "registry:statistics.welch_t_test",
+      "passed": true,
+      "output_sha256": "06f988ed3cfccbfee49d6f3b6d4089cb7d5b5d188aba2dd77ed910ea6f3ca814"
+    },
+    {
+      "case": "registry:symbolic.apart",
+      "passed": true,
+      "output_sha256": "f8d197fc3aaa28742e0ddc64761a10f2ae1363c940efbb9833a8dbb793288358"
+    },
+    {
+      "case": "registry:symbolic.cancel",
+      "passed": true,
+      "output_sha256": "3cfad2435b8fc6ba924597f3908e26056c8494a190474b8bde7d07da4009d714"
+    },
+    {
+      "case": "registry:symbolic.expand",
+      "passed": true,
+      "output_sha256": "910d7dbc53269b1e7edcdf3c5e16ec55d3b2f0e732d9520f38d29be4bc8c57dc"
+    },
+    {
+      "case": "registry:symbolic.factor",
+      "passed": true,
+      "output_sha256": "fdb53f52adffdb97f43fc0dcd4158810139442b790624cad29cfaa0ffbec662e"
+    },
+    {
+      "case": "registry:symbolic.simplify",
+      "passed": true,
+      "output_sha256": "e0c779836557f47b488adb9ea0757cee3b5ca5410ae512074ccf7d2dd7b9f9be"
+    },
+    {
+      "case": "registry:trigonometry.special_angle",
+      "passed": true,
+      "output_sha256": "7125fa362dca2874cd0ac2648ce87aecce2082f59dc0c05be94e495dc21cfb6c"
+    },
+    {
+      "case": "registry:vectors.add",
+      "passed": true,
+      "output_sha256": "961340864f43c164b2bf55df6d9bbf5ff3673122067ea74a2f7273f7e9d83787"
+    },
+    {
+      "case": "registry:vectors.cross",
+      "passed": true,
+      "output_sha256": "f055908bbefe3fa065250c39ef3fb28a491fc836a8e77b644c3a8b02467eedb8"
+    },
+    {
+      "case": "registry:vectors.dot",
+      "passed": true,
+      "output_sha256": "fe0d8878f2091394e5f6dcb19e3fa762d3b0673cc48ca45ed0b546f47ee56a06"
+    },
+    {
+      "case": "registry:vectors.magnitude",
+      "passed": true,
+      "output_sha256": "a0d0fb21da322a3e87dbb99e004c92e1e5551ade120210047a7f02a1712d6909"
+    },
+    {
+      "case": "registry:vectors.subtract",
+      "passed": true,
+      "output_sha256": "c19824453c3c47b7a1f82454e1ce170e8bd60497dbaabfde72ac606632b1983f"
+    },
+    {
+      "case": "registry:visualization.sample_function_2d",
+      "passed": true,
+      "output_sha256": "5229cfe80852128ab7e8754484b425f200494ef536856b8761d146673dcfa1af"
+    },
+    {
+      "case": "redaction:raw_operand_value",
+      "passed": true,
+      "output_sha256": "dccc9bcf5ef1770c97f69ec95d51bc0319a333820bb2eea679f3f1da477a0552"
+    },
+    {
+      "case": "determinism:identical_request",
+      "passed": true,
+      "output_sha256": "dccc9bcf5ef1770c97f69ec95d51bc0319a333820bb2eea679f3f1da477a0552"
+    },
+    {
+      "case": "parser_rejection:1",
+      "passed": true,
+      "input_sha256": "2c717b82500330d5e306e5f4a3814f32181858dc66d6c5668c209de47df7edb0",
+      "output_sha256": "841926235b6e08e670348408fb7c284bc3fb9a6d16d93afeae2c33d04c303c7e"
+    },
+    {
+      "case": "parser_rejection:2",
+      "passed": true,
+      "input_sha256": "84ffd85fc6c028491b6a7bc1103f6498a2393c7d17b2fbfc0e474ecdb43c38e1",
+      "output_sha256": "841926235b6e08e670348408fb7c284bc3fb9a6d16d93afeae2c33d04c303c7e"
+    },
+    {
+      "case": "parser_rejection:3",
+      "passed": true,
+      "input_sha256": "ed59a9fc6f0b8c125c63de6ea668f988db6e05f2b8903f52b54bdb587eb81eb4",
+      "output_sha256": "841926235b6e08e670348408fb7c284bc3fb9a6d16d93afeae2c33d04c303c7e"
+    },
+    {
+      "case": "parser_rejection:4",
+      "passed": true,
+      "input_sha256": "d26a154f1f4e8dd053ac47f95ea2643786cca2161f6a2a61c0170c6246d5f6d9",
+      "output_sha256": "841926235b6e08e670348408fb7c284bc3fb9a6d16d93afeae2c33d04c303c7e"
+    },
+    {
+      "case": "parser_rejection:5",
+      "passed": true,
+      "input_sha256": "9c0181da61b1336a5b6d4954e9e173154a4a27a99a8612fb20db0772e3bab43b",
+      "output_sha256": "841926235b6e08e670348408fb7c284bc3fb9a6d16d93afeae2c33d04c303c7e"
+    },
+    {
+      "case": "parser_rejection:6",
+      "passed": true,
+      "input_sha256": "e23f764c6aea896ab48cba8784e07ed10f6f2a950cf73870c90be121c93cae84",
+      "output_sha256": "841926235b6e08e670348408fb7c284bc3fb9a6d16d93afeae2c33d04c303c7e"
+    },
+    {
+      "case": "budget:too_many_fields",
+      "passed": true,
+      "output_sha256": "7f69fa380343626cef9ad59e878e91178e6cf6e5aa402ea806912d87ad6d0e76"
+    }
+  ],
+  "failures": [],
+  "status": "PASS",
+  "scope_qualifier": "structural checks only; does not test solver correctness",
+  "limitations": [
+    "این ممیزی فقط ساختار پیش‌نمایش و قرارداد عدم‌اجرا را بررسی می‌کند؛ صحت حل‌گرهای ۱۲۶ عملیات را نمی‌سنجد.",
+    "برنامه‌ریز، schema کامل ورودی هر عملیات را اجرا نمی‌کند؛ input_contract_status عمداً NOT_RUN است.",
+    "پیشنهاد خانوادهٔ حل‌گر یک سیاست قطعیِ محدود و نسخه‌دار است، نه بهینه‌سازی تجربی یا هوش عمومی.",
+    "این ممیزی همان محیط/کد را اجرا می‌کند و ممیزی مستقل شخص ثالث محسوب نمی‌شود."
+  ]
+}

@@ -1,0 +1,418 @@
+FAHMYAR — TASK-010 SOURCE BUNDLE v1.0 — PART 2C-1 (VECTORS CHUNK 3/5)
+TASK_ID: TASK-010
+ROLE: INDEPENDENT_PATCH_DESIGNER
+STATUS: PARTIAL (27 of 83 PART-2C records shipped here; 181-record corpus not yet fully delivered)
+DATE: 2026-11-28
+ENCODING: UTF-8 plain text. JSON artifacts are formatted text blocks, not attachments.
+INPUTS_SEEN: FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt (Spec v0.2.3 / Dataset v0.3.2 / Vectors v0.1.5 /
+ Protocol v0.3.4, full baseline records); TASK009_GEMINI_QWEN_ADJUDICATION_v1_0.txt;
+ TASK010_PATCH_AND_REAUDIT_BRIEF_v1_0.txt; TASK010_MODEL_HANDOFF_PROMPT_v1_0.txt;
+ TASK010_QWEN_PART1_PRELIMINARY_AUDIT_v1_0.txt; TASK010_QWEN_PART2A_INDEPENDENT_AUDIT_v1_0.txt;
+ TASK010-QWEN-PART2A-R1-IA-001; user instruction of this turn (history v1.2, ROLE-024, scalar
+ semantics, CL-01); own PART 1 / 2A / 2A-R1 / 2B-1 / 2B-2.
+VERIFIED_FACTS: all 27 TASK-008 baseline records read field-by-field from the supplied Vectors
+ v0.1.5 source; deltas applied exactly once; TASK008-27 and PART-2C-83 and corpus-181 histograms
+ recomputed MANUAL (Section 5). TASK010-M21 remains ACTIVE; total stays 181.
+DECISIONS: history schema v1.2 (shared $defs, closed first entry); ROLE-024 label RETAINED with a
+ formal answer-bearing predicate; scalar answer_statement vs substitution_check semantics table;
+ OPEN-INCONSISTENCY-01 kept open and its uniqueness claim downgraded to PRODUCER-REPORTED.
+ASSUMPTIONS: none hidden. Chunking is delivery scaffolding only; merge rule in Section 6.
+UNKNOWNS: all SHA-256 NOT_RUN; historical parent hashes UNKNOWN; fingerprint counts MANUAL only.
+CONTRADICTIONS: one KNOWN, DECLARED, UNRESOLVED — D:USR-003 coverage=expanded vs rubric_v2_1.
+ Retained under the USR-protection rule; PROPOSED-USR-003-ANN-01 PENDING_HUMAN_ADJUDICATION.
+METHOD_AND_TESTS: MANUAL enumeration, exact fractions, design-level invariant review. NOT_RUN:
+ JSON parsing, JSON Schema execution (runtime R1 + metadata v1.2), semantic validator V1-V12,
+ V6-CASE-01..04, HIST-CASE-01..09, SHA-256, fingerprints, SymPy re-run, parser/product/OCR/cloud/blind.
+COST_AND_CLOUD_RISKS: zero mandatory spend and Cloud-only remain hard constraints; NOT_RUN.
+PRIVACY_AND_INTEGRITY_RISKS: no USR record shipped or edited in this part. Synthetic provenance
+ kept distinct; no real-student performance claim.
+LIMITATIONS: TASK009-M01..M27 (27) and TASK010-F01..F07 + M01..M22 (29) still pending; text handoff,
+ not a saved or hash-verified artifact.
+RECOMMENDATION: keep IMPLEMENTATION BLOCKED; deliver 2C-2 and 2C-3; curator tooling; two fresh audits.
+NEXT_ACTION: deliver PART 2C-2 (TASK009-M01..M27), then PART 2C-3 (TASK010 29 + tail + closing gate).
+====================================================================================================
+SECTION 1 — annotation_review_history TYPED METADATA SCHEMA v1.2 (CLOSED FIRST ENTRY)
+====================================================================================================
+FACT (defect in v1.1, confirmed): in JSON Schema draft 2020-12, "items" applies only to array
+ positions AFTER "prefixItems". In v1.1 the first entry was constrained solely by prefixItems[0],
+ which listed required keys and three const properties but had NO additionalProperties:false and
+ NO full type/enum closure. An unknown key or an ill-typed optional key in entry[0] would pass.
+DECISION: v1.2 defines one shared closed $defs.history_entry; "items" references it; prefixItems[0]
+ is the intersection (allOf) of that same definition with the three first-entry constants.
+Scope: FIXTURE METADATA ONLY; never a runtime field. Present on USR-001..003 only. Execution NOT_RUN.
+{
+"$schema":"https://json-schema.org/draft/2020-12/schema",
+"$id":"fahmyar:fixture_metadata:annotation_review_history:v1.2",
+"type":"array","minItems":1,
+"$defs":{
+"history_entry":{
+"type":"object","additionalProperties":false,
+"required":["rubric_version","event"],
+"properties":{
+"rubric_version":{"enum":["rubric_v1","rubric_v2","rubric_v2_1"]},
+"event":{"enum":["original_provisional_annotation","TASK-010_re_review","human_adjudication_applied"]},
+"date":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+"review_status":{"enum":["single_curator_provisional","dual_annotator_adjudicated"]},
+"outcome":{"enum":["expanded_label_confirmed","compressed_label_confirmed","label_changed",
+"compressed_proposal_recorded; shipped_label_remains_expanded","proposal_rejected"]},
+"adjudication_status":{"enum":["not_independently_adjudicated","pending_human_adjudication",
+"adjudicated","not_applicable_synthetic","not_applicable_reference"]},
+"proposal_id":{"type":"string","pattern":"^PROPOSED-[A-Z0-9-]+$"},
+"note":{"type":"string"}
+},
+"allOf":[
+{"if":{"properties":{"event":{"const":"original_provisional_annotation"}},"required":["event"]},
+"then":{"required":["review_status"],
+"properties":{"rubric_version":{"const":"rubric_v1"},
+"review_status":{"const":"single_curator_provisional"}}}},
+{"if":{"properties":{"event":{"const":"TASK-010_re_review"}},"required":["event"]},
+"then":{"required":["outcome","adjudication_status","date"]}},
+{"if":{"properties":{"event":{"const":"human_adjudication_applied"}},"required":["event"]},
+"then":{"required":["outcome","adjudication_status","date"]}},
+{"if":{"properties":{"outcome":{"const":"compressed_proposal_recorded; shipped_label_remains_expanded"}},"required":["outcome"]},
+"then":{"required":["proposal_id"],
+"properties":{"adjudication_status":{"const":"pending_human_adjudication"}}}}
+]
+}
+},
+"prefixItems":[
+{"allOf":[
+{"$ref":"#/$defs/history_entry"},
+{"type":"object",
+"required":["rubric_version","event","review_status"],
+"properties":{
+"rubric_version":{"const":"rubric_v1"},
+"event":{"const":"original_provisional_annotation"},
+"review_status":{"const":"single_curator_provisional"}
+}}
+]}
+],
+"items":{"$ref":"#/$defs/history_entry"}
+}
+Closure argument (MANUAL, design-level): entry[0] is validated by prefixItems[0], whose first allOf
+branch is the full closed definition (type, additionalProperties:false, all enums, all conditionals)
+and whose second branch adds the three constants. Every entry[i>=1] is validated by "items", i.e.
+the same closed definition. There is no array position that escapes closure. Execution NOT_RUN.
+Semantic rules (metadata validator; MANUAL here, tool NOT_RUN):
+M-1 entries ordered chronologically; rubric_version rank non-decreasing (v1 < v2 < v2_1).
+M-2 entry[0] MUST be original_provisional_annotation + rubric_v1 + single_curator_provisional
+ (now enforced structurally by v1.2 as well as semantically).
+M-3 the ORIGINAL evidence_coverage_annotation_method string is preserved verbatim; a re-review is
+ recorded ONLY as a new history entry, never by rewriting the original method string.
+M-4 a pending proposal MUST NOT change the shipped expected_evidence_coverage label.
+M-5 a record whose shipped coverage contradicts the current rubric MUST carry the pending-proposal
+ outcome and MUST be listed as an open inconsistency in the final report (D:USR-003).
+M-6 (NEW) exactly ONE entry may have event=original_provisional_annotation, and it MUST be at
+ index 0. Array-wide event uniqueness is not expressible in JSON Schema; semantic-only.
+MANUAL conformance of the three shipped USR histories (PART 2A-R1 §7) against v1.2: 3/3 PASS;
+ ZERO record edits. USR-003 shipped label remains expanded.
+Dataset header documentation delta (description text only): the schema key
+ "annotation_review_history" now references fahmyar:fixture_metadata:annotation_review_history:v1.2
+ (PART 2C-1 §1), superseding v1.1 and v1.
+
+HIST TEST REGISTRY (VALIDATOR-ONLY; NOT CORPUS RECORDS; excluded from 181 and every histogram).
+Execution status for ALL cases: NOT_RUN.
+HIST-CASE-01 | VALID | USR-001 history exactly as shipped (2 entries). Expect ACCEPT.
+HIST-CASE-02 | VALID | USR-003 history exactly as shipped (pending proposal + proposal_id). ACCEPT.
+HIST-CASE-03 | VALID | hypothetical 3-entry history: [v1 original provisional], [v2_1 TASK-010_re_review
+ outcome=expanded_label_confirmed, adjudication_status=not_independently_adjudicated, date],
+ [v2_1 human_adjudication_applied, outcome=label_changed, adjudication_status=adjudicated, date].
+ ACCEPT. Not shipped; illustrates the adjudication path.
+HIST-CASE-04 | INVALID | entry[0].rubric_version="rubric_v2_1". REJECT (prefixItems const).
+HIST-CASE-05 | INVALID | entry[0] omits review_status. REJECT (prefixItems required + def conditional).
+HIST-CASE-06 | INVALID | entry[0] = {"rubric_version":"rubric_v1","event":"original_provisional_annotation",
+ "review_status":"single_curator_provisional","curator":"unknown"}. REJECT under v1.2
+ (additionalProperties:false via $defs). This case WOULD HAVE PASSED under v1.1 — it is the exact
+ regression proof for the reported hole.
+HIST-CASE-07 | INVALID | entry[1] event=TASK-010_re_review without "date". REJECT (conditional required).
+HIST-CASE-08 | INVALID | entry[1] event=original_provisional_annotation with rubric_version=rubric_v2.
+ REJECT (def conditional const). Also violates M-6 semantically.
+HIST-CASE-09 | INVALID | entry[0].review_status="dual_annotator_adjudicated". REJECT (prefixItems const).
+====================================================================================================
+SECTION 2 — ROLE-024: FORMAL ANSWER-BEARING PREDICATE; LABEL RETAINED
+====================================================================================================
+DECISION: V:ROLE-024 expected_answer_check=not_available is RETAINED. No histogram change.
+Normative replacement for Spec §9.3 rule 4 (and Protocol §4 mirror), testable formulation:
+ Let r = declared line_role (missing => unknown). Let SKEL(L) be the READABLE SKELETON of line L:
+ the ordered sequence of determined tokens (x, '=', operators, parentheses, fully readable numeric
+ literals) with every unreadable/ambiguous span replaced by a placeholder ⟂ carrying no value.
+ L is ANSWER-BEARING iff at least one of:
+  AB1 r = answer_statement (declared answer intent), regardless of shape.
+  AB2 r = substitution_check (declared membership-test intent), regardless of shape.
+  AB3 r in {answer_statement, unknown} AND L contains no x AND L contains no '=' (bare scalar form).
+  AB4 r in {answer_statement, unknown} AND L contains no x AND L contains >=1 '='
+      (numeric equality/chain in answer position; a set-valued claim is a permitted reading).
+  AB5 r in {equation, answer_statement, unknown} AND L contains exactly one top-level '='
+      AND one side's variable part is provably coefficient-1*x with no other x-bearing term
+      AND the opposite side contains no x (solved-form shape, EITHER orientation).
+ DETERMINACY RULE: the classification is DEFINITE iff it is identical for EVERY possible resolution
+ of all ⟂ spans; otherwise it is UNDETERMINED.
+ ANSWER_CHECK DECISION (order matters):
+  (1) source-level abstention (missing/ambiguous/parse/unsupported/invalid source, or
+      input_mode=ocr_unconfirmed) => not_verifiable, always.
+  (2) candidate conflict or membership-only scalar vs ALL_REAL/EMPTY => not_verifiable.
+  (3) a candidate is selected and checkable => correct / incorrect.
+  (4) no candidate selected: if every line is DEFINITELY non-answer-bearing => not_available;
+      if any line is ANSWER-BEARING or UNDETERMINED => not_verifiable.
+APPLICATION TO V:ROLE-024 (MANUAL):
+ problem "3(x-4)=21" (UNIQUE(11)), typed, source valid => rule (1) does not apply (abstention is
+ STEP-level, abstain_step=1). Line L="3x=21+1?=32", r=unknown.
+ SKEL(L) = [3, x, =, 21, +, 1, ⟂, =, 32]. The only ⟂ lies inside the numeric RHS "1?".
+ AB1/AB2 fail (r=unknown). AB3/AB4 fail (L contains x). AB5 fails twice over: L has TWO top-level
+ '='; and the first left side "3x" is fully readable with coefficient 3 != 1. Neither failure
+ depends on ⟂. => DEFINITELY NON-ANSWER-BEARING for every resolution of "1?".
+ No other line exists; no candidate selected => rule (4) => not_available. LABEL CONSISTENT.
+CONTRAST V:TASK008-M04 (MANUAL):
+ problem "3(x-4)=21", typed, source valid. Line L="1=1=1", r=unknown, no ⟂.
+ AB4 holds (no x, >=1 '=', r=unknown) => ANSWER-BEARING: a set-valued answer claim is among the
+ permitted readings, while §7.5.4 makes the role undecidable => rule (4) => not_verifiable.
+ THE DISTINGUISHING FACT IS SHAPE + ROLE, NOT THE PRESENCE OF AN UNKNOWN CHARACTER:
+ ROLE-024 has an ambiguous character but a definitely non-answer shape; TASK008-M04 has no
+ ambiguous character but an answer-bearing shape with an undecidable role.
+CONSISTENCY SWEEP (MANUAL, producer-reported) over ALL 15 not_available records in the 181 corpus:
+ D:AB-003 ("3x-12=21", equation; x-bearing, coeff 3) — definite non-answer-bearing.
+ V:ROLE-002 ("1=1", equation) — AB3/AB4 excluded by role; AB5 needs x-side; definite.
+ V:ROLE-006 ("2-2=5-2", arithmetic_check) — AB1..AB5 all fail; definite.
+ V:ROLE-009 ("x/0=1/0", equation) — x on both sides, no solved form; definite.
+ V:ROLE-015 ("2x3=6", equation) — role excluded + coeff 2; definite.
+ V:ROLE-024 — above.
+ V:INC-001 ("3x-12=21", equation) — definite.
+ V:TASK008-M02 ("2x=2", arithmetic_check) — definite.
+ V:TASK008-M05 ("11", equation) — AB3 requires r in {answer_statement, unknown}; role is equation;
+   AB5 needs '='; definite non-answer-bearing despite the bare-scalar shape.
+ V:TASK008-M11 (steps=[]) — no line at all; definite.
+ V:TASK008-M24 (step 1 equation error; step 2 "3x=3?" unknown, coeff 3 readable) — definite.
+ V:TASK009-M03 ("2x=22", unknown) — coeff 2 readable => AB5 fails definitively; x present.
+ V:TASK009-M17 (chain "x+1=2x=3", equation) — two '=', x both sides; definite.
+ V:TASK009-M20 ("1/0=1", arithmetic_check) — definite.
+ V:TASK010-M19 (chain "x+3=2x=6", equation) — definite.
+ 15/15 consistent; 0 label changes. Counter-check of not_verifiable no-candidate records:
+ ROLE-001/004/036/037/038 (AB4), ROLE-013/016 (AB1/AB3), TASK008-M03 (AB2), TASK008-M04 (AB4),
+ TASK009-M21 (AB1), plus all source-level abstentions (rule 1). All consistent.
+BOUNDARY TEST GAP (disclosed, NOT activated; excluded from 181):
+ PROPOSED-T011-AB-01: problem "3(x-4)=21"; step "1?x=33" with unknown role, where ⟂ sits in the
+ COEFFICIENT. AB5 is UNDETERMINED (resolution "1" gives 1x => solved form; "1"->"11" gives coeff 11)
+ => expected not_verifiable. Purpose: prove the determinacy rule is not vacuous.
+ PROPOSED-T011-AB-02: problem "3(x-4)=21"; step "3x=3?" unknown => not_available (mirrors ROLE-024
+ with a single '='). Activation of either requires Vectors v0.1.7 and a full recount.
+====================================================================================================
+SECTION 3 — SCALAR CANDIDATE SEMANTICS: TWO DIFFERENT ROLES, TWO DIFFERENT OUTCOMES
+====================================================================================================
+Normative table (Spec §9.2-R1 / Protocol §4 / Vectors schema_notes; identical wording in all three):
+| ORIGINAL SET | scalar in answer_statement (explicit answer claim) | scalar in substitution_check (membership test) |
+| UNIQUE(q)    | compare with q => answer_check correct/incorrect   | valid check <=> value=q => correct/incorrect     |
+| ALL_REAL     | INCORRECT (equivalence_violation): one member is   | valid check => answer_check NOT_VERIFIABLE;      |
+|              | NOT the whole solution set                           | status may be correct (process-complete, §8.3.3) |
+| EMPTY        | INCORRECT (equivalence_violation): no member exists| check necessarily fails => incorrect /           |
+|              |                                                      | substitution_check_failure; answer_check NV      |
+KEY SENTENCE (must appear verbatim in the final Spec and header): "A scalar answer_statement against
+ALL_REAL or EMPTY is an incorrect answer claim; a scalar substitution_check against ALL_REAL or EMPTY
+is a membership test whose answer_check is not_verifiable. These are different acts, not the same
+act with different labels."
+Occurrence retention: the scalar occurrence IS still recorded for incorrect answer claims.
+UNCHANGED RECORDS (verified MANUAL against §9.2): V:ROLE-031 (ALL_REAL, "x=5", answer_statement)
+ => incorrect / equivalence_violation / answer_check incorrect / candidate 5@1 retained.
+ V:ROLE-032 (EMPTY, "x=5", answer_statement) => incorrect / equivalence_violation / incorrect / 5@1.
+ V:TASK009-M23 (ALL_REAL, bare "5") => incorrect. V:TASK010-M14 (UNIQUE(2), "x=5") => incorrect.
+ V:TASK009-M10 (ALL_REAL, one witness) => correct / NV. V:TASK009-M11 (EMPTY) => incorrect / NV.
+ V:TASK010-M17 (ALL_REAL, distinct witnesses) => correct / NV / membership_witnesses_only.
+ V:TASK010-M21 (ALL_REAL, agreeing witnesses, two renderings of q=5) => correct / NV.
+ZERO label changes in this section; it is a wording/explicitness patch only.
+====================================================================================================
+SECTION 4 — CL-01 / OPEN-INCONSISTENCY-01 (STATUS AND CLAIM DOWNGRADE)
+====================================================================================================
+OPEN-INCONSISTENCY-01 remains OPEN. D:USR-003 shipped expected_evidence_coverage="expanded".
+ rubric_v2_1 R2 implies compressed: "4x+8=2x+18 -> 4x-2x=18-8" performs two independent structural
+ term moves (subtract 2x; subtract 8) with no displayed intermediate. R2a concerns ONLY the
+ numeric-evaluation atom and does NOT justify this label. No USR data, step, role, note or label
+ was changed. PROPOSED-USR-003-ANN-01 = PENDING_HUMAN_ADJUDICATION.
+CLAIM DOWNGRADE (explicit): the earlier statement "exactly one inconsistent record among 181" is
+ hereby re-labeled MANUAL / PRODUCER-REPORTED — NOT_INDEPENDENTLY_AUDITED. Basis: a producer sweep
+ over the 152 baseline records and the 29 designed TASK-010 records for the two-structural-move
+ pattern. It is not an independent audit, and the full 181-record merged artifact does not yet
+ exist (2C-2 and 2C-3 pending). The final reconciliation report MUST carry this qualifier.
+If the proposal is later applied: coverage becomes expanded 97 / compressed 14, with a Dataset
+version bump and a full recount. Until then, no claim of corpus-wide rubric consistency is allowed.
+====================================================================================================
+SECTION 5 — UNIFIED HISTOGRAMS (SINGLE VERSION; PRODUCER_MANUAL_REPORT, NOT_INDEPENDENTLY_AUDITED)
+====================================================================================================
+Supersession rule: this section is the ONLY normative histogram source from this point onward.
+ PART 2B-1 Section 6 drafts are VOID (already superseded by PART 2B-2 Section 4). No contradictory
+ draft is carried forward. Records for TASK009/TASK010 rows are designed and counted here but ship
+ in 2C-2 / 2C-3; those rows are projections from the designed record set, not from delivered text.
+--- 5A. TASK008-M01..M27 (n=27) — DELIVERED IN THIS PART ---
+STATUS: correct 9; incorrect 4; abstain_ambiguous_input 9; abstain_parse_failure 1;
+ abstain_unsupported_scope 3; incomplete_no_visible_error 1; abstain_missing_context 0;
+ abstain_invalid_expression 0. SUM 27.
+ correct IDs: M08,M09,M10,M14,M15,M22,M23,M26,M27. incorrect IDs: M06,M07,M24,M25.
+ANSWER_CHECK: correct 11; incorrect 2; not_available 4; not_verifiable 10. SUM 27.
+ incorrect: M07,M25. not_available: M02,M05,M11,M24.
+PROCESS: visible_steps_verified 9; partially_verified 4; not_verifiable 14. SUM 27. visible==correct.
+COVERAGE: expanded 12; compressed 0; ambiguous 10; not_assessable 4; incomplete 1; missing_context 0.
+ SUM 27. not_assessable: M05,M19,M20,M21.
+ERROR_TYPE (n=4): distributive_property 2 (M24,M25); arithmetic_error 1 (M06); equivalence_violation 1
+ (M07); others 0.
+ABSTENTIONS: 13 = 5 step-level (M01,M02,M03,M04,M05 all step 1) + 8 problem-level
+ (M12,M13,M16,M17,M18,M19,M20,M21).
+SOLUTION SETS: non-null 19; null 8. CANDIDATES: selected scalar 12; occurrences 12; selected set 1
+ (M07 ALL_REAL); no-selection 14. FIRST ERRORS: M06 s2; M07 s1; M24 s1; M25 s1.
+--- 5B. PART 2C TOTAL (n=83 = TASK008 27 + TASK009 27 + TASK010 29) ---
+STATUS: correct 33; incorrect 13; abstain_ambiguous_input 20; abstain_parse_failure 2;
+ abstain_unsupported_scope 10; incomplete_no_visible_error 4; abstain_invalid_expression 1;
+ abstain_missing_context 0. SUM 83.
+ANSWER_CHECK: correct 37; incorrect 9; not_available 8; not_verifiable 29. SUM 83.
+PROCESS: visible_steps_verified 33; partially_verified 17; not_verifiable 33. SUM 83. visible==correct.
+COVERAGE: expanded 43; compressed 2; ambiguous 21; not_assessable 13; incomplete 4; missing_context 0.
+ SUM 83. compressed set = {TASK009-M04, TASK010-F04}.
+ERROR_TYPE (n=13 == incorrect 13): equivalence_violation 5; substitution_check_failure 3;
+ distributive_property 2; arithmetic_error 2; division_by_zero 1; variable_transposition_sign 0;
+ constant_sign_or_transposition_error 0.
+ABSTENTIONS: 33 = 15 step-level + 18 problem-level.
+SOLUTION SETS: non-null 65; null 18. CANDIDATES: selected scalar 44; occurrences 51; selected set 5;
+ no-selection 34 (44+5+34=83). FIRST ERRORS: 13.
+--- 5C. VECTORS v0.1.6-R1 TOTAL (n=154 = 71 from 2B + 83 from 2C) ---
+STATUS: correct 61; incorrect 27; abstain_ambiguous_input 35; abstain_unsupported_scope 18;
+ abstain_parse_failure 4; abstain_invalid_expression 3; abstain_missing_context 1;
+ incomplete_no_visible_error 5. SUM 154.
+ANSWER_CHECK: correct 66; incorrect 20; not_verifiable 54; not_available 14. SUM 154.
+PROCESS: visible 61; partially 34; not_verifiable 59. SUM 154.
+COVERAGE: expanded 81; compressed 6; ambiguous 36; not_assessable 25; incomplete 5; missing 1. SUM 154.
+--- 5D. CORPUS TOTAL (n=181 = Dataset 27 + Vectors 154) ---
+STATUS: correct 75; incorrect 37; incomplete_no_visible_error 6; abstain_missing_context 2;
+ abstain_ambiguous_input 36; abstain_parse_failure 4; abstain_unsupported_scope 18;
+ abstain_invalid_expression 3. SUM 181.
+ANSWER_CHECK: correct 81; incorrect 30; not_verifiable 55; not_available 15. SUM 181.
+PROCESS: visible_steps_verified 75; partially_verified 46; not_verifiable 60. SUM 181. visible==correct.
+COVERAGE: expanded 98; compressed 13; missing_context 2; ambiguous 37; incomplete 6; not_assessable 25.
+ SUM 181. (Contains the one OPEN inconsistency, D:USR-003.)
+ERROR_TYPE (n=37 == incorrect 37): distributive_property 7; arithmetic_error 6;
+ constant_sign_or_transposition_error 5; variable_transposition_sign 2; equivalence_violation 11;
+ division_by_zero 2; substitution_check_failure 4.
+ABSTENTIONS: 63 = 26 step-level + 37 problem-level (== 2+36+18+4+3).
+SOLUTION SETS: non-null 144; null 37.
+CANDIDATES: selected scalar records 108; scalar occurrences 116; selected set records 12;
+ no-selection records 61, of which conflicting_candidates 1 (V:TASK009-M08) and
+ membership_witnesses_only 1 (V:TASK010-M17).
+FIRST ERRORS: 37 = 10 seed + 23 retained vectors + 4 new (TASK010-F03/M12/M13/M14, all step 1).
+Cross-addition check (MANUAL): 5A + TASK009-27 + TASK010-29 = 5B; 5B + PART-2B-71 = 5C;
+ 5C + Dataset-27 = 5D. All four principal histograms close at 181.
+--- 5E. DELTA LEDGER FOR THE 27 TASK-008 RECORDS (applied exactly once) ---
+BLANKET-M1 (27/27): expected_scope_version -> linear_equations_1var_v0.2.4; record_sha256 -> null;
+ + hash_status=NOT_RUN_pending_canonical_recomputation; artifact_version -> "Vectors v0.1.6";
+ + parent_bundle="FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt".
+BLANKET-M2 (27/27): evidence_coverage_annotation_method ->
+ "single_curator_provisional_rubric_v2_1; not independently adjudicated".
+PROSE DELTA (1): V:TASK008-M22 note rewritten to the v0.2.4 convergence rule (an x-bearing line
+ never auto-generates an answer_statement interpretation; both interpretations record
+ terminal_solved_equation). Labels and candidate fields unchanged.
+BASIS-FIX-01 (1): V:TASK008-M05 expected_evidence_coverage_basis replaced. The baseline string said
+ "Original problem is malformed...", but the SOURCE problem is valid; the LINE is malformed. New
+ string NAS-LINE = "A displayed line is structurally malformed or its declared role is incompatible
+ with its content, so the trace cannot be assessed." Coverage label not_assessable UNCHANGED.
+PRESERVED VERBATIM: every test_id, category, problem, steps, line_roles mapping, input_mode,
+ expected_status, first_error_step, abstain_step/reason, error_type, solution_set, answer_check,
+ process_assessment, coverage label, template_family_id, labeling/adjudication status, all candidate
+ occurrence/selection/set fields, all other notes, and design_status on all 27 records.
+NOT APPLIED: no status/answer_check/process/candidate change; no coverage-label change.
+====================================================================================================
+BEGIN SOURCE: TEST_VECTORS_V0_1_6_R1_CASES_72_98_JSON_AS_TEXT (TASK008-M01..M27, COMPLETE)
+====================================================================================================
+{
+"delivery_scaffolding":{"part":"2C-1","chunk":"3/5","cases_in_this_part":27,
+"merge_rule":"Final Vectors v0.1.6-R1 = PART 2B-1 header (schema_notes + source_provenance, with the §3 scalar-semantics sentence added) with delivery_scaffolding REMOVED, cases = 2B-1.cases ++ 2B-2.cases ++ 2C-1.cases ++ 2C-2.cases ++ 2C-3.cases (33+38+27+27+29=154), then tail fields audit_note and scope_version from PART 2C-3."},
+"cases":[
+{"test_id":"TASK008-M01","category":"answer_statement_not_terminal","problem":"3(x-4)=21","steps":["x=11","3x=33"],"line_roles":{"1":"answer_statement","2":"equation"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":1,"expected_abstain_reason":"answer_statement_not_terminal","expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M01","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M01","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"11","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"11","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"An answer_statement appears before a later step; role sequence is invalid. The declared candidate itself is correct."},
+{"test_id":"TASK008-M02","category":"arithmetic_check_with_variable","problem":"x=1","steps":["2x=2"],"line_roles":{"1":"arithmetic_check"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":1,"expected_abstain_reason":"line_role_structure_mismatch","expected_error_type":null,"expected_solution_set":"UNIQUE(1)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_available","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M02","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M02","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"arithmetic_check must contain numeric equality only; variable-bearing line is a role/structure mismatch. V6 contextual case: this role/reason pair MUST route to abstain_ambiguous_input (PART 2B-1 V6-CASE-02/04)."},
+{"test_id":"TASK008-M03","category":"unrecognizable_substitution","problem":"3(x-4)=21","steps":["3x-12=21"],"line_roles":{"1":"substitution_check"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":1,"expected_abstain_reason":"substitution_pattern_unrecognized","expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M03","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M03","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"The line does not substitute a concrete candidate value into the original equation. Declared substitution intent makes the line answer-bearing (AB2), so answer_check is not_verifiable, not not_available."},
+{"test_id":"TASK008-M04","category":"unknown_multi_equality_numeric","problem":"3(x-4)=21","steps":["1=1=1"],"line_roles":{"1":"unknown"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":1,"expected_abstain_reason":"line_role_undefined","expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M04","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M04","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"A multi-equality numeric chain with unknown role is not auto-interpreted. Contrast fixture for ROLE-024: this line IS answer-bearing (AB4) with an undecidable role, hence not_verifiable."},
+{"test_id":"TASK008-M05","category":"equation_role_bare_scalar","problem":"3(x-4)=21","steps":["11"],"line_roles":{"1":"equation"},"input_mode":"typed","expected_status":"abstain_parse_failure","expected_first_error_step":null,"expected_abstain_step":1,"expected_abstain_reason":"line_role_structure_mismatch","expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_available","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","expected_evidence_coverage_basis":"A displayed line is structurally malformed or its declared role is incompatible with its content, so the trace cannot be assessed.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M05","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M05","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"A bare scalar is not an equation line; role mismatch must not silently become answer_statement. V6 contextual case: equation-role structural mismatch MUST route to abstain_parse_failure (PART 2B-1 V6-CASE-01/03)."},
+{"test_id":"TASK008-M06","category":"false_arithmetic_check_then_correct_answer","problem":"3(x-4)=21","steps":["3x-12=21","21+12=32","3x=33","x=11"],"line_roles":{"1":"equation","2":"arithmetic_check","3":"equation","4":"answer_statement"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":2,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":"arithmetic_error","expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M06","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M06","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"11","expected_candidate_source":"answer_statement","expected_candidate_step":4,"expected_candidate_answers":[{"value":"11","source_step":4,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"The arithmetic check is false at step 2, although the later declared answer is mathematically correct."},
+{"test_id":"TASK008-M07","category":"numeric_answer_statement_conflicts_with_unique","problem":"3(x-4)=21","steps":["0=0"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":"equivalence_violation","expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"incorrect","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M07","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M07","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":"ALL_REAL","expected_candidate_solution_set_source":"answer_statement","expected_candidate_solution_set_step":1,"expected_candidate_solution_sets":[{"solution_set":"ALL_REAL","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"0=0 declares ALL_REAL, which does not match the original UNIQUE(11)."},
+{"test_id":"TASK008-M08","category":"bare_negative_scalar_answer","problem":"x+11=0","steps":["-11"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(-11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M08","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M08","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"-11","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"-11","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Explicit answer_statement scalar may be negative."},
+{"test_id":"TASK008-M09","category":"bare_fraction_scalar_answer","problem":"2x=11","steps":["11/2"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(11/2)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M09","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M09","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"11/2","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"11/2","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Explicit answer_statement scalar may be a rational fraction."},
+{"test_id":"TASK008-M10","category":"bare_decimal_scalar_answer","problem":"2x=23","steps":["11.5"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(23/2)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M10","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M10","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"23/2","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"23/2","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Finite decimal answer is represented as exact rational 23/2."},
+{"test_id":"TASK008-M11","category":"empty_steps_valid_problem","problem":"3(x-4)=21","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"incomplete_no_visible_error","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_available","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"incomplete","expected_evidence_coverage_basis":"The displayed prefix is parseable and no terminal solved result is supplied.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M11","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M11","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"A valid source problem with no submitted steps is incomplete, not incorrect."},
+{"test_id":"TASK008-M12","category":"unconfirmed_ocr_input","problem":"2x+3=7","steps":[],"line_roles":{},"input_mode":"ocr_unconfirmed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"ocr_unconfirmed_input","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M12","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M12","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Unconfirmed OCR text must be confirmed before symbolic interpretation; do not infer x versus multiplication. Problem-level abstention: abstain_step=null. Non-empty-steps variant is TASK010-M02."},
+{"test_id":"TASK008-M13","category":"arabic_thousands_separator","problem":"1٬5x=3","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"ambiguous_decimal_separator","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M13","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M13","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"U+066C is not accepted as decimal or thousands separator in this scope."},
+{"test_id":"TASK008-M14","category":"allowed_fractional_implicit_product","problem":"(1/2)x=3","steps":["x=6"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(6)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M14","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M14","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"6","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"6","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Explicitly allowed parenthesized numeric coefficient adjacent to x. Generalized (p/q)x production is exercised by TASK010-M09."},
+{"test_id":"TASK008-M15","category":"allowed_explicit_fraction_product","problem":"1/2*x=3","steps":["x=6"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(6)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M15","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M15","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"6","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"6","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Explicit multiplication resolves grouping."},
+{"test_id":"TASK008-M16","category":"disallowed_adjacency_3x4","problem":"3x4=12","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"unsupported_adjacency","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M16","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M16","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Adjacent x then numeric literal is disallowed; require explicit operator or clarification."},
+{"test_id":"TASK008-M17","category":"disallowed_adjacency_x2","problem":"x2=12","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"unsupported_adjacency","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M17","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M17","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"x followed by numeric literal is ambiguous; no silent interpretation."},
+{"test_id":"TASK008-M18","category":"disallowed_adjacency_parenthesis_number","problem":"(x+1)2=6","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"unsupported_adjacency","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M18","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M18","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Parenthesized variable expression followed by number requires explicit multiplication."},
+{"test_id":"TASK008-M19","category":"unsupported_square_root","problem":"√x=3","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_unsupported_scope","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"unsupported_root","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","expected_evidence_coverage_basis":"Original problem is malformed, invalid, or outside the declared linear-equation scope.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M19","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M19","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Square-root operator is recognized but outside scope."},
+{"test_id":"TASK008-M20","category":"unsupported_absolute_value","problem":"|x|=3","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_unsupported_scope","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"unsupported_absolute_value","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","expected_evidence_coverage_basis":"Original problem is malformed, invalid, or outside the declared linear-equation scope.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M20","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M20","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Absolute value is recognized but outside scope."},
+{"test_id":"TASK008-M21","category":"unsupported_named_function","problem":"sin(x)=0","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_unsupported_scope","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":"unsupported_function","expected_error_type":null,"expected_solution_set":null,"expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","expected_evidence_coverage_basis":"Original problem is malformed, invalid, or outside the declared linear-equation scope.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M21","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M21","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Named function is recognized but outside scope."},
+{"test_id":"TASK008-M22","category":"unknown_role_simple_fraction_answer","problem":"2x=11","steps":["x=11/2"],"line_roles":{"1":"unknown"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(11/2)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M22","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M22","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"11/2","expected_candidate_source":"terminal_solved_equation","expected_candidate_step":1,"expected_candidate_answers":[{"value":"11/2","source_step":1,"source_role":"unknown","source_kind":"terminal_solved_equation"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"TASK-010 wording correction: under Spec v0.2.4 §7.5.1 an x-bearing line never auto-generates an answer_statement interpretation. The equation interpretation and the solved-result interpretation both record candidate 11/2 with source_kind=terminal_solved_equation, so all decision fields converge. Either orientation is accepted: one side exactly x, opposite side a single literal rational."},
+{"test_id":"TASK008-M23","category":"unknown_role_simple_negative_answer","problem":"x+3=0","steps":["x=-3"],"line_roles":{"1":"unknown"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(-3)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M23","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M23","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"-3","expected_candidate_source":"terminal_solved_equation","expected_candidate_step":1,"expected_candidate_answers":[{"value":"-3","source_step":1,"source_role":"unknown","source_kind":"terminal_solved_equation"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"The exact simple x=q form permits a negative rational q."},
+{"test_id":"TASK008-M24","category":"first_error_precedes_later_ambiguity","problem":"3(x-4)=21","steps":["3x-4=21","3x=3?"],"line_roles":{"1":"equation","2":"unknown"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":"distributive_property","expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"not_available","expected_process_assessment":"partially_verified","expected_evidence_coverage":"ambiguous","expected_evidence_coverage_basis":"At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M24","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M24","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":null,"expected_candidate_source":null,"expected_candidate_step":null,"expected_candidate_answers":[],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"The definite first error at step 1 remains authoritative; later ambiguous lines are not allowed to overwrite it. Step 2 has a readable coefficient 3, so it is definitely non-answer-bearing (AB5 fails) and answer_check stays not_available."},
+{"test_id":"TASK008-M25","category":"multiple_errors_first_location_stable","problem":"3(x-4)=21","steps":["3x-4=21","3x=25","x=8"],"line_roles":{"1":"equation","2":"equation","3":"answer_statement"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":"distributive_property","expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"incorrect","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M25","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M25","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"8","expected_candidate_source":"answer_statement","expected_candidate_step":3,"expected_candidate_answers":[{"value":"8","source_step":3,"source_role":"answer_statement","source_kind":"answer_statement"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"A later error must not overwrite the first visible violation."},
+{"test_id":"TASK008-M26","category":"substitution_candidate_without_answer_statement","problem":"3(x-4)=21","steps":["3(11-4)=21"],"line_roles":{"1":"substitution_check"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M26","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M26","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"11","expected_candidate_source":"substitution_check","expected_candidate_step":1,"expected_candidate_answers":[{"value":"11","source_step":1,"source_role":"substitution_check","source_kind":"substitution_check"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"An explicit candidate inside substitution_check is answer-checkable even without a separate answer_statement. Completion is grounded in Spec v0.2.4-R1 §8.3.3."},
+{"test_id":"TASK008-M27","category":"unknown_role_one_coefficient_not_simple_answer_shape","problem":"x=11","steps":["1x=11"],"line_roles":{"1":"unknown"},"input_mode":"typed","expected_status":"correct","expected_first_error_step":null,"expected_abstain_step":null,"expected_abstain_reason":null,"expected_error_type":null,"expected_solution_set":"UNIQUE(11)","expected_solution_set_semantics":"original_problem_not_current_step","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","expected_evidence_coverage_basis":"Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.","expected_scope_version":"linear_equations_1var_v0.2.4","template_family_id":"TASK008-M27","labeling_status":"synthetic_expected_label","adjudication_status":"not_applicable_synthetic","design_status":"proposed_regression_not_executed_product_test","source_provenance":{"kind":"synthetic_regression_fixture","origin":"TASK-008 controlled addition","test_id":"TASK008-M27","record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6","parent_bundle":"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"},"expected_candidate_answer":"11","expected_candidate_source":"terminal_solved_equation","expected_candidate_step":1,"expected_candidate_answers":[{"value":"11","source_step":1,"source_role":"unknown","source_kind":"terminal_solved_equation"}],"expected_candidate_solution_set":null,"expected_candidate_solution_set_source":null,"expected_candidate_solution_set_step":null,"expected_candidate_solution_sets":[],"evidence_coverage_annotation_method":"single_curator_provisional_rubric_v2_1; not independently adjudicated","note":"Canonical terminal solved form: lhs 1*x simplifies exactly to x; candidate answer 11 is extracted. Contrast TASK009-M03 (2x=22 is not terminal)."}
+]
+}
+END SOURCE: TEST_VECTORS_V0_1_6_R1_CASES_72_98_JSON_AS_TEXT
+====================================================================================================
+SECTION 6 — MANIFEST, OPEN ITEMS, RESIDUAL RISKS, GATE
+====================================================================================================
+6.1 CUMULATIVE DELIVERY MANIFEST
+ Dataset v0.3.3-R1: 27 (PART 2A block + PART 2A-R1 §7 merge; header description now points to
+ history schema v1.2). Not re-shipped here.
+ Vectors delivered: 2B-1 = 33 (cases 1-33); 2B-2 = 38 (cases 34-71); 2C-1 = 27 (cases 72-98,
+ TASK008-M01..M27). TOTAL DELIVERED VECTORS = 98 of 154.
+ Vectors pending: 2C-2 = 27 (cases 99-125, TASK009-M01..M27, including the relabeled M17);
+ 2C-3 = 29 (cases 126-154, TASK010-F01..F07 and TASK010-M01..M22, including the relabeled M17-T010
+ and the ACTIVE M21) + tail fields (audit_note, scope_version) + closing gate.
+ Target corpus: 27 + 154 = 181. No reserved IDs. Qualified keys D:<id> / V:<id> resolve the baseline
+ raw-ID overlap D:AB-001..004 vs V:AB-001..004.
+ VALIDATOR-ONLY REGISTRIES (excluded from 181 and all histograms): V6-CASE-01..04 (PART 2B-1 §2);
+ HIST-CASE-01..09 (this part §1). PROPOSED / NOT ACTIVE: PROPOSED-T011-AB-01, PROPOSED-T011-AB-02
+ (this part §2). Execution of every registry case: NOT_RUN.
+6.2 AUDIT-FINDING REGISTER (real status; binding for the final reconciliation report)
+ R1-IA-01 — RESOLVED IN TEXT. Corrected schema-only claim; V6 reads input.line_roles[abstain_step];
+   four positive/negative cases registered. Schema and V6 execution: NOT_RUN.
+ R1-IA-02 — RESOLVED IN TEXT, STRENGTHENED TWICE: v1.1 first-entry constraint, then v1.2 shared
+   closed $defs (this part). MANUAL conformance 3/3 USR; zero record edits. Execution: NOT_RUN.
+ R1-IA-03 — RESOLVED. Binding wording: TASK010-M21 is a glyph-variant / repeated-witness fixture for
+   ONE value q=5 under ALL_REAL; NOT two independent candidate values. Applies to 2C-3.
+ CL-01 — PARTIALLY RESOLVED (R2a numeric-atom clarification stands, zero label changes) + OPEN for
+   USR-003. See OPEN-INCONSISTENCY-01.
+ QP2A-01..07 — RESOLVED as recorded in PART 2A-R1; the ALL_REAL witness rule (option a) and the
+   closed status/reason pair table remain in force.
+ OPEN-INCONSISTENCY-01 — OPEN. D:USR-003 coverage=expanded contradicts rubric_v2_1. Label retained
+   under USR protection; PROPOSED-USR-003-ANN-01 PENDING_HUMAN_ADJUDICATION. Uniqueness claim is
+   MANUAL / PRODUCER-REPORTED, NOT_INDEPENDENTLY_AUDITED.
+ OPEN-DELIVERY-01 — 56 vector records (2C-2 + 2C-3) outstanding; no merged 181-record artifact;
+   no saved file; no computed hash.
+ NEW THIS PART — ROLE-024 answer-bearing predicate written and swept (15/15 NA records consistent,
+   0 label changes); scalar answer_statement vs substitution_check table made explicit (0 changes);
+   TASK008-M05 basis prose corrected (BASIS-FIX-01, label unchanged); TASK008-M22 note corrected.
+6.3 RESIDUAL RISKS / DECLARED CONVENTIONS
+ (a) R2a numeric-atom convention; (b) R4 literal-vs-composite opposite side; (c) category-change
+ lines counted as one displayed assertion; (d) nonlinear_product vs nonlinear_equation boundary;
+ (e) "3 x" acceptance is reversible; (f) substitution on chained originals unsupported;
+ (g) ALL_REAL witness-completion extension beyond A2's letter; (h) coverage labels single-curator
+ provisional; (i) NEW: the answer-bearing predicate's determinacy rule is a declared convention
+ about which token spans can change a shape class — PROPOSED-T011-AB-01/02 would test its boundary
+ but are NOT active, so this rule currently has no dedicated negative fixture in the corpus.
+6.4 EXECUTION REGISTER
+ MANUAL: record enumeration; delta application; all histograms in Section 5; TASK008 exact solution
+ sets (19/19 non-null verified by hand); first-error locations; candidate occurrence/selection
+ review; ROLE-024 predicate sweep; USR history conformance 3/3; hostile counterexample review.
+ NOT_RUN: JSON parsing; JSON Schema execution (runtime R1, metadata v1.2); semantic validator
+ V1-V12; V6-CASE-01..04; HIST-CASE-01..09; SHA-256 (records and part files); fingerprint computation;
+ SymPy re-verification; parser/product/OCR/cloud/blind execution; zero-cost/Cloud-only feasibility.
+ UNKNOWN: all historical parent-file hashes (preimages not supplied).
+ FINGERPRINTS: MANUAL projection unchanged (basis/method/note/design_status do not enter the key):
+ role-aware 171 distinct / 10 excess / 9 groups; role-free 164 / 17 / 15. Tool NOT_RUN.
+6.5 SHA-256 MANIFEST (placeholders; no hash computed by me)
+ PART1 NOT_RUN; PART2A NOT_RUN (superseded in part); PART2A_R1 NOT_RUN; PART2B_1 NOT_RUN;
+ PART2B_2 NOT_RUN; PART2C_1 NOT_RUN; PART2C_2 NOT_RUN (pending); PART2C_3 NOT_RUN (pending);
+ five historical parent artifacts UNKNOWN.
+6.6 GATE
+ PART 2C-1: 27/27 TASK-008 records DELIVERED with all fields; corrections 1-4 APPLIED.
+ PACKAGE STATUS = PARTIAL — 56 vector records outstanding; do not label COMPLETE or PASS.
+ IMPLEMENTATION GATE = BLOCKED — requires the merged 181-record package; real curator hash /
+ fingerprint / JSON Schema / semantic-validator runs; human resolution or explicit acceptance of
+ OPEN-INCONSISTENCY-01; and two fresh independent audits (identical package; neither reviewer sees
+ the other's report before submitting); plus the separate zero-cost / Cloud-only / privacy gate.
+END OF PART 2C-1

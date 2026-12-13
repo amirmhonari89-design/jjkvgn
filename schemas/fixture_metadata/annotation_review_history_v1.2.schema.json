@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fahmyar:fixture_metadata:annotation_review_history:v1.2",
+  "type": "array",
+  "minItems": 1,
+  "$defs": {
+    "history_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rubric_version",
+        "event"
+      ],
+      "properties": {
+        "rubric_version": {
+          "enum": [
+            "rubric_v1",
+            "rubric_v2",
+            "rubric_v2_1"
+          ]
+        },
+        "event": {
+          "enum": [
+            "original_provisional_annotation",
+            "TASK-010_re_review",
+            "human_adjudication_applied"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "review_status": {
+          "enum": [
+            "single_curator_provisional",
+            "dual_annotator_adjudicated"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "expanded_label_confirmed",
+            "compressed_label_confirmed",
+            "label_changed",
+            "compressed_proposal_recorded; shipped_label_remains_expanded",
+            "proposal_rejected"
+          ]
+        },
+        "adjudication_status": {
+          "enum": [
+            "not_independently_adjudicated",
+            "pending_human_adjudication",
+            "adjudicated",
+            "not_applicable_synthetic",
+            "not_applicable_reference"
+          ]
+        },
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^PROPOSED-[A-Z0-9-]+$"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "original_provisional_annotation"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "review_status"
+            ],
+            "properties": {
+              "rubric_version": {
+                "const": "rubric_v1"
+              },
+              "review_status": {
+                "const": "single_curator_provisional"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "TASK-010_re_review"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "outcome",
+              "adjudication_status",
+              "date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "human_adjudication_applied"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "outcome",
+              "adjudication_status",
+              "date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "compressed_proposal_recorded; shipped_label_remains_expanded"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "required": [
+              "proposal_id"
+            ],
+            "properties": {
+              "adjudication_status": {
+                "const": "pending_human_adjudication"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "prefixItems": [
+    {
+      "allOf": [
+        {
+          "$ref": "#/$defs/history_entry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "rubric_version",
+            "event",
+            "review_status"
+          ],
+          "properties": {
+            "rubric_version": {
+              "const": "rubric_v1"
+            },
+            "event": {
+              "const": "original_provisional_annotation"
+            },
+            "review_status": {
+              "const": "single_curator_provisional"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "items": {
+    "$ref": "#/$defs/history_entry"
+  }
+}

@@ -1,0 +1,83 @@
+FAHYMAR CORE v0.3.0-alpha — EXECUTION EVIDENCE
+Date UTC: 2026-12-09
+Python: 3.13.5
+Environment: Linux build container; code executed locally for development/verification only.
+Product runtime deployment: NOT_RUN.
+
+1) FULL TEST SUITE
+Command: pytest -q
+Raw result: 368 passed in 3.36s; 0 failed.
+Status: PASS.
+
+2) STATIC / PACKAGE-ASSET CHECKS
+- node --check web/app.js: PASS (exit 0)
+- python -m compileall -q fahmyar_core tools verify_corpus.py: PASS (exit 0)
+- byte parity: web/index.html == package asset; web/app.js == package asset; web/style.css == package asset; both JSON schemas == packaged schemas. Result 5/5 PASS.
+
+3) OPERATION CATALOG
+Command: python tools/build_math_catalog.py
+Observed: 92 rows; Phase B=64; Phase C=28; UI_exact_match=True.
+Runtime registry: reports/MATH_OPERATIONS_REGISTRY_v2.0.json.
+
+4) PHASE B/C INDEPENDENT ORACLE
+Command: python tools/audit_phase_bc_independent.py
+Observed JSON: reports/PHASE_BC_INDEPENDENT_ORACLE_AUDIT_v1.0.json
+- Total checks: 2,080
+- Mismatches: 0
+- Status: PASS within the explicitly audited selected-operation scope.
+Seed: 20261209. Fixtures are deterministic synthetic inputs.
+Limit: not every one of the 92 operations is independently random-audited; ODE, multivariable and transcendental branches have contract/sample tests but not equivalent full randomized oracle coverage.
+
+5) LEGACY TASK-010 RECONSTRUCTION AND VERIFICATION
+Command: python tools/reconstruct_task010.py --source-dir source_parts --output-dir /tmp/fahmyar_task010_reconstructed_030
+Observed: Dataset=27; Vectors=154; total=181. Both reconstructed JSON files are byte-identical to shipped test fixtures (75,302 and 370,791 bytes respectively).
+Command: python verify_corpus.py --dataset tests/fixtures/task010/Dataset_v0.3.3-R1.json --vectors tests/fixtures/task010/Vectors_v0.1.6-R1.json --schema schemas/runtime_output_v1.json --out reports/task010_v12_verification_0.3.0-alpha.json
+Observed: 181 records; 2,634 field comparisons; 0 mismatches; runtime schema 181/181; V1-V11 issues=0; V12 source_solution_set=181/181; V12 expected_first_error_step=181/181; 37 definite errors reproduced; 0 unresolved.
+R6 structural audit: 70/70 PASS.
+R1-R5 atomization: 110/111 PARTIAL; D:USR-003 remains pending human adjudication; annotation_changes=0.
+
+6) SBOM / DEPENDENCY AUDIT
+- Observed runtime dependency closure: 26 components (CycloneDX 1.5).
+- Direct dependencies: FastAPI, jsonschema, Pydantic, SymPy 1.14.0, Uvicorn.
+- License metadata or bundled license text identified for 26/26 components; legal review remains incomplete.
+- pip-audit unavailable; vulnerability database audit NOT_RUN.
+- pip check in the shared environment reports only an unrelated global MoviePy 2.2.1 / Pillow 12.3.0 constraint conflict; MoviePy is not a Fahmyar dependency.
+- Product license: NOT_SET; public release remains blocked.
+
+7) WHEEL BUILD AND INSTALLATION
+Command: python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist
+Result: fahmyar_core-0.3.0a0-py3-none-any.whl
+Size: 78,911 bytes
+SHA-256: 49e1259efa6ec2a49da6f4c052b5c07aa0e801c0ee77c5eeddfc7da49211de8c
+Build used no network dependency resolution and no paid service.
+Installed with --no-deps to /tmp/fahmyar_030_wheel_install, outside source tree. Runtime dependencies were provided by the already-populated verification interpreter; this is not a blank-system provisioning test.
+
+HTTP smoke results from the installed wheel:
+GET /api/health: 200
+GET /api/math/operations: 200; operation count 92 (B=64, C=28)
+GET /: 200
+GET /static/app.js: 200
+GET /static/style.css: 200
+POST /api/math/solve calculus.derivative: 200; solved
+POST /api/math/solve calculus.integral: 200; solved; display includes + C
+POST /api/math/solve school.solve_equation: 200; solved; roots {2,3}
+POST /api/math/solve differential_equations.solve_linear_ode: 200; solved; checkodesol verified
+POST /api/math/solve linear_algebra.eigenvalues: 200; solved; eigenvalues 2,3
+Installed wheel smoke: PASS.
+
+8) SCOPE AND NON-CLAIMS
+- This release implements 92 bounded operations, not all of mathematics.
+- Legacy 9,400-check v0.2 cross-check script was attempted but hit the tool runtime limit in this build; status NOT_RUN_RESOURCE_LIMIT. The earlier v0.2 result is not inherited as a v0.3 test result.
+- Blind/generalization/classroom/educational effect: NOT_RUN.
+- Cloud-only deployment, region, retention/logging, TLS, abuse controls and rollback: BLOCKED pending provider-specific deployment and audit.
+- Official festival rules and product IP/license: UNKNOWN / NOT_SET.
+- No external model review, external file sharing, deployment, payment or user annotation change occurred.
+
+9) RED-TEAM INPUT HANDLING
+Command: direct calls to the math dispatcher with six synthetic injection-like strings.
+Observed report: reports/RED_TEAM_SYMBOLIC_PARSER_INPUTS_v1.0.json
+- 6/6 rejected before mathematical evaluation (invalid_input); no code execution or side effect.
+- This is representative parser defense, not a comprehensive OWASP Agentic Applications assessment.
+
+10) SCOPE OF SECURITY REVIEW
+The runtime has no LLM agent, memory/RAG store, file/OCR ingestion, external tool registry, inter-agent handoff, identity broker, or side-effect API. Related threat rows are NOT_APPLICABLE_CURRENT_SCOPE, not PASS. Cloud/host logging, distributed rate limiting, deployment rollback and independent penetration testing remain NOT_RUN/BLOCKED.

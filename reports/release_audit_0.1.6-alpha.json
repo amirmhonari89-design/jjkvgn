@@ -1,0 +1,109 @@
+{
+  "release": "FAHMYAR_CORE_MVP_v0.1.6-alpha",
+  "date_utc": "2026-12-09",
+  "release_type": "internal alpha; not deployed",
+  "source_tree_version": "0.1.6-alpha",
+  "runtime_version_verified": true,
+  "automated_tests": {
+    "passed": 153,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "api_hardening_tests": {
+    "passed": 11,
+    "status": "PASS"
+  },
+  "corpus": {
+    "dataset": 27,
+    "vectors": 154,
+    "total": 181,
+    "field_comparisons": 2634,
+    "mismatches": 0
+  },
+  "schema": {
+    "validated": 181,
+    "errors": 0
+  },
+  "semantic": {
+    "V1_V11_issues": 0
+  },
+  "v12": {
+    "source_solution_set": {
+      "matches": 181,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    "expected_first_error_step": {
+      "matches": 181,
+      "mismatches": 0,
+      "definite_errors_reproduced": 37,
+      "unresolved": 0,
+      "status": "PASS"
+    },
+    "whole_v12": "PARTIAL; evidence_coverage is a curator annotation and R1-R5 has one open discrepancy"
+  },
+  "coverage": {
+    "R6_structural": {
+      "checked": 70,
+      "matched": 70,
+      "status": "PASS"
+    },
+    "R1_R5_manual": {
+      "assessable": 111,
+      "agreement": 110,
+      "discrepancies": 1,
+      "open_record": "D:USR-003",
+      "status": "PARTIAL"
+    },
+    "annotation_changes": 0
+  },
+  "wheel": {
+    "filename": "fahmyar_core-0.1.6a0-py3-none-any.whl",
+    "bytes": 41401,
+    "sha256": "a943cb6445d6ed6d882eabdcf03fedc56cfdec9269a2204bdcbaed3de99c1071",
+    "installed_outside_source_tree": true,
+    "smoke_http_200": 5,
+    "status": "PASS",
+    "scope_note": "PASS only in the tested environment; --no-deps installation used already available runtime dependencies."
+  },
+  "local_benchmark": {
+    "typical_direct_median_ms": 0.208144,
+    "typical_direct_p95_ms": 0.352875,
+    "fraction_direct_median_ms": 0.168486,
+    "fraction_direct_p95_ms": 0.258004,
+    "fastapi_testclient_median_process_cpu_ms": 2.992352,
+    "fastapi_testclient_p95_process_cpu_ms": 3.642929,
+    "fastapi_testclient_max_process_cpu_ms": 10.601208,
+    "cloud_equivalence_claim": false
+  },
+  "sbom": {
+    "components_observed": 24,
+    "status": "PARTIAL",
+    "lockfile": false,
+    "pip_audit": "NOT_AVAILABLE",
+    "license": "NOT_SET"
+  },
+  "external_code_review_packet": {
+    "prepared": true,
+    "sent": false,
+    "zip_sha256": "8906eef7243038cefa15884e2973029433220f0527b14d23ddfce4a3cf876bee",
+    "tests_passed": 69,
+    "private_record_markers": 0
+  },
+  "gates": {
+    "G0": "PARTIAL/UNKNOWN",
+    "G1": "PARTIAL",
+    "G2": "NOT_RUN",
+    "G3": "BLOCKED",
+    "G4": "NOT_RUN",
+    "final_acceptance": "BLOCKED"
+  },
+  "hard_constraints": {
+    "zero_mandatory_spend_preserved": true,
+    "cloud_only_production_preserved": true,
+    "no_deployment": true,
+    "no_external_data_transfer": true,
+    "USR_data_unchanged": true,
+    "no_annotations_changed": true
+  }
+}

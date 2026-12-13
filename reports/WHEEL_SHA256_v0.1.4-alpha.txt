@@ -1,0 +1,1 @@
+1f76b947b53dcba33ba519a2d90c55f0f6df93bc9e2b5b67c1ea299f7b3999a5  fahmyar_core-0.1.4a0-py3-none-any.whl

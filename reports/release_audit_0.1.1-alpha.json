@@ -1,0 +1,45 @@
+{
+  "product": "FAHMYAR_CORE_MVP",
+  "product_version": "0.1.1-alpha",
+  "scope_version": "linear_equations_1var_v0.2.4",
+  "audit_date": "2026-12-08",
+  "source": {
+    "bundle": "FAHMYAR_TASK010_SOURCE_8PARTS.original.zip",
+    "sha256": "b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124",
+    "parts_count": 8,
+    "extracted_parts_byte_identical_to_archive": "PASS",
+    "reconstruction": "PASS",
+    "dataset_records": 27,
+    "vector_records": 154,
+    "total_records": 181
+  },
+  "runtime_verification": {
+    "automated_tests": "101/101 PASS",
+    "corpus_field_comparisons": 2634,
+    "corpus_field_mismatches": 0,
+    "runtime_schema_valid": "181/181",
+    "semantic_validator_rules": [
+      "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "V12_SOURCE_SOLUTION_SET"
+    ],
+    "semantic_issues": 0,
+    "api_body_cap_without_content_length": "PASS_ASGI_TEST",
+    "browser_unsafe_sink_scan": "PASS_STATIC_TEST",
+    "javascript_syntax": "PASS_NODE_CHECK",
+    "wheel_build": "PASS",
+    "wheel_install_smoke_api_and_ui": "PASS"
+  },
+  "not_run_or_blocked": {
+    "record_sha256_recomputation": "NOT_RUN; record values remain null per source contract",
+    "fingerprint_recomputation": "NOT_RUN",
+    "independent_sympy_recheck": "NOT_RUN",
+    "blind_or_external_generalization": "NOT_RUN",
+    "human_adjudication_usr003": "PENDING_HUMAN_ADJUDICATION",
+    "independent_external_ai_audits_of_this_release": "NOT_RUN; deferred until package hash lock",
+    "official_festival_rules_verification": "NOT_RUN",
+    "zero_mandatory_cost_host_verification": "UNKNOWN_BLOCKED",
+    "cloud_only_production_deployment": "NOT_RUN_BLOCKED",
+    "host_region_tls_logs_retention_privacy": "UNKNOWN_BLOCKED",
+    "competition_acceptance": "BLOCKED"
+  },
+  "important_boundary": "These results are software and fixed-regression-corpus evidence, not blind accuracy, classroom effectiveness, competition acceptance, or cloud/privacy compliance."
+}

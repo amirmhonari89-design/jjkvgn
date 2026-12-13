@@ -1,0 +1,13 @@
+FAHMYAR BUILD PROVENANCE — 0.8.3-alpha
+Date: 2026-12-10
+Parent upload: FAHMYAR_CORE_MVP_v0.8.2-alpha(1).zip
+Parent SHA-256: 5e1a9fb44eb2f4a14ecc17c4cd0669d9d3e8d57fa8eaaeb9dda276ac9cfce44e
+Source tree: FAHMYAR_CORE_MVP_v0.8.3-alpha
+Python runtime: 3.13 (container builder)
+Product metadata: 0.8.3a0
+Security dependency floors: FastAPI >=0.163.2; Pydantic >=2.14.2
+Observed builder versions: FastAPI 0.128.2; Pydantic 2.13.5
+Dependency installation attempt: BLOCKED by DNS resolution failure
+Wheel SHA-256: 1bd5bedb49bc030cd18be6e4725ed2b3c258961e0e79276cf4d575851bcc18c6
+Build command: python -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist
+No provider account, payment, deployment, external data transfer, or public release was performed.

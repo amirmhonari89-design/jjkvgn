@@ -1,0 +1,10 @@
+ENVIRONMENT / SOURCE PROVENANCE — FAHMYAR 0.1.6-alpha
+Date UTC: 2026-12-09
+Python: 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Protocol path: /mnt/data/KHWARAZMI_MAX_V3_PACKAGE/KHWARAZMI_MAX_V3/MAX_KHWARAZMI_ACTIVATION_PROMPT_v3_0_FA.md
+Protocol SHA-256: b281d7fa0e4ca0d595adc776769545a7778559e90466110a8efbac1c231ca62a
+TASK-010 source ZIP SHA-256: b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124
+Direct runtime requirements: fastapi, uvicorn[standard], pydantic, jsonschema
+Project runtime version: 0.1.6-alpha
+Local development only; no remote account/deployment/credential used.

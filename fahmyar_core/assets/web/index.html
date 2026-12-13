@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="میزکار ریاضی چندشاخهٔ فهم‌یار با ۱۲۶ عملیات محدود، فرم پویای ورودی و API سمت سرور." />
+  <meta name="theme-color" content="#10243f" />
+  <title>فهم‌یار | میزکار ریاضی چندشاخه</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark" aria-hidden="true">ف</div>
+      <div class="brand-copy">
+        <p class="eyebrow">FAHMYAR · VERIFIED MATH WORKBENCH 0.8.3-alpha</p>
+        <h1>فهم‌یار</h1>
+        <p class="sub">گفت‌وگوی ریاضی محدود و قابل‌راستی‌آزمایی، میزکار چندشاخه و مربی تمرین فارسی</p>
+      </div>
+      <div class="scope-chip">آزمایشی · فاز B تا F · ۱۲۶ عملیات</div>
+    </header>
+
+
+    <section class="panel chat-panel" aria-labelledby="chat-title">
+      <div class="section-heading">
+        <span class="section-index">۰۰</span>
+        <div>
+          <h2 id="chat-title">دستیار گفت‌وگوی ریاضی</h2>
+          <p>در این نسخه، عبارت‌های حسابی محدود و چند قالب نمادین فارسی پشتیبانی می‌شوند. فهم‌یار ابتدا عبارت تفسیرشده و Math IR را نشان می‌دهد؛ محاسبه فقط پس از تأیید تو اجرا می‌شود.</p>
+        </div>
+        <span class="chat-status" id="chatMode">بدون مدل خارجی</span>
+      </div>
+      <div class="chat-examples" aria-label="نمونه درخواست‌ها">
+        <button type="button" class="chat-example" data-chat-example="معادله ۲x+۱=۹ را حل کن">حل معادله</button>
+        <button type="button" class="chat-example" data-chat-example="x^2-9=0 را حل کن">معادله درجه دو</button>
+        <button type="button" class="chat-example" data-chat-example="مشتق x^2 را نسبت به x حساب کن">مشتق</button>
+        <button type="button" class="chat-example" data-chat-example="انتگرال 2*x را نسبت به x حساب کن">انتگرال</button>
+        <button type="button" class="chat-example" data-chat-example="یک منهای دو">تفریق فارسی</button>
+        <button type="button" class="chat-example" data-chat-example="پنج به توان ده">توان فارسی</button>
+      </div>
+      <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="chat-message assistant"><span class="chat-role">فهم‌یار</span><p>سلام. می‌توانم عبارت‌های حسابی محدود را از روی ارقام یا بعضی عددهای نوشتاری فارسی تفسیر کنم. ابتدا عبارت استانداردشده را نشان می‌دهم؛ اجرا فقط پس از تأیید تو انجام می‌شود و جواب تنها با عبور از راستی‌آزمایی نمایش داده خواهد شد. این نسخه هنوز مفسر عمومی زبان فارسی نیست.</p></div>
+      </div>
+      <form id="chatForm" class="chat-composer">
+        <label class="visually-hidden" for="chatInput">درخواست ریاضی</label>
+        <textarea id="chatInput" rows="2" maxlength="500" placeholder="مثلاً: معادله ۲x+۱=۹ را حل کن" aria-describedby="chatHint" required></textarea>
+        <div class="chat-composer-actions">
+          <span id="chatHint" class="field-hint">حداکثر ۵۰۰ نویسه · بدون ذخیرهٔ تاریخچه</span>
+          <div>
+            <button type="button" id="clearChat" class="secondary">پاک‌سازی گفت‌وگو</button>
+            <button type="submit" id="sendChat" class="primary">ارسال درخواست ←</button>
+          </div>
+        </div>
+      </form>
+      <p class="privacy"><span class="privacy-dot" aria-hidden="true"></span> در مسیر گفت‌وگو هیچ سرویس هوش مصنوعی بیرونی فراخوانی نمی‌شود؛ تفسیر فعلی دستور زبان محدود و محلی است. متن و تاریخچه در سرور ذخیره نمی‌شوند.</p>
+    </section>
+
+
+    <section class="panel math-workbench" aria-labelledby="math-workbench-title">
+      <div class="section-heading">
+        <span class="section-index">۰۱</span>
+        <div>
+          <h2 id="math-workbench-title">میزکار چندشاخهٔ ریاضی</h2>
+          <p>عملیات را انتخاب کن و دادهٔ ساختاریافته را وارد کن؛ موتور هر شاخه جداگانه عمل می‌کند؛ عبارت‌ها با دستور زبان محدود تحلیل می‌شوند و کد ورودی اجرا نمی‌شود.</p>
+        </div>
+      </div>
+      <label for="operationSearch">جست‌وجوی عملیات (نام یا شاخه)</label>
+      <input id="operationSearch" class="operation-search" type="search" autocomplete="off" placeholder="مثلاً: مشتق، ماتریس، نیوتن، منطق…" />
+      <section class="fa-intent-panel" aria-labelledby="fa-intent-title">
+        <label id="fa-intent-title" for="faIntentInput">درخواست ریاضی به زبان فارسی (پیش‌نویس محدود)</label>
+        <textarea id="faIntentInput" rows="2" maxlength="500" placeholder="مثلاً: مشتق x^2 را نسبت به x بگیر"></textarea>
+        <div class="row">
+          <button id="interpretFa" class="secondary" type="button">تبدیل به پیش‌نویس</button>
+          <span id="faIntentStatus" class="field-hint" role="status">هیچ محاسبه‌ای انجام نمی‌شود؛ پیشنهاد باید بازبینی و تأیید شود.</span>
+        </div>
+        <div id="faIntentProposal" class="fa-intent-proposal" hidden>
+          <p id="faIntentMessage"></p>
+          <pre id="faIntentJson" dir="ltr"></pre>
+          <button id="applyFaProposal" class="secondary" type="button">انتقال پیشنهاد به فرم برای بازبینی</button>
+        </div>
+      </section>
+      <label for="mathOperation">شاخه و عملیات</label>
+      <select id="mathOperation" class="math-operation">
+        <optgroup label="حساب، کسر، درصد و نسبت">
+          <option value="arithmetic.evaluate">محاسبهٔ عبارت عددی</option>
+          <option value="arithmetic.sqrt">ریشهٔ دوم دقیق/تقریبی</option>
+          <option value="fraction.simplify">ساده‌سازی کسر</option>
+          <option value="percentage.of">درصدِ یک مقدار</option>
+          <option value="percentage.change">درصد تغییر</option>
+          <option value="ratio.simplify">ساده‌سازی نسبت</option>
+          <option value="ratio.split">تقسیم مقدار بر اساس نسبت</option>
+        </optgroup>
+        <optgroup label="جبر و چندجمله‌ای">
+          <option value="algebra.polynomial.simplify">ساده‌سازی چندجمله‌ای</option>
+          <option value="algebra.polynomial.evaluate">مقداردهی چندجمله‌ای</option>
+          <option value="algebra.polynomial.solve">حل معادله تا درجهٔ دو</option>
+          <option value="algebra.inequality.solve">حل نامعادلهٔ تا درجهٔ دو</option>
+          <option value="algebra.polynomial.derivative">مشتق چندجمله‌ای</option>
+        </optgroup>
+        <optgroup label="حسابان پایه">
+          <option value="calculus.polynomial.integral">انتگرال نامعین چندجمله‌ای</option>
+          <option value="calculus.polynomial.definite_integral">انتگرال معین چندجمله‌ای</option>
+          <option value="sequences.arithmetic">دنباله و مجموع حسابی</option>
+          <option value="sequences.geometric">دنباله و مجموع هندسی</option>
+        </optgroup>
+        <optgroup label="نظریهٔ اعداد و ریاضیات گسسته">
+          <option value="number_theory.gcd">ب.م.م</option>
+          <option value="number_theory.lcm">ک.م.م</option>
+          <option value="number_theory.is_prime">آزمون اول بودن</option>
+          <option value="number_theory.factorize">تجزیه به عوامل اول</option>
+          <option value="combinatorics.factorial">فاکتوریل</option>
+          <option value="combinatorics.permutation">جایگشت</option>
+          <option value="combinatorics.combination">ترکیب</option>
+        </optgroup>
+        <optgroup label="آمار و احتمال">
+          <option value="statistics.describe">آمار توصیفی</option>
+          <option value="probability.classical">احتمال کلاسیک</option>
+          <option value="probability.complement">احتمال متمم</option>
+          <option value="probability.union">احتمال اجتماع</option>
+          <option value="probability.independent_product">ضرب رویدادهای مستقل</option>
+          <option value="probability.conditional">احتمال شرطی</option>
+        </optgroup>
+        <optgroup label="هندسه">
+          <option value="geometry.area">مساحت</option>
+          <option value="geometry.perimeter">محیط</option>
+          <option value="geometry.volume">حجم</option>
+          <option value="geometry.surface_area">مساحت کل سطح</option>
+          <option value="coordinate_geometry.distance">فاصلهٔ دو نقطه</option>
+          <option value="coordinate_geometry.midpoint">نقطهٔ میانی</option>
+          <option value="coordinate_geometry.slope">شیب و معادلهٔ خط</option>
+        </optgroup>
+        <optgroup label="اعداد مختلط">
+          <option value="complex.add">جمع اعداد مختلط</option>
+          <option value="complex.subtract">تفریق اعداد مختلط</option>
+          <option value="complex.multiply">ضرب اعداد مختلط</option>
+          <option value="complex.divide">تقسیم اعداد مختلط</option>
+          <option value="complex.conjugate">مزدوج عدد مختلط</option>
+          <option value="complex.modulus">اندازهٔ عدد مختلط</option>
+          <option value="complex.power_integer">توان صحیح عدد مختلط</option>
+        </optgroup>
+        <optgroup label="جبر خطی و مثلثات">
+          <option value="linear_algebra.determinant">دترمینان ماتریس</option>
+          <option value="linear_algebra.solve_system">حل دستگاه خطی</option>
+          <option value="linear_algebra.inverse">وارون ماتریس</option>
+          <option value="vectors.add">جمع بردارها</option>
+          <option value="vectors.subtract">تفریق بردارها</option>
+          <option value="vectors.dot">ضرب داخلی بردارها</option>
+          <option value="vectors.cross">ضرب برداری</option>
+          <option value="vectors.magnitude">اندازهٔ بردار</option>
+          <option value="trigonometry.special_angle">نسبت مثلثاتی زاویهٔ ویژه</option>
+        </optgroup>
+        <optgroup label="فاز B · جبر نمادین و توابع عمومی">
+          <option value="symbolic.simplify">ساده‌سازی نمادین</option>
+          <option value="symbolic.expand">بسط عبارت</option>
+          <option value="symbolic.factor">تجزیهٔ عبارت</option>
+          <option value="symbolic.cancel">حذف عوامل مشترک</option>
+          <option value="symbolic.apart">کسرهای جزئی</option>
+          <option value="school.solve_equation">حل معادلهٔ عمومی تک‌متغیره</option>
+          <option value="school.solve_inequality">حل نامعادلهٔ عمومی تک‌متغیره</option>
+          <option value="school.solve_system">حل دستگاه معادلات</option>
+          <option value="school.function_domain">دامنهٔ تابع</option>
+          <option value="school.function_range">برد تابع روی بازه</option>
+          <option value="school.evaluate_function">مقدار تابع با جایگذاری</option>
+          <option value="discrete.shortest_path">کوتاه‌ترین مسیر در گراف کوچک</option>
+        </optgroup>
+        <optgroup label="فاز C · آنالیز و حسابان دانشگاهی">
+          <option value="calculus.limit">حد چپ، راست و دوطرفه</option>
+          <option value="calculus.derivative">مشتق تابع عمومی</option>
+          <option value="calculus.integral">انتگرال نامعین/معین عمومی</option>
+          <option value="calculus.series">بسط سری تیلور</option>
+        </optgroup>
+        <optgroup label="فاز C · حسابان چندمتغیره و میدان‌ها">
+          <option value="multivariable.gradient">گرادیان</option>
+          <option value="multivariable.jacobian">ژاکوبین</option>
+          <option value="multivariable.hessian">هسین</option>
+          <option value="multivariable.divergence">واگرایی</option>
+          <option value="multivariable.curl">چرخش میدان برداری</option>
+          <option value="multivariable.laplacian">لاپلاسین</option>
+          <option value="multivariable.double_integral">انتگرال دوگانهٔ مستطیلی</option>
+          <option value="multivariable.critical_points">نقاط بحرانی چندمتغیره</option>
+        </optgroup>
+        <optgroup label="فاز C · معادلات دیفرانسیل">
+          <option value="differential_equations.solve_linear_ode">حل ODE خطی با ضرایب تابعی</option>
+        </optgroup>
+        <optgroup label="فاز C · جبر خطی پیشرفته">
+          <option value="linear_algebra.eigenvalues">مقادیر ویژه</option>
+          <option value="linear_algebra.eigenvectors">بردارهای ویژه</option>
+          <option value="linear_algebra.rank">رتبهٔ ماتریس</option>
+          <option value="linear_algebra.rref">فرم پلکانی کاهش‌یافته</option>
+          <option value="linear_algebra.nullspace">فضای پوچ</option>
+          <option value="linear_algebra.diagonalize">قطری‌سازی ماتریس</option>
+          <option value="linear_algebra.characteristic_polynomial">چندجمله‌ای مشخصه</option>
+          <option value="linear_algebra.trace">رد ماتریس</option>
+        </optgroup>
+        <optgroup label="فاز C · آمار و احتمال استنباطی">
+          <option value="statistics.linear_regression">رگرسیون خطی کمترین مربعات</option>
+          <option value="statistics.covariance">کوواریانس نمونه</option>
+          <option value="statistics.correlation">همبستگی پیرسون نمونه</option>
+          <option value="probability.distribution_summary">خلاصهٔ توزیع‌های احتمال</option>
+        </optgroup>
+        <optgroup label="فاز C · بهینه‌سازی">
+          <option value="optimization.stationary_points">نقاط مانا</option>
+          <option value="optimization.minimize_interval">کمینهٔ تابع روی بازهٔ بسته</option>
+          <option value="optimization.maximize_interval">بیشینهٔ تابع روی بازهٔ بسته</option>
+        </optgroup>
+        <optgroup label="فاز D · روش‌های عددی و حل‌گرها">
+          <option value="numerical.bisection">ریشه‌یابی دونیم‌سازی با بازهٔ محصور</option>
+          <option value="numerical.newton">ریشه‌یابی نیوتن یک‌متغیره</option>
+          <option value="numerical.newton_system">حل عددی دستگاه غیرخطی ۲ یا ۳ متغیره</option>
+          <option value="numerical.simpson_integral">انتگرال‌گیری عددی سیمپسون</option>
+          <option value="numerical.trapezoid_integral">انتگرال‌گیری عددی ذوزنقه‌ای</option>
+          <option value="numerical.rk4_ivp">حل عددی مسئلهٔ مقدار اولیه با RK4</option>
+        </optgroup>
+        <optgroup label="فاز D · نظریهٔ اعداد و ترکیبیات">
+          <option value="number_theory.modular_power">توان‌رسانی پیمانه‌ای</option>
+          <option value="number_theory.modular_inverse">وارون پیمانه‌ای</option>
+          <option value="number_theory.chinese_remainder">قضیهٔ باقیماندهٔ چینی</option>
+          <option value="number_theory.divisors">فهرست مقسوم‌علیه‌ها</option>
+          <option value="combinatorics.integer_partitions">تعداد افرازهای صحیح</option>
+        </optgroup>
+        <optgroup label="فاز D · گراف و منطق">
+          <option value="graph.dijkstra">کوتاه‌ترین مسیر جهت‌دار</option>
+          <option value="graph.minimum_spanning_tree">درخت پوشای کمینه / جنگل پوشا</option>
+          <option value="logic.truth_table">جدول ارزش منطق گزاره‌ها</option>
+        </optgroup>
+        <optgroup label="فاز D · آمار استنباطی">
+          <option value="statistics.mean_z_interval">فاصلهٔ اطمینان میانگین با σ معلوم</option>
+          <option value="statistics.proportion_wilson_interval">فاصلهٔ ویلسون برای نسبت</option>
+          <option value="statistics.one_sample_z_test">آزمون Z تک‌نمونه‌ای</option>
+        </optgroup>
+        <optgroup label="فاز D · راستی‌آزمایی و هندسه">
+          <option value="proof.verify_identity">بررسی همانی نمادین محدود</option>
+          <option value="geometry.triangle_classify">دسته‌بندی مثلث و مساحت هرون</option>
+        </optgroup>
+        <optgroup label="فاز E · نظریهٔ اعداد پیشرفته">
+          <option value="number_theory.chinese_remainder_general">CRT تعمیم‌یافته با سازگاری gcd</option>
+          <option value="number_theory.euler_totient">تابع فی اویلر</option>
+          <option value="number_theory.mobius">تابع موئبیوس</option>
+          <option value="number_theory.miller_rabin_64">آزمون قطعی میلر–رابین تا ۶۴ بیت</option>
+        </optgroup>
+        <optgroup label="فاز E · الگوریتم‌های گراف">
+          <option value="graph.topological_sort">مرتب‌سازی توپولوژیک</option>
+          <option value="graph.strongly_connected_components">مؤلفه‌های قویاً همبند</option>
+          <option value="graph.maximum_flow">جریان بیشینه و برش کمینه</option>
+        </optgroup>
+        <optgroup label="فاز E · روش‌های عددی و هندسهٔ محاسباتی">
+          <option value="numerical.adaptive_simpson_integral">انتگرال‌گیری تطبیقی سیمپسون</option>
+          <option value="numerical.linear_solve">حل عددی دستگاه خطی با pivoting</option>
+          <option value="geometry.polygon_area">مساحت دقیق چندضلعی ساده</option>
+          <option value="geometry.point_in_polygon">آزمون نقطه در چندضلعی</option>
+        </optgroup>
+        <optgroup label="فاز E · آمار استنباطی">
+          <option value="statistics.mean_t_interval">فاصلهٔ اطمینان t میانگین</option>
+          <option value="statistics.one_sample_t_test">آزمون t تک‌نمونه‌ای</option>
+          <option value="statistics.welch_t_test">آزمون t ولچ دو نمونه‌ای</option>
+        </optgroup>
+        <optgroup label="فاز F · ترسیم امن">
+          <option value="visualization.sample_function_2d">نمونه‌برداری و نمودار تابع دوبعدی</option>
+        </optgroup>
+      </select>
+      <section class="math-entry-builder" aria-labelledby="math-entry-title">
+        <div class="row math-entry-heading">
+          <h3 id="math-entry-title">فرم ورودی هوشمند</h3>
+          <span class="field-hint">بر اساس الگوی همین عملیات</span>
+        </div>
+        <div id="mathDynamicForm" class="math-dynamic-form" aria-live="polite"></div>
+        <p id="mathFormStatus" class="math-form-status" role="status">فیلدهای ورودی بر اساس عملیات انتخاب‌شده نمایش داده می‌شوند.</p>
+      </section>
+      <section class="math-import-panel" aria-labelledby="math-import-title">
+        <div class="row math-import-heading">
+          <h3 id="math-import-title">ورود فایل داده (JSON / CSV)</h3>
+          <span class="field-hint">پیش‌نمایش محلی، پیش از ارسال</span>
+        </div>
+        <div class="math-import-controls">
+          <label for="mathImportFile">انتخاب فایل
+            <input id="mathImportFile" type="file" accept=".json,.csv,application/json,text/csv" aria-describedby="mathImportHelp" />
+          </label>
+          <label for="mathImportFormat">قالب فایل
+            <select id="mathImportFormat">
+              <option value="auto">تشخیص از پسوند فایل</option>
+              <option value="json">JSON</option>
+              <option value="csv">CSV عددی تک‌ستونی</option>
+            </select>
+          </label>
+        </div>
+        <p id="mathImportHelp" class="field-hint">حداکثر ۲۴ کیبی‌بایت؛ CSV فقط یک ستون عددی و حداکثر ۵۰۰ مقدار. فایل فقط در مرورگر خوانده می‌شود؛ ارسال به API تنها پس از انتخاب عملیات «حل مسئله» انجام می‌شود.</p>
+        <div class="math-import-actions">
+          <button id="previewMathImport" class="secondary" type="button">بررسی و پیش‌نمایش</button>
+          <button id="clearMathImport" class="secondary" type="button" disabled>پاک‌کردن انتخاب</button>
+        </div>
+        <p id="mathImportStatus" class="math-form-status" role="status" aria-live="polite">هنوز فایلی انتخاب نشده است.</p>
+        <div id="mathImportPreview" class="math-import-preview" hidden>
+          <pre id="mathImportPreviewJson" dir="ltr"></pre>
+          <button id="applyMathImport" class="primary" type="button" disabled>انتقال پیش‌نمایش به فرم ورودی</button>
+        </div>
+      </section>
+      <details class="math-advanced">
+        <summary>ورودی پیشرفتهٔ ساختاریافته (JSON)</summary>
+        <textarea id="mathData" class="math-data" spellcheck="false" dir="ltr" rows="6" aria-label="دادهٔ JSON عملیات انتخاب‌شده"></textarea>
+      </details>
+      <div class="actions math-actions">
+        <label class="mode" for="mathExample">نمونهٔ آماده
+          <select id="mathExample">
+            <option value="">انتخاب نمونه…</option>
+            <option value="arithmetic">حساب دقیق</option>
+            <option value="algebra">معادلهٔ درجهٔ دو</option>
+            <option value="calculus">مشتق</option>
+            <option value="geometry">مساحت دایره</option>
+            <option value="statistics">آمار توصیفی</option>
+            <option value="matrix">دستگاه دو معادله</option>
+            <option value="numerical">روش عددی</option>
+            <option value="logic">منطق گزاره‌ها</option>
+            <option value="proof">بررسی همانی</option>
+            <option value="numbertheory">نظریهٔ اعداد پیشرفته</option>
+          </select>
+        </label>
+        <div class="math-buttons">
+          <button id="clearMath" class="secondary" type="button">پاک‌سازی</button>
+          <button id="planMath" class="secondary" type="button">پیش‌نمایش مسیر حل</button>
+          <button id="solveMath" class="primary" type="button">حل مسئلهٔ ریاضی ←</button>
+        </div>
+      </div>
+      <p class="privacy"><span class="privacy-dot" aria-hidden="true"></span> محاسبه فقط روی سرور انجام می‌شود. نتایج عددی تقریبی با روش و محدودیت مشخص می‌شوند؛ «بررسی همانی» اثبات‌گر عمومی نیست. تبدیل متن فارسی فقط با چند الگوی دقیق و به شکل پیش‌نویس انجام می‌شود؛ اجرا همیشه نیازمند بازبینی و کلیک جداگانه است.</p>
+      <section id="mathPlanPanel" class="math-plan-panel" hidden aria-live="polite">
+        <div class="row math-result-heading">
+          <h3 id="mathPlanTitle">پیش‌نمایش برنامهٔ حل</h3>
+          <span class="field-hint">بدون اجرا و بدون ذخیره</span>
+        </div>
+        <p id="mathPlanMessage"></p>
+        <pre id="mathPlanJson" dir="ltr"></pre>
+      </section>
+      <section id="mathResult" class="math-result" hidden aria-live="polite">
+        <div class="row math-result-heading">
+          <h3 id="mathResultTitle">نتیجهٔ محاسبه</h3>
+          <button id="copyMathResult" class="secondary" type="button">کپی خروجی JSON</button>
+        </div>
+        <p id="mathResultMessage"></p>
+        <div id="mathPlotContainer" class="math-plot-container" hidden>
+          <h4>نمودار نمونه‌برداری‌شده</h4>
+          <svg id="mathPlot" viewBox="0 0 720 360" role="img" aria-label="نمودار تابع نمونه‌برداری‌شده"></svg>
+          <p id="mathPlotNote" class="field-hint"></p>
+        </div>
+        <pre id="mathResultJson" dir="ltr"></pre>
+      </section>
+    </section>
+
+    <section class="panel learning-panel" aria-labelledby="learning-title">
+      <div class="section-heading">
+        <span class="section-index">۰۳</span>
+        <div>
+          <h2 id="learning-title">مربی تمرینِ مرحله‌ای</h2>
+          <p>تمرین ساختگی و قابل‌بازتولید؛ راهنماها یکی‌یکی نمایش داده می‌شوند و پاسخ با حساب دقیق بررسی می‌شود.</p>
+        </div>
+      </div>
+      <div class="learning-controls">
+        <label for="learningSkill">مهارت تمرین
+          <select id="learningSkill" disabled>
+            <option value="">در حال دریافت مهارت‌ها…</option>
+          </select>
+        </label>
+        <button id="generatePractice" class="primary" type="button" disabled>ساخت تمرین تازه</button>
+      </div>
+      <div id="learningQuestion" class="learning-question" role="status" aria-live="polite">
+        برای شروع، یک مهارت را انتخاب کن.
+      </div>
+      <div class="learning-answer-row">
+        <label for="learningAnswer">پاسخ تو
+          <input id="learningAnswer" dir="auto" maxlength="120" autocomplete="off" placeholder="پاسخ را اینجا بنویس…" disabled />
+        </label>
+        <div class="learning-buttons">
+          <button id="checkLearning" class="primary" type="button" disabled>بررسی پاسخ</button>
+          <button id="nextLearningHint" class="secondary" type="button" disabled>راهنمای بعدی</button>
+        </div>
+      </div>
+      <p id="learningFeedback" class="learning-feedback" role="status" aria-live="polite"></p>
+      <ol id="learningSolution" class="learning-solution" hidden></ol>
+      <p class="privacy"><span class="privacy-dot" aria-hidden="true"></span> تمرین‌ها فقط مصنوعی‌اند؛ پاسخ و پیشرفت ذخیره نمی‌شود و هیچ دادهٔ دانش‌آموزی برای ساخت تمرین لازم نیست.</p>
+    </section>
+
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="section-heading">
+        <span class="section-index">۰۲</span>
+        <div>
+          <h2 id="input-title">صورت مسئله و راه‌حل</h2>
+          <p>عبارت‌ها را همان‌طور که نوشته شده‌اند وارد کن؛ موتور خودش گام مبهم را حدس نمی‌زند.</p>
+        </div>
+      </div>
+
+      <label for="equation">معادلهٔ اصلی</label>
+      <input id="equation" class="math-input" dir="ltr" value="3(x-4)=21" autocomplete="off" spellcheck="false" maxlength="500" placeholder="مثلاً: 3(x-4)=21" />
+
+      <div class="row steps-heading">
+        <div>
+          <h3>گام‌های نوشته‌شده</h3>
+          <p class="hint">برای هر خط، نقشی را انتخاب کن؛ در صورت تردید «نامشخص» را نگه دار.</p>
+        </div>
+        <button id="addStep" class="secondary" type="button">افزودن گام <span aria-hidden="true">＋</span></button>
+      </div>
+      <div id="steps" class="steps" aria-label="گام‌های راه‌حل"></div>
+
+      <div class="actions">
+        <label class="mode" for="mode">وضعیت متن ورودی
+          <select id="mode">
+            <option value="typed">تایپ‌شده</option>
+            <option value="ocr_confirmed">استخراج از تصویر و تأییدشده</option>
+            <option value="ocr_unconfirmed">استخراج از تصویر، تأییدنشده</option>
+          </select>
+        </label>
+        <button id="analyze" class="primary" type="button">تحلیل راه‌حل <span aria-hidden="true">←</span></button>
+      </div>
+      <p class="privacy"><span class="privacy-dot" aria-hidden="true"></span> در این نسخه، ورودی‌ها برای همان درخواست پردازش می‌شوند و در پایگاه داده ذخیره نمی‌شوند. OCR تصویری هنوز فعال نیست.</p>
+    </section>
+
+    <section id="result" class="panel result-panel" hidden aria-live="polite" aria-labelledby="result-title">
+      <div class="section-heading result-heading">
+        <span class="section-index">۰۳</span>
+        <div>
+          <h2 id="result-title">نتیجهٔ تحلیل</h2>
+          <p>گزارش بر اساس شواهد قابل‌مشاهدهٔ همین ورودی است.</p>
+        </div>
+        <span id="status" class="status-pill"></span>
+      </div>
+      <p id="explanation" class="explanation"></p>
+      <div class="metrics">
+        <div class="metric"><small>بررسی پاسخ</small><strong id="answerCheck">—</strong></div>
+        <div class="metric"><small>ارزیابی فرایند</small><strong id="process">—</strong></div>
+        <div class="metric"><small>گام خطا / توقف</small><strong id="errorStep">—</strong></div>
+        <div class="metric"><small>پاسخ استخراج‌شده</small><strong id="candidate">—</strong></div>
+      </div>
+      <div id="evidence" class="evidence" hidden></div>
+      <details class="json-details">
+        <summary>مشاهدهٔ خروجی ساختاریافته</summary>
+        <pre id="json" dir="ltr"></pre>
+      </details>
+    </section>
+
+    <footer>
+      <p>ابزار کمک‌آموزشی محدود · بدون ذخیرهٔ پاسخ‌ها · بدون تشخیص نیت یا ویژگی شخصی</p>
+      <p id="health" class="health">در حال بررسی اتصال سرور…</p>
+    </footer>
+  </main>
+<script src="/static/input_import.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

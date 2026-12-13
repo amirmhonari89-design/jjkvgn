@@ -1,0 +1,26 @@
+{
+  "schema": "fahmyar.r1.identity-ownership-patch.v1.0",
+  "timestamp_utc": "2026-12-12T09:44:44.357919+00:00",
+  "backup_directory": "C:\\FAHMYAR_v0.9.8\\backups\\R1_IDENTITY_20261212_131444_334462",
+  "before_sha256": {
+    "fahmyar_core/cognitive/session_store.py": "c1060f42313f7885c5007ed58e46d7032ab463c7ac3dd4c660c918cd7ea368ad",
+    "fahmyar_core/cognitive/agent.py": "f8e7529ce8e4a4ca30344033af036188a09dab34b74d95f513efcc57787e64dc",
+    "fahmyar_core/cognitive/api.py": "169193be75cf52b2de49f487289ad07981f106919635b761f25459eb5d576ea8",
+    "fahmyar_core/api.py": "15e7d00eba14742b7a89f47cf42acd6650871dbd80a69b83d64d482bf1bbf861",
+    "PACKAGE_SHA256_MANIFEST.txt": "3bcf48c452773fbf5b359fdefde77584afdd7fa91914809a70b778cd0fcacfa3",
+    "tests/test_api_hardening.py": "da46ec97d7e6384724146108e3087f1c5f88e04b88a78cce5e97776fc13a2794"
+  },
+  "after_sha256": {
+    "fahmyar_core/cognitive/session_store.py": "a2cf7fe00af079f361061fa95d6cc3a1a0c91254c8ba91221394c7878547c806",
+    "fahmyar_core/cognitive/agent.py": "84188d132e9004c950b58ed47db8b104f1417a98e6f4f975d021c71020f620db",
+    "fahmyar_core/cognitive/api.py": "a3cadab6a27fa279e54daaa97d60fe1418154425c325a674d925ee810cbf8e7b",
+    "fahmyar_core/api.py": "16e8fd40357211716722c1dc0d294ee15f3c8831e203010e3623152abee26e7c",
+    "tests/test_cognitive_ownership_r1.py": "b2ad799154a020f1d07236eb685ddd82bd1f85af4cf81466a6fa471c0df35f0e",
+    "tests/test_api_hardening.py": "b1c2ded210b06350ee01b8b089631150283da880e99d26067847ac147d895e1c",
+    "tools/generate_fahmyar_user_tokens.py": "49cdda99551dae678d1dc75c00e0c3214682dfaa47e7dd0bde5c69855cfe9846"
+  },
+  "focused_tests": "PASS",
+  "full_pytest": "PASS",
+  "compileall": "PASS",
+  "network_calls": "NONE"
+}

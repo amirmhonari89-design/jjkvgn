@@ -1,0 +1,35 @@
+FAHMYAR CORE MVP — EXECUTION EVIDENCE v0.7.0-alpha
+Date: 2026-12-09
+Source: /mnt/data/FAHMYAR_WORK_20261209/v0.7/FAHMYAR_CORE_MVP_v0.7.0-alpha
+Parent archive: v0.6.0-alpha SHA-256 cb946e348b6a0c19956f79afd5a73758a8b4ea5e762fcb76ff900a733b247ddf
+
+New planner capability:
+- planner version 0.1.0; Math IR preview version 1.0.
+- POST /api/math/plan; UI button “پیش‌نمایش مسیر حل”.
+- No solver execution, no persistent store, no raw operand value echo.
+- Input contract, solver execution and independent verifier remain NOT_RUN.
+- Math registry remains 126 operations; no new solver or mathematical operation was added.
+
+Observed commands/results:
+- pytest -q: 459 passed, 0 failed (source tree; final extracted ZIP rerun separately).
+- node --check web/app.js: PASS.
+- python -m compileall -q fahmyar_core tools verify_corpus.py: PASS.
+- python tools/audit_planner.py --out reports/PLANNER_AUDIT_0.7.0-alpha.json: 135/135 checks, 0 failures.
+- python tools/audit_learning_oracle.py: 5000 synthetic prompts, 10000 fingerprints, 0 mismatches; unchanged learning module.
+- Phase B/C independent oracle: 2,080 checks, 0 mismatches; freshly rerun in v0.7.
+- Phase D independent oracle: 10,000 checks, 0 mismatches; freshly rerun in v0.7.
+- Phase E 1,690-case prior evidence is carried forward only because relevant solver files are byte-identical; fresh rerun: NOT_RUN_RESOURCE_LIMIT.
+- Phase F practice oracle: 5,000 synthetic cases, 10,000 fingerprints, 0 mismatches; freshly rerun.
+- blind split demo: 2 development + 2 holdout; structural disjointness PASS; blindness NOT_VERIFIABLE_FROM_FILES; independent custody NOT_RUN.
+- Wheel built offline/no build isolation/no deps, then installed with --no-deps into /tmp/fahmyar_v070_wheel_install. 7 API and asset checks PASS. Runtime dependencies were inherited from the shared interpreter; this is not a clean-room install.
+
+Package build:
+- Python 3.13.5; pip 25.1.1; uv 0.10.0 (available); Node available for syntax check.
+- No pip-audit executable; vulnerability DB scan NOT_RUN.
+- No dependency lock with all artifact hashes or signing attestation produced. `uv lock --no-cache` was attempted but failed when network DNS could not reach the Python build artifact; no lockfile was created. `pip-audit` is unavailable in the environment, so vulnerability database scan remains NOT_RUN.
+- Final wheel SHA-256: 3398eb8e087fa1d4154d1f7e5b20ffdc517ccdf34dc94d804a6d27e22d54855e (124229 bytes); see reports/WHEEL_SHA256_0.7.0-alpha.txt.
+
+Limitations:
+- Tests and audits run within the same local tool environment; no independent third party.
+- G0 PARTIAL/UNKNOWN; G1 PARTIAL; G2 NOT_RUN; G3 BLOCKED; G4 NOT_RUN.
+- No cloud deployment, no public release, no human adjudication, no blind custody, no student study, no student live defense.

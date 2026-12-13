@@ -1,0 +1,39 @@
+FAHMYAR BUILD VERIFICATION — v0.8.3-alpha
+Date: 2026-12-10
+
+Python runtime: 3.13 (builder environment)
+Observed FastAPI: 0.128.2 (below required >=0.163.2)
+Observed Pydantic: 2.13.5 (below required >=2.14.2)
+SymPy: 1.14.0
+Starlette: 0.50.0
+
+Executed commands and results:
+- python -m pytest -q: 495 passed, 0 failed
+- node --test tests/js/input_import.test.cjs: 8 passed, 0 failed
+- node --check web/app.js: PASS
+- node --check web/input_import.js: PASS
+node --test tests/js/input_import.test.cjs: 8 passed, 0 failed
+- python -m compileall -q fahmyar_core tests tools verify_corpus.py: PASS
+- python tools/verify_web_asset_parity.py: 4/4 PASS
+- python tools/build_manifest.py + tools/verify_package_manifest.py: 354 entries verified, 0 errors, PASS
+- python tools/extract_operation_contracts.py --check: 126 matched
+- python tools/audit_planner.py --out reports/PLANNER_CONTRACT_AUDIT_v0.8.3-alpha.json: 126 operations, 262 checks, 0 failures
+- python tools/api_smoke_0_8_3.py: 19/19 PASS; dependency preflight correctly reports below-floor versions (not a dependency-compliance PASS)
+- python tools/audit_phase_d_10k.py: 10,000 test cases, 0 mismatch, PASS_WITHIN_AUDITED_SCOPE
+- python tools/audit_phase_e_independent.py: 1,690 checks, 0 mismatch, PASS_WITHIN_AUDITED_SCOPE
+- python tools/audit_learning_oracle.py: 5,000 checks, 0 mismatch, PASS_WITHIN_AUDITED_SCOPE
+- python tools/audit_blind_split.py: PASS_STRUCTURE_ONLY; blindness NOT_VERIFIABLE_FROM_FILES; custody NOT_RUN
+- python tools/audit_coverage_r6_structure.py: 181 records, 70 non-atomization checks, 0 mismatches
+- python -m pip wheel . --no-deps --no-build-isolation --wheel-dir dist: wheel built
+- install wheel --no-deps --target ... then TestClient GET /, /static/app.js, /static/style.css, /static/input_import.js: 4/4 PASS
+- Chromium E2E: BLOCKED; ERR_BLOCKED_BY_ADMINISTRATOR for localhost, file://, data: navigation
+- PowerShell on Windows: NOT_RUN
+- pip install of upgraded FastAPI/Pydantic: BLOCKED; DNS resolution failed
+- pip-audit with upgraded environment: NOT_RUN
+
+IMPORTANT: Passing tests above do not remove dependency floor FAIL, nor prove Cloud, privacy at hosting provider, blind evaluation, learning outcome, license/IP, festival compliance or human review.
+
+Wheel SHA-256: 1bd5bedb49bc030cd18be6e4725ed2b3c258961e0e79276cf4d575851bcc18c6
+Parent uploaded ZIP SHA-256 is recorded in reports/BUILD_PROVENANCE_v0.8.3-alpha.txt.
+
+Global shared-interpreter `pip check`: FAIL only because unrelated global `moviepy 2.2.1` requires `pillow<12.0` while shared environment has `pillow 12.3.0`; neither package is a Fahmyar runtime dependency. Clean isolated project-venv `pip check`: NOT_RUN because DNS blocked dependency installation.

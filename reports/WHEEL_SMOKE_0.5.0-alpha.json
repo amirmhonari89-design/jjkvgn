@@ -1,0 +1,107 @@
+{
+  "version": "0.5.0-alpha",
+  "checks": 16,
+  "results": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status_code": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/math/operations",
+      "status_code": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/math/capabilities",
+      "status_code": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status_code": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/app.js",
+      "status_code": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/style.css",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "school.solve_equation",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "calculus.derivative",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "numerical.newton",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "number_theory.chinese_remainder_general",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "number_theory.miller_rabin_64",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "graph.maximum_flow",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "numerical.adaptive_simpson_integral",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "operation": "visualization.sample_function_2d",
+      "status": "solved",
+      "status_code": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/interpret-fa",
+      "status": "proposal_ready",
+      "status_code": 200,
+      "no_execution": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/interpret-fa",
+      "status": "not_interpreted",
+      "status_code": 200,
+      "no_execution": true
+    }
+  ],
+  "status": "PASS"
+}

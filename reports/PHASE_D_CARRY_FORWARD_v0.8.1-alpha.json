@@ -1,0 +1,43 @@
+{
+  "report_id": "FAHMYAR-PHASE-D-CARRY-FORWARD-0.8.1-alpha",
+  "status": "CARRIED_FORWARD_NOT_FRESH",
+  "parent_report": "PHASE_D_10K_HASHED_ORACLE_0.8.0-alpha.json",
+  "parent_report_sha256": "ef211441a7536b9e567e48de2b2b0980bc105673150cd89b3cd347f388d24979",
+  "parent_audit_checks": 10000,
+  "parent_mismatch_count": 0,
+  "fresh_v0_8_1_execution": "NOT_RUN_RESOURCE_LIMIT",
+  "solver_source_comparison": [
+    {
+      "path": "fahmyar_core/advanced_math.py",
+      "v0_8_sha256": "108cf3c05ec5629fc43f20a3043ea29df66d9d4933b39329418c54d0181e9900",
+      "v0_8_1_sha256": "108cf3c05ec5629fc43f20a3043ea29df66d9d4933b39329418c54d0181e9900",
+      "identical": true
+    },
+    {
+      "path": "fahmyar_core/math_workbench.py",
+      "v0_8_sha256": "fa0d9cde949c534dd964608bf4b382ec0214a747f15caf8dbc29be5492b819bf",
+      "v0_8_1_sha256": "fa0d9cde949c534dd964608bf4b382ec0214a747f15caf8dbc29be5492b819bf",
+      "identical": true
+    },
+    {
+      "path": "fahmyar_core/phase_d.py",
+      "v0_8_sha256": "7a8bedd71685905e8ed305380d70adb0f4271bf2e2699f2dbdbba579c62384e0",
+      "v0_8_1_sha256": "7a8bedd71685905e8ed305380d70adb0f4271bf2e2699f2dbdbba579c62384e0",
+      "identical": true
+    },
+    {
+      "path": "fahmyar_core/phase_e.py",
+      "v0_8_sha256": "1060cbe55aa69fe20ba3f8588300f8d0b4a7d9f876ede038e91b740ed8690944",
+      "v0_8_1_sha256": "1060cbe55aa69fe20ba3f8588300f8d0b4a7d9f876ede038e91b740ed8690944",
+      "identical": true
+    },
+    {
+      "path": "fahmyar_core/learning.py",
+      "v0_8_sha256": "28bbaad5998d5f4dcb6f397b768147fbfbba541469657e076dc7edd376592b50",
+      "v0_8_1_sha256": "28bbaad5998d5f4dcb6f397b768147fbfbba541469657e076dc7edd376592b50",
+      "identical": true
+    }
+  ],
+  "all_solver_sources_identical": true,
+  "interpretation": "The 10,000-case v0.8.0 result is carried forward only because the listed solver source files are byte-identical. This does not constitute a fresh v0.8.1 run; changed test harness/bootstrap files do not alter the underlying solver implementation. No new claim of Phase D execution is made."
+}

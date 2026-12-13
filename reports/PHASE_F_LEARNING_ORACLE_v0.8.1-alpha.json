@@ -1,0 +1,37 @@
+{
+  "audit_id": "FAHMYAR-PHASE-F-LEARNING-ORACLE-0.6.0-alpha",
+  "method": "independent_question_text_parsing_plus_fraction_formulae",
+  "generator": "stateless_bounded_xorshift32; seeds 0..199; 5 items per seed and skill",
+  "checks": 5000,
+  "fingerprints": 10000,
+  "mismatch_count": 0,
+  "per_skill": {
+    "linear_equation": {
+      "checks": 1000,
+      "mismatches": 0
+    },
+    "fraction_addition": {
+      "checks": 1000,
+      "mismatches": 0
+    },
+    "percentage_of": {
+      "checks": 1000,
+      "mismatches": 0
+    },
+    "arithmetic_sequence": {
+      "checks": 1000,
+      "mismatches": 0
+    },
+    "quadratic_roots": {
+      "checks": 1000,
+      "mismatches": 0
+    }
+  },
+  "mismatches": [],
+  "status": "PASS_WITHIN_AUDITED_SCOPE",
+  "limitations": [
+    "Oracle independently parses prompts and computes answers, but the prompt generator itself is the system under test.",
+    "This synthetic practice audit does not test teaching outcomes, blind generalization, or real student work.",
+    "SHA-256 fingerprints identify canonical records; they do not prove universal correctness or authorship."
+  ]
+}

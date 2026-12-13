@@ -1,0 +1,19 @@
+BUILD PROVENANCE — FAHMYAR 0.7.0-alpha
+
+Parent source: uploaded FAHMYAR_CORE_MVP_v0.6.0-alpha(1).zip
+Parent package SHA-256: cb946e348b6a0c19956f79afd5a73758a8b4ea5e762fcb76ff900a733b247ddf
+Parent package CRC: PASS
+Parent manifest: 226 entries verified by SHA-256 and byte length
+
+Plan/catalog source: uploaded FAHMYAR_PROJECT_REFERENCE_v2.0.zip
+Plan archive SHA-256: 0de455f36786586261ef958a38f923cbfb97458d41c386714c6aa26f3913c772
+Master catalog: 2,828 unique IDs; CSV/JSON identifier sets match; previous 304 backlog records preserved in reference bundle.
+
+MAX protocol source: uploaded KHWARAZMI_MAX_V3_PACKAGE(1).zip
+Archive SHA-256: 692882efad716663ce7eecd05231ab52b4efc1d33bbc73f09435557cfa79d00e
+
+v0.7 changes were made on a working copy of verified v0.6 source. Changes are limited to planner.py, API integration, UI plan preview, tests, docs, audit script and release metadata. Mathematical solver implementation and 126-operation registry are unchanged. This statement is based on local diff/review and registry count; see final release report.
+
+Build: python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist
+No dependency downloads or paid service used in this build step.
+Wheel was tested with --no-deps in a separate target directory. Because runtime dependencies came from shared interpreter, blank environment provisioning remains NOT_RUN.

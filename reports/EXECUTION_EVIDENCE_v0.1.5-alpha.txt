@@ -1,0 +1,80 @@
+FAHMYAR CORE MVP — EXECUTION EVIDENCE
+Version: 0.1.5-alpha
+Date UTC: 2026-12-09
+Execution mode: CODE_EXECUTED (local development/test environment only; not product runtime)
+
+[1] Full test suite
+Command: pytest -q
+Raw result: 142 passed in 1.60s
+Status: PASS
+
+[2] V6 registry selection
+Command: pytest -q tests/test_task010_registries.py -k v6
+Raw result: 6 passed, 37 deselected in 0.85s
+Status: PASS
+
+[3] AB registry selection
+Command: pytest -q tests/test_task010_registries.py -k 'AB'
+Raw result: 13 passed, 30 deselected in 0.92s
+Status: PASS
+
+[4] Independent first-error oracle and precedence pair matrix
+Command: pytest -q tests/test_independent_first_error_oracle.py
+Raw result: 24 passed in 0.07s
+Status: PASS
+Coverage: 21 representative pairs across L0, L0.5 and L1-L5, plus independent first-error/source mutation tests. Not exhaustive across every grammar/role combination.
+
+[5] R6 structural coverage audit
+Command: pytest -q tests/test_coverage_r6_structure.py
+Raw result: 8 passed in 0.12s
+CLI: python tools/audit_coverage_r6_structure.py
+Raw summary: records_checked=181; non_atomization_records_checked=70; matched_source_r6_labels=181; mismatches=0; class_counts={atomization:111, missing_context:2, ambiguous:37, incomplete:6, not_assessable:25}; status=PASS.
+Interpretation: 70 non-atomization rows structurally reclassified read-only, 70/70 source class matches. Does not calculate R1-R5 atoms or adjudicate D:USR-003.
+
+[6] Core red-team input handling
+Command: pytest -q tests/test_red_team_input_handling.py
+Raw result: 4 passed in 1.20s
+Scope: prompt-like text as untrusted input, API does not execute external action, no dynamic code/shell imports in inspected runtime source. Not a complete agentic red-team suite.
+
+[7] Source reconstruction
+Command: python tools/reconstruct_task010.py --source-dir source_parts --output-dir /tmp/fahmyar_task010_reconstructed_015
+Raw result: Dataset=27; Vectors=154; total=181.
+Deep equality: Dataset rebuilt vs product fixture = True (75,302 bytes each); Vectors rebuilt vs product fixture = True (370,791 bytes each).
+Status: PASS
+
+[8] Corpus verifier
+Command: python verify_corpus.py --dataset tests/fixtures/task010/Dataset_v0.3.3-R1.json --vectors tests/fixtures/task010/Vectors_v0.1.6-R1.json --schema schemas/runtime_output_v1.json --out reports/task010_r1_full_verification_v0.1.5-alpha.json
+Raw result: 2,634 field comparisons; 0 field mismatches; runtime schema=181/181; semantic V1-V11 issues=0; V12 independent source-solution oracle=181/181; V12 independent first-error oracle=181/181; 37 definite errors reproduced; 0 mismatches; 0 unresolved.
+Status: PASS within executed corpus/regression scope. V12 overall remains PARTIAL because evidence_coverage atomization and human adjudication remain open.
+
+[9] JavaScript syntax
+Command: node --check web/app.js
+Raw result: exit code 0; PASS.
+
+[10] Offline wheel build
+Command: python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist
+Raw result: successfully built fahmyar_core-0.1.5a0-py3-none-any.whl; size=40,829 bytes.
+Wheel SHA-256: 29942cec76f17de1122de8d7fe1958dd6cd3037396237dde2fbc4acc217763db
+Status: PASS (local build, no network download/build isolation).
+
+[11] Wheel install outside source tree and HTTP smoke
+Command: python -m pip install --no-deps --target /tmp/fahmyar_wheel_install_015 dist/fahmyar_core-0.1.5a0-py3-none-any.whl
+Result: installed fahmyar-core-0.1.5a0 successfully into a target outside the source repository. Runtime dependencies were available in the verification interpreter; this was not a blank container provisioning test.
+TestClient checks: GET /api/health=200; GET /=200; GET /static/app.js=200; GET /static/style.css=200; POST /api/analyze=200. Analysis result status=correct; answer=11; health reports runtime_mode=server_only and persistence=disabled.
+Raw detail: reports/WHEEL_SMOKE_v0.1.5-alpha.txt
+Status: PASS for installed-wheel smoke scope.
+
+[12] Extracted ZIP verification
+Archive entries: 96 (95 payload files + manifest file).
+Manifest verification: 95/95 files matched both recorded byte size and SHA-256; 0 mismatch.
+Command: pytest -q (run from extracted ZIP tree)
+Raw result: 142 passed in 1.72s.
+Additional extracted-tree checks: R6 structural CLI PASS (70 non-atomization; 70 source class matches); corpus verifier PASS (2,634 field comparisons, zero mismatches; schema 181/181; semantic V1-V11 zero issues; both independent V12 oracles 181/181); source reconstruction deep-equal for Dataset and Vectors; Node syntax PASS; wheel installed from archive and 4 GET + 1 POST returned HTTP 200.
+Detailed ZIP size/hash/CRC result: detached /mnt/data/FAHMYAR_CORE_MVP_v0.1.5-alpha.RELEASE_VALIDATION.txt
+Status: PASS
+
+FIXED CORPUS WARNING
+The 181 records are a frozen regression dataset, not blind, randomized, representative classroom data, external validation, educational impact evidence, or festival acceptance evidence.
+
+DATA INTEGRITY
+No Dataset, Vector, record label, source annotation or user-submitted item was changed. D:USR-003 and OPEN-INCONSISTENCY-01 remain PENDING_HUMAN_ADJUDICATION.

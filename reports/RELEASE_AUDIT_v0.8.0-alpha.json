@@ -1,0 +1,122 @@
+{
+  "report_id": "FAHMYAR-RELEASE-AUDIT-0.8.0-alpha",
+  "product_version": "0.8.0-alpha",
+  "release_state": "PARTIAL_INTERNAL_ALPHA",
+  "source_tests": {
+    "status": "PASS",
+    "passed": 462,
+    "failed": 0,
+    "command": "PYTHONPATH=. pytest -q"
+  },
+  "python_compileall": {
+    "status": "PASS"
+  },
+  "javascript_syntax": {
+    "status": "PASS",
+    "command": "node --check web/app.js"
+  },
+  "operation_contract_registry": {
+    "status": "PASS",
+    "operations": 126,
+    "source_hash_match": true
+  },
+  "planner_audit": {
+    "status": "PASS",
+    "checks": 262,
+    "failures": 0
+  },
+  "api_smoke": {
+    "status": "PASS",
+    "checks": 14,
+    "failures": 0
+  },
+  "wheel_smoke": {
+    "status": "PASS",
+    "checks": 6,
+    "failures": 0,
+    "clean_room_dependency_test": "NOT_RUN"
+  },
+  "independent_oracles": {
+    "B_C": {
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "checks": 2080,
+      "mismatches": 0
+    },
+    "D": {
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "checks": 10000,
+      "mismatches": 0
+    },
+    "E": {
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "checks": 1690,
+      "mismatches": 0,
+      "fresh_run": true
+    },
+    "F_learning": {
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "checks": 5000,
+      "fingerprints": 10000,
+      "mismatches": 0
+    }
+  },
+  "legacy_task010": {
+    "status": "PASS_WITHIN_FROZEN_CORPUS",
+    "records": 181,
+    "field_comparisons": 2634,
+    "mismatches": 0,
+    "v12_solution_oracle": "181/181 PASS",
+    "v12_first_error_oracle": "181/181 PASS; 37 definite errors reproduced"
+  },
+  "coverage": {
+    "R6": {
+      "status": "PASS",
+      "checks": 70,
+      "mismatches": 0
+    },
+    "R1_R5": {
+      "status": "PARTIAL",
+      "assessable_agreements": 110,
+      "expected": 111,
+      "annotation_changes": 0,
+      "unresolved": "D:USR-003 / OPEN-INCONSISTENCY-01"
+    }
+  },
+  "dependency_security": {
+    "status": "FAIL",
+    "observed": {
+      "fastapi": "0.128.2",
+      "pydantic": "2.13.5"
+    },
+    "required": {
+      "fastapi": ">=0.163.2,<1.0",
+      "pydantic": ">=2.14.2,<3.0"
+    },
+    "vulnerability_database_scan": "NOT_RUN",
+    "patched_stack_regression": "NOT_RUN",
+    "network": "Package-index DNS unavailable; no dependency upgraded"
+  },
+  "gates": {
+    "G0": "PARTIAL/UNKNOWN",
+    "G1": "PARTIAL",
+    "G2": "NOT_RUN",
+    "G3": "BLOCKED",
+    "G4": "NOT_RUN"
+  },
+  "not_completed": [
+    "official festival track source authentication",
+    "human adjudication of D:USR-003 and OPEN-INCONSISTENCY-01",
+    "project license decision/IP review",
+    "patched dependencies and vulnerability DB scan",
+    "hash-locked full dependency resolution and signed provenance",
+    "Cloud provider/region/retention/zero-cost/edge controls audit",
+    "blind holdout with independent custodian and educational impact study",
+    "independent external code audit and live student defense"
+  ],
+  "external_actions": {
+    "deployment": "NOT_PERFORMED",
+    "public_release": "NOT_PERFORMED",
+    "paid_accounts": "NOT_CREATED",
+    "external_model_handoff": "NOT_PERFORMED"
+  }
+}

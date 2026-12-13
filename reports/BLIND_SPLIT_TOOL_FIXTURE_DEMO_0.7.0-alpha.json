@@ -1,0 +1,35 @@
+{
+  "audit_id": "FAHMYAR-BLIND-SPLIT-STRUCTURE-v1",
+  "status": "PASS",
+  "source_scope": "declared_synthetic_only; declaration_not_independently_verified",
+  "development_count": 2,
+  "holdout_count": 2,
+  "development_file_sha256": "614f635fe264bbc43ede9fcbf7e955d70f98dde4c8e59acef0c88b44131db981",
+  "holdout_file_sha256": "66e65f8b1af289894df1f480ec241af24731665c302ffd882c2b1d630e26146b",
+  "development_case_set_sha256": "11e62598a8c1c5a333ef642ebae017f1d0b18f363630f24e104a6904889a4c45",
+  "holdout_case_set_sha256": "e962e12ebb50c382ff02a793080cbfb606379a93c02f02205bf9a25f9a456e13",
+  "overlaps": {
+    "case_ids": [],
+    "template_families": [],
+    "canonical_inputs": []
+  },
+  "duplicate_records": {
+    "case_ids": {
+      "development": false,
+      "holdout": false
+    },
+    "canonical_inputs": {
+      "development": false,
+      "holdout": false
+    }
+  },
+  "blindness_status": "NOT_VERIFIABLE_FROM_FILES",
+  "independent_custody_status": "NOT_RUN",
+  "limitations": [
+    "این ابزار فقط جدایی ساختاری شناسه، خانوادهٔ قالب و ورودی canonical را بررسی می‌کند؛ synthetic بودن نیز خوداظهاری فایل است.",
+    "کورماندن واقعی نیازمند نگهداری holdout توسط ارزیاب مستقل و ثبت freeze قبل از اجرا است.",
+    "این گزارش به‌تنهایی G2 را PASS نمی‌کند و هیچ دادهٔ کاربر را ارزیابی نمی‌کند."
+  ],
+  "raw_tool_status": "PASS_STRUCTURE_ONLY",
+  "scope_qualifier": "STRUCTURE_ONLY"
+}

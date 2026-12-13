@@ -1,0 +1,36 @@
+{
+  "status": "PARTIAL",
+  "project": "fahmyar-core 0.9.3a0",
+  "observed_component_count": 26,
+  "direct_dependencies": [
+    "fastapi",
+    "jsonschema",
+    "mpmath",
+    "pydantic",
+    "sympy",
+    "uvicorn"
+  ],
+  "components_without_license_metadata": [],
+  "missing_dependencies": [],
+  "direct_requirement_version_mismatches": [
+    {
+      "name": "fastapi",
+      "observed": "0.128.2",
+      "required": "<1.0,>=0.163.2"
+    },
+    {
+      "name": "pydantic",
+      "observed": "2.13.5",
+      "required": "<3.0,>=2.14.2"
+    }
+  ],
+  "lockfile_committed": false,
+  "pip_audit_available": false,
+  "project_license": "NOT_SET",
+  "limitations": [
+    "The SBOM reflects only the installed runtime dependency closure in the current build environment.",
+    "It is not a universal lockfile and does not verify package signatures or repository provenance.",
+    "Vulnerability database audit was not run because pip-audit is unavailable and network access is not authorized for dependency resolution here.",
+    "License metadata is a starting inventory, not legal review of source, documentation, assets, or datasets."
+  ]
+}

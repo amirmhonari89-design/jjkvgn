@@ -1,0 +1,117 @@
+{
+  "release_audit_id": "FAHMYAR-RELEASE-AUDIT-0.5.0-alpha",
+  "product_version": "0.5.0-alpha",
+  "python_distribution_version": "0.5.0a0",
+  "date": "2026-12-09",
+  "classification": "PARTIAL_INTERNAL_ALPHA",
+  "execution_mode": "local_development_and_test_only",
+  "operation_count": 126,
+  "phase_counts": {
+    "A": 0,
+    "B": 64,
+    "C": 28,
+    "D": 19,
+    "E": 14,
+    "F": 1
+  },
+  "tests": {
+    "command": "pytest -q",
+    "passed": 430,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "static_checks": {
+    "node_check": "PASS",
+    "compileall": "PASS",
+    "asset_parity": "5/5 PASS"
+  },
+  "oracles": {
+    "phase_bc": {
+      "checks": 2080,
+      "mismatches": 0,
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "report": "reports/PHASE_BC_INDEPENDENT_ORACLE_AUDIT_0.5.0-alpha.json"
+    },
+    "phase_d": {
+      "cases": 10000,
+      "fingerprints": 20000,
+      "mismatches": 0,
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "report": "reports/PHASE_D_10K_HASHED_ORACLE_0.5.0-alpha.json"
+    },
+    "phase_e": {
+      "cases": 1690,
+      "fingerprints": 3380,
+      "mismatches": 0,
+      "status": "PASS_WITHIN_AUDITED_SCOPE",
+      "report": "reports/PHASE_E_INDEPENDENT_ORACLE_0.5.0-alpha.json"
+    },
+    "combined_case_observation_fingerprints": 23380
+  },
+  "legacy_corpus": {
+    "records": 181,
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "v12_solution_oracle": "181/181 PASS",
+    "v12_first_error_oracle": "181/181 PASS",
+    "r6_structure": "70/70 PASS",
+    "coverage_r1_r5": "110/111 PARTIAL",
+    "annotation_changes": 0,
+    "human_dispute": "D:USR-003 PENDING_HUMAN_ADJUDICATION"
+  },
+  "registry": {
+    "version": "4.0",
+    "entries": 126,
+    "entry_hashes": 126,
+    "registry_sha256": "30e5519e904d1a58e2cf27fb9a6ef1a91d20f6bd7ef3c6694fdd2db0a227d778",
+    "merkle_root_sha256": "c2d31f42fb1209cb2bdbea8d07bb2ed3742dab4fb8de16b5e9cb73b0f651ce8a"
+  },
+  "wheel": {
+    "file": "dist/fahmyar_core-0.5.0a0-py3-none-any.whl",
+    "sha256": "72aad5138eb2b80bef8eb58e5cf9117c93f855b69cd6f5cc204a4ac1f151afac",
+    "size_bytes": 110032,
+    "install_smoke": {
+      "checks": 16,
+      "status": "PASS",
+      "location": "installed outside source tree into /tmp/fahmyar_050_wheel_install"
+    }
+  },
+  "sbom": {
+    "report": "reports/SBOM_RUNTIME_OBSERVED_v1.0.json",
+    "components": 26,
+    "direct_dependencies": [
+      "fastapi",
+      "jsonschema",
+      "mpmath",
+      "pydantic",
+      "sympy",
+      "uvicorn"
+    ],
+    "status": "PASS_WITHIN_SCOPE"
+  },
+  "supply_chain": {
+    "vulnerability_scan": "NOT_RUN",
+    "pip_audit_available": false,
+    "portable_hash_locked_lockfile": false,
+    "package_signature_verification": "NOT_RUN",
+    "project_license": "NOT_SET",
+    "public_distribution": "BLOCKED"
+  },
+  "gates": {
+    "G0_SCOPE_AND_RULES": "PARTIAL/UNKNOWN",
+    "G1_CORE_CORRECTNESS": "PARTIAL",
+    "G2_GENERALIZATION_AND_EDUCATION": "NOT_RUN",
+    "G3_CLOUD_PRIVACY_AND_OPERATIONS": "BLOCKED",
+    "G4_INDEPENDENT_COMPETITION_READINESS": "NOT_RUN"
+  },
+  "limitations": [
+    "Coverage is the finite 126-operation registry; not all mathematics.",
+    "Independent oracles cover selected families only, not every operation or every edge case.",
+    "Blind generalization and educational outcome studies have not run.",
+    "No Cloud runtime was deployed or tested; host region and retention were not audited.",
+    "Official festival track-specific rules were not conclusively verified from an official current source.",
+    "D:USR-003 remains open; no human annotation was changed.",
+    "No public license or legal/IP review has been completed."
+  ],
+  "release_decision": "Do not claim final product, public deployment readiness, or festival acceptance."
+}

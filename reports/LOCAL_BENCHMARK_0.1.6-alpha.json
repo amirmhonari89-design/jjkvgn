@@ -1,0 +1,50 @@
+{
+  "report_id": "FAHMYAR-LOCAL-BENCH-0.1.6-001",
+  "generated_utc": "2026-12-09T02:24:45.072237+00:00",
+  "package_version": "0.1.6-alpha",
+  "environment_scope": "LOCAL_DEVELOPMENT_PROCESS_ONLY_NOT_CLOUD_NOT_WORKERS",
+  "method": "process_time_ns per call plus perf_counter_ns total; warm-up excluded",
+  "direct_engine": {
+    "typical": {
+      "iterations": 1000,
+      "median_ms": 0.208144,
+      "p95_ms": 0.352875,
+      "p99_ms": 1.278372,
+      "max_ms": 1.444479,
+      "total_process_cpu_ms": 252.59952,
+      "total_wall_ms": 254.838887,
+      "requests_per_wall_second": 3924.048
+    },
+    "fraction": {
+      "iterations": 1000,
+      "median_ms": 0.168486,
+      "p95_ms": 0.258004,
+      "p99_ms": 0.425974,
+      "max_ms": 1.977742,
+      "total_process_cpu_ms": 189.944468,
+      "total_wall_ms": 190.271535,
+      "requests_per_wall_second": 5255.647
+    }
+  },
+  "fastapi_testclient": {
+    "iterations": 150,
+    "median_ms": 2.992352,
+    "p95_ms": 3.642929,
+    "p99_ms": 4.178368,
+    "max_ms": 10.601208,
+    "total_process_cpu_ms": 464.847827,
+    "total_wall_ms": 474.552834,
+    "requests_per_wall_second": 316.087,
+    "http_status_counts": {
+      "200": 150
+    },
+    "sample_output_status": "correct",
+    "sample_answer": "11"
+  },
+  "limitations": [
+    "TestClient runs in the local development process; it is not a deployed server benchmark.",
+    "Process CPU measurements are not directly comparable to Cloudflare Workers CPU accounting.",
+    "No network, cold-start, quota, concurrency, logging, or region behavior is measured.",
+    "Do not use these measurements to claim compliance with a hosted 10 ms CPU limit."
+  ]
+}

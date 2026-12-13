@@ -1,0 +1,1855 @@
+{
+  "extraction_scope": "required_optional_field_names_only",
+  "non_claims": [
+    "does_not_validate_json_value_types",
+    "does_not_validate_value_ranges_or_semantics",
+    "does_not_execute_solvers",
+    "does_not_prove_mathematical_correctness"
+  ],
+  "operation_count": 126,
+  "operations": {
+    "algebra.inequality.solve": {
+      "domain": "algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1097,
+      "guard_source": "math_workbench.py",
+      "operation": "algebra.inequality.solve",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "inequality"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "algebra.polynomial.derivative": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 891,
+      "guard_source": "math_workbench.py",
+      "operation": "algebra.polynomial.derivative",
+      "optional": [
+        "order"
+      ],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "algebra.polynomial.evaluate": {
+      "domain": "algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 869,
+      "guard_source": "math_workbench.py",
+      "operation": "algebra.polynomial.evaluate",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "at",
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "algebra.polynomial.simplify": {
+      "domain": "algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 862,
+      "guard_source": "math_workbench.py",
+      "operation": "algebra.polynomial.simplify",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "algebra.polynomial.solve": {
+      "domain": "algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 875,
+      "guard_source": "math_workbench.py",
+      "operation": "algebra.polynomial.solve",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "equation"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "arithmetic.evaluate": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 519,
+      "guard_source": "math_workbench.py",
+      "operation": "arithmetic.evaluate",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "arithmetic.sqrt": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 528,
+      "guard_source": "math_workbench.py",
+      "operation": "arithmetic.sqrt",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "calculus.derivative": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 422,
+      "guard_source": "advanced_math.py",
+      "operation": "calculus.derivative",
+      "optional": [
+        "order"
+      ],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "calculus.integral": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 430,
+      "guard_source": "advanced_math.py",
+      "operation": "calculus.integral",
+      "optional": [
+        "lower",
+        "upper"
+      ],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "calculus.limit": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 407,
+      "guard_source": "advanced_math.py",
+      "operation": "calculus.limit",
+      "optional": [
+        "direction"
+      ],
+      "phase": "C",
+      "required": [
+        "expression",
+        "point",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "calculus.polynomial.definite_integral": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 899,
+      "guard_source": "math_workbench.py",
+      "operation": "calculus.polynomial.definite_integral",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression",
+        "lower",
+        "upper"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "calculus.polynomial.integral": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 899,
+      "guard_source": "math_workbench.py",
+      "operation": "calculus.polynomial.integral",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "calculus.series": {
+      "domain": "calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 449,
+      "guard_source": "advanced_math.py",
+      "operation": "calculus.series",
+      "optional": [
+        "order",
+        "point"
+      ],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "combinatorics.combination": {
+      "domain": "discrete_math",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 668,
+      "guard_source": "math_workbench.py",
+      "operation": "combinatorics.combination",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "n",
+        "r"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "combinatorics.factorial": {
+      "domain": "discrete_math",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 668,
+      "guard_source": "math_workbench.py",
+      "operation": "combinatorics.factorial",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "n"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "combinatorics.integer_partitions": {
+      "domain": "combinatorics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 347,
+      "guard_source": "phase_d.py",
+      "operation": "combinatorics.integer_partitions",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "n"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "combinatorics.permutation": {
+      "domain": "discrete_math",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 668,
+      "guard_source": "math_workbench.py",
+      "operation": "combinatorics.permutation",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "n",
+        "r"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.add": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1336,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.add",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.conjugate": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1352,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.conjugate",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.divide": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1336,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.divide",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.modulus": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1357,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.modulus",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.multiply": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1336,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.multiply",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.power_integer": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1371,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.power_integer",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "exponent",
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "complex.subtract": {
+      "domain": "complex_numbers",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1336,
+      "guard_source": "math_workbench.py",
+      "operation": "complex.subtract",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "coordinate_geometry.distance": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1216,
+      "guard_source": "math_workbench.py",
+      "operation": "coordinate_geometry.distance",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "point1",
+        "point2"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "coordinate_geometry.midpoint": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1216,
+      "guard_source": "math_workbench.py",
+      "operation": "coordinate_geometry.midpoint",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "point1",
+        "point2"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "coordinate_geometry.slope": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1216,
+      "guard_source": "math_workbench.py",
+      "operation": "coordinate_geometry.slope",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "point1",
+        "point2"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "differential_equations.solve_linear_ode": {
+      "domain": "ordinary_differential_equations",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 524,
+      "guard_source": "advanced_math.py",
+      "operation": "differential_equations.solve_linear_ode",
+      "optional": [
+        "initial_conditions"
+      ],
+      "phase": "C",
+      "required": [
+        "dependent",
+        "independent",
+        "rhs",
+        "terms"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "discrete.shortest_path": {
+      "domain": "graph_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 785,
+      "guard_source": "advanced_math.py",
+      "operation": "discrete.shortest_path",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "edges",
+        "goal",
+        "nodes",
+        "start"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "fraction.simplify": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 544,
+      "guard_source": "math_workbench.py",
+      "operation": "fraction.simplify",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "denominator",
+        "numerator"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.area": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 760,
+      "guard_source": "math_workbench.py",
+      "operation": "geometry.area",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "dimensions",
+        "shape"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.perimeter": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 760,
+      "guard_source": "math_workbench.py",
+      "operation": "geometry.perimeter",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "dimensions",
+        "shape"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.point_in_polygon": {
+      "domain": "computational_geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 361,
+      "guard_source": "phase_e.py",
+      "operation": "geometry.point_in_polygon",
+      "optional": [
+        "point"
+      ],
+      "phase": "E",
+      "required": [
+        "vertices"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.polygon_area": {
+      "domain": "computational_geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 361,
+      "guard_source": "phase_e.py",
+      "operation": "geometry.polygon_area",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "vertices"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.surface_area": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 760,
+      "guard_source": "math_workbench.py",
+      "operation": "geometry.surface_area",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "dimensions",
+        "shape"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.triangle_classify": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 565,
+      "guard_source": "phase_d.py",
+      "operation": "geometry.triangle_classify",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "sides"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "geometry.volume": {
+      "domain": "geometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 760,
+      "guard_source": "math_workbench.py",
+      "operation": "geometry.volume",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "dimensions",
+        "shape"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "graph.dijkstra": {
+      "domain": "graph_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 359,
+      "guard_source": "phase_d.py",
+      "operation": "graph.dijkstra",
+      "optional": [
+        "goal",
+        "start"
+      ],
+      "phase": "D",
+      "required": [
+        "edges",
+        "nodes"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "graph.maximum_flow": {
+      "domain": "advanced_graph_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 196,
+      "guard_source": "phase_e.py",
+      "operation": "graph.maximum_flow",
+      "optional": [
+        "sink",
+        "source"
+      ],
+      "phase": "E",
+      "required": [
+        "edges",
+        "nodes"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "graph.minimum_spanning_tree": {
+      "domain": "graph_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 359,
+      "guard_source": "phase_d.py",
+      "operation": "graph.minimum_spanning_tree",
+      "optional": [
+        "goal",
+        "start"
+      ],
+      "phase": "D",
+      "required": [
+        "edges",
+        "nodes"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "graph.strongly_connected_components": {
+      "domain": "advanced_graph_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 196,
+      "guard_source": "phase_e.py",
+      "operation": "graph.strongly_connected_components",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "edges",
+        "nodes"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "graph.topological_sort": {
+      "domain": "advanced_graph_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 196,
+      "guard_source": "phase_e.py",
+      "operation": "graph.topological_sort",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "edges",
+        "nodes"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.characteristic_polynomial": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.characteristic_polynomial",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.determinant": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 915,
+      "guard_source": "math_workbench.py",
+      "operation": "linear_algebra.determinant",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.diagonalize": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.diagonalize",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.eigenvalues": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.eigenvalues",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.eigenvectors": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.eigenvectors",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.inverse": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1272,
+      "guard_source": "math_workbench.py",
+      "operation": "linear_algebra.inverse",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.nullspace": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.nullspace",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.rank": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.rank",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.rref": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.rref",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.solve_system": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 942,
+      "guard_source": "math_workbench.py",
+      "operation": "linear_algebra.solve_system",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "matrix",
+        "vector"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "linear_algebra.trace": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 579,
+      "guard_source": "advanced_math.py",
+      "operation": "linear_algebra.trace",
+      "optional": [
+        "variable"
+      ],
+      "phase": "C",
+      "required": [
+        "matrix"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "logic.truth_table": {
+      "domain": "propositional_logic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 495,
+      "guard_source": "phase_d.py",
+      "operation": "logic.truth_table",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.critical_points": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 509,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.critical_points",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.curl": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 482,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.curl",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "components",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.divergence": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 482,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.divergence",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "components",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.double_integral": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 496,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.double_integral",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "bounds",
+        "expression",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.gradient": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 463,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.gradient",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.hessian": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 463,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.hessian",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.jacobian": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 474,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.jacobian",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expressions",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "multivariable.laplacian": {
+      "domain": "multivariable_calculus",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 463,
+      "guard_source": "advanced_math.py",
+      "operation": "multivariable.laplacian",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.chinese_remainder": {
+      "domain": "number_theory_advanced",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 321,
+      "guard_source": "phase_d.py",
+      "operation": "number_theory.chinese_remainder",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "moduli",
+        "remainders"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.chinese_remainder_general": {
+      "domain": "advanced_number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 87,
+      "guard_source": "phase_e.py",
+      "operation": "number_theory.chinese_remainder_general",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "moduli",
+        "remainders"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.divisors": {
+      "domain": "number_theory_advanced",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 334,
+      "guard_source": "phase_d.py",
+      "operation": "number_theory.divisors",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.euler_totient": {
+      "domain": "advanced_number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 145,
+      "guard_source": "phase_e.py",
+      "operation": "number_theory.euler_totient",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "n"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.factorize": {
+      "domain": "number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 643,
+      "guard_source": "math_workbench.py",
+      "operation": "number_theory.factorize",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.gcd": {
+      "domain": "number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 616,
+      "guard_source": "math_workbench.py",
+      "operation": "number_theory.gcd",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "values"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.is_prime": {
+      "domain": "number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 625,
+      "guard_source": "math_workbench.py",
+      "operation": "number_theory.is_prime",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.lcm": {
+      "domain": "number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 616,
+      "guard_source": "math_workbench.py",
+      "operation": "number_theory.lcm",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "values"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.miller_rabin_64": {
+      "domain": "advanced_number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 162,
+      "guard_source": "phase_e.py",
+      "operation": "number_theory.miller_rabin_64",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "n"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.mobius": {
+      "domain": "advanced_number_theory",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 154,
+      "guard_source": "phase_e.py",
+      "operation": "number_theory.mobius",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "n"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.modular_inverse": {
+      "domain": "number_theory_advanced",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 314,
+      "guard_source": "phase_d.py",
+      "operation": "number_theory.modular_inverse",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "modulus",
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "number_theory.modular_power": {
+      "domain": "number_theory_advanced",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 308,
+      "guard_source": "phase_d.py",
+      "operation": "number_theory.modular_power",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "base",
+        "exponent",
+        "modulus"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.adaptive_simpson_integral": {
+      "domain": "numerical_analysis",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 425,
+      "guard_source": "phase_e.py",
+      "operation": "numerical.adaptive_simpson_integral",
+      "optional": [
+        "max_depth",
+        "tolerance"
+      ],
+      "phase": "E",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.bisection": {
+      "domain": "numerical_methods",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 103,
+      "guard_source": "phase_d.py",
+      "operation": "numerical.bisection",
+      "optional": [
+        "max_iterations",
+        "tolerance"
+      ],
+      "phase": "D",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.linear_solve": {
+      "domain": "numerical_linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 473,
+      "guard_source": "phase_e.py",
+      "operation": "numerical.linear_solve",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "matrix",
+        "vector"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.newton": {
+      "domain": "numerical_methods",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 103,
+      "guard_source": "phase_d.py",
+      "operation": "numerical.newton",
+      "optional": [
+        "max_iterations",
+        "tolerance"
+      ],
+      "phase": "D",
+      "required": [
+        "expression",
+        "initial",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.newton_system": {
+      "domain": "numerical_methods",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 256,
+      "guard_source": "phase_d.py",
+      "operation": "numerical.newton_system",
+      "optional": [
+        "max_iterations",
+        "tolerance"
+      ],
+      "phase": "D",
+      "required": [
+        "equations",
+        "initial",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.rk4_ivp": {
+      "domain": "numerical_methods",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 198,
+      "guard_source": "phase_d.py",
+      "operation": "numerical.rk4_ivp",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "dependent",
+        "independent",
+        "rhs",
+        "steps",
+        "x0",
+        "x_end",
+        "y0"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.simpson_integral": {
+      "domain": "numerical_methods",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 175,
+      "guard_source": "phase_d.py",
+      "operation": "numerical.simpson_integral",
+      "optional": [
+        "subintervals"
+      ],
+      "phase": "D",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "numerical.trapezoid_integral": {
+      "domain": "numerical_methods",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 175,
+      "guard_source": "phase_d.py",
+      "operation": "numerical.trapezoid_integral",
+      "optional": [
+        "subintervals"
+      ],
+      "phase": "D",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "optimization.maximize_interval": {
+      "domain": "optimization",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 747,
+      "guard_source": "advanced_math.py",
+      "operation": "optimization.maximize_interval",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "optimization.minimize_interval": {
+      "domain": "optimization",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 747,
+      "guard_source": "advanced_math.py",
+      "operation": "optimization.minimize_interval",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "optimization.stationary_points": {
+      "domain": "optimization",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 736,
+      "guard_source": "advanced_math.py",
+      "operation": "optimization.stationary_points",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "expression",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "percentage.change": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 569,
+      "guard_source": "math_workbench.py",
+      "operation": "percentage.change",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "new",
+        "old"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "percentage.of": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 561,
+      "guard_source": "math_workbench.py",
+      "operation": "percentage.of",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "percent",
+        "value"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "probability.classical": {
+      "domain": "probability",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 721,
+      "guard_source": "math_workbench.py",
+      "operation": "probability.classical",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "favorable",
+        "total"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "probability.complement": {
+      "domain": "probability",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 730,
+      "guard_source": "math_workbench.py",
+      "operation": "probability.complement",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "p"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "probability.conditional": {
+      "domain": "probability",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 750,
+      "guard_source": "math_workbench.py",
+      "operation": "probability.conditional",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "p_b",
+        "p_intersection"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "probability.distribution_summary": {
+      "domain": "probability_distributions",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 667,
+      "guard_source": "advanced_math.py",
+      "operation": "probability.distribution_summary",
+      "optional": [
+        "at"
+      ],
+      "phase": "C",
+      "required": [
+        "distribution",
+        "parameters"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "probability.independent_product": {
+      "domain": "probability",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 744,
+      "guard_source": "math_workbench.py",
+      "operation": "probability.independent_product",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "independent",
+        "p_a",
+        "p_b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "probability.union": {
+      "domain": "probability",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 735,
+      "guard_source": "math_workbench.py",
+      "operation": "probability.union",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "p_a",
+        "p_b",
+        "p_intersection"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "proof.verify_identity": {
+      "domain": "bounded_symbolic_verification",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 556,
+      "guard_source": "phase_d.py",
+      "operation": "proof.verify_identity",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "left",
+        "right"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "ratio.simplify": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 581,
+      "guard_source": "math_workbench.py",
+      "operation": "ratio.simplify",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "values"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "ratio.split": {
+      "domain": "arithmetic",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 601,
+      "guard_source": "math_workbench.py",
+      "operation": "ratio.split",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "total",
+        "values"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "school.evaluate_function": {
+      "domain": "school_mathematics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 395,
+      "guard_source": "advanced_math.py",
+      "operation": "school.evaluate_function",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression",
+        "substitutions"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "school.function_domain": {
+      "domain": "school_mathematics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 371,
+      "guard_source": "advanced_math.py",
+      "operation": "school.function_domain",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "school.function_range": {
+      "domain": "school_mathematics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 378,
+      "guard_source": "advanced_math.py",
+      "operation": "school.function_range",
+      "optional": [
+        "domain"
+      ],
+      "phase": "B",
+      "required": [
+        "expression",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "school.solve_equation": {
+      "domain": "school_mathematics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 336,
+      "guard_source": "advanced_math.py",
+      "operation": "school.solve_equation",
+      "optional": [
+        "domain",
+        "variable"
+      ],
+      "phase": "B",
+      "required": [
+        "equation"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "school.solve_inequality": {
+      "domain": "school_mathematics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 336,
+      "guard_source": "advanced_math.py",
+      "operation": "school.solve_inequality",
+      "optional": [
+        "domain",
+        "variable"
+      ],
+      "phase": "B",
+      "required": [
+        "inequality"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "school.solve_system": {
+      "domain": "school_mathematics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 359,
+      "guard_source": "advanced_math.py",
+      "operation": "school.solve_system",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "equations",
+        "variables"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "sequences.arithmetic": {
+      "domain": "discrete_math",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1194,
+      "guard_source": "math_workbench.py",
+      "operation": "sequences.arithmetic",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "difference",
+        "first",
+        "n"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "sequences.geometric": {
+      "domain": "discrete_math",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1203,
+      "guard_source": "math_workbench.py",
+      "operation": "sequences.geometric",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "first",
+        "n",
+        "ratio"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.correlation": {
+      "domain": "inferential_statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 648,
+      "guard_source": "advanced_math.py",
+      "operation": "statistics.correlation",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "x",
+        "y"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.covariance": {
+      "domain": "inferential_statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 648,
+      "guard_source": "advanced_math.py",
+      "operation": "statistics.covariance",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "x",
+        "y"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.describe": {
+      "domain": "statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 682,
+      "guard_source": "math_workbench.py",
+      "operation": "statistics.describe",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "values"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.linear_regression": {
+      "domain": "inferential_statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 630,
+      "guard_source": "advanced_math.py",
+      "operation": "statistics.linear_regression",
+      "optional": [],
+      "phase": "C",
+      "required": [
+        "x",
+        "y"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.mean_t_interval": {
+      "domain": "advanced_inference",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 556,
+      "guard_source": "phase_e.py",
+      "operation": "statistics.mean_t_interval",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "confidence",
+        "sample_mean",
+        "sample_size",
+        "sample_standard_deviation"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.mean_z_interval": {
+      "domain": "inferential_statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 509,
+      "guard_source": "phase_d.py",
+      "operation": "statistics.mean_z_interval",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "confidence",
+        "population_sigma",
+        "sample_mean",
+        "sample_size"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.one_sample_t_test": {
+      "domain": "advanced_inference",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 570,
+      "guard_source": "phase_e.py",
+      "operation": "statistics.one_sample_t_test",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "alternative",
+        "hypothesized_mean",
+        "sample_mean",
+        "sample_size",
+        "sample_standard_deviation"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.one_sample_z_test": {
+      "domain": "inferential_statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 536,
+      "guard_source": "phase_d.py",
+      "operation": "statistics.one_sample_z_test",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "alternative",
+        "hypothesized_mean",
+        "population_sigma",
+        "sample_mean",
+        "sample_size"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.proportion_wilson_interval": {
+      "domain": "inferential_statistics",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 522,
+      "guard_source": "phase_d.py",
+      "operation": "statistics.proportion_wilson_interval",
+      "optional": [],
+      "phase": "D",
+      "required": [
+        "confidence",
+        "sample_size",
+        "successes"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "statistics.welch_t_test": {
+      "domain": "advanced_inference",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 581,
+      "guard_source": "phase_e.py",
+      "operation": "statistics.welch_t_test",
+      "optional": [],
+      "phase": "E",
+      "required": [
+        "alternative",
+        "sample_a",
+        "sample_b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "symbolic.apart": {
+      "domain": "symbolic_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 316,
+      "guard_source": "advanced_math.py",
+      "operation": "symbolic.apart",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "symbolic.cancel": {
+      "domain": "symbolic_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 316,
+      "guard_source": "advanced_math.py",
+      "operation": "symbolic.cancel",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "symbolic.expand": {
+      "domain": "symbolic_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 316,
+      "guard_source": "advanced_math.py",
+      "operation": "symbolic.expand",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "symbolic.factor": {
+      "domain": "symbolic_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 316,
+      "guard_source": "advanced_math.py",
+      "operation": "symbolic.factor",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "symbolic.simplify": {
+      "domain": "symbolic_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 316,
+      "guard_source": "advanced_math.py",
+      "operation": "symbolic.simplify",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "expression"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "trigonometry.special_angle": {
+      "domain": "trigonometry",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1000,
+      "guard_source": "math_workbench.py",
+      "operation": "trigonometry.special_angle",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "angle_degrees",
+        "function"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "vectors.add": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1243,
+      "guard_source": "math_workbench.py",
+      "operation": "vectors.add",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "vectors.cross": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1243,
+      "guard_source": "math_workbench.py",
+      "operation": "vectors.cross",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "vectors.dot": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1243,
+      "guard_source": "math_workbench.py",
+      "operation": "vectors.dot",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "vectors.magnitude": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1243,
+      "guard_source": "math_workbench.py",
+      "operation": "vectors.magnitude",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "vectors.subtract": {
+      "domain": "linear_algebra",
+      "extraction_method": "intercepted_pre_execution_field_guard",
+      "guard_line": 1243,
+      "guard_source": "math_workbench.py",
+      "operation": "vectors.subtract",
+      "optional": [],
+      "phase": "B",
+      "required": [
+        "a",
+        "b"
+      ],
+      "value_validation": "not_inferred"
+    },
+    "visualization.sample_function_2d": {
+      "domain": "mathematical_visualization",
+      "extraction_method": "manual_transcription_from_inline_precondition",
+      "guard_line": 26,
+      "guard_source": "phase_f.py",
+      "operation": "visualization.sample_function_2d",
+      "optional": [
+        "samples"
+      ],
+      "phase": "F",
+      "required": [
+        "expression",
+        "lower",
+        "upper",
+        "variable"
+      ],
+      "value_validation": "not_inferred"
+    }
+  },
+  "schema": "fahmyar.operation_input_contracts",
+  "source_sha256": {
+    "fahmyar_core/advanced_math.py": "4df48fa084ec9a319d9de10de0782c889f618c4cbe6e9dde752f002875bf555a",
+    "fahmyar_core/math_workbench.py": "6afbe417b2eb9b455aa607d6e4022570d1fcd357a001740b495e988069cdd16b",
+    "fahmyar_core/phase_d.py": "7a8bedd71685905e8ed305380d70adb0f4271bf2e2699f2dbdbba579c62384e0",
+    "fahmyar_core/phase_e.py": "1060cbe55aa69fe20ba3f8588300f8d0b4a7d9f876ede038e91b740ed8690944",
+    "fahmyar_core/phase_f.py": "875e9556880cfb6854cb2168d10be6212e05c4b9f8b0d42ed1cedc61491ad94c"
+  },
+  "version": "1.0.0"
+}

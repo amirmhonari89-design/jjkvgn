@@ -1,0 +1,144 @@
+﻿FAHMYAR R1-R6 evidence runner v1.1
+Project: C:\FAHMYAR_v0.9.8
+Started: 2026-12-12T12:32:23.4164120+03:30
+
+===== R2_PACKAGE_MANIFEST [FAIL] =====
+MANIFEST_VERSION=0.9.8-alpha
+MANIFEST_ENTRIES_VERIFIED=466
+MANIFEST_ERRORS=1
+ERROR=line_352:size_mismatch:reports/g1_windows_job_object_probe_batch20.json:1222!=392
+MANIFEST_STATUS=FAIL
+
+
+===== R2_PIP_CHECK [PASS] =====
+No broken requirements found.
+
+
+===== R2_PIP_AUDIT [NOT_RUN] =====
+Not executed: a vulnerability-database query may transmit package identifiers to an external service. Run as a separately approved network audit.
+
+
+===== R1_R3_FULL_PYTEST [PASS] =====
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+.............................................................. [ 50%]
+........................................................................ [ 59%]
+........................................................................ [ 68%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 94%]
+...............................................                          [100%]
+829 passed, 10 subtests passed in 34.54s
+
+
+===== R1_R3_COMPILEALL [PASS] =====
+
+
+
+===== R6_STRUCTURAL_PRECEDENCE [PASS] =====
+{
+  "records_checked": 181,
+  "non_atomization_records_checked": 70,
+  "matched_source_r6_labels": 181,
+  "mismatches": 0,
+  "class_counts": {
+    "atomization": 111,
+    "missing_context": 2,
+    "ambiguous": 37,
+    "incomplete": 6,
+    "not_assessable": 25
+  },
+  "status": "PASS"
+}
+REPORT=C:\FAHMYAR_v0.9.8\reports\COVERAGE_R6_STRUCTURAL_REEXECUTION_20261212_123223.json
+
+
+===== R1_R5_ATOMIZATION_REVIEW [PASS] =====
+{
+  "status": "PARTIAL",
+  "records": 181,
+  "precedence_inventoried_only": 70,
+  "compressed_agreements": 13,
+  "expanded_agreements": 97,
+  "known_discrepancies": 1,
+  "assessable_agreements": 110,
+  "annotation_changes": 0,
+  "report": "C:\\FAHMYAR_v0.9.8\\reports\\COVERAGE_RUBRIC_REEXECUTION_20261212_123223.json",
+  "csv": "C:\\FAHMYAR_v0.9.8\\reports\\COVERAGE_RUBRIC_LEDGER_REEXECUTION_20261212_123223.csv"
+}
+REPORT=C:\FAHMYAR_v0.9.8\reports\COVERAGE_RUBRIC_REEXECUTION_20261212_123223.json
+LEDGER=C:\FAHMYAR_v0.9.8\reports\COVERAGE_RUBRIC_LEDGER_REEXECUTION_20261212_123223.csv
+
+
+===== R5_BLIND_SPLIT_STRUCTURE [PASS] =====
+{
+  "status": "PASS_STRUCTURE_ONLY",
+  "development_count": 2,
+  "holdout_count": 2,
+  "overlaps": {
+    "case_ids": [],
+    "template_families": [],
+    "canonical_inputs": []
+  },
+  "blindness_status": "NOT_VERIFIABLE_FROM_FILES",
+  "independent_custody_status": "NOT_RUN"
+}
+REPORT=C:\FAHMYAR_v0.9.8\reports\BLIND_SPLIT_STRUCTURE_REEXECUTION_20261212_123223.json
+
+
+===== G1_VERIFIER_REGISTRY_COVERAGE [PASS] =====
+REGISTRY_OPERATIONS=126
+SOLVER_OPERATIONS=126
+BATCH_1_TO_10_EXPLICIT=100
+LEGACY_FALLBACK_EXPLICIT=8
+BATCH_11_EXPLICIT=18
+TOTAL_COVERED=126
+UNCOVERED=0
+MISSING_SOLVER=[]
+EXTRA_SOLVER=[]
+OUTSIDE_REGISTRY_VERIFIER_REFERENCES=[]
+UNCOVERED_OPERATIONS=[]
+
+
+===== R1_ACTIVE_SESSION_TTL_RACE [FAIL] =====
+{"probe": "active_session_ttl_purge", "status": "BUG_REPRODUCED", "active_session_retained": false, "source_mutated": false}
+
+
+===== R3_WINDOWS_JOB_OBJECT_PROBE [NOT_RUN] =====
+Not repeated in this run; prior native Windows extended probe result is already available.
+
+
+===== R2_HASH_LOCK_AND_CLEAN_INSTALL [NOT_RUN] =====
+No hash-locked runtime/build lock was generated and no isolated clean-room install was performed by this read-only runner.
+
+
+===== R3_GLOBAL_MULTI_PROCESS_CAPACITY [NOT_RUN] =====
+No host-wide shared capacity limiter or actual multi-replica host was available for this local run.
+
+
+===== R3_CLOUD_HOST_LOAD [NOT_RUN] =====
+No cloud deployment was created; host-level load testing is not applicable to localhost evidence.
+
+
+===== R4_ZERO_COST_CLOUD_ACCEPTANCE [NOT_RUN] =====
+No host account or deployment was created; Railway remains a synthetic-preview candidate only, not an approved runtime.
+
+
+===== R5_INDEPENDENT_BLIND_CUSTODY [NOT_RUN] =====
+Requires an independent custodian who keeps holdout labels hidden and freezes the evaluation before opening them.
+
+
+===== R5_EDUCATIONAL_STUDY [NOT_RUN] =====
+Requires an approved study protocol, appropriate consent/permissions, and human educational review; no participants or user records are collected.
+
+
+===== R6_USR003_ADJUDICATION [NOT_RUN] =====
+Human-only decision. D:USR-003 source annotation is intentionally untouched.
+
+
+===== G4_TWO_INDEPENDENT_REVIEWERS_AND_IP_CLEARANCE [NOT_RUN] =====
+Requires two actual independent reviewers and human rights/licensing clearance.
+

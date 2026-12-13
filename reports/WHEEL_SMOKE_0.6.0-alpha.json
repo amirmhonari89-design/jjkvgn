@@ -1,0 +1,97 @@
+{
+  "id": "FAHMYAR-WHEEL-SMOKE-0.6.0-alpha",
+  "installation": "pip install --no-deps --target /tmp/fahmyar_060_wheel_install dist/fahmyar_core-0.6.0a0-py3-none-any.whl",
+  "installed_outside_source_tree": true,
+  "dependency_scope": "shared interpreter provided runtime dependencies; not a clean-room environment",
+  "wheel_sha256": "5846a2f3f1340b39040b7b98835786557f6b163434066b2d15d5c04e3450189c",
+  "checks": [
+    {
+      "name": "health",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "operations registry",
+      "status": "PASS",
+      "http_status": 200,
+      "count": 126
+    },
+    {
+      "name": "capabilities",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "operational preflight",
+      "status": "PASS",
+      "http_status": 200,
+      "overall_status": "PARTIAL"
+    },
+    {
+      "name": "root UI",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "static JS",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "static CSS",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "Phase B arithmetic",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "Phase C derivative",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "Phase D modular inverse",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "Phase E Euler totient",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "Phase F sampled plot",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "learning skill catalog",
+      "status": "PASS",
+      "http_status": 200,
+      "skill_count": 5
+    },
+    {
+      "name": "learning practice generation",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "learning hint",
+      "status": "PASS",
+      "http_status": 200
+    },
+    {
+      "name": "incorrect answer does not reveal solution",
+      "status": "PASS",
+      "http_status": 200
+    }
+  ],
+  "check_count": 16,
+  "status": "PASS",
+  "limitations": [
+    "Smoke validation only; not deployment test, load test, isolation test, or proof of all operations."
+  ]
+}

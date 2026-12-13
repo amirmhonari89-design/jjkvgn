@@ -1,0 +1,26 @@
+{
+  "audit_id": "FAHMYAR-PHASE-BC-INDEPENDENT-ORACLES-001",
+  "engine_version": "0.4.0-alpha",
+  "seed": 20261209,
+  "method": "Independent deterministic Fraction/Python AST/Floyd-Warshall/Gaussian-elimination formulas; synthetic-only inputs",
+  "counts": {
+    "polynomial_derivative_fraction_oracle": 400,
+    "polynomial_integral_fraction_oracle": 400,
+    "definite_integral_fraction_oracle": 400,
+    "linear_system_fraction_gaussian_oracle": 180,
+    "regression_fraction_oracle": 160,
+    "binomial_probability_fraction_oracle": 180,
+    "shortest_path_floyd_warshall_oracle": 120,
+    "quadratic_interval_optimization_oracle": 120,
+    "upper_triangular_eigenvalue_oracle": 120
+  },
+  "total_checks": 2080,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "status": "PASS",
+  "limitations": [
+    "This audit covers the listed operation families only, not all mathematical disciplines.",
+    "The test set is synthetic and fixed-seed, not blind classroom/generalization evidence.",
+    "ODE, multivariable symbolic identities and several transcendental limits use separate curated tests, not randomized independent oracles."
+  ]
+}

@@ -1,0 +1,615 @@
+FAHMYAR — TASK-010 SOURCE BUNDLE v1.0 — PART 1 OF 2
+TASK_ID: TASK-010
+ROLE: INDEPENDENT_PATCH_DESIGNER
+STATUS: PARTIAL (design content complete; merged full-record JSON deferred to PART 2)
+DATE: 2026-11-27
+ENCODING: UTF-8 plain text. JSON artifacts are formatted text blocks, not attachments.
+====================================================================================================
+INPUTS_SEEN (all read in full):
+1. FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt — Spec v0.2.3, Dataset v0.3.2 (27), Vectors v0.1.5 (125),
+   Protocol v0.3.4, TASK008 reconciliation, TASK009 fixture validation, TASK009 summary.
+2. TASK009_GEMINI_QWEN_ADJUDICATION_v1_0.txt — adjudicated decisions A1–A6, D1–D7, patch queue.
+3. TASK010_PATCH_AND_REAUDIT_BRIEF_v1_0.txt — required patches P0-A..G, P1, coverage, versions.
+4. TASK010_MODEL_HANDOFF_PROMPT_v1_0.txt — role, non-negotiables, deliverables, stop condition.
+
+VERIFIED_FACTS (MANUAL, hand enumeration from baseline source records):
+- Dataset = 27 (USR 3 + REF 5 + SYN 10 + HN 5 + AB 4). Vectors = 125
+  (SUP 11 + SP 2 + ERR 7 + AB 10 + INC 1 + FIN 2 + ROLE 38 + TASK008 27 + TASK009 27). Combined 152.
+- Baseline vector status histogram independently recounted by hand: correct 49, incorrect 23,
+  abstain_ambiguous 27, abstain_unsupported 15, abstain_parse 4, abstain_invalid 3,
+  abstain_missing 1, incomplete 3. Matches baseline validation report.
+- Baseline null expected_solution_set count = 33 (not "three"); validation prose defect confirmed.
+- Vector schema_notes.expected_scope_version = v0.2.2 while records say v0.2.3: stale, confirmed.
+- Step-level abstentions with a verified prefix: D:AB-002 (step 2), V:AB-004 (step 2),
+  V:ROLE-016 (step 3); all currently not_verifiable. Confirmed by reading each record.
+- Baseline §7.5 determining example (unknown terminal 0=0 vs ALL_REAL accepted) contradicts
+  §7.5.6 full-field convergence + §8.3 terminality. Confirmed internal contradiction.
+- TASK009-M17 hybrid (chain, no candidate, status correct/visible) confirmed against §8.3.
+
+DECISIONS: all adjudicated TASK-009 resolutions accepted and implemented (see PATCH REPORT).
+ASSUMPTIONS: none hidden; compact fixture representation uses the documented expansion legend
+  below and is machine-expandable; PART 2 will contain fully expanded records.
+UNKNOWNS: all SHA-256 values (old and new) NOT_RUN here; historical parent-file hashes UNKNOWN
+  (parent artifacts not supplied); fingerprint counts are MANUAL projections, tool run NOT_RUN.
+CONTRADICTIONS: none with the adjudication record. Two baseline-internal contradictions resolved
+  (P0-A example; P0-C chain terminality). Gemini's §16 stale-count claim remains REJECTED per
+  adjudication D2; current §16 denominators match inventory.
+METHOD_AND_TESTS: MANUAL hand computation with exact fractions for every new fixture; MANUAL
+  histogram arithmetic (baseline + deltas + new); NOT_RUN for hashes, fingerprints, automated
+  schema validation, SymPy re-verification, parser/product/OCR/cloud/blind execution.
+COST_AND_CLOUD_RISKS: zero mandatory spend and Cloud-only remain hard constraints; NOT_RUN,
+  no feasibility claim.
+PRIVACY_AND_INTEGRITY_RISKS: USR-001..003 source content untouched; USR-003 coverage change is
+  PROPOSED only, disclosed for human adjudication. Synthetic/assistant/user provenance kept
+  distinct. No real-student performance claim.
+LIMITATIONS: no execution environment; PART 1 is delta-complete, not the merged full bundle.
+RECOMMENDATION: keep IMPLEMENTATION BLOCKED; produce PART 2 merged JSON; then two fresh
+  independent audits of the full TASK-010 package.
+NEXT_ACTION: deliver PART 2 on request; curator runs canonical hash/fingerprint tool; fresh audits.
+====================================================================================================
+BEGIN SOURCE: ALGORITHM_SPEC_V0_2_4
+====================================================================================================
+# فهم‌یار — مشخصات الگوریتم تشخیص نخستین گسستِ هم‌ارزی v0.2.4
+**شناسه:** FAHMYAR-ALG-SPEC-001 | **نسخه:** 0.2.4
+**وضعیت:** اصلاح طراحی TASK-010 پس از داوری TASK-009؛ هنوز پیاده‌سازی نشده است.
+**دامنه:** معادلات خطی یک‌مجهولی با ورودی متنیِ قابل‌خواندن.
+بخش‌های تغییرکرده با [T010] علامت‌گذاری شده‌اند؛ سایر قواعد از v0.2.3 بدون تغییر معنا منتقل شده‌اند.
+
+## 1. هدف و مرز ادعا
+موتور نخستین خطِ قابل‌مشاهده‌ای را می‌یابد که تحت نقش اعلام‌شده، مجموعهٔ جواب را نسبت به وضعیت
+قبلی تغییر دهد یا ادعای محاسباتی/جایگذاریِ صریحِ نادرست داشته باشد. مرجع صحت، حساب کسری دقیق است.
+مدل زبانی حق تغییر status، first_error_step، line_role یا محاسبهٔ نمادین را ندارد. این روش خطاهای
+جبرانیِ هم‌مجموعه، خطاهای ذهنی و عملیات حذف‌شده را تشخیص نمی‌دهد (§13).
+
+## 2. دامنه
+در دامنه: متغیر کوچک لاتین x؛ معادلات خطی یک‌مجهولی؛ صحیح/کسر/اعشار متناهی؛ + − * / بر ثابت
+ناصفر؛ یکانی و پرانتز؛ ضرب ضمنی فقط per §5؛ UNIQUE/ALL_REAL/EMPTY؛ زنجیرهٔ تساوی و بررسی عددی.
+خارج از دامنه: چند متغیر، توان/رادیکال/قدرمطلق/تابع/نامعادله، ضرب دو عبارت x-دار، تقسیم بر عبارت
+x-دار، دستگاه، هندسه، OCR نامطمئن، مسئلهٔ متنی. صورت خارج‌دامنه → abstain_unsupported_scope؛
+مرحلهٔ خارج‌دامنه → خودداری همان مرحله، مگر عملیات غیرمجازِ خوانا مثل تقسیم بر صفر (§8.4).
+
+## 3. قرارداد ورودی
+فیلدهای الزامی: problem.equation، steps مرتب، step، expression، input_mode.
+line_role ∈ {equation, arithmetic_check, substitution_check, answer_statement, unknown}؛
+نبودِ نقش = unknown. نقش با حدس مدل تعیین نمی‌شود.
+input_mode ∈ {typed, ocr_confirmed, ocr_unconfirmed}. در ocr_unconfirmed هیچ تفسیر جبری قطعی
+صادر نمی‌شود: abstain_ambiguous_input / ocr_unconfirmed_input در سطح مسئله (abstain_step=null)،
+حتی اگر steps غیرخالی باشد. [T010: صریح‌سازی؛ بردار TASK010-M02] ocr_confirmed مانند typed.
+
+## 4. نرمال‌سازی ایمن
+1. ارقام فارسی/عربی/لاتین تک‌به‌تک نگاشت می‌شوند؛ متن خام حفظ می‌شود. [T010] بازهٔ عربی-هندی
+   U+0660–U+0669 صریحاً پشتیبانی می‌شود (TASK010-M01). مخلوط اسکریپت‌ها مبهم نیست.
+2. − → منفی؛ × · ⋅ → ضرب؛ ÷ → تقسیم. × هرگز x نمی‌شود و برعکس.
+3. نقطه و U+066B در جایگاه عددی معتبر پذیرفته می‌شوند.
+4. ویرگول و U+066C پذیرفته نیستند → abstain_ambiguous_input / ambiguous_decimal_separator.
+5. [T010] فاصله فقط وقتی حذف می‌شود که مرز توکن تغییر نکند. فاصلهٔ میان دو رقم هرگز حذف
+   نمی‌شود (1 2 ≠ 12). فاصلهٔ میان عدد و متغیر فقط وقتی حذف می‌شود که مجاورت حاصل یک تولید
+   مجاز §5 باشد؛ «3 x» → «3x» مجاز است (TASK010-M03)؛ «1 2» همچنان whitespace_token_boundary.
+6. فقط x کوچک؛ X بزرگ → unsupported_variable؛ نویسهٔ ناشناخته → unknown_character.
+7. نمادهای شناختهٔ خارج‌دامنه (^ ² ³ √ |…| نام تابع) → abstain_unsupported_scope با reason
+   اختصاصی؛ [T010] ³ مانند ² → unsupported_power (TASK010-M06). «%» → unsupported_operator.
+
+## 5. گرامر و مرزهای مجاورت
+مجاز: 3x، -2x، 2(x+1)، x/2، (x+1)/2، 3x/2، (1/2)*x، 1/2*x، (1/2)x و به‌طور کلی (p/q)x با
+صورت/مخرج عددیِ پرانتزشده [T010: تعمیم صریح؛ TASK010-M09].
+[T010] تقسیم بر ثابت منفی مجاز است: x/-2 (TASK010-M04). زنجیرهٔ یکانی مجاز است: 3--x = 3+x
+(TASK010-M07)؛ یکانیِ پرانتزشده -(x+1) مجاز (TASK010-M08).
+پیش‌اسکن ابهام پیش از parse: 1/2x، 2/3x → ambiguous_implicit_product_after_division؛
+(x+1)2، x2، 3x4 → unsupported_adjacency؛ x/2x → ambiguous_implicit_product_after_division؛
+2x/3x → ambiguous_variable_product؛ x(x+1) → nonlinear_product.
+[T010] مرز غیرخطی: ضرب ضمنیِ مجاورتیِ دو عامل x-دار (مثل (x+1)(x+2) یا x(x+1)) در سطح گرامر
+→ nonlinear_product؛ ضرب صریح '*' با عملوندهای x-دار که پس از نرمال‌سازی غیرخطی شود
+(مثل x*x یا 2*x*x) → nonlinear_equation. (TASK010-M10 در برابر TASK010-M20 و TASK009-M27.)
+تقدم و چپ‌همبندی * و / صریح؛ هر parse باید از آزمون خطی‌بودن عبور کند.
+
+## 6. نمایش دقیق و مجموعهٔ جواب
+هر رابطه L=R به a*x+b=0؛ UNIQUE(q) اگر a≠0 و q=-b/a؛ ALL_REAL اگر a=b=0؛ EMPTY اگر a=0,b≠0.
+زنجیرهٔ E1=…=En: اشتراک مجموعهٔ جواب روابط مجاور. [T010] این اشتراک برای بررسی هم‌ارزی است؛
+terminal_result بودنِ زنجیره فقط طبق §8.3 تعیین می‌شود، نه از روی خودِ اشتراک.
+
+## 7. نقش خط‌ها
+### 7.1 equation
+همهٔ روابط مجاور، عددی یا متغیردار، معادله‌اند؛ 0=0 → ALL_REAL، 2=5 → EMPTY؛ مجموعه باید حفظ شود.
+### 7.2 arithmetic_check
+همهٔ تساوی‌های عددی مجاور باید دقیقاً درست باشند؛ خط درست وضعیت را تغییر نمی‌دهد؛ نادرست →
+incorrect/arithmetic_error همان خط. وجود x → line_role_structure_mismatch (§14).
+### 7.3 substitution_check — [T010] قاعدهٔ رسمی تطبیق AST
+خط باید به L=R تجزیه شود و مسئلهٔ اصلی تک‌رابطه‌ایِ L0(x)=R0(x) و در دامنه باشد. مقدار نامزد q
+باید یک لیترال گویای دقیق (صحیح، منفی، کسر، اعشار متناهی) باشد به‌طوری‌که AST خط دقیقاً برابر
+AST جایگذاری q به‌جای همهٔ رخدادهای x در L0 و R0 باشد، پس از نرمال‌سازی ایمن و با پذیرش هر دو
+نگارشِ ضرب ضمنی و صریح در رندر. q باید در همهٔ رخدادها یکسان باشد. اگر چنین q یکتایی وجود
+نداشته باشد یا ساختار منطبق نباشد → abstain_ambiguous_input / substitution_pattern_unrecognized
+(TASK010-M18: باقی‌ماندن x). سپس دو طرف دقیقاً ارزیابی می‌شوند؛ تساوی نادرست →
+incorrect/substitution_check_failure همان خط. مقدار نامزدِ صریحِ جایگذاری، خودْ شاهد پاسخ نامزد
+است (§9). جایگذاری هرگز از ظاهر حدس زده نمی‌شود. مسئلهٔ زنجیره‌ای: تطبیق جایگذاری در v0.2.4
+پشتیبانی نمی‌شود → substitution_pattern_unrecognized (محدودیت اعلام‌شده).
+### 7.4 answer_statement
+شکل‌های مجاز: x=q یا [T010] q=x (یک طرف دقیقاً x، طرف دیگر گویای دقیق)؛ نتیجهٔ مجموعه‌ای
+(0=0 / 2=5 / زنجیرهٔ عددی مثل 0=0=0 یا 0=100=100 با عطف روابط)؛ یا مقدار اسکالر تنها
+(صحیح/منفی/کسر/اعشار متناهی). عبارت غیرعددی یا متغیردارِ بدون تساوی → answer_line_form_undefined.
+مجموعهٔ اعلامی باید با مجموعهٔ اصلی برابر باشد؛ اسکالر تنها جایگزین ALL_REAL/EMPTY نیست.
+[T010] اگر بیش از یک answer_statement وجود داشته باشد: نخستین رخدادِ غیرپایانی →
+abstain_ambiguous_input / answer_statement_not_terminal در همان خط؛ انتخاب نامزد از آخرین
+answer_statement انجام می‌شود (§9.1) و همهٔ رخدادها ثبت می‌شوند (TASK010-M15).
+### 7.5 unknown — تولید و همگرایی تفسیرها
+1. خط x-دار: تفسیر equation نامزد است؛ اگر خط پایانی باشد و [T010] پس از ساده‌سازی دقیق یک
+   طرف دقیقاً x و طرف دیگر گویای دقیق شود (x=11، 1x=11، x=1+2، 11=x)، تفسیر «نتیجهٔ حل‌شده»
+   نیز نامزد است. هر دو تفسیر طبق §9.1 همان نامزد را با source_kind=terminal_solved_equation
+   ثبت می‌کنند؛ تفسیر answer_statement برای خط x-دار خودکار تولید نمی‌شود. 2x=22 حل‌شده نیست.
+2. خط بدون x با دقیقاً یک = و دو طرف عددی: تفسیرهای equation و arithmetic_check نامزدند؛
+   [T010] تفسیر answer_statement فقط اگر خط پایانی باشد اضافه می‌شود.
+3. خط بدون x و بدون =: فقط answer_statement صریح می‌تواند اسکالر تنها اعلام کند؛ unknown →
+   answer_line_form_undefined (ROLE-016).
+4. خط عددیِ چندتساوی با unknown → مستقیم line_role_undefined (TASK008-M04).
+5. substitution_check هرگز استنتاج نمی‌شود.
+6. [T010] همگرایی کامل: همهٔ تفسیرهای نامزد باید در تمام فیلدهای تصمیم‌ساز یکسان باشند:
+   status، first_error_step، answer_check، مجموعهٔ جاری/نهایی، terminal_result بودن، همهٔ
+   رخدادها و انتخاب نامزد اسکالر/مجموعه‌ای، error_type و abstain_reason. هر تفاوت →
+   abstain_ambiguous_input / line_role_undefined همان خط. هیچ fallback نوع‌خطا-محور وجود ندارد.
+**مثال‌های تعیین‌کنندهٔ اصلاح‌شده [T010]:**
+- مسئلهٔ ALL_REAL و خط پایانی «0=0» با unknown: تفسیر answer_statement یک نامزد مجموعه‌ای و
+  پایان‌پذیری می‌سازد که تفسیرهای equation/arithmetic ندارند → واگرایی در فیلدهای نامزد/پایستگی
+  → abstain (TASK010-F01). مثال قبلی v0.2.3 که این حالت را می‌پذیرفت باطل است.
+- نتیجهٔ عملی: هیچ خط عددیِ تک‌تساویِ پایانی با unknown همگرایی کامل ندارد؛ همیشه abstain.
+- خط عددیِ غیرپایانیِ unknown (مثل «0=0» میانی در TASK009-M01) فقط equation/arithmetic مقایسه
+  می‌شوند؛ اگر هر دو وضعیت را حفظ کنند و خطا ندهند، پذیرفته است.
+- «x=2» و «0=3» unknown: واگرایی نوع/معنا → abstain. «1x=11» پایانی solved است؛ «2x=22» نیست.
+
+## 8. ترتیب پردازش و اولویت
+### 8.1 صورت سؤال
+مفقود → missing_context؛ نویسه/notation مبهم → ambiguous_input؛ عملگر شناختهٔ خارج‌دامنه →
+unsupported_scope؛ نحو بدساخت → parse_failure؛ [T010] لیترال عددی بدساخت (مثل 3.1.2) →
+abstain_invalid_expression / invalid_numeric_literal (TASK009-M25)؛ تقسیم بر صفر →
+abstain_invalid_expression / division_by_zero.
+### 8.2 هر مرحله به ترتیب
+نرمال‌سازی/parse → ابهام خط → خارج‌دامنه → نحو بدساخت → تقسیم بر صفرِ خوانا (incorrect/
+division_by_zero) → واگرایی unknown → خطای نقش صریح → تغییر مجموعهٔ جواب. جدول کامل §14.
+پس از نخستین خطای قطعی، first_error_step ثابت می‌ماند.
+### 8.3 [T010] نتیجهٔ پایانی (terminal_result) — سه بند بسته
+1. answer_statement پایانی با پاسخ اسکالر یا مجموعه‌ای (ALL_REAL/EMPTY).
+2. آخرین خط equation/unknown که فرم حل‌شدهٔ کانونی باشد: یک طرف دقیقاً x و طرف دیگر گویای
+   دقیق (x=11، 1x=11، x=1+2، 11=x). زنجیرهٔ چندرابطه‌ای هرگز به‌تنهایی terminal نیست؛
+   UNIQUE/EMPTY/ALL_REALِ حاصل از اشتراک، بدون answer_statement صریح یا خط حل‌شدهٔ جداگانه،
+   نتیجهٔ پایانی نمی‌سازد (TASK009-M17 اصلاح‌شده؛ TASK010-M19 در برابر TASK010-F04/F05).
+3. [T010] تکمیل با جایگذاری: اگر هیچ answer_statement/خط حل‌شدهٔ پایانی نباشد و همهٔ
+   substitution_checkهای شناسایی‌شده معتبر باشند و مقدارهای استخراج‌شده یکتا یا هم‌مقدار باشند،
+   ردّ کامل محسوب می‌شود. answer_check طبق §9.2 می‌ماند (برای ALL_REAL/EMPTY عضویت است و
+   not_verifiable). جایگذاری نامعتبر → incorrect همان خط. نامزدهای متمایزِ همگی‌معتبر بدون
+   answer_statement → تعارض: answer_candidate=null، answer_check=not_verifiable و ردّ ناقص →
+   incomplete_no_visible_error (TASK010-M17). برای EMPTY هیچ جایگذاری معتبری وجود ندارد.
+سایر قواعد پایان: steps=[] با صورت معتبر → incomplete_no_visible_error / not_available /
+not_verifiable؛ بدون خطا/خودداری و بدون terminal → incomplete؛ همهٔ خطوط معتبر و terminal سازگار
+→ correct؛ خطای قابل‌اثبات → incorrect حتی اگر پاسخ پایانی درست باشد؛ ابهام → status خودداری.
+### 8.4 تقسیم بر صفر
+صورت → abstain_invalid_expression؛ گام خوانا → incorrect/division_by_zero؛ مخرج مبهم → ابهام.
+
+## 9. سه خروجی مستقل و انتخاب نامزد
+اعتبار خطوط؛ صحت پاسخ/نامزد؛ پوشش فرایند (فقط خطوط نمایان).
+### 9.1 [T010] انتخاب نامزد اسکالر — قواعد قطعی
+همهٔ رخدادها به‌ترتیب خطوط با value/source_step/source_role/source_kind ثبت می‌شوند.
+- نامزد answer_statement صریح حتی اگر غیرپایانی باشد استخراج و مستقلاً ارزیابی می‌شود؛
+  غیرپایانی بودن جداگانه answer_statement_not_terminal می‌گیرد. اگر چند answer_statement باشد،
+  آخرین رخداد انتخاب می‌شود (TASK010-F06/F07، TASK010-M15).
+- در نبود answer_statement: آخرین خط equation/unknown با فرم حل‌شدهٔ کانونی (§8.3.2).
+- در نبود آن‌ها: جایگذاری یکتا یا چند جایگذاری هم‌مقدار؛ [T010] tie-break = آخرین رخدادِ
+  هم‌مقدار (TASK009-M09 → step 2؛ قاعدهٔ «last agreeing occurrence»).
+- چند مقدار متمایز بدون answer_statement → تعارض: null / conflicting_candidates / not_verifiable.
+- arithmetic_check هرگز نامزد نمی‌سازد؛ اسکالر تنها فقط با answer_statement صریح.
+### 9.2 پاسخ‌های مجموعه‌ای و عضویت
+مقایسهٔ مجموعه‌ای با ALL_REAL/EMPTY؛ اسکالر در answer_statement برای این منابع incorrect است؛
+جایگذاری اسکالر فقط آزمون عضویت است (ALL_REAL: status می‌تواند correct ولی answer_check=
+not_verifiable؛ EMPTY: جایگذاری نامعتبر → incorrect/substitution_check_failure و answer_check=
+not_verifiable).
+### 9.3 [T010] قاعدهٔ.normative نهایی not_available در برابر not_verifiable
+به‌ترتیب:
+1. خودداری سطح مسئله (صورت مفقود/مبهم/بدساخت/خارج‌دامنه/نامعتبر/OCRتأییدنشده) → not_verifiable
+   همیشه، چه نامزد باشد چه نباشد.
+2. تعارض نامزد بدون انتخاب مرجع → not_verifiable.
+3. نامزد انتخاب‌شده: قابل‌بررسی → correct/incorrect (حتی اگر خط دیگری خودداری کرده باشد، مثل
+   AB-002)؛ فقط‌عضویت در برابر ALL_REAL/EMPTY → not_verifiable.
+4. بدون نامزد: اگر هیچ «خط پاسخ‌نما»ی حل‌نشده نباشد → not_available؛ اگر خط پاسخ‌نما دارای ابهام
+   متن/شکل/نقش باشد → not_verifiable. «خط پاسخ‌نما» = اسکالر تنها، فرم x=…/…=x، تساوی عددی در
+   جایگاه پاسخ، یا الگوی جایگذاری. نقش صریحِ غیرپاسخ روی خط خوانا، عدم‌نامزد را قطعی می‌کند
+   (TASK008-M02/M05، ROLE-015 → not_available). شکل 3x=… حتی با نویسهٔ مبهم پاسخ‌نما نیست
+   (ROLE-024 → not_available)؛ «1=1=1» با unknown پاسخ‌نماست (TASK008-M04 → not_verifiable).
+ممیزی دستی همهٔ ۱۵۲ برچسب baseline تحت این قاعده: بدون تغییر (جدول در گزارش اعتبارسنجی).
+
+## 10. وضعیت‌ها، ارزیابی فرایند، annotation
+status: correct | incorrect | incomplete_no_visible_error | abstain_missing_context |
+abstain_ambiguous_input | abstain_parse_failure | abstain_unsupported_scope |
+abstain_invalid_expression. answer_correct_process_unverifiable مجاز نیست.
+answer_check: correct | incorrect | not_available | not_verifiable (طبق §9.3).
+process_assessment [T010 قاعدهٔ صریح پیشوند]:
+- visible_steps_verified: همهٔ خطوط ارزیابی شده، ردّ کامل، بدون خطا/خودداری.
+- partially_verified: دست‌کم یک خط پیش از توقف (خطا/خودداری/ناقصی) کاملاً ارزیابی شده باشد؛
+  شامل خودداری گامی با پیشوند معتبر (D:AB-002، V:AB-004، V:ROLE-016 اصلاح شدند؛ TASK010-M16).
+- not_verifiable: هیچ خطی قابل‌ارزیابی نبوده (خودداری سطح مسئله یا خودداری در گام ۱ بدون پیشوند).
+evidence_coverage فقط annotation انسانی/curator است، خروجی موتور نیست. اولویت: missing_context >
+not_assessable > ambiguous > incomplete > compressed/expanded.
+[T010] rubric اتمی‌سازی قطعی (rubric_v2): کاتالوگ عملیات ابتدایی = توزیع یک ضریب در یک پرانتز؛
+افزودن/کاستن یک جمله از دو طرف؛ ضرب/تقسیم دو طرف در یک ثابت ناصفر؛ ترکیب جملات هم‌نوع؛ ارزیابی
+یک عبارت عددی؛ یک جایگذاری صریح. برای هر انتقال نمایان، کمینهٔ تعداد عملیات مستقلِ کاتالوگ که
+خط قبلی را به خط جاری می‌رساند شمرده می‌شود؛ ≥2 → compressed. جابه‌جایی هم‌زمان یک جملهٔ
+متغیر و یک جملهٔ ثابت = دو اتم. توزیع تودرتو + ترکیب = ≥2 اتم. نمایش چند بررسی عددیِ صریح در یک
+زنجیره (21+12=33=33) فشرده‌سازی نیست؛ هر رابطه یک بررسی نمایان است → expanded (تصمیم TASK009-M06).
+هر annotation باید basis، نسخهٔ rubric و وضعیت adjudication داشته باشد.
+
+## 11. [T010] قرارداد خروجی runtime — طرح بستهٔ کامل
+فیلدها (همه الزامی؛ nullability صریح):
+- status: enum هشت‌گانهٔ §10.
+- first_error_step: int≥1 | null.
+- abstain_step: int≥1 | null (سطح مسئله = null).
+- error_type: enum هفت‌گانهٔ §12 | null.
+- evidence: object | null با کلیدهای string|null: previous_expression, current_expression,
+  previous_solution_set, current_solution_set, failed_assertion, line_role.
+- explanation: string.
+- answer_check: enum چهارگانه.
+- answer_candidate: object | null = {value: canonical rational string, source_step: int≥1,
+  source_role: enum نقش, source_kind: answer_statement|terminal_solved_equation|substitution_check}.
+- answer_candidate_source: answer_statement | terminal_solved_equation | substitution_check |
+  multiple_agreeing_candidates | conflicting_candidates | null.
+- answer_candidates: array (possibly empty) of candidate objects (همهٔ رخدادها).
+- answer_candidate_solution_set: object | null = {solution_set: ALL_REAL|EMPTY, source_step,
+  source_role, source_kind}.
+- answer_candidate_solution_sets: array of set-claim objects (همهٔ رخدادها).
+- process_assessment: enum سه‌گانه.
+- abstain_reason: enum بستهٔ ۲۸گانهٔ پروتکل | null.
+- scope_version: const "linear_equations_1var_v0.2.4".
+ناورداها: status غیرخودداری ⇒ abstain_reason=null ∧ abstain_step=null؛ هر خودداری ⇒ دقیقاً یک
+reason؛ conflicting_candidates ⇒ answer_candidate=null ∧ answer_check=not_verifiable؛
+answer_candidate و answer_candidate_solution_set هر دو غیرnull نمی‌شوند؛ visible_steps_verified
+⇒ status=correct؛ evidence_coverage و expected_* هرگز فیلد runtime نیستند.
+
+## 12. طبقه‌بندی خطا (بدون تغییر)
+arithmetic_error فقط با تساوی عددی صریح نادرست؛ substitution_check_failure؛ distributive_property؛
+variable_transposition_sign؛ constant_sign_or_transposition_error؛ division_by_zero؛
+equivalence_violation به‌عنوان برچسب محافظه‌کارانهٔ عمومی. unclassified_error استفاده نمی‌شود.
+هیچ برچسبی قصد/بدفهمی پایدار را اثبات نمی‌کند (0.5x+3=5 → 0.5x=1 همچنان equivalence_violation).
+
+## 13. محدودیت‌های ذاتی
+خطاهای جبرانی هم‌مجموعه (2(x+3)=10 → 2x+3=7 → 2x=4 → x=2) قابل‌کشف نیستند؛ EMPTY→0=100 و
+ALL_REAL→0=0 معتبرند؛ زنجیرهٔ چندرابطه‌ای بدون پاسخ صریح ناقص است؛ جایگذاری روی صورت زنجیره‌ای
+پشتیبانی نمی‌شود. ادعای پروژه فقط «نخستین گسست قابل‌مشاهدهٔ هم‌ارزی + خطاهای صریح» است.
+
+## 14. [T010] جدول.normative تقدم وضعیت/دلیل (یک جدول واحد)
+| شرط | status | reason | گام |
+|---|---|---|---|
+| صورت مفقود | abstain_missing_context | missing_context | null |
+| OCR تأییدنشده | abstain_ambiguous_input | ocr_unconfirmed_input | null |
+| نویسهٔ ناشناخته/ابهام متن | abstain_ambiguous_input | unknown_character / separator / whitespace / adjacency / implicit-product | سطح مربوط |
+| لیترال عددی بدساخت | abstain_invalid_expression | invalid_numeric_literal | سطح مربوط |
+| خارج‌دامنهٔ شناخته | abstain_unsupported_scope | unsupported_power/root/absolute_value/function/variable/operator، nonlinear_equation/product، variable_denominator | سطح مربوط |
+| نحو بدساخت | abstain_parse_failure | malformed_syntax / unbalanced_parentheses / missing_operand | سطح مربوط |
+| تقسیم بر صفر در صورت | abstain_invalid_expression | division_by_zero | null |
+| تقسیم بر صفر در گام خوانا | incorrect | error_type=division_by_zero | همان گام |
+| equation بدون = | abstain_parse_failure | line_role_structure_mismatch | همان گام |
+| arithmetic_check با x | abstain_ambiguous_input | line_role_structure_mismatch | همان گام |
+| substitution بدون الگو | abstain_ambiguous_input | substitution_pattern_unrecognized | همان گام |
+| answer_statement غیرپایانی | abstain_ambiguous_input | answer_statement_not_terminal | نخستین رخداد غیرپایانی |
+| answer_statement بدشکل / اسکالر تنها با unknown | abstain_ambiguous_input | answer_line_form_undefined | همان گام |
+| واگرایی unknown / چندتساوی عددی unknown | abstain_ambiguous_input | line_role_undefined | همان گام |
+چند علت در یک خط: نخستین مانع قابل‌اثباتِ جدول ثبت می‌شود؛ خطای قطعیِ قبلی حفظ می‌شود.
+
+## 15–18. نسخه، آزمون، وضعیت
+Dataset v0.3.3 (27) + Vectors v0.1.6 (153) = 180 رکورد توسعه/رگرسیون؛ نه کور.
+اهداد fixture-level: 10/10 و 23/23 محل خطا (بدون تغییر)؛ 14 و 48 مسیر صحیح baseline بدون هشدار
+غلط + 11 مسیر صحیح جدید؛ 27/27 کنترل‌های TASK-008 و TASK-009 (M17 با برچسب اصلاح‌شده)؛ 28/28
+بردار TASK-010؛ کنترل ساختاری 27/27 و 153/153. این‌ها هدف fixture هستند نه دقت مشاهده‌شده.
+[T010] پیش‌تصویر هش رکورد: حذف فقط source_provenance؛ JSON با sorted keys، separators (',',':')،
+ensure_ascii=False، UTF-8؛ SHA-256. هش‌های این بسته NOT_RUN تا اجرای ابزار curator.
+پیاده‌سازی NOT_RUN / BLOCKED؛ نیازمند دو ممیزی مستقل تازه روی بستهٔ کامل TASK-010 و گیت جداگانهٔ
+رایگان/Cloud-only/حریم خصوصی.
+END SOURCE: ALGORITHM_SPEC_V0_2_4
+====================================================================================================
+BEGIN SOURCE: EVALUATION_PROTOCOL_V0_3_5
+====================================================================================================
+# Fahmyar — Dataset, Annotation and Evaluation Protocol v0.3.5
+Status: design/regression contract. Product/parser/OCR/cloud/blind: NOT_RUN.
+Scope: linear_equations_1var_v0.2.4.
+## 1. Purpose and limits
+First visible violation of exact solution-set equivalence under a declared role, or an explicit
+false arithmetic/substitution assertion. Exact rational reference. No claim about hidden reasoning.
+## 2. Inventory (recounted MANUAL: baseline + deltas + new)
+Dataset v0.3.3: 27. Vectors v0.1.6: 153 (125 retained + 28 TASK-010). Combined: 180.
+Combined status: correct 73, incorrect 37, abstain_missing_context 2, abstain_ambiguous_input 36,
+incomplete_no_visible_error 7, abstain_unsupported_scope 18, abstain_parse_failure 4,
+abstain_invalid_expression 3. (Sum 180.)
+Combined answer_check: correct 81, incorrect 30, not_verifiable 54, not_available 15. (Sum 180.)
+Combined process_assessment: visible_steps_verified 73, partially_verified 47, not_verifiable 60.
+Combined coverage (curator-only): expanded 98, compressed 11, missing_context 2, ambiguous 37,
+incomplete 7, not_assessable 25. (Sum 180.)
+Error types (n=37): distributive_property 7, arithmetic_error 6, constant_sign_or_transposition_error 5,
+variable_transposition_sign 2, equivalence_violation 11, division_by_zero 2, substitution_check_failure 4.
+Abstentions: 63 total = 26 step-level + 37 problem-level. Non-null expected_solution_set: 143;
+null: 37 (baseline 33 + TASK010-M02/M06/M10/M20). The baseline validation sentence "three null
+cases" is corrected to 33 for the baseline and 37 for this package.
+## 3. Enums
+Unchanged from v0.3.4 (status 8, answer_check 4, process 3, error_type 7, abstain_reason 28).
+## 4. Candidate contract (updated)
+All occurrences recorded exactly. Selection: last explicit answer_statement (even if non-terminal;
+non-terminality reported separately); else last terminal solved-form equation (either orientation
+x=q or q=x); else unique/multiple-agreeing substitution with LAST-agreeing-occurrence tie-break.
+Conflicting distinct substitutions without an authoritative answer_statement: null selection,
+conflicting_candidates, answer_check=not_verifiable; if all checks passed, status=incomplete.
+arithmetic_check never creates a candidate. Set-valued claims recorded separately.
+answer_check NA/NV rule is normative in Spec §9.3 (source-level abstention ⇒ NV; conflict ⇒ NV;
+membership-only ⇒ NV; answer-bearing unresolved line ⇒ NV; otherwise no candidate ⇒ NA).
+## 5. Required fixture fields
+Unchanged list from v0.3.4 plus: source_provenance.hash_status when record_sha256 is null.
+input_mode mandatory. expected_scope_version = linear_equations_1var_v0.2.4 for every record.
+## 6. Abstention reasons
+Closed 28-value enum unchanged; exactly one per abstention; step index must exist.
+## 7. Regression targets
+Seed errors 10/10; vector errors 23/23 (unchanged); correct paths 14 dataset + 48 vectors + 11 new,
+zero false alarms; TASK-008 27/27; TASK-009 27/27 (M17 relabeled); TASK-010 28/28; structural
+27/27 + 153/153 = 180/180. Fixture expectations only; NOT observed accuracy.
+## 8. Evidence-coverage annotation (curator-only)
+Deterministic atomization rubric_v2 (Spec §10): count minimum independent catalog operations per
+displayed transition; ≥2 ⇒ compressed. Simultaneous variable+constant moves = 2 atoms. Nested
+distribution+combining ≥ 2. Explicit multi-equality numeric checks are expanded (each relation is
+a displayed check). Adjudication log: SYN-005/006/009/010, SUP-004, ERR-003 relabeled compressed;
+USR-003 proposed compressed, NOT applied (human adjudication pending); TASK009-M06 kept expanded;
+SP-001, ROLE-019/020/029/030/035 kept expanded (single-operation/terminal-check transitions).
+Precedence unchanged. All annotations provisional single-curator.
+## 9. Fingerprints and record hashes
+Record hash preimage (documented, execution NOT_RUN here): remove only source_provenance;
+serialize UTF-8 JSON, sorted keys, separators (',' , ':'), ensure_ascii=False; SHA-256.
+All 180 record_sha256 = null with hash_status=NOT_RUN_pending_canonical_recomputation because the
+scope-version migration changes every record. Historical parent hashes UNKNOWN (preimages absent).
+Fingerprint method unchanged (NFC; digit/operator mapping; token-boundary-preserving whitespace;
+input_mode; ordered roles for role-aware key). MANUAL projection for 180 records: role-aware
+170 distinct / 10 excess / 9 groups (baseline groups unchanged); role-free 163 distinct / 17 excess /
+15 groups (two new role-free groups: [ROLE-029, TASK010-F01], [TASK008-M07, TASK010-F02]).
+Tool verification NOT_RUN. Blind splits must be by template_family_id.
+## 10. Process assessment
+Prefix rule normative (Spec §10): partially_verified iff ≥1 line fully evaluated before stopping.
+D:AB-002, V:AB-004, V:ROLE-016 corrected to partially_verified.
+## 11. Privacy and provenance
+USR-001..003 single-review, source content untouched in this patch; USR-003 annotation proposal
+disclosed separately. Synthetic ≠ student data. New real-student data require minimization,
+de-identification, permission, dual annotation, adjudication logs. No blind/accuracy/impact claim.
+## 12. v0.3.5 revision notes
+Implements all TASK-009 adjudicated P0/P1 items; adds 28 TASK-010 fixtures; corrects TASK009-M17,
+three prefix process labels, six coverage labels, stale scope/prose metadata, 33-null prose;
+documents hash preimage; complete runtime schema; NA/NV rule; substitution AST rule; orientation;
+nonlinear reason boundary; invalid_numeric_literal and unsupported_operator routing.
+## 13. Implementation gate
+BLOCKED / NEEDS_INDEPENDENT_REAUDIT of the merged full package (PART 1 + PART 2). No product,
+parser, OCR, cloud, quota, zero-cost, or blind claim. Zero mandatory spend, Cloud-only core,
+privacy and student ownership remain hard constraints, not yet runtime-validated.
+END SOURCE: EVALUATION_PROTOCOL_V0_3_5
+====================================================================================================
+BEGIN SOURCE: TASK010_PATCH_RECONCILIATION_REPORT
+====================================================================================================
+Format: old rule -> new rule -> reason -> affected records -> regression IDs.
+P0-A: §7.5 example accepted unknown terminal 0=0 vs ALL_REAL -> full-field convergence incl.
+ terminality/candidates; example flipped to abstain -> candidate/terminal divergence (A1) ->
+ spec only; no baseline fixture relied on acceptance -> TASK010-F01, TASK010-F02.
+P0-B: §8.3 lacked substitution completion -> §8.3 clause 3 (unique/agreeing valid substitutions
+ complete; failing=incorrect; all-valid conflicting=incomplete+NV) -> A2 -> TASK008-M26,
+ TASK009-M09/M10 semantics preserved -> TASK010-F03, TASK010-M17.
+P0-C: chain intersection ambiguously terminal -> multi-relation chains never terminal alone;
+ explicit answer required -> A3 -> TASK009-M17 relabeled (status incomplete_no_visible_error,
+ process partially_verified, coverage incomplete, basis INC; answer_check not_available and
+ null candidates unchanged) -> TASK010-F04, TASK010-F05, TASK010-M19.
+P0-D: §9.1 priority only if last line -> extract/evaluate explicit answer_statement even when
+ non-terminal; select LAST occurrence; report not_terminal separately -> A4 -> TASK008-M01,
+ TASK009-M05 labels preserved -> TASK010-F06, TASK010-F07, TASK010-M15.
+P0-E: NA/NV prose gap -> normative four-step rule §9.3 -> A6 -> MANUAL re-audit of all 152
+ baseline labels: 0 changes; contrast cases ROLE-024 (NA) vs TASK008-M04 (NV) explained ->
+ existing fixtures suffice; rule documented.
+P0-F: prefix process rule implicit -> explicit prefix rule; 3 relabels -> A6 -> D:AB-002,
+ V:AB-004, V:ROLE-016 -> TASK010-M16.
+P0-G: runtime schema incomplete -> closed typed schema incl. set candidates/source/kind/
+ nullability/invariants -> A6 -> spec §11 -> all fixtures structurally checked against it (MANUAL).
+P1-1: scattered structural routing -> single precedence table §14 -> D5 -> TASK008-M02/M05,
+ ROLE-016, TASK009-M21 preserved.
+P1-2: substitution recognition informal -> AST substitution rule §7.3 -> A6 -> ROLE-033/034,
+ TASK009-M08..M11 preserved -> TASK010-M18 (negative).
+P1-3: agreeing tie-break undefined -> last agreeing occurrence -> A6 -> TASK009-M09 (step 2).
+P1-4: invalid_numeric_literal unrouted -> §8.1 + §14 -> D6 -> TASK009-M25 preserved.
+P1-5: unsupported_operator/nonlinear boundary -> §5 grammar-level vs normalization-level rule ->
+ D6 -> TASK009-M26/M27, ROLE-027 preserved -> TASK010-M10, TASK010-M20.
+P1-6: solved-form left-only -> either orientation (one side exactly x) -> D7 -> no baseline
+ change -> TASK010-M11 (unknown), TASK010-M22 (explicit).
+P1-7: stale metadata -> schema_notes v0.2.4; "outside v0.1" prose neutralized (V:AB-001/002/010,
+ TASK009-M19 note); Dataset migration AB-004 prose corrected to visible_steps_verified+compressed;
+ validation "three null" -> 33 (baseline) / 37 (package) -> D3/D4.
+P1-8: hash preimage undocumented -> documented in Spec §15/Protocol §9; all hashes NOT_RUN -> D1.
+P1-9: coverage rubric nondeterministic -> rubric_v2 atom counting; 6 relabels applied; USR-003
+ PROPOSED only; TASK009-M06 kept expanded with rationale -> A5.
+Additional grammar decisions: "3 x" accepted (boundary-preserving removal to permitted adjacency);
+ x/-2, 3--x, -(x+1), (p/q)x, U+0660–0669, ³ supported/routed -> TASK010-M01/M03/M04/M06/M07/M08/M09.
+REJECTED: none of the adjudicated decisions. Gemini §16 stale-count claim stays rejected (D2).
+====================================================================================================
+BEGIN SOURCE: TASK010_MIGRATION_AND_DELTA_MAP
+====================================================================================================
+BLANKET-M1 (all 152 retained records, Dataset+Vectors):
+ expected_scope_version -> "linear_equations_1var_v0.2.4";
+ source_provenance.record_sha256 -> null; add hash_status="NOT_RUN_pending_canonical_recomputation";
+ source_provenance.artifact_version -> "Dataset v0.3.3" / "Vectors v0.1.6";
+ add source_provenance.parent_bundle="FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt".
+ No other field changes except the explicit deltas below. All 27 Dataset IDs and 125 Vector IDs
+ retained; no replacements; no collisions (new IDs namespaced TASK010-*).
+FIELD DELTAS (exact):
+ D:AB-002        expected_process_assessment: not_verifiable -> partially_verified
+ D:SYN-005       expected_evidence_coverage: expanded -> compressed; basis -> COM
+ D:SYN-006       expected_evidence_coverage: expanded -> compressed; basis -> COM
+ D:SYN-009       expected_evidence_coverage: expanded -> compressed; basis -> COM
+ D:SYN-010       expected_evidence_coverage: expanded -> compressed; basis -> COM
+ V:AB-004        expected_process_assessment: not_verifiable -> partially_verified
+ V:ROLE-016      expected_process_assessment: not_verifiable -> partially_verified
+ V:SUP-004       expected_evidence_coverage: expanded -> compressed; basis -> COM
+ V:ERR-003       expected_evidence_coverage: expanded -> compressed; basis -> COM
+ V:TASK009-M17   expected_status: correct -> incomplete_no_visible_error;
+                 expected_process_assessment: visible_steps_verified -> partially_verified;
+                 expected_evidence_coverage: expanded -> incomplete; basis -> INC;
+                 note -> "Chain intersection EMPTY is not a terminal result without an explicit
+                 set-valued answer_statement (Spec v0.2.4 §8.3)." All candidate fields unchanged.
+ V:schema_notes  expected_scope_version -> v0.2.4; case_count_after_TASK010=153; policy strings
+                 updated to v0.2.4 contract (orientation, substitution completion, NA/NV,
+                 last-answer selection, last-agreeing tie-break).
+ Prose-only: V:AB-001/AB-002/AB-010 "outside v0.1" -> "outside the declared linear-equation scope";
+ V:TASK009-M19 "outside v0.2.3" -> "outside the declared scope"; Dataset migration prose AB-004
+ corrected; validation null-count prose corrected.
+USR PROTECTION:
+ USR-001, USR-002: no change beyond BLANKET-M1 metadata.
+ USR-003: no shipped label change. PROPOSED-USR-003-ANN-01: coverage expanded -> compressed
+ (transition 4x+8=2x+18 -> 4x-2x=18-8 combines two independent term moves under rubric_v2).
+ Status: PENDING_HUMAN_ADJUDICATION. Not applied; disclosed per handoff rule.
+====================================================================================================
+BEGIN SOURCE: TEST_VECTORS_V0_1_6_NEW_CASES_JSON_AS_TEXT
+====================================================================================================
+Expansion legend (normative, machine-expandable; PART 2 ships fully expanded records):
+ S   = "linear_equations_1var_v0.2.4"
+ SEM = "original_problem_not_current_step"
+ L   = "synthetic_expected_label"; A = "not_applicable_synthetic"
+ M2  = "single_curator_provisional_rubric_v2; not independently adjudicated"
+ EXP = "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check."
+ COM = "Provisional curator label: at least one valid displayed transition skips two or more elementary operations in the declared atomization rubric."
+ AMB = "At least one line/role/input-mode ambiguity remains in the trace; a prior definite error, if any, still controls status."
+ INC = "The displayed prefix is parseable and no terminal solved result is supplied."
+ NAS = "Original problem is malformed, invalid, or outside the declared linear-equation scope."
+ PT(id) = {"kind":"synthetic_regression_fixture","origin":"TASK-010 design addition; hand-authored; not product-executed","test_id":id,"record_sha256":null,"hash_status":"NOT_RUN_pending_canonical_recomputation","artifact_version":"Vectors v0.1.6"}
+Every record below expands to the full Protocol §5 field set using S/SEM/L/A/M2/PT and the
+explicit basis code. Fields not listed are null (scalars) or [] (arrays).
+[
+{"test_id":"TASK010-F01","category":"unknown_role_all_real_terminal_identity","problem":"2(x+1)=2x+2","steps":["0=0"],"line_roles":{"1":"unknown"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":1,"expected_abstain_reason":"line_role_undefined","expected_solution_set":"ALL_REAL","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","template_family_id":"FAM-014","note":"answer_statement interpretation creates set candidate + terminality; equation/arithmetic do not. Fail closed (P0-A)."},
+{"test_id":"TASK010-F02","category":"unknown_role_unique_terminal_identity","problem":"3(x-4)=21","steps":["0=0"],"line_roles":{"1":"unknown"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":1,"expected_abstain_reason":"line_role_undefined","expected_solution_set":"UNIQUE(11)","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","template_family_id":"FAM-004","note":"Equation gives ALL_REAL≠UNIQUE(11); arithmetic passes; interpretations diverge (P0-A)."},
+{"test_id":"TASK010-F03","category":"substitution_only_failing","problem":"5(x+2)=35","steps":["5(4+2)=35"],"line_roles":{"1":"substitution_check"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_error_type":"substitution_check_failure","expected_solution_set":"UNIQUE(5)","expected_answer_check":"incorrect","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"4","expected_candidate_source":"substitution_check","expected_candidate_step":1,"expected_candidate_answers":[{"value":"4","source_step":1,"source_role":"substitution_check","source_kind":"substitution_check"}],"template_family_id":"FAM-005","note":"5(4+2)=30≠35; candidate 4 exposed and rejected (P0-B)."},
+{"test_id":"TASK010-F04","category":"unique_chain_with_explicit_answer","problem":"2x=6","steps":["x+3=2x=6","x=3"],"line_roles":{"1":"equation","2":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(3)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"3","expected_candidate_source":"answer_statement","expected_candidate_step":2,"expected_candidate_answers":[{"value":"3","source_step":2,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-01","note":"Chain intersection {3} (x+3=2x→3; 2x=6→3); explicit x=3 supplies terminal result (P0-C)."},
+{"test_id":"TASK010-F05","category":"empty_chain_with_explicit_set_answer","problem":"x+1=2x=3","steps":["x+1=2x=3","2=5"],"line_roles":{"1":"equation","2":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"EMPTY","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_solution_set":"EMPTY","expected_candidate_solution_set_source":"answer_statement","expected_candidate_solution_set_step":2,"expected_candidate_solution_sets":[{"solution_set":"EMPTY","source_step":2,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"TASK009-M17","note":"Chain intersection ∅ (x=1 vs x=3/2); explicit 2=5 states EMPTY (P0-C)."},
+{"test_id":"TASK010-F06","category":"nonterminal_answer_correct_candidate","problem":"2(x+1)=10","steps":["x=4","2x=8"],"line_roles":{"1":"answer_statement","2":"equation"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":1,"expected_abstain_reason":"answer_statement_not_terminal","expected_solution_set":"UNIQUE(4)","expected_answer_check":"correct","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","expected_candidate_answer":"4","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"4","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-03","note":"Non-terminal answer_statement; candidate 4 still extracted and correct (P0-D)."},
+{"test_id":"TASK010-F07","category":"nonterminal_answer_incorrect_candidate","problem":"2(x+1)=10","steps":["x=5","2x=8"],"line_roles":{"1":"answer_statement","2":"equation"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":1,"expected_abstain_reason":"answer_statement_not_terminal","expected_solution_set":"UNIQUE(4)","expected_answer_check":"incorrect","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","expected_candidate_answer":"5","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"5","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-03","note":"Incorrect variant of F06; answer_check=incorrect despite abstention (P0-D)."},
+{"test_id":"TASK010-M01","category":"arabic_indic_digits","problem":"٣x+٦=١٥","steps":["٣x=٩","x=٣"],"line_roles":{"1":"equation","2":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(3)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"3","expected_candidate_source":"answer_statement","expected_candidate_step":2,"expected_candidate_answers":[{"value":"3","source_step":2,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-04","note":"U+0660–U+0669 mapped digit-by-digit: 3x+6=15 → x=3."},
+{"test_id":"TASK010-M02","category":"ocr_unconfirmed_with_steps","problem":"2x+3=7","steps":["2x=4","x=2"],"line_roles":{"1":"equation","2":"answer_statement"},"input_mode":"ocr_unconfirmed","expected_status":"abstain_ambiguous_input","expected_abstain_step":null,"expected_abstain_reason":"ocr_unconfirmed_input","expected_solution_set":null,"expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","template_family_id":"TASK008-M12","note":"Problem-level abstention before any step processing; no candidate extraction under unconfirmed OCR."},
+{"test_id":"TASK010-M03","category":"whitespace_number_variable","problem":"3 x=12","steps":["x=4"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(4)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"4","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"4","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-05","note":"DECISION: space removed because 3x is a permitted adjacency; token boundary unchanged (§4.5). Contrast ROLE-013 (1 2)."},
+{"test_id":"TASK010-M04","category":"negative_constant_denominator","problem":"x/-2=3","steps":["x=-6"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(-6)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"-6","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"-6","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-06","note":"Division by nonzero negative constant is in scope."},
+{"test_id":"TASK010-M05","category":"exact_decimal_rhs_expression","problem":"x=0.1+0.2","steps":["x=0.3"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(3/10)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"3/10","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"3/10","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-07","note":"1/10+2/10=3/10 exactly; no float error."},
+{"test_id":"TASK010-M06","category":"unsupported_cube","problem":"x³=8","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_unsupported_scope","expected_abstain_step":null,"expected_abstain_reason":"unsupported_power","expected_solution_set":null,"expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","basis":"NAS","template_family_id":"T010-FAM-08","note":"Superscript three routed like superscript two."},
+{"test_id":"TASK010-M07","category":"double_unary_minus","problem":"3--x=6","steps":["x=3"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(3)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"3","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"3","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-09","note":"3-(-x)=3+x=6 → x=3; consecutive unary minus supported."},
+{"test_id":"TASK010-M08","category":"parenthesized_unary_minus","problem":"-(x+1)=2","steps":["-x-1=2","x=-3"],"line_roles":{"1":"equation","2":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(-3)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"-3","expected_candidate_source":"answer_statement","expected_candidate_step":2,"expected_candidate_answers":[{"value":"-3","source_step":2,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-10","note":"-(x+1)=-x-1; -x=3 → x=-3."},
+{"test_id":"TASK010-M09","category":"parenthesized_fraction_coefficient","problem":"(3/2)x=6","steps":["x=4"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(4)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"4","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"4","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-11","note":"Generalized (p/q)x permitted production; x=6*(2/3)=4."},
+{"test_id":"TASK010-M10","category":"implicit_nonlinear_product","problem":"(x+1)(x+2)=0","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_unsupported_scope","expected_abstain_step":null,"expected_abstain_reason":"nonlinear_product","expected_solution_set":null,"expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","basis":"NAS","template_family_id":"T010-FAM-12","note":"Grammar-level adjacent x-bearing factors → nonlinear_product (boundary rule §5)."},
+{"test_id":"TASK010-M11","category":"reverse_solved_form_unknown","problem":"3(x-4)=21","steps":["3x-12=21","3x=33","11=x"],"line_roles":{"1":"equation","2":"equation","3":"unknown"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(11)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"11","expected_candidate_source":"terminal_solved_equation","expected_candidate_step":3,"expected_candidate_answers":[{"value":"11","source_step":3,"source_role":"unknown","source_kind":"terminal_solved_equation"}],"template_family_id":"FAM-004","note":"Either orientation accepted; equation and solved-result interpretations converge (P1-6)."},
+{"test_id":"TASK010-M12","category":"false_set_chain_vs_all_real","problem":"2(x+1)=2x+2","steps":["0=100=100"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_error_type":"equivalence_violation","expected_solution_set":"ALL_REAL","expected_answer_check":"incorrect","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_solution_set":"EMPTY","expected_candidate_solution_set_source":"answer_statement","expected_candidate_solution_set_step":1,"expected_candidate_solution_sets":[{"solution_set":"EMPTY","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"FAM-014","note":"0=100 false ⇒ conjunction EMPTY ≠ ALL_REAL."},
+{"test_id":"TASK010-M13","category":"false_set_chain_vs_unique","problem":"3(x-4)=21","steps":["0=100=100"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_error_type":"equivalence_violation","expected_solution_set":"UNIQUE(11)","expected_answer_check":"incorrect","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_solution_set":"EMPTY","expected_candidate_solution_set_source":"answer_statement","expected_candidate_solution_set_step":1,"expected_candidate_solution_sets":[{"solution_set":"EMPTY","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"FAM-004","note":"EMPTY ≠ UNIQUE(11)."},
+{"test_id":"TASK010-M14","category":"scalar_answer_vs_unique_two","problem":"x=2","steps":["x=5"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"incorrect","expected_first_error_step":1,"expected_error_type":"equivalence_violation","expected_solution_set":"UNIQUE(2)","expected_answer_check":"incorrect","expected_process_assessment":"partially_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"5","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"5","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-13","note":"ALL_REAL counterpart already covered by ROLE-031; this pins UNIQUE(2)."},
+{"test_id":"TASK010-M15","category":"multiple_answer_statements_last_selected","problem":"3(x-4)=21","steps":["x=8","x=11"],"line_roles":{"1":"answer_statement","2":"answer_statement"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":1,"expected_abstain_reason":"answer_statement_not_terminal","expected_solution_set":"UNIQUE(11)","expected_answer_check":"correct","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","expected_candidate_answer":"11","expected_candidate_source":"answer_statement","expected_candidate_step":2,"expected_candidate_answers":[{"value":"8","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"},{"value":"11","source_step":2,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"FAM-004","note":"Deterministic last-occurrence selection; both occurrences retained (P0-D)."},
+{"test_id":"TASK010-M16","category":"step_abstention_after_verified_prefix","problem":"5(x+2)=35","steps":["5x+10=35","5x=3?","x=5"],"line_roles":{"1":"equation","2":"unknown","3":"answer_statement"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":2,"expected_abstain_reason":"unknown_character","expected_solution_set":"UNIQUE(5)","expected_answer_check":"correct","expected_process_assessment":"partially_verified","expected_evidence_coverage":"ambiguous","basis":"AMB","expected_candidate_answer":"5","expected_candidate_source":"answer_statement","expected_candidate_step":3,"expected_candidate_answers":[{"value":"5","source_step":3,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"FAM-005","note":"Step 1 verified before step-2 abstention ⇒ partially_verified (P0-F)."},
+{"test_id":"TASK010-M17","category":"conflicting_valid_substitutions_all_real","problem":"2(x+1)=2x+2","steps":["2(5+1)=2*5+2","2(7+1)=2*7+2"],"line_roles":{"1":"substitution_check","2":"substitution_check"},"input_mode":"typed","expected_status":"incomplete_no_visible_error","expected_solution_set":"ALL_REAL","expected_answer_check":"not_verifiable","expected_process_assessment":"partially_verified","expected_evidence_coverage":"incomplete","basis":"INC","expected_candidate_answer":null,"expected_candidate_source":"conflicting_candidates","expected_candidate_step":null,"expected_candidate_answers":[{"value":"5","source_step":1,"source_role":"substitution_check","source_kind":"substitution_check"},{"value":"7","source_step":2,"source_role":"substitution_check","source_kind":"substitution_check"}],"template_family_id":"FAM-014","note":"Both memberships valid (12=12, 16=16); distinct candidates, no authoritative answer ⇒ conflict, incomplete (P0-B)."},
+{"test_id":"TASK010-M18","category":"partial_substitution_pattern","problem":"3(x-4)=21","steps":["3(11-x)=21"],"line_roles":{"1":"substitution_check"},"input_mode":"typed","expected_status":"abstain_ambiguous_input","expected_abstain_step":1,"expected_abstain_reason":"substitution_pattern_unrecognized","expected_solution_set":"UNIQUE(11)","expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"ambiguous","basis":"AMB","template_family_id":"FAM-004","note":"x remains after partial replacement; AST rule requires all occurrences replaced by one q (P1-2)."},
+{"test_id":"TASK010-M19","category":"unique_chain_without_answer","problem":"x+3=2x=6","steps":["x+3=2x=6"],"line_roles":{"1":"equation"},"input_mode":"typed","expected_status":"incomplete_no_visible_error","expected_solution_set":"UNIQUE(3)","expected_answer_check":"not_available","expected_process_assessment":"partially_verified","expected_evidence_coverage":"incomplete","basis":"INC","template_family_id":"T010-FAM-01","note":"Chain intersection UNIQUE(3) but no explicit solved answer line ⇒ incomplete (P0-C)."},
+{"test_id":"TASK010-M20","category":"explicit_nonlinear_product","problem":"2*x*x=4","steps":[],"line_roles":{},"input_mode":"typed","expected_status":"abstain_unsupported_scope","expected_abstain_step":null,"expected_abstain_reason":"nonlinear_equation","expected_solution_set":null,"expected_answer_check":"not_verifiable","expected_process_assessment":"not_verifiable","expected_evidence_coverage":"not_assessable","basis":"NAS","template_family_id":"T010-FAM-14","note":"Explicit '*' nonlinearity detected at normalization ⇒ nonlinear_equation; contrast M10 (P1-5)."},
+{"test_id":"TASK010-M22","category":"reverse_solved_form_explicit_answer","problem":"2x=22","steps":["11=x"],"line_roles":{"1":"answer_statement"},"input_mode":"typed","expected_status":"correct","expected_solution_set":"UNIQUE(11)","expected_answer_check":"correct","expected_process_assessment":"visible_steps_verified","expected_evidence_coverage":"expanded","basis":"EXP","expected_candidate_answer":"11","expected_candidate_source":"answer_statement","expected_candidate_step":1,"expected_candidate_answers":[{"value":"11","source_step":1,"source_role":"answer_statement","source_kind":"answer_statement"}],"template_family_id":"T010-FAM-15","note":"q=x orientation under explicit answer_statement role (P1-6)."}
+]
+New-case count: 28 (F01–F07 = 7; M01–M20 = 20; M22 = 1). Vector total 125 + 28 = 153.
+Every new normative rule has ≥1 regression: P0-A F01/F02; P0-B F03/M17 (+M26/M09/M10 retained);
+P0-C F04/F05/M19 (+M17-T009 relabel); P0-D F06/F07/M15; P0-E contrast ROLE-024/M04-T008 retained;
+P0-F M16 (+3 relabels); P1 grammar M01/M03/M04/M05/M06/M07/M08/M09/M10/M20; orientation M11/M22;
+substitution AST M18; set chains M12/M13; scalar-vs-set M14 (+ROLE-031).
+END SOURCE: TEST_VECTORS_V0_1_6_NEW_CASES_JSON_AS_TEXT
+====================================================================================================
+BEGIN SOURCE: TASK010_FIXTURE_VALIDATION_REPORT
+====================================================================================================
+Mode: MANUAL hand validation only. No code execution environment was available in this task.
+Every automated check is explicitly NOT_RUN. No parser/product/OCR/cloud/blind execution.
+## V1. Counts (MANUAL arithmetic: baseline recounted by hand + deltas + 28 new)
+Baseline recount: Dataset 27, Vectors 125 (enumeration in VERIFIED_FACTS). Vector baseline
+histogram independently re-enumerated and matched (incl. ROLE-011 correct, often missed).
+Final combined (180): status {correct 73, incorrect 37, abstain_missing_context 2,
+abstain_ambiguous_input 36, incomplete_no_visible_error 7, abstain_unsupported_scope 18,
+abstain_parse_failure 4, abstain_invalid_expression 3} — sum 180 ✓.
+answer_check {correct 81, incorrect 30, not_verifiable 54, not_available 15} — sum 180 ✓.
+process {visible 73, partially 47, not_verifiable 60} — sum 180 ✓; invariant visible==correct ✓.
+coverage {expanded 98, compressed 11, missing_context 2, ambiguous 37, incomplete 7,
+not_assessable 25} — sum 180 ✓.
+error_type n=37 {dist 7, arith 6, const 5, var 2, equiv 11, div0 2, subst 4} — equals incorrect 37 ✓.
+Abstentions 63 = 26 step-level + 37 problem-level; equals abstain-status sum 2+36+18+4+3 ✓.
+Solution sets: non-null 143, null 37 (33 baseline + M02/M06/M10/M20) ✓.
+New-28 subtotals: status {correct 11, incorrect 4, abstain_ambiguous 8, abstain_unsupported 3,
+incomplete 2}; answer_check {correct 14, incorrect 5, NV 8, NA 1}; process {visible 11,
+partially 7, NV 10}; coverage {expanded 15, ambiguous 8, not_assessable 3, incomplete 2};
+selected scalar 16, selected set 3, none 9; scalar occurrences 19; error labels 4; abstain 11.
+## V2. Exact solution sets of new fixtures (MANUAL, exact fractions)
+F01 2(x+1)=2x+2→0=0 ALL_REAL ✓; F02 3(x-4)=21→x=11 ✓; F03 5(x+2)=35→x=5 ✓;
+F04 2x=6→3; chain x+3=2x→3, 2x=6→3, ∩={3} ✓; F05/M17-T009 x+1=2x→1, 2x=3→3/2, ∩=∅ ✓;
+F06/F07 2(x+1)=10→x=4 ✓; M01 3x+6=15→3 ✓; M02 null (unconfirmed) ✓; M03 3x=12→4 ✓;
+M04 x/−2=3→−6 ✓; M05 1/10+2/10=3/10 ✓; M06 null (cube) ✓; M07 3+x=6→3 ✓;
+M08 −x−1=2→−3 ✓; M09 (3/2)x=6→4 ✓; M10 null ✓; M11 x=11 ✓; M12 0=100 false→EMPTY ✓;
+M13 EMPTY ✓; M14 x=2 ✓; M15 x=11 ✓; M16 x=5 ✓; M17 ALL_REAL; 2(5+1)=12=2*5+2 ✓,
+2(7+1)=16=2*7+2 ✓; M18 x=11 ✓; M19 ∩={3} ✓; M20 null ✓; M22 2x=22→11 ✓.
+Baseline 119 non-null sets: carried forward unchanged; two prior reviewer reports matched them;
+independent SymPy re-run here: NOT_RUN.
+## V3. First-error locations
+Baseline 33 (10 dataset + 23 vector): unchanged by this patch (no delta touches first_error_step).
+MANUAL spot-check: SYN-002 step2 (21+12=32), ERR-005 step2 (sign, numeric sum true),
+TASK008-M24 step1 precedes later ambiguity, TASK008-M25 step1 stable ✓. Systematic tool
+re-verification: NOT_RUN. New: F03/M12/M13/M14 step1 ✓; all others null ✓.
+## V4. Candidate consistency (MANUAL, per new record)
+Occurrences/selection/roles/steps checked against §9 rules for all 28 new records: 0 mismatches.
+M15 last-occurrence selection (11@2) with 8@1 retained ✓; M17 conflict null+NV ✓;
+F05/M12/M13 set fields populated, scalar fields null ✓; M11 terminal_solved_equation role
+unknown ✓. Baseline candidate fields unchanged except none; baseline 95 scalar occurrences +
+19 new = 114 projected; baseline 9 set records + 3 new = 12 projected. Tool check NOT_RUN.
+## V5. NA/NV re-audit (MANUAL, rule §9.3 applied to all 152 baseline records)
+Result: 0 label changes. Contrast verification: ROLE-024 NA (3x=… not answer-bearing) vs
+TASK008-M04 NV (1=1=1 unknown answer-bearing) ✓; TASK008-M02/M05, ROLE-015 NA (explicit
+non-answer role / non-answer shape) ✓; all source-level abstentions NV ✓; membership cases
+TASK009-M10/M11 NV ✓; conflict TASK009-M08 NV ✓.
+## V6. Status/reason/step invariants (MANUAL)
+All 63 abstentions have exactly one closed-enum reason; non-abstentions null/null; step-level
+indices exist (F01 1/1, F06 1/2, M15 1/2, M16 2/3, M18 1/1, etc.); problem-level null ✓.
+answer_statement terminality: only F06/F07/M15/TASK008-M01/TASK009-M05 violate, all abstain ✓.
+## V7. Hashes and fingerprints
+Record SHA-256 (all 180): NOT_RUN. Preimage documented (Spec §15 / Protocol §9). All
+record_sha256=null + hash_status set; curator must run the canonical tool before audit.
+Historical parent hashes: UNKNOWN (parent artifacts not supplied). Baseline adjudicator reported
+152/152 under the same preimage; that result is NOT reproduced here.
+Fingerprints: NOT_RUN (tool). MANUAL projection: role-aware 170 distinct/10 excess/9 groups;
+role-free 163 distinct/17 excess/15 groups; new role-free groups [ROLE-029,TASK010-F01],
+[TASK008-M07,TASK010-F02]. No new role-aware duplicates found by manual comparison.
+## V8. Coverage labels
+6 relabels applied with rubric_v2 rationale; USR-003 proposal disclosed, not applied;
+TASK009-M06 expanded decision documented; Gemini's other candidates kept expanded per
+adjudication narrowing. All annotations single-curator provisional; dual adjudication NOT_RUN.
+## V9. Cross-file/version checks (MANUAL)
+Spec/Dataset/Vectors/Protocol scope strings aligned to v0.2.4 in this package; stale v0.2.2/v0.1
+prose corrected via deltas; regression denominators consistent (27+153=180). Full merged-file
+scan pending PART 2: NOT_RUN until merged.
+## V10. Hostile self-review (MANUAL counterexamples)
+- Unknown terminal 0=0 vs ALL_REAL: now abstains (F01) — old acceptance path closed.
+- Unknown NON-terminal 0=0 (TASK009-M01): still accepted; rule explicitly limits answer_statement
+  enumeration to terminal position — no over-abstention regression.
+- x=11 unknown: converges via canonical terminal_solved_equation recording — ROLE-035 preserved.
+- 11=x: accepted both roles (M11/M22); 2x=22 still non-terminal (TASK009-M03).
+- Two valid distinct substitutions under ALL_REAL: incomplete+NV (M17) — no silent collapse.
+- Non-terminal wrong answer x=8: candidate still evaluated incorrect (F07/TASK009-M05).
+- Residual ambiguity disclosed: (a) substitution on chained originals unsupported (abstains);
+  (b) nonlinear reason boundary is a deterministic but conventional grammar-vs-normalization
+  split — reviewers may prefer merging; (c) "3 x" acceptance is a DECISION, reversible to
+  abstention without affecting other fixtures; (d) rubric_v2 atom counting still curator-applied,
+  not engine-inferred.
+END SOURCE: TASK010_FIXTURE_VALIDATION_REPORT
+====================================================================================================
+BEGIN SOURCE: UPLOAD_CHECKLIST_AND_MANIFEST
+====================================================================================================
+[ ] Save PART 1 as FAHMYAR_TASK010_SOURCE_BUNDLE_v1_0_PART1.txt (UTF-8).
+[ ] Request and save PART 2: fully expanded Dataset v0.3.3 (27) + Vectors v0.1.6 (153) JSON.
+[ ] Curator tool: recompute all 180 record_sha256 with documented preimage; replace nulls;
+    set hash_status=VERIFIED only after actual computation. (NOT_RUN here.)
+[ ] Curator tool: recompute fingerprints; confirm MANUAL projections. (NOT_RUN here.)
+[ ] Human adjudication: PROPOSED-USR-003-ANN-01 (compressed) — apply only with logged decision.
+[ ] Send identical merged package to two fresh independent reviewers; neither sees the other's
+    report before submission.
+SHA-256 MANIFEST (placeholders — no hash computed in this task):
+ FAHMYAR_TASK010_SOURCE_BUNDLE_v1_0_PART1.txt : NOT_RUN
+ FAHMYAR_TASK010_SOURCE_BUNDLE_v1_0_PART2.txt : NOT_RUN (pending delivery)
+ Parent artifacts (5 referenced historical files) : UNKNOWN (preimages absent)
+FINAL GATE:
+ Design patch content (Spec v0.2.4, Protocol v0.3.5, 28 new fixtures, deltas, reports): DELIVERED.
+ Merged full-record bundle: PENDING (PART 2). Package status: PARTIAL, not complete.
+ Hash/fingerprint/automated validation: NOT_RUN. Solution-set & count checks: MANUAL, passed.
+ IMPLEMENTATION GATE: BLOCKED — requires PART 2 merge, curator hash run, and two fresh
+ independent audits. No product/parser/OCR/cloud/blind/zero-cost feasibility claim is made.
+END OF PART 1

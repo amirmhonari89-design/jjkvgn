@@ -1,0 +1,1163 @@
+{
+  "audit_id": "FAHMYAR-CATALOG-SAMPLE-BENCH-BATCH15",
+  "catalog_operation_count": 126,
+  "operations_with_solved_fixture": 126,
+  "operations_without_solved_fixture": [],
+  "missing_fixture_operations": [],
+  "verification_status_counts": {
+    "pass": 126
+  },
+  "latency_ms": {
+    "solver_median": 0.102637,
+    "solver_max": 71.170348,
+    "verifier_median": 0.11477,
+    "verifier_max": 90.316257,
+    "end_to_end_median": 0.271428,
+    "end_to_end_p95": 35.292255,
+    "end_to_end_max": 90.962334
+  },
+  "process_max_rss_kib": 138952,
+  "fixture_request_fingerprint_sha256": "ab27149bfa401df7df521898c1d6ebc74d904cef1fe62a227268fcf3d9928ca2",
+  "cases": [
+    {
+      "operation": "algebra.inequality.solve",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.646077,
+      "verify_ms": 90.316257,
+      "total_ms": 90.962334
+    },
+    {
+      "operation": "algebra.polynomial.derivative",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.314136,
+      "verify_ms": 3.728315,
+      "total_ms": 4.042451
+    },
+    {
+      "operation": "algebra.polynomial.evaluate",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.1282,
+      "verify_ms": 0.37111,
+      "total_ms": 0.49931
+    },
+    {
+      "operation": "algebra.polynomial.simplify",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.120939,
+      "verify_ms": 1.145418,
+      "total_ms": 1.266357
+    },
+    {
+      "operation": "algebra.polynomial.solve",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.193697,
+      "verify_ms": 9.652563,
+      "total_ms": 9.84626
+    },
+    {
+      "operation": "arithmetic.evaluate",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.10095,
+      "verify_ms": 0.159006,
+      "total_ms": 0.259956
+    },
+    {
+      "operation": "arithmetic.sqrt",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.090885,
+      "verify_ms": 0.038287,
+      "total_ms": 0.129172
+    },
+    {
+      "operation": "calculus.derivative",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 4.39345,
+      "verify_ms": 0.699647,
+      "total_ms": 5.093097
+    },
+    {
+      "operation": "calculus.integral",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 71.170348,
+      "verify_ms": 0.588823,
+      "total_ms": 71.759171
+    },
+    {
+      "operation": "calculus.limit",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.133189,
+      "verify_ms": 1.624296,
+      "total_ms": 2.757485
+    },
+    {
+      "operation": "calculus.polynomial.definite_integral",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.156311,
+      "verify_ms": 0.735099,
+      "total_ms": 0.89141
+    },
+    {
+      "operation": "calculus.polynomial.integral",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.066849,
+      "verify_ms": 1.593542,
+      "total_ms": 1.660391
+    },
+    {
+      "operation": "calculus.series",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 26.38733,
+      "verify_ms": 23.302724,
+      "total_ms": 49.690054
+    },
+    {
+      "operation": "combinatorics.combination",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.050675,
+      "verify_ms": 0.044656,
+      "total_ms": 0.095331
+    },
+    {
+      "operation": "combinatorics.factorial",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.016014,
+      "verify_ms": 0.015704,
+      "total_ms": 0.031718
+    },
+    {
+      "operation": "combinatorics.integer_partitions",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.069563,
+      "verify_ms": 0.028181,
+      "total_ms": 0.097744
+    },
+    {
+      "operation": "combinatorics.permutation",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.016845,
+      "verify_ms": 0.015092,
+      "total_ms": 0.031937
+    },
+    {
+      "operation": "complex.add",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.0539,
+      "verify_ms": 0.030916,
+      "total_ms": 0.084816
+    },
+    {
+      "operation": "complex.conjugate",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.019159,
+      "verify_ms": 0.017856,
+      "total_ms": 0.037015
+    },
+    {
+      "operation": "complex.divide",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.035612,
+      "verify_ms": 0.035362,
+      "total_ms": 0.070974
+    },
+    {
+      "operation": "complex.modulus",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.059538,
+      "verify_ms": 0.062703,
+      "total_ms": 0.122241
+    },
+    {
+      "operation": "complex.multiply",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.028001,
+      "verify_ms": 0.025718,
+      "total_ms": 0.053719
+    },
+    {
+      "operation": "complex.power_integer",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.033389,
+      "verify_ms": 0.034601,
+      "total_ms": 0.06799
+    },
+    {
+      "operation": "complex.subtract",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.022614,
+      "verify_ms": 0.021322,
+      "total_ms": 0.043936
+    },
+    {
+      "operation": "coordinate_geometry.distance",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.082302,
+      "verify_ms": 0.04763,
+      "total_ms": 0.129932
+    },
+    {
+      "operation": "coordinate_geometry.midpoint",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.026209,
+      "verify_ms": 0.02691,
+      "total_ms": 0.053119
+    },
+    {
+      "operation": "coordinate_geometry.slope",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.031136,
+      "verify_ms": 0.028061,
+      "total_ms": 0.059197
+    },
+    {
+      "operation": "differential_equations.solve_linear_ode",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 49.399728,
+      "verify_ms": 35.856772,
+      "total_ms": 85.2565
+    },
+    {
+      "operation": "discrete.shortest_path",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.13513,
+      "verify_ms": 0.340214,
+      "total_ms": 0.475344
+    },
+    {
+      "operation": "fraction.simplify",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.032519,
+      "verify_ms": 0.030656,
+      "total_ms": 0.063175
+    },
+    {
+      "operation": "geometry.area",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.061241,
+      "verify_ms": 0.048272,
+      "total_ms": 0.109513
+    },
+    {
+      "operation": "geometry.perimeter",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.03391,
+      "verify_ms": 0.029824,
+      "total_ms": 0.063734
+    },
+    {
+      "operation": "geometry.point_in_polygon",
+      "fixture_source": "test_verification_batch8.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.946472,
+      "verify_ms": 0.047871,
+      "total_ms": 0.994343
+    },
+    {
+      "operation": "geometry.polygon_area",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.059999,
+      "verify_ms": 0.025328,
+      "total_ms": 0.085327
+    },
+    {
+      "operation": "geometry.surface_area",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.045247,
+      "verify_ms": 0.037004,
+      "total_ms": 0.082251
+    },
+    {
+      "operation": "geometry.triangle_classify",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.104324,
+      "verify_ms": 0.053579,
+      "total_ms": 0.157903
+    },
+    {
+      "operation": "geometry.volume",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.032879,
+      "verify_ms": 0.025959,
+      "total_ms": 0.058838
+    },
+    {
+      "operation": "graph.dijkstra",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.039178,
+      "verify_ms": 0.091034,
+      "total_ms": 0.130212
+    },
+    {
+      "operation": "graph.maximum_flow",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.088842,
+      "verify_ms": 0.068051,
+      "total_ms": 0.156893
+    },
+    {
+      "operation": "graph.minimum_spanning_tree",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.033229,
+      "verify_ms": 0.048713,
+      "total_ms": 0.081942
+    },
+    {
+      "operation": "graph.strongly_connected_components",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.044996,
+      "verify_ms": 0.067039,
+      "total_ms": 0.112035
+    },
+    {
+      "operation": "graph.topological_sort",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.023364,
+      "verify_ms": 0.031507,
+      "total_ms": 0.054871
+    },
+    {
+      "operation": "linear_algebra.characteristic_polynomial",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.085848,
+      "verify_ms": 1.497649,
+      "total_ms": 2.583497
+    },
+    {
+      "operation": "linear_algebra.determinant",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.049904,
+      "verify_ms": 0.044506,
+      "total_ms": 0.09441
+    },
+    {
+      "operation": "linear_algebra.diagonalize",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 2.064759,
+      "verify_ms": 0.615462,
+      "total_ms": 2.680221
+    },
+    {
+      "operation": "linear_algebra.eigenvalues",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.644817,
+      "verify_ms": 1.88286,
+      "total_ms": 3.527677
+    },
+    {
+      "operation": "linear_algebra.eigenvectors",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.077106,
+      "verify_ms": 1.084968,
+      "total_ms": 2.162074
+    },
+    {
+      "operation": "linear_algebra.inverse",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.069573,
+      "verify_ms": 0.117014,
+      "total_ms": 0.186587
+    },
+    {
+      "operation": "linear_algebra.nullspace",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.423938,
+      "verify_ms": 1.070295,
+      "total_ms": 1.494233
+    },
+    {
+      "operation": "linear_algebra.rank",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.453893,
+      "verify_ms": 0.412121,
+      "total_ms": 0.866014
+    },
+    {
+      "operation": "linear_algebra.rref",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.295448,
+      "verify_ms": 0.489936,
+      "total_ms": 0.785384
+    },
+    {
+      "operation": "linear_algebra.solve_system",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.073018,
+      "verify_ms": 0.080289,
+      "total_ms": 0.153307
+    },
+    {
+      "operation": "linear_algebra.trace",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.23611,
+      "verify_ms": 0.205435,
+      "total_ms": 0.441545
+    },
+    {
+      "operation": "logic.truth_table",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.205905,
+      "verify_ms": 0.044916,
+      "total_ms": 0.250821
+    },
+    {
+      "operation": "multivariable.critical_points",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 8.309202,
+      "verify_ms": 3.271788,
+      "total_ms": 11.58099
+    },
+    {
+      "operation": "multivariable.curl",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.617966,
+      "verify_ms": 0.498649,
+      "total_ms": 1.116615
+    },
+    {
+      "operation": "multivariable.divergence",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.78254,
+      "verify_ms": 1.111517,
+      "total_ms": 1.894057
+    },
+    {
+      "operation": "multivariable.double_integral",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 13.010038,
+      "verify_ms": 9.888552,
+      "total_ms": 22.89859
+    },
+    {
+      "operation": "multivariable.gradient",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 5.103432,
+      "verify_ms": 2.797165,
+      "total_ms": 7.900597
+    },
+    {
+      "operation": "multivariable.hessian",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 3.327591,
+      "verify_ms": 1.393595,
+      "total_ms": 4.721186
+    },
+    {
+      "operation": "multivariable.jacobian",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.02615,
+      "verify_ms": 1.057597,
+      "total_ms": 2.083747
+    },
+    {
+      "operation": "multivariable.laplacian",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.713307,
+      "verify_ms": 0.466341,
+      "total_ms": 1.179648
+    },
+    {
+      "operation": "number_theory.chinese_remainder",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.06738,
+      "verify_ms": 0.047851,
+      "total_ms": 0.115231
+    },
+    {
+      "operation": "number_theory.chinese_remainder_general",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.042773,
+      "verify_ms": 0.023445,
+      "total_ms": 0.066218
+    },
+    {
+      "operation": "number_theory.divisors",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.025708,
+      "verify_ms": 0.016865,
+      "total_ms": 0.042573
+    },
+    {
+      "operation": "number_theory.euler_totient",
+      "fixture_source": "test_verification_batch8.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.018928,
+      "verify_ms": 0.014952,
+      "total_ms": 0.03388
+    },
+    {
+      "operation": "number_theory.factorize",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.03367,
+      "verify_ms": 0.037456,
+      "total_ms": 0.071126
+    },
+    {
+      "operation": "number_theory.gcd",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.019138,
+      "verify_ms": 0.027371,
+      "total_ms": 0.046509
+    },
+    {
+      "operation": "number_theory.is_prime",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.014091,
+      "verify_ms": 0.025067,
+      "total_ms": 0.039158
+    },
+    {
+      "operation": "number_theory.lcm",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.017185,
+      "verify_ms": 0.015343,
+      "total_ms": 0.032528
+    },
+    {
+      "operation": "number_theory.miller_rabin_64",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.119488,
+      "verify_ms": 0.172405,
+      "total_ms": 0.291893
+    },
+    {
+      "operation": "number_theory.mobius",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.019259,
+      "verify_ms": 0.014722,
+      "total_ms": 0.033981
+    },
+    {
+      "operation": "number_theory.modular_inverse",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.022493,
+      "verify_ms": 0.01378,
+      "total_ms": 0.036273
+    },
+    {
+      "operation": "number_theory.modular_power",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.015813,
+      "verify_ms": 0.010606,
+      "total_ms": 0.026419
+    },
+    {
+      "operation": "numerical.adaptive_simpson_integral",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 64.937953,
+      "verify_ms": 7.094012,
+      "total_ms": 72.031965
+    },
+    {
+      "operation": "numerical.bisection",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 10.033903,
+      "verify_ms": 0.74267,
+      "total_ms": 10.776573
+    },
+    {
+      "operation": "numerical.linear_solve",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.095972,
+      "verify_ms": 0.961825,
+      "total_ms": 1.057797
+    },
+    {
+      "operation": "numerical.newton",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.099619,
+      "verify_ms": 0.461494,
+      "total_ms": 1.561113
+    },
+    {
+      "operation": "numerical.newton_system",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 2.122415,
+      "verify_ms": 0.922627,
+      "total_ms": 3.045042
+    },
+    {
+      "operation": "numerical.rk4_ivp",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 2.680091,
+      "verify_ms": 8.605882,
+      "total_ms": 11.285973
+    },
+    {
+      "operation": "numerical.simpson_integral",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 66.559265,
+      "verify_ms": 4.560297,
+      "total_ms": 71.119562
+    },
+    {
+      "operation": "numerical.trapezoid_integral",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 26.863937,
+      "verify_ms": 8.428318,
+      "total_ms": 35.292255
+    },
+    {
+      "operation": "optimization.maximize_interval",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 3.879228,
+      "verify_ms": 1.800518,
+      "total_ms": 5.679746
+    },
+    {
+      "operation": "optimization.minimize_interval",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 2.355721,
+      "verify_ms": 1.718556,
+      "total_ms": 4.074277
+    },
+    {
+      "operation": "optimization.stationary_points",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 3.361581,
+      "verify_ms": 1.508636,
+      "total_ms": 4.870217
+    },
+    {
+      "operation": "percentage.change",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.068741,
+      "verify_ms": 0.045718,
+      "total_ms": 0.114459
+    },
+    {
+      "operation": "percentage.of",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.018988,
+      "verify_ms": 0.02019,
+      "total_ms": 0.039178
+    },
+    {
+      "operation": "probability.classical",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.023034,
+      "verify_ms": 0.018627,
+      "total_ms": 0.041661
+    },
+    {
+      "operation": "probability.complement",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.021472,
+      "verify_ms": 0.016926,
+      "total_ms": 0.038398
+    },
+    {
+      "operation": "probability.conditional",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.019148,
+      "verify_ms": 0.017686,
+      "total_ms": 0.036834
+    },
+    {
+      "operation": "probability.distribution_summary",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.387123,
+      "verify_ms": 0.143923,
+      "total_ms": 0.531046
+    },
+    {
+      "operation": "probability.independent_product",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.025298,
+      "verify_ms": 0.022543,
+      "total_ms": 0.047841
+    },
+    {
+      "operation": "probability.union",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.024086,
+      "verify_ms": 0.022623,
+      "total_ms": 0.046709
+    },
+    {
+      "operation": "proof.verify_identity",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.170372,
+      "verify_ms": 0.112527,
+      "total_ms": 0.282899
+    },
+    {
+      "operation": "ratio.simplify",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.023305,
+      "verify_ms": 0.025278,
+      "total_ms": 0.048583
+    },
+    {
+      "operation": "ratio.split",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.04695,
+      "verify_ms": 0.038698,
+      "total_ms": 0.085648
+    },
+    {
+      "operation": "school.evaluate_function",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.484349,
+      "verify_ms": 0.8168,
+      "total_ms": 2.301149
+    },
+    {
+      "operation": "school.function_domain",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.135042,
+      "verify_ms": 0.955806,
+      "total_ms": 2.090848
+    },
+    {
+      "operation": "school.function_range",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 5.198092,
+      "verify_ms": 4.388823,
+      "total_ms": 9.586915
+    },
+    {
+      "operation": "school.solve_equation",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 4.607367,
+      "verify_ms": 3.459055,
+      "total_ms": 8.066422
+    },
+    {
+      "operation": "school.solve_inequality",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 11.759905,
+      "verify_ms": 12.40426,
+      "total_ms": 24.164165
+    },
+    {
+      "operation": "school.solve_system",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 2.619722,
+      "verify_ms": 1.866846,
+      "total_ms": 4.486568
+    },
+    {
+      "operation": "sequences.arithmetic",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.100149,
+      "verify_ms": 0.03368,
+      "total_ms": 0.133829
+    },
+    {
+      "operation": "sequences.geometric",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.02695,
+      "verify_ms": 0.018017,
+      "total_ms": 0.044967
+    },
+    {
+      "operation": "statistics.correlation",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.27,
+      "verify_ms": 0.147659,
+      "total_ms": 0.417659
+    },
+    {
+      "operation": "statistics.covariance",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.111716,
+      "verify_ms": 0.095391,
+      "total_ms": 0.207107
+    },
+    {
+      "operation": "statistics.describe",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.06752,
+      "verify_ms": 0.050415,
+      "total_ms": 0.117935
+    },
+    {
+      "operation": "statistics.linear_regression",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.213316,
+      "verify_ms": 0.207458,
+      "total_ms": 0.420774
+    },
+    {
+      "operation": "statistics.mean_t_interval",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 19.171067,
+      "verify_ms": 33.406782,
+      "total_ms": 52.577849
+    },
+    {
+      "operation": "statistics.mean_z_interval",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.107309,
+      "verify_ms": 0.731835,
+      "total_ms": 0.839144
+    },
+    {
+      "operation": "statistics.one_sample_t_test",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.378501,
+      "verify_ms": 0.301167,
+      "total_ms": 0.679668
+    },
+    {
+      "operation": "statistics.one_sample_z_test",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.057976,
+      "verify_ms": 0.058687,
+      "total_ms": 0.116663
+    },
+    {
+      "operation": "statistics.proportion_wilson_interval",
+      "fixture_source": "test_phase_d.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.023305,
+      "verify_ms": 0.499089,
+      "total_ms": 0.522394
+    },
+    {
+      "operation": "statistics.welch_t_test",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.642622,
+      "verify_ms": 0.235549,
+      "total_ms": 0.878171
+    },
+    {
+      "operation": "symbolic.apart",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 5.870068,
+      "verify_ms": 4.031153,
+      "total_ms": 9.901221
+    },
+    {
+      "operation": "symbolic.cancel",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 2.151467,
+      "verify_ms": 4.132503,
+      "total_ms": 6.28397
+    },
+    {
+      "operation": "symbolic.expand",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.740998,
+      "verify_ms": 6.104064,
+      "total_ms": 6.845062
+    },
+    {
+      "operation": "symbolic.factor",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 1.646409,
+      "verify_ms": 6.063375,
+      "total_ms": 7.709784
+    },
+    {
+      "operation": "symbolic.simplify",
+      "fixture_source": "test_phase_bc_math.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 6.39075,
+      "verify_ms": 3.844496,
+      "total_ms": 10.235246
+    },
+    {
+      "operation": "trigonometry.special_angle",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.007411,
+      "verify_ms": 0.029794,
+      "total_ms": 0.037205
+    },
+    {
+      "operation": "vectors.add",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.02714,
+      "verify_ms": 0.023295,
+      "total_ms": 0.050435
+    },
+    {
+      "operation": "vectors.cross",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.018027,
+      "verify_ms": 0.017556,
+      "total_ms": 0.035583
+    },
+    {
+      "operation": "vectors.dot",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.041611,
+      "verify_ms": 0.028402,
+      "total_ms": 0.070013
+    },
+    {
+      "operation": "vectors.magnitude",
+      "fixture_source": "test_math_workbench.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.034932,
+      "verify_ms": 0.021772,
+      "total_ms": 0.056704
+    },
+    {
+      "operation": "vectors.subtract",
+      "fixture_source": "test_math_workbench_all_ops_smoke.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 0.012618,
+      "verify_ms": 0.011487,
+      "total_ms": 0.024105
+    },
+    {
+      "operation": "visualization.sample_function_2d",
+      "fixture_source": "test_phase_ef.py",
+      "solver_status": "solved",
+      "verification_status": "pass",
+      "solve_ms": 3.672893,
+      "verify_ms": 0.493621,
+      "total_ms": 4.166514
+    }
+  ],
+  "environment_scope": "development_host_single_process_curated_samples_only",
+  "limitations": [
+    "One accepted synthetic sample per operation; not worst-case valid inputs.",
+    "No concurrency, network, cold-start, cloud quota, process isolation, or adversarial CPU/RAM exhaustion was tested.",
+    "Process RSS is host-specific and is not a Render/Cloudflare resource measurement."
+  ]
+}

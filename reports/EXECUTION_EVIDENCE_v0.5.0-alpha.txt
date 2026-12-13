@@ -1,0 +1,36 @@
+FAHMYAR EXECUTION EVIDENCE — 0.5.0-alpha
+Date: 2026-12-09
+Execution mode: local development/test only; no Cloud deployment.
+
+Commands executed:
+- pytest -q -> 430 passed, 0 failed.
+- node --check fahmyar_core/assets/web/app.js -> PASS.
+- node --check web/app.js -> PASS.
+- python -m compileall -q fahmyar_core tools verify_corpus.py -> PASS.
+- 5 asset parity comparisons -> 5/5 exact bytes.
+- python tools/build_math_registry_v4.py -> 126 entries, 126 SHA-256 entry hashes, registry SHA and Merkle root emitted.
+- python tools/audit_phase_bc_independent.py -> 2,080 checks, 0 mismatch.
+- python tools/audit_phase_d_10k.py --out reports/PHASE_D_10K_HASHED_ORACLE_0.5.0-alpha.json -> 10,000 checks, 20,000 fingerprints, 0 mismatch.
+- python tools/audit_phase_e_independent.py -> 1,690 checks, 3,380 fingerprints, 0 mismatch.
+- verify_corpus.py -> 181 records, 2,634 field comparisons, 0 mismatch; V12 181/181 and first-error 181/181.
+- audit_coverage_r6_structure.py -> 70/70 PASS.
+- audit_evidence_coverage.py -> 110/111, PARTIAL, 0 annotation changes; D:USR-003 pending human adjudication.
+- tools/emit_runtime_sbom.py -> 26 observed components; dependency/license metadata scan PASS_WITHIN_SCOPE.
+- wheel built offline (`pip wheel --no-build-isolation --no-deps`); installed outside source tree; 16 GET/POST API/UI smoke checks passed, including representative B/C/D/E/F requests and Persian proposal/abstention behavior.
+
+Hash accounting:
+- Phase B/C: 2,080 input/expected + 2,080 observations = 4,160.
+- Phase D: 10,000 case + 10,000 observation = 20,000.
+- Phase E: 1,690 case + 1,690 observation = 3,380.
+- Total = 23,380 case/observation fingerprints; each is SHA-256 of canonical JSON records.
+- Registry v4: 126 entry fingerprints + registry hash + Merkle root.
+
+Non-results and gates:
+- No blind generalization/user study: G2 NOT_RUN.
+- No real Cloud host/deployment/region/retention audit: G3 BLOCKED.
+- Official rule verification and zero-cost host still unresolved: G0 PARTIAL/UNKNOWN.
+- Independent competition audit/student defense/legal review not completed: G4 NOT_RUN.
+- Public project license NOT_SET; vulnerability DB scan NOT_RUN.
+- D:USR-003 unchanged and pending human adjudication.
+
+The 10K, 2,080 and 1,690 oracle results are scoped, synthetic checks; hashes identify cases/observations and do not prove universal correctness or authenticate authorship.

@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "wheel_version": "0.7.0-alpha",
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status_code": 200,
+      "cache_control": "no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/api/math/capabilities",
+      "status_code": 200,
+      "cache_control": "no-store, max-age=0"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "cache_control": ""
+    },
+    {
+      "method": "GET",
+      "path": "/static/app.js",
+      "status_code": 200,
+      "cache_control": ""
+    },
+    {
+      "method": "GET",
+      "path": "/static/style.css",
+      "status_code": 200,
+      "cache_control": ""
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/plan",
+      "status_code": 200,
+      "cache_control": "no-store, max-age=0"
+    },
+    {
+      "method": "POST",
+      "path": "/api/math/solve",
+      "status_code": 200,
+      "cache_control": "no-store, max-age=0"
+    }
+  ],
+  "count": 7,
+  "passed": 7,
+  "limitations": [
+    "Install used --no-deps into a separate target directory.",
+    "Runtime dependencies were provided by shared interpreter; clean-room provisioning not tested."
+  ]
+}

@@ -1,0 +1,477 @@
+/* FAHMYAR Iranian Refinement 1.3.0
+   A measured design system inspired by Persian girih, orosi light,
+   ayeneh-kari reflections and muqarnas layering.
+   No external network, font files, canvas, WebGL or perpetual animation. */
+
+:root {
+  --fy-bg: #F5F0E7;
+  --fy-panel: #FFFCF6;
+  --fy-panel-solid: #FFFCF6;
+  --fy-panel-raised: #FFFFFF;
+  --fy-ink: #172B45;
+  --fy-muted: #526276;
+  --fy-line: rgba(35, 58, 79, .14);
+  --fy-accent: #126B67;
+  --fy-accent-2: #234F83;
+  --fy-gold: #805923;
+  --fy-glow-a: rgba(29, 139, 133, .13);
+  --fy-glow-b: rgba(195, 151, 81, .12);
+  --fy-shadow: 0 14px 38px rgba(25, 44, 62, .075), 0 2px 8px rgba(25, 44, 62, .035);
+  --fy-radius-xl: 32px;
+  --fy-radius-lg: 25px;
+  --fy-radius-md: 19px;
+  --fy-radius-sm: 14px;
+  --fy-motion: cubic-bezier(.2, .72, .22, 1);
+  --fy-font: "Vazirmatn", "Shabnam", "Sahel", Tahoma, "Segoe UI", sans-serif;
+  --fy-size-body: 15.5px;
+  --fy-size-small: 12.5px;
+  --fy-size-micro: 11.5px;
+  --fy-line-body: 1.9;
+  font-family: var(--fy-font);
+  color-scheme: light;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-fy-theme="ivory"] {
+  --fy-bg: #F5F0E7;
+  --fy-panel: rgba(255, 252, 246, .97);
+  --fy-panel-solid: #FFFCF6;
+  --fy-panel-raised: #FFFFFF;
+  --fy-ink: #172B45;
+  --fy-muted: #526276;
+  --fy-line: rgba(35, 58, 79, .14);
+  --fy-accent: #126B67;
+  --fy-accent-2: #234F83;
+  --fy-gold: #805923;
+  --fy-glow-a: rgba(29, 139, 133, .13);
+  --fy-glow-b: rgba(195, 151, 81, .12);
+  --fy-shadow: 0 14px 38px rgba(25, 44, 62, .075), 0 2px 8px rgba(25, 44, 62, .035);
+  color-scheme: light;
+}
+html[data-fy-theme="midnight"] {
+  --fy-bg: #091827;
+  --fy-panel: rgba(16, 38, 59, .97);
+  --fy-panel-solid: #10263B;
+  --fy-panel-raised: #16334D;
+  --fy-ink: #F0F5F8;
+  --fy-muted: #B4C2D1;
+  --fy-line: rgba(178, 205, 222, .17);
+  --fy-accent: #66D6CB;
+  --fy-accent-2: #86BDE8;
+  --fy-gold: #E1B96B;
+  --fy-glow-a: rgba(43, 205, 190, .16);
+  --fy-glow-b: rgba(224, 178, 105, .12);
+  --fy-shadow: 0 18px 48px rgba(0, 0, 0, .28), 0 3px 12px rgba(0, 0, 0, .16);
+  color-scheme: dark;
+}
+html[data-fy-theme="monochrome"] {
+  --fy-bg: #F1F1EF;
+  --fy-panel: rgba(255, 255, 255, .98);
+  --fy-panel-solid: #FFFFFF;
+  --fy-panel-raised: #FAFAF9;
+  --fy-ink: #171B20;
+  --fy-muted: #50565E;
+  --fy-line: rgba(23, 27, 32, .16);
+  --fy-accent: #242A31;
+  --fy-accent-2: #4A535D;
+  --fy-gold: #555B62;
+  --fy-glow-a: rgba(62, 70, 80, .09);
+  --fy-glow-b: rgba(0, 0, 0, .055);
+  --fy-shadow: 0 14px 38px rgba(0, 0, 0, .075), 0 2px 8px rgba(0, 0, 0, .035);
+  color-scheme: light;
+}
+html[data-fy-theme="turquoise"] {
+  --fy-bg: #EAF4F1;
+  --fy-panel: rgba(252, 255, 253, .97);
+  --fy-panel-solid: #FCFFFD;
+  --fy-panel-raised: #FFFFFF;
+  --fy-ink: #123543;
+  --fy-muted: #506F79;
+  --fy-line: rgba(18, 84, 91, .15);
+  --fy-accent: #08766F;
+  --fy-accent-2: #23627A;
+  --fy-gold: #765423;
+  --fy-glow-a: rgba(20, 164, 151, .13);
+  --fy-glow-b: rgba(42, 112, 160, .10);
+  --fy-shadow: 0 14px 38px rgba(13, 65, 72, .075), 0 2px 8px rgba(13, 65, 72, .035);
+  color-scheme: light;
+}
+
+html, body { min-height: 100%; }
+body {
+  font-family: var(--fy-font) !important;
+  font-size: var(--fy-size-body) !important;
+  line-height: var(--fy-line-body) !important;
+  color: var(--fy-ink) !important;
+  background:
+    radial-gradient(ellipse 48rem 29rem at 86% -10%, var(--fy-glow-a), transparent 72%),
+    radial-gradient(ellipse 34rem 23rem at -8% 100%, var(--fy-glow-b), transparent 72%),
+    var(--fy-bg) !important;
+  transition: background-color .25s ease, color .25s ease;
+}
+* { box-sizing: border-box; }
+button, textarea, input, select { font: inherit; }
+
+/* Girih is a quiet architectural field, not a wallpaper competing with text. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .055;
+  background-image: url("/static/cognitive/girih-field.svg");
+  background-repeat: repeat;
+  background-size: 224px 224px;
+  mask-image: radial-gradient(ellipse at 48% 46%, #000 0%, rgba(0,0,0,.76) 53%, transparent 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 22rem 9rem at 15% 0%, var(--fy-glow-b), transparent 75%),
+    radial-gradient(ellipse 28rem 12rem at 100% 100%, var(--fy-glow-a), transparent 78%);
+  opacity: .7;
+}
+
+/* Proportion, grid and surface hierarchy. */
+.app-shell {
+  width: min(1600px, 100%);
+  min-height: 100dvh;
+  height: 100dvh;
+  padding: clamp(10px, 1.1vw, 17px) !important;
+  gap: clamp(10px, 1vw, 15px) !important;
+  grid-template-columns: minmax(252px, 286px) minmax(0, 1fr) !important;
+  background: transparent !important;
+}
+.sidebar, .main-area {
+  min-width: 0;
+  border: 1px solid var(--fy-line) !important;
+  border-radius: var(--fy-radius-xl) !important;
+  background: var(--fy-panel) !important;
+  box-shadow: var(--fy-shadow), inset 0 1px 0 rgba(255,255,255,.48) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: border-color .24s ease, box-shadow .24s ease, background-color .24s ease;
+}
+.sidebar { padding: 20px 15px 15px !important; gap: 11px !important; overflow: hidden; }
+.main-area { overflow: hidden; }
+.brand-row {
+  gap: 12px !important;
+  padding: 4px 7px 18px !important;
+  border-bottom: 1px solid var(--fy-line);
+  margin-bottom: 2px;
+}
+.brand-row strong { font-size: 17px !important; font-weight: 800; line-height: 1.45; color: var(--fy-ink) !important; }
+.brand-row small { font-size: var(--fy-size-micro) !important; line-height: 1.6; color: var(--fy-muted) !important; }
+.brand-mark { width: 48px !important; height: 48px !important; flex: 0 0 48px; border-radius: 17px !important; overflow: hidden; }
+.brand-logo { width: 100%; height: 100%; display: block; object-fit: contain; border-radius: inherit; }
+.new-chat {
+  min-height: 47px !important;
+  padding: 10px 15px !important;
+  border: 1px solid color-mix(in srgb, var(--fy-gold) 26%, var(--fy-line)) !important;
+  border-radius: 16px !important;
+  color: var(--fy-ink) !important;
+  background: linear-gradient(135deg, var(--fy-panel-raised), color-mix(in srgb, var(--fy-panel-solid) 94%, var(--fy-accent) 6%)) !important;
+  font-size: 13.5px !important;
+  font-weight: 650;
+  box-shadow: 0 4px 14px rgba(20, 35, 50, .045), inset 0 1px 0 rgba(255,255,255,.54) !important;
+}
+.side-label { padding: 16px 9px 3px !important; color: var(--fy-muted) !important; font-size: var(--fy-size-micro) !important; font-weight: 700; }
+.nav-item {
+  min-height: 44px !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  color: var(--fy-muted) !important;
+  font-size: 13px !important;
+}
+.nav-item.active {
+  color: var(--fy-ink) !important;
+  background: color-mix(in srgb, var(--fy-accent) 12%, var(--fy-panel-raised)) !important;
+  box-shadow: inset -3px 0 0 var(--fy-accent);
+}
+.privacy-card {
+  border: 1px solid var(--fy-line) !important;
+  border-radius: 18px !important;
+  padding: 13px 12px !important;
+  background: color-mix(in srgb, var(--fy-panel-raised) 86%, var(--fy-accent) 14%) !important;
+}
+.privacy-card strong { color: var(--fy-ink) !important; font-size: 12.5px !important; }
+.privacy-card p { color: var(--fy-muted) !important; font-size: 11.5px !important; line-height: 1.8 !important; }
+
+/* Orosi-like light: a slim controlled spectrum along the top, not neon glow. */
+.topbar {
+  position: relative;
+  min-height: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  padding-inline: clamp(16px, 2.2vw, 30px) !important;
+  background: color-mix(in srgb, var(--fy-panel-solid) 93%, transparent) !important;
+  border-bottom: 1px solid var(--fy-line) !important;
+  backdrop-filter: none !important;
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 9%;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fy-accent-2) 26%, var(--fy-gold) 51%, var(--fy-accent) 76%, transparent);
+  opacity: .66;
+}
+.top-title { gap: 13px !important; }
+.top-title strong { font-size: 15px !important; font-weight: 750; color: var(--fy-ink) !important; }
+.status-pill, .mode-label {
+  color: var(--fy-muted) !important;
+  background: color-mix(in srgb, var(--fy-panel-raised) 88%, var(--fy-accent) 12%) !important;
+  border: 1px solid var(--fy-line) !important;
+  border-radius: 999px !important;
+  padding: 6px 11px !important;
+  font-size: 11.5px !important;
+}
+.icon-button, .fy-theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px !important;
+  color: var(--fy-ink) !important;
+  background: var(--fy-panel-raised) !important;
+  border: 1px solid var(--fy-line) !important;
+  box-shadow: 0 3px 10px rgba(20, 35, 50, .04), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.fy-theme-toggle { width: auto; min-height: 40px; padding-inline: 13px !important; font-size: 12px !important; }
+
+/* Welcome panel: central medallion is a restrained nod to Persian carpet geometry. */
+.conversation {
+  width: min(100%, 1020px) !important;
+  padding: clamp(26px, 4.2vh, 48px) clamp(16px, 3vw, 32px) 22px !important;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fy-accent) 25%, transparent) transparent;
+}
+.welcome { max-width: 760px !important; margin: clamp(28px, 6vh, 64px) auto 30px !important; }
+.welcome-mark, .welcome-logo {
+  width: 74px !important;
+  height: 74px !important;
+  border-radius: 24px !important;
+}
+.welcome-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  background: linear-gradient(145deg, var(--fy-panel-raised), color-mix(in srgb, var(--fy-panel-solid) 85%, var(--fy-accent) 15%)) !important;
+  border: 1px solid color-mix(in srgb, var(--fy-gold) 42%, var(--fy-line)) !important;
+  box-shadow: 0 12px 28px var(--fy-glow-a), 0 0 0 7px color-mix(in srgb, var(--fy-gold) 7%, transparent), inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+.welcome-mark::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid color-mix(in srgb, var(--fy-gold) 45%, transparent);
+  border-radius: 29px;
+  pointer-events: none;
+}
+.welcome h1 {
+  margin: 22px 0 9px !important;
+  color: var(--fy-ink) !important;
+  font-size: clamp(25px, 2.6vw, 32px) !important;
+  font-weight: 800 !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+}
+.welcome > p {
+  max-width: 590px !important;
+  margin-inline: auto !important;
+  color: var(--fy-muted) !important;
+  font-size: 15px !important;
+  line-height: 2 !important;
+}
+.suggestions {
+  gap: 13px !important;
+  margin-top: clamp(24px, 4vh, 38px) !important;
+}
+.suggestion {
+  position: relative;
+  min-height: 88px !important;
+  padding: 16px 17px !important;
+  gap: 13px !important;
+  overflow: hidden;
+  color: var(--fy-ink) !important;
+  border: 1px solid var(--fy-line) !important;
+  border-radius: 21px !important;
+  background: linear-gradient(145deg, var(--fy-panel-raised), color-mix(in srgb, var(--fy-panel-solid) 95%, var(--fy-accent) 5%)) !important;
+  box-shadow: 0 4px 14px rgba(20, 35, 50, .035), inset 0 1px 0 rgba(255,255,255,.62) !important;
+  transition: transform .2s var(--fy-motion), border-color .2s ease, box-shadow .2s ease, background-color .2s ease !important;
+}
+.suggestion::before {
+  content: "";
+  position: absolute;
+  inset-block: 11px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(180deg, var(--fy-accent-2), var(--fy-gold), var(--fy-accent));
+  opacity: .56;
+}
+.suggestion > b {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px;
+  border-radius: 15px !important;
+  color: var(--fy-accent) !important;
+  background: color-mix(in srgb, var(--fy-panel-raised) 82%, var(--fy-accent) 18%) !important;
+  border: 1px solid color-mix(in srgb, var(--fy-accent) 17%, var(--fy-line));
+}
+.suggestion strong { color: var(--fy-ink) !important; font-size: 14px !important; font-weight: 750; line-height: 1.6; }
+.suggestion small { color: var(--fy-muted) !important; font-size: 12px !important; line-height: 1.7; margin-top: 3px !important; }
+
+/* Message rhythm and reading comfort. */
+.message-list { width: min(100%, 820px) !important; gap: 22px !important; padding-bottom: 24px; }
+.message { gap: 12px !important; align-items: flex-start; }
+.message-avatar {
+  width: 38px !important;
+  height: 38px !important;
+  flex: 0 0 38px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--fy-line);
+  box-shadow: 0 3px 9px rgba(20,35,50,.045);
+}
+.message-body { max-width: min(84%, 740px) !important; min-width: 0; }
+.message-role { margin-bottom: 7px !important; color: var(--fy-muted) !important; font-size: 12px !important; font-weight: 750 !important; }
+.message-text {
+  color: var(--fy-ink) !important;
+  font-family: var(--fy-font) !important;
+  font-size: 15.5px !important;
+  line-height: 1.95 !important;
+  overflow-wrap: anywhere;
+}
+.message.user .message-text {
+  padding: 12px 16px !important;
+  border: 1px solid color-mix(in srgb, var(--fy-accent) 18%, var(--fy-line)) !important;
+  border-radius: 22px 8px 22px 22px !important;
+  color: var(--fy-ink) !important;
+  background: color-mix(in srgb, var(--fy-panel-raised) 86%, var(--fy-accent) 14%) !important;
+  box-shadow: 0 4px 14px var(--fy-glow-a), inset 0 1px 0 rgba(255,255,255,.45) !important;
+}
+.message.assistant .message-text {
+  display: inline-block;
+  max-width: 100%;
+  padding: 12px 15px !important;
+  border: 1px solid var(--fy-line) !important;
+  border-radius: 8px 22px 22px 22px !important;
+  background: var(--fy-panel-raised) !important;
+  box-shadow: 0 4px 14px rgba(20,35,50,.035), inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+.message-error { border-radius: 14px !important; font-size: 12px !important; }
+
+/* Composer is the strongest interaction point: generous, clear and calm. */
+.composer-wrap { width: min(100%, 1020px) !important; padding: 12px clamp(16px, 3vw, 32px) 18px !important; }
+.composer {
+  border: 1px solid color-mix(in srgb, var(--fy-gold) 24%, var(--fy-line)) !important;
+  border-radius: 25px !important;
+  padding: 14px 16px 11px !important;
+  background: var(--fy-panel-raised) !important;
+  box-shadow: 0 8px 26px rgba(20,35,50,.06), inset 0 1px 0 rgba(255,255,255,.62) !important;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s var(--fy-motion) !important;
+}
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--fy-accent) 58%, var(--fy-gold)) !important;
+  box-shadow: 0 0 0 3px var(--fy-glow-a), 0 12px 30px rgba(20,35,50,.075), inset 0 1px 0 rgba(255,255,255,.62) !important;
+  transform: translateY(-1px);
+}
+.composer textarea {
+  min-height: 46px !important;
+  max-height: 170px;
+  color: var(--fy-ink) !important;
+  font-family: var(--fy-font) !important;
+  font-size: 15.5px !important;
+  line-height: 1.85 !important;
+}
+.composer textarea::placeholder { color: var(--fy-muted) !important; opacity: .82; }
+.composer-bottom { align-items: center; gap: 12px; }
+.composer-tools { gap: 9px !important; align-items: center; }
+.send-button {
+  width: 43px !important;
+  height: 43px !important;
+  flex: 0 0 43px;
+  border-radius: 15px !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, var(--fy-accent-2), var(--fy-accent)) !important;
+  box-shadow: 0 5px 14px var(--fy-glow-a), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+.footnote, .privacy-inline { color: var(--fy-muted) !important; font-size: 11.5px !important; line-height: 1.7; }
+
+/* Interaction states: short movement, restrained light, consistent focus. */
+button, a, .suggestion, .nav-item, .new-chat, .icon-button, .send-button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.new-chat, .nav-item, .suggestion, .icon-button, .send-button, .fy-theme-toggle {
+  transition-timing-function: var(--fy-motion) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sidebar:hover, .main-area:hover { box-shadow: 0 18px 48px rgba(20,35,50,.09), 0 0 18px var(--fy-glow-a), inset 0 1px 0 rgba(255,255,255,.4) !important; }
+  .suggestion:hover { transform: translateY(-3px) !important; border-color: color-mix(in srgb, var(--fy-gold) 38%, var(--fy-line)) !important; box-shadow: 0 12px 26px var(--fy-glow-a), inset 0 1px 0 rgba(255,255,255,.56) !important; }
+  .nav-item:not(:disabled):hover { transform: translateX(-2px); background: color-mix(in srgb, var(--fy-accent) 8%, var(--fy-panel-raised)) !important; }
+  .new-chat:hover, .icon-button:hover, .fy-theme-toggle:hover { transform: translateY(-2px); box-shadow: 0 8px 19px var(--fy-glow-a); }
+  .send-button:hover:not(:disabled) { transform: translateY(-2px) scale(1.025); filter: brightness(1.04); }
+}
+button:active:not(:disabled), .suggestion:active { transform: scale(.985) !important; }
+button:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--fy-accent) 52%, transparent) !important;
+  outline-offset: 3px !important;
+}
+button:disabled { cursor: not-allowed; opacity: .56; }
+
+/* Theme-aware surfaces. */
+html[data-fy-theme="midnight"] .topbar { background: rgba(9, 24, 39, .96) !important; }
+html[data-fy-theme="midnight"] .message.user .message-text { background: #17384B !important; }
+html[data-fy-theme="midnight"] .message.assistant .message-text { background: #163149 !important; }
+html[data-fy-theme="midnight"] .suggestion { background: linear-gradient(145deg, #16334D, #122B42) !important; }
+html[data-fy-theme="midnight"] .composer { background: #10263B !important; }
+html[data-fy-theme="midnight"] .composer textarea { background: transparent !important; }
+html[data-fy-theme="monochrome"] body::before { opacity: .035; filter: grayscale(1); }
+html[data-fy-theme="monochrome"] .topbar::after { background: linear-gradient(90deg, transparent, #666, #aaa, #333, transparent); }
+html[data-fy-theme="monochrome"] .send-button { background: linear-gradient(145deg, #41464D, #171B20) !important; }
+html[data-fy-theme="turquoise"] .send-button { background: linear-gradient(145deg, #138D84, #075E64) !important; }
+
+/* Responsive: preserve hierarchy and touch sizes without miniature type. */
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: minmax(236px, 260px) minmax(0, 1fr) !important; }
+  .welcome { margin-top: 3vh !important; }
+  .message-body { max-width: min(88%, 740px) !important; }
+}
+@media (max-width: 760px) {
+  .app-shell { height: 100dvh !important; min-height: 100dvh !important; padding: 0 !important; gap: 0 !important; grid-template-columns: 1fr !important; }
+  .sidebar { width: min(310px, 88vw) !important; max-width: 88vw; border-radius: 0 25px 25px 0 !important; }
+  .main-area { height: 100dvh !important; border-radius: 0 !important; border: 0 !important; }
+  .topbar { height: 62px; flex-basis: 62px; padding-inline: 13px !important; }
+  .conversation { padding: 22px 14px 12px !important; }
+  .welcome { margin: 3vh auto 22px !important; }
+  .welcome h1 { font-size: clamp(22px, 5.8vw, 27px) !important; }
+  .welcome > p { font-size: 14px !important; }
+  .suggestions { grid-template-columns: 1fr !important; gap: 9px !important; margin-top: 22px !important; }
+  .suggestion { min-height: 72px !important; padding: 12px 14px !important; }
+  .message-list { gap: 17px !important; }
+  .message-avatar { width: 34px !important; height: 34px !important; flex-basis: 34px !important; }
+  .message-body { max-width: calc(100% - 46px) !important; }
+  .message-text { font-size: 14.5px !important; line-height: 1.9 !important; }
+  .composer-wrap { padding: 9px 11px calc(12px + env(safe-area-inset-bottom)) !important; }
+  .composer { border-radius: 21px !important; padding: 12px 13px 10px !important; }
+  .composer textarea { font-size: 15px !important; }
+  .footnote { font-size: 10.5px !important; }
+  body::before { background-size: 176px 176px; opacity: .035; }
+}
+@media (max-width: 390px) {
+  .status-pill { display: none; }
+  .top-title strong { font-size: 14px !important; }
+  .fy-theme-toggle { width: 39px; min-width: 39px; padding: 0 !important; gap: 0; }
+  .fy-theme-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

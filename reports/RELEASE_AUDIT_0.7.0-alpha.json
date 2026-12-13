@@ -1,0 +1,136 @@
+{
+  "release_id": "FAHMYAR-0.7.0-alpha",
+  "date": "2026-12-09",
+  "version": "0.7.0-alpha",
+  "status": "PARTIAL_INTERNAL_ALPHA",
+  "parent": {
+    "version": "0.6.0-alpha",
+    "sha256": "cb946e348b6a0c19956f79afd5a73758a8b4ea5e762fcb76ff900a733b247ddf"
+  },
+  "change_scope": {
+    "math_registry_operations": 126,
+    "registry_changed": false,
+    "new_math_operations": 0,
+    "new_components": [
+      "planner.py",
+      "POST /api/math/plan",
+      "UI plan preview",
+      "planner structural audit"
+    ]
+  },
+  "planner": {
+    "version": "0.1.0",
+    "ir_preview_version": "1.0",
+    "execution_performed": false,
+    "persistence": "disabled",
+    "raw_operand_values_echoed": false,
+    "input_contract_status": "NOT_RUN",
+    "solver_execution_status": "NOT_RUN",
+    "verification_status": "NOT_RUN",
+    "is_complete_typed_ir": false,
+    "is_optimized_solver_planner": false
+  },
+  "tests": {
+    "pytest_source_tree": {
+      "passed": 459,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "node_check": "PASS",
+    "compileall": "PASS",
+    "planner_audit": {
+      "checks": 135,
+      "failures": 0,
+      "status": "PASS",
+      "scope_qualifier": "structural checks only"
+    },
+    "learning_oracle": {
+      "checks": 5000,
+      "fingerprints": 10000,
+      "mismatches": 0,
+      "status": "PASS",
+      "scope_qualifier": "within audited scope"
+    },
+    "blind_fixture": {
+      "development": 2,
+      "holdout": 2,
+      "status": "PASS",
+      "blindness": "NOT_VERIFIABLE_FROM_FILES",
+      "independent_custody": "NOT_RUN",
+      "scope_qualifier": "structure only"
+    },
+    "wheel_smoke": {
+      "checks": 7,
+      "passed": 7,
+      "status": "PASS",
+      "note": "--no-deps installation in target dir; dependencies inherited from shared interpreter"
+    },
+    "phase_bc_oracle": {
+      "checks": 2080,
+      "mismatches": 0,
+      "status": "PASS",
+      "fresh_execution": "PASS"
+    },
+    "phase_d_oracle": {
+      "checks": 10000,
+      "mismatches": 0,
+      "status": "PASS",
+      "fresh_execution": "PASS",
+      "scope_qualifier": "within audited scope"
+    },
+    "phase_e_oracle": {
+      "prior_checks": 1690,
+      "prior_mismatches": 0,
+      "prior_status": "PASS_WITHIN_AUDITED_SCOPE",
+      "fresh_execution": "NOT_RUN",
+      "carryforward_only": true
+    },
+    "phase_f_learning_oracle": {
+      "checks": 5000,
+      "fingerprints": 10000,
+      "mismatches": 0,
+      "status": "PASS",
+      "fresh_execution": "PASS",
+      "scope_qualifier": "within audited scope"
+    }
+  },
+  "gates": {
+    "G0": "PARTIAL/UNKNOWN",
+    "G1": "PARTIAL",
+    "G2": "NOT_RUN",
+    "G3": "BLOCKED",
+    "G4": "NOT_RUN"
+  },
+  "unresolved": {
+    "D:USR-003": "BLOCKED_PENDING_HUMAN_ADJUDICATION",
+    "project_license": "NOT_SET",
+    "vulnerability_database_scan": "NOT_RUN",
+    "hash_locked_dependency_lock": "NOT_RUN",
+    "release_signature": "NOT_RUN",
+    "cloud_deployment": "NOT_RUN",
+    "independent_external_audit": "NOT_RUN",
+    "educational_impact_study": "NOT_RUN",
+    "official_specialist_festival_rules": "PARTIAL/UNKNOWN"
+  },
+  "limitations": [
+    "No claims of all-mathematics coverage or AGI.",
+    "Planner selects solver family by deterministic rules and does not prove selection optimality.",
+    "Planner does not validate full operation-specific input contracts.",
+    "Verifier is proposed but not executed.",
+    "Local tests do not establish real Cloud privacy, logging retention, cost, region, or operations.",
+    "Blind fixture does not prove true blindness or independent custody.",
+    "No legal license decision or public distribution permission was made."
+  ],
+  "wheel": {
+    "path": "dist/fahmyar_core-0.7.0a0-py3-none-any.whl",
+    "size_bytes": 124229,
+    "sha256": "3398eb8e087fa1d4154d1f7e5b20ffdc517ccdf34dc94d804a6d27e22d54855e",
+    "smoke_checks": 7,
+    "smoke_status": "PASS"
+  },
+  "tooling": {
+    "uv_lock_attempt": "NOT_RUN_NETWORK_BLOCKED",
+    "pip_audit": "NOT_RUN_TOOL_UNAVAILABLE",
+    "network_error": "DNS failure downloading Python standalone interpreter from GitHub; no lockfile generated."
+  }
+}

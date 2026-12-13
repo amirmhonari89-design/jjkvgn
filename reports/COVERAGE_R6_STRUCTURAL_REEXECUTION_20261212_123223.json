@@ -1,0 +1,18 @@
+{
+  "method": "read-only R6 structural precedence audit using separate Fraction parser/first-barrier oracle plus source role metadata",
+  "records_checked": 181,
+  "non_atomization_records_checked": 70,
+  "matched_source_r6_labels": 181,
+  "mismatches": 0,
+  "class_counts": {
+    "atomization": 111,
+    "missing_context": 2,
+    "ambiguous": 37,
+    "incomplete": 6,
+    "not_assessable": 25
+  },
+  "status": "PASS",
+  "scope_warning": "This checks R6 class/metadata consistency only. It does not recompute R1-R5 atom counts, establish human adjudication, change labels, or assess D:USR-003.",
+  "mismatch_details": [],
+  "source_labels_modified": false
+}

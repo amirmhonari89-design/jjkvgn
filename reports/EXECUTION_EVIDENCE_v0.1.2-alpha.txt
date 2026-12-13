@@ -1,0 +1,120 @@
+FAHMYAR v0.1.2-alpha — EXECUTION EVIDENCE
+Date: 2026-12-09
+Environment: Python 3.13.5; Linux container; Node available
+
+$ pytest -q
+........................................................................ [ 65%]
+......................................                                   [100%]
+110 passed in 1.35s
+
+$ pytest -q tests/test_task010_registries.py -k v6
+......                                                                   [100%]
+6 passed, 37 deselected in 0.88s
+
+$ pytest -q tests/test_task010_registries.py -k ab_registry
+.........                                                                [100%]
+9 passed, 34 deselected in 0.95s
+
+$ node --check web/app.js
+PASS
+
+$ python verify_corpus.py --dataset ... --vectors ... --schema ... --out ...
+{
+  "runtime_version": "0.1.2-alpha",
+  "scope_version": "linear_equations_1var_v0.2.4",
+  "dataset_count": 27,
+  "vector_count": 154,
+  "total_count": 181,
+  "field_comparisons": 2634,
+  "field_mismatch_count": 0,
+  "runtime_schema": {
+    "schema_id": "fahmyar:runtime_output:linear_equations_1var_v0.2.4:r1",
+    "validated_records": 181,
+    "errors": 0
+  },
+  "semantic_checks": {
+    "rules_executed": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11"
+    ],
+    "issues": 0
+  },
+  "v12_independent_source_solution_oracle": {
+    "method": "separate recursive-descent affine parser + Fraction arithmetic; no production parser imports; no eval/exec",
+    "checked_records": 181,
+    "matches": 181,
+    "mismatches": 0,
+    "status": "PASS"
+  },
+  "status_expected": {
+    "correct": 75,
+    "incorrect": 37,
+    "abstain_missing_context": 2,
+    "abstain_ambiguous_input": 36,
+    "incomplete_no_visible_error": 6,
+    "abstain_unsupported_scope": 18,
+    "abstain_parse_failure": 4,
+    "abstain_invalid_expression": 3
+  },
+  "status_actual": {
+    "correct": 75,
+    "incorrect": 37,
+    "abstain_missing_context": 2,
+    "abstain_ambiguous_input": 36,
+    "incomplete_no_visible_error": 6,
+    "abstain_unsupported_scope": 18,
+    "abstain_parse_failure": 4,
+    "abstain_invalid_expression": 3
+  },
+  "scope_warning": "Regression-only frozen seed corpus; not blind, representative, external, classroom, or competition performance evidence. The V12 source-solution component now uses a separate exact parser; V12 expected_first_error and coverage-rubric checks are not claimed as independently recomputed. evidence_coverage is curator metadata, not runtime output. Human adjudication and blind generalization remain NOT_RUN."
+}
+Detailed report: /mnt/data/FAHMYAR_CORE_MVP_v0.1.2-alpha_build/reports/task010_r1_v12_independent_oracle.json
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /mnt/data/FAHMYAR_CORE_MVP_v0.1.2-alpha_build
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: fahmyar-core
+  Building wheel for fahmyar-core (pyproject.toml): started
+  Building wheel for fahmyar-core (pyproject.toml): finished with status 'done'
+  Created wheel for fahmyar-core: filename=fahmyar_core-0.1.2a0-py3-none-any.whl size=40190 sha256=c1adc7378529356d60355c8d73a899cfa074e8039c24ce05f57b8c1bd67a1f50
+  Stored in directory: /tmp/pip-ephem-wheel-cache-7b5wjs10/wheels/57/7f/a3/f1f08b18e3d7719fafa16e53dae377b3a7fae283106336b658
+Successfully built fahmyar-core
+c1adc7378529356d60355c8d73a899cfa074e8039c24ce05f57b8c1bd67a1f50  /mnt/data/FAHMYAR_CORE_MVP_v0.1.2-alpha_build/dist/fahmyar_core-0.1.2a0-py3-none-any.whl
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./dist/fahmyar_core-0.1.2a0-py3-none-any.whl
+Installing collected packages: fahmyar-core
+Successfully installed fahmyar-core-0.1.2a0
+installed_version= 0.1.2-alpha
+/api/health 200 application/json 116
+/ 200 text/html; charset=utf-8 4609
+/static/app.js 200 text/javascript; charset=utf-8 8885
+/static/style.css 200 text/css; charset=utf-8 7198
+POST /api/analyze 200 correct {'value': '11', 'source_step': 3, 'source_role': 'answer_statement', 'source_kind': 'answer_statement'}
+INSTALLED_WHEEL_SMOKE=PASS
+Dataset: 27 records; Vectors: 154 records
+Total: 181 records
+Output: /tmp/fahmyar-source-rebuild.pSPC7W/Dataset_v0.3.3-R1.json
+Output: /tmp/fahmyar-source-rebuild.pSPC7W/Vectors_v0.1.6-R1.json
+Record source_provenance hashes are preserved as NOT_RUN; this script does not rewrite them.
+tests/fixtures/task010/Dataset_v0.3.3-R1.json exact_equal= True
+tests/fixtures/task010/Vectors_v0.1.6-R1.json exact_equal= True
+SOURCE_RECONSTRUCTION=PASS
+
+
+=== DELIVERY ZIP RE-EXTRACTION VERIFICATION ===
+Archive: /mnt/data/FAHMYAR_CORE_MVP_v0.1.2-alpha.zip
+ZIP central directory and CRC: PASS
+Extracted regular files: 70 (69 manifest entries + manifest itself)
+Manifest exact size+SHA-256 verification: PASS, 69/69
+pytest -q on extracted archive: 110 passed in 1.47s
+verify_corpus on extracted archive: 181 records; 2,634 field comparisons; 0 mismatch; runtime schema 181/181; V1-V11 issues 0; independent V12 source_solution_set 181/181; 0 mismatch
+node --check web/app.js on extracted archive: PASS

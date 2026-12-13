@@ -1,0 +1,19 @@
+{
+  "audit_id": "FAHMYAR-DEPENDENCY-AUDIT-0.5.0-alpha",
+  "product_version": "0.5.0-alpha",
+  "sbom": "reports/SBOM_RUNTIME_OBSERVED_v1.0.json",
+  "status": "PASS_WITHIN_SCOPE",
+  "observed_component_count": 26,
+  "missing_runtime_dependencies": [],
+  "direct_requirement_version_mismatches": [],
+  "pip_audit_available": false,
+  "vulnerability_database_scan": "NOT_RUN",
+  "portable_hash_locked_lockfile": false,
+  "package_signature_verification": "NOT_RUN",
+  "project_license": "NOT_SET",
+  "limitations": [
+    "Observed interpreter dependency closure only.",
+    "License data is metadata/bundled-text inventory, not legal review.",
+    "No vulnerability database scan was performed."
+  ]
+}

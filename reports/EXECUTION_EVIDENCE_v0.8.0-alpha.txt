@@ -1,0 +1,25 @@
+FAHMYAR 0.8.0-alpha — EXECUTION EVIDENCE
+Date: 2026-12-09
+Execution mode: CODE_EXECUTED; no deployment.
+
+PASS within stated scope:
+- pytest: 462 passed, 0 failed.
+- python compileall: PASS.
+- node --check web/app.js: PASS.
+- operation contract registry: 126/126 and source hashes matched.
+- planner contract audit: 262/262.
+- API smoke: 14/14.
+- Wheel smoke from --target installation with --no-deps: 6/6; this reused shared runtime dependencies and is not a clean-room compatibility test.
+- independent oracles: B/C 2,080; D 10,000; E 1,690; learning 5,000 cases / 10,000 fingerprints; zero mismatches within audited scopes.
+- TASK-010 frozen corpus: 181 records, 2,634 field comparisons, zero mismatches; V12 181/181; R6 70/70.
+- Evidence coverage R1-R5: PARTIAL, 110/111; annotation_changes=0; D:USR-003 / OPEN-INCONSISTENCY-01 unresolved.
+
+FAIL / BLOCKED / NOT_RUN:
+- Dependency security preflight: FAIL (FastAPI 0.128.2, Pydantic 2.13.5 below required floors).
+- Patched dependency installation/regression: NOT_RUN (package-index DNS unavailable).
+- pip-audit/OSV DB scan: NOT_RUN.
+- complete hash-locked dependency resolution / signed attestation: NOT_RUN.
+- G0: PARTIAL/UNKNOWN; G1: PARTIAL; G2: NOT_RUN; G3: BLOCKED; G4: NOT_RUN.
+- Cloud deployment, accounts, external model handoff, public release: NOT_PERFORMED.
+
+No unresolved human label was modified.

@@ -1,0 +1,32 @@
+{
+  "audit_id": "FAHMYAR-TOOL-AVAILABILITY-0.7.0-alpha",
+  "environment": {
+    "python": "3.13.5",
+    "uv": "0.10.0",
+    "pip": "25.1.1",
+    "node_check": "available"
+  },
+  "checks": {
+    "uv_lock": {
+      "status": "NOT_RUN_NETWORK_BLOCKED",
+      "detail": "uv lock --no-cache failed after retries due DNS failure fetching python-build-standalone from GitHub; no uv.lock created."
+    },
+    "pip_audit": {
+      "status": "NOT_RUN_TOOL_UNAVAILABLE",
+      "detail": "pip-audit executable is not installed; no vulnerability database query completed."
+    },
+    "clean_room_wheel": {
+      "status": "NOT_RUN",
+      "detail": "Wheel installed with --no-deps into an isolated target but runtime dependencies came from shared interpreter."
+    },
+    "external_paid_services": {
+      "status": "NOT_USED"
+    },
+    "external_model_review": {
+      "status": "NOT_USED"
+    },
+    "cloud_deployment": {
+      "status": "NOT_RUN"
+    }
+  }
+}

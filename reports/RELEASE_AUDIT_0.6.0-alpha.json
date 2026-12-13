@@ -1,0 +1,142 @@
+{
+  "release_audit_id": "FAHMYAR-RELEASE-AUDIT-0.6.0-alpha",
+  "version": "0.6.0-alpha",
+  "python_distribution_version": "0.6.0a0",
+  "created_at_utc": "2026-12-09T09:47:25Z",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "dependencies_observed": {
+      "fastapi": "0.128.2",
+      "uvicorn": "0.48.0",
+      "pydantic": "2.13.5",
+      "jsonschema": "4.26.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0",
+      "pytest": "9.0.2"
+    }
+  },
+  "math_registry": {
+    "operation_count": 126,
+    "phase_counts": {
+      "A": 0,
+      "B": 64,
+      "C": 28,
+      "D": 19,
+      "E": 14,
+      "F": 1
+    },
+    "legacy_phase_A_separate": true,
+    "learning_skills_separate": 5
+  },
+  "source_tests": {
+    "command": "pytest -q",
+    "passed": 452,
+    "failed": 0,
+    "status": "PASS",
+    "note": "latest source-tree run after the v0.6.0 changes and documentation refresh",
+    "elapsed": "3.37s"
+  },
+  "static_checks": {
+    "node_check": "PASS",
+    "compileall": "PASS"
+  },
+  "phase_f_learning_oracle": {
+    "cases": 5000,
+    "fingerprints": 10000,
+    "mismatches": 0,
+    "status": "PASS_WITHIN_AUDITED_SCOPE",
+    "skills": 5
+  },
+  "blind_split_fixture_demo": {
+    "development": 2,
+    "holdout": 2,
+    "structural_status": "PASS_STRUCTURE_ONLY",
+    "blindness_status": "NOT_VERIFIABLE_FROM_FILES",
+    "independent_custody_status": "NOT_RUN"
+  },
+  "prior_oracles": {
+    "phase_bc_cases": 2080,
+    "phase_bc_mismatches": 0,
+    "phase_d_cases": 10000,
+    "phase_d_mismatches": 0,
+    "phase_e_cases": 1690,
+    "phase_e_mismatches": 0,
+    "combined_fingerprints_before_phase_f": 23380
+  },
+  "legacy_task010": {
+    "records": 181,
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "v12_solution_matches": "181/181",
+    "v12_first_error_matches": "181/181",
+    "r6_structural": "70/70",
+    "coverage_agreements": "110/111",
+    "coverage_status": "PARTIAL",
+    "annotation_changes": 0,
+    "unresolved": "D:USR-003 pending human adjudication"
+  },
+  "wheel": {
+    "filename": "fahmyar_core-0.6.0a0-py3-none-any.whl",
+    "size_bytes": 119519,
+    "sha256": "5846a2f3f1340b39040b7b98835786557f6b163434066b2d15d5c04e3450189c",
+    "build_command": "python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist",
+    "build_status": "PASS"
+  },
+  "wheel_smoke": {
+    "checks": 16,
+    "status": "PASS",
+    "scope": "installed with --no-deps to a target directory outside source tree; runtime dependencies resolved from shared interpreter",
+    "routes": [
+      "health",
+      "operations",
+      "capabilities",
+      "preflight",
+      "root UI",
+      "static JS/CSS",
+      "Phase B arithmetic",
+      "Phase C derivative",
+      "Phase D modular inverse",
+      "Phase E totient",
+      "Phase F plot",
+      "learning skills/practice/hint/incorrect answer"
+    ],
+    "report": "reports/WHEEL_SMOKE_0.6.0-alpha.json"
+  },
+  "sbom": {
+    "format": "CycloneDX",
+    "spec_version": "1.5",
+    "components": 26,
+    "status": "PASS_WITHIN_SCOPE",
+    "pip_audit_available": false,
+    "vulnerability_database_scan": "NOT_RUN",
+    "project_license": "NOT_SET",
+    "hash_locked_lockfile": false,
+    "signature_verification": false
+  },
+  "gates": {
+    "G0_SCOPE_AND_RULES": "PARTIAL/UNKNOWN",
+    "G1_CORE_CORRECTNESS": "PARTIAL",
+    "G2_GENERALIZATION_AND_EDUCATION": "NOT_RUN",
+    "G3_CLOUD_PRIVACY_AND_OPERATIONS": "BLOCKED",
+    "G4_INDEPENDENT_COMPETITION_READINESS": "NOT_RUN"
+  },
+  "hard_blockers": [
+    "official specialized festival guideline not verified",
+    "zero-cost real Cloud host and runtime compatibility not demonstrated",
+    "Cloud region/retention/TLS/auth/rate limits/abuse/rollback not audited",
+    "blind independent custody and educational outcome study not run",
+    "two independent external audits and student live defense not run",
+    "project license not set",
+    "vulnerability database scan not run",
+    "D:USR-003 requires human adjudication"
+  ],
+  "limitations": [
+    "All mathematical claims are limited to the finite 126-operation registry and the five exercise skills.",
+    "Synthetic oracle results do not establish generalization, universal correctness, or educational impact.",
+    "Blind split fixture demo checks tool structure only, not actual blindness.",
+    "Local preflight does not attest cloud deployment or provider configuration.",
+    "Wheel smoke used dependencies from the shared interpreter and is not a clean, isolated deployment proof."
+  ],
+  "release_decision": "PARTIAL_INTERNAL_ALPHA; not final, not deployed, not competition-ready, not festival-approved"
+}

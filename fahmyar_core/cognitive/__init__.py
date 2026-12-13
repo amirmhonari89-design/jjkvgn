@@ -1,0 +1,2 @@
+"""FAHMYAR Cognitive Core starter (provider-agnostic, opt-in)."""
+__version__ = "1.0.0-alpha1"

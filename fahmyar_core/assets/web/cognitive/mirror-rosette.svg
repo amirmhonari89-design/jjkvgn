@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">شمسهٔ آینه‌کاری ایرانی</title>
+  <desc id="desc">نقش هندسی هشت‌پر با قطعات آینه‌ای، لاجورد و خطوط طلایی</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0bd"/><stop offset=".28" stop-color="#c99545"/>
+      <stop offset=".58" stop-color="#fff0c2"/><stop offset="1" stop-color="#906326"/>
+    </linearGradient>
+    <linearGradient id="lapis" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d6682"/><stop offset=".48" stop-color="#102c55"/><stop offset="1" stop-color="#0b203e"/>
+    </linearGradient>
+    <linearGradient id="mirrorA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".23" stop-color="#a9e6e5"/>
+      <stop offset=".52" stop-color="#6e9eaa"/><stop offset=".76" stop-color="#e6f4e9"/><stop offset="1" stop-color="#6b8fa2"/>
+    </linearGradient>
+    <linearGradient id="mirrorB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9ffff"/><stop offset=".45" stop-color="#8bbcc8"/><stop offset="1" stop-color="#234a6b"/>
+    </linearGradient>
+    <radialGradient id="center" cx="35%" cy="25%" r="78%">
+      <stop offset="0" stop-color="#c6fff0"/><stop offset=".36" stop-color="#2baca6"/><stop offset="1" stop-color="#0b5266"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+      <feOffset dy="9" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <polygon id="outerStar" points="300,28 344,157 473,112 428,241 557,300 428,359 473,488 344,443 300,572 256,443 127,488 172,359 43,300 172,241 127,112 256,157"/>
+    <polygon id="innerStar" points="300,125 335,223 433,188 398,286 496,300 398,314 433,412 335,377 300,475 265,377 167,412 202,314 104,300 202,286 167,188 265,223"/>
+  </defs>
+  <g filter="url(#shadow)">
+    <use href="#outerStar" fill="url(#lapis)" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+    <use href="#outerStar" fill="none" stroke="#f8e0a4" stroke-opacity=".7" stroke-width="2.5" transform="scale(.94) translate(19.15 19.15)"/>
+    <circle cx="300" cy="300" r="218" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <circle cx="300" cy="300" r="193" fill="none" stroke="#5cc7bd" stroke-opacity=".65" stroke-width="2" stroke-dasharray="3 10"/>
+    <use href="#innerStar" fill="#12375b" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+    <use href="#innerStar" fill="none" stroke="#69d0c5" stroke-opacity=".75" stroke-width="2.4" transform="scale(.89) translate(37.1 37.1)"/>
+    <g stroke="url(#gold)" stroke-width="5" stroke-linejoin="round">
+      <g id="mirrorPane">
+        <path d="M300 72 L344 188 L300 238 L256 188 Z" fill="url(#mirrorA)"/>
+        <path d="M300 82 L300 225 L337 188 Z" fill="#f9ffff" fill-opacity=".38" stroke="none"/>
+        <path d="M300 95 L300 224" stroke="#ffffff" stroke-opacity=".65" stroke-width="2"/>
+      </g>
+      <use href="#mirrorPane" transform="rotate(45 300 300)"/>
+      <use href="#mirrorPane" transform="rotate(90 300 300)"/>
+      <use href="#mirrorPane" transform="rotate(135 300 300)"/>
+      <use href="#mirrorPane" transform="rotate(180 300 300)"/>
+      <use href="#mirrorPane" transform="rotate(225 300 300)"/>
+      <use href="#mirrorPane" transform="rotate(270 300 300)"/>
+      <use href="#mirrorPane" transform="rotate(315 300 300)"/>
+    </g>
+    <path d="M300 205 L355 245 L395 300 L355 355 L300 395 L245 355 L205 300 L245 245 Z" fill="url(#center)" stroke="url(#gold)" stroke-width="7"/>
+    <path d="M300 226 L337 263 L374 300 L337 337 L300 374 L263 337 L226 300 L263 263 Z" fill="none" stroke="#e9d49e" stroke-width="3"/>
+    <path d="M300 239 L316 284 L361 300 L316 316 L300 361 L284 316 L239 300 L284 284 Z" fill="#0b3954" stroke="#f5dfaa" stroke-width="3"/>
+    <circle cx="300" cy="300" r="18" fill="url(#gold)" stroke="#fff2cb" stroke-width="3"/>
+    <circle cx="300" cy="300" r="5" fill="#fff8dc"/>
+  </g>
+</svg>

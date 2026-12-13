@@ -1,0 +1,24 @@
+{
+  "audit_id": "MATH-WORKBENCH-SYMPY-CROSSCHECK-2026-12-09-02",
+  "method": "DEV-only deterministic random cross-check against SymPy; product runtime does not import SymPy",
+  "seed": 20261209,
+  "sympy_version": "1.14.0",
+  "counts": {
+    "random_polynomial_evaluation": 1000,
+    "random_polynomial_derivative": 1000,
+    "random_arithmetic": 500,
+    "random_linear_systems": 200,
+    "random_quadratic_inequality_membership": 5100,
+    "random_complex_arithmetic": 1500,
+    "random_matrix_inverses": 100
+  },
+  "checks_total": 9400,
+  "mismatches": [],
+  "mismatch_count": 0,
+  "status": "PASS",
+  "limitations": [
+    "Synthetic random checks only; not a proof of correctness.",
+    "Does not establish all mathematical domains or blind educational performance.",
+    "SymPy is a development oracle only, not a product dependency or runtime engine."
+  ]
+}

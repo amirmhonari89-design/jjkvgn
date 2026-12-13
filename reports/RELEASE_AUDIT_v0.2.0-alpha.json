@@ -1,0 +1,73 @@
+{
+  "audit_id": "FAHMYAR-RELEASE-AUDIT-0.2.0-alpha-2026-12-09",
+  "version": "0.2.0-alpha",
+  "date_utc": "2026-12-09",
+  "status": "PARTIAL_INTERNAL_ALPHA",
+  "deliverable": {
+    "wheel": "fahmyar_core-0.2.0a0-py3-none-any.whl",
+    "wheel_bytes": 64667,
+    "wheel_sha256": "fe17dcc3ef709984aff64dccd74e95449f7d8bfeae4f3cbb965211bd1dc3c628"
+  },
+  "tests": {
+    "pytest_passed": 292,
+    "pytest_failed": 0,
+    "compileall": "PASS",
+    "node_check": "PASS",
+    "registered_operations": 52,
+    "domains": 11,
+    "all_operation_smoke": "52/52 PASS",
+    "sympy_version": "1.14.0",
+    "sympy_seed": 20261209,
+    "sympy_checks": 9400,
+    "sympy_mismatches": 0,
+    "sympy_status": "PASS"
+  },
+  "legacy_corpus": {
+    "dataset": 27,
+    "vectors": 154,
+    "total": 181,
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "schema_valid": 181,
+    "semantic_v1_v11_issues": 0,
+    "v12_solution_set_matches": 181,
+    "v12_first_error_matches": 181,
+    "definite_errors_reproduced": 37,
+    "r6_structural_status": "PASS",
+    "r6_records": 70,
+    "r1_r5_status": "PARTIAL",
+    "r1_r5_agreements": "110/111",
+    "open_discrepancy": "D:USR-003",
+    "annotation_changes": 0
+  },
+  "wheel_smoke": {
+    "installed_outside_source_tree": true,
+    "get_health": 200,
+    "get_operations": 200,
+    "get_home": 200,
+    "get_js": 200,
+    "get_css": 200,
+    "math_complex_divide": 200,
+    "math_quadratic_inequality": 200,
+    "math_linear_system": 200,
+    "legacy_analyze": 200
+  },
+  "limitations": [
+    "52 operations in 11 bounded domains; not all mathematical disciplines",
+    "free-form natural-language math understanding not implemented generally",
+    "OCR/handwriting/PDF math not implemented",
+    "formal proof of all algorithms not completed",
+    "blind/generalization/educational effect NOT_RUN",
+    "Cloud-only deployment and provider privacy/quota/region not verified",
+    "IP/license NOT_SET",
+    "G0 PARTIAL/UNKNOWN; G1 PARTIAL; G2 NOT_RUN; G3 BLOCKED; G4 NOT_RUN"
+  ],
+  "privacy_and_permissions": {
+    "external_model_audit_sent": false,
+    "private_corpus_shared_externally": false,
+    "user_data_labels_changed": false,
+    "paid_services_used": false,
+    "cloud_deployment_performed": false
+  },
+  "next_gate": "Broaden school mathematics by versioned domain packs and prepare a blind, separately permitted evaluation; maintain strict exact-operation scope."
+}

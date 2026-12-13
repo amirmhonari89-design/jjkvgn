@@ -1,0 +1,35 @@
+{
+  "audit_id": "FAHMYAR-G1-BOUNDED-FUZZ-BATCH13",
+  "seed": 20261211,
+  "parser": {
+    "cases": 10000,
+    "counts": {
+      "bounded_reject": 9969,
+      "accepted": 31
+    },
+    "unexpected_exceptions": 0,
+    "input_fingerprint_sha256": "156a7456614f9011995ae038ca0b6d99e018ee5b3ca739c211bbe02c38e098da",
+    "output_fingerprint_sha256": "ef1d938d727ba5caa88db325e1bd1c264b23ed9aef9bcda3a065c55ff3b9e40c",
+    "elapsed_seconds": 0.8294
+  },
+  "operation_dispatch": {
+    "operation_count": 126,
+    "cases_per_operation": 100,
+    "cases": 12600,
+    "statuses": {
+      "invalid_input": 12600
+    },
+    "uncaught_exceptions_or_bad_outputs": 0,
+    "possible_input_reflections": 0,
+    "request_fingerprint_sha256": "b529d8e71d447f38eb529b4acfdc365319c7d5f799eff8c398662d744dfce493",
+    "response_fingerprint_sha256": "cb9163b7715933cde0e9e643a18ca5ad6226cb0caba228df88dde1a2cf5e117a",
+    "elapsed_seconds": 0.3951
+  },
+  "total_cases": 22600,
+  "status": "PASS_WITHIN_BOUNDED_FUZZ_SCOPE",
+  "limitations": [
+    "Fixed-seed synthetic malformed-input smoke only; not blind or independently custodied.",
+    "Does not test expensive valid symbolic inputs, CPU/memory exhaustion, process isolation, concurrency, or network-host behavior.",
+    "Accepted parser strings are counted but are not treated as proof of mathematical correctness."
+  ]
+}

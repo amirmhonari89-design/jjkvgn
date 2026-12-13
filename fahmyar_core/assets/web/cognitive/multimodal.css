@@ -1,0 +1,11 @@
+.fh-mm-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:7px 10px;border:1px solid rgba(120,140,170,.26);border-radius:12px;background:rgba(120,140,170,.06)}
+.fh-mm-button{border:1px solid rgba(120,140,170,.35);border-radius:9px;padding:6px 11px;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:12px}
+.fh-mm-button:hover{background:rgba(120,140,170,.14)}
+.fh-mm-note{font-size:11px;opacity:.68}
+.fh-mm-preview{display:flex;flex-direction:column;gap:5px;margin:6px 0}
+.fh-mm-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 9px;border-radius:8px;background:rgba(120,140,170,.09);font-size:12px}
+.fh-mm-label{overflow-wrap:anywhere;min-width:0;flex:1}
+.fh-mm-thumbnail{width:44px;height:44px;object-fit:cover;border-radius:7px;flex:none}
+.fh-mm-remove{border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:11px;flex:none}
+.fh-mm-drop-active{outline:2px dashed rgba(60,130,220,.75);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.fh-mm-toolbar{transition:background .15s ease}}

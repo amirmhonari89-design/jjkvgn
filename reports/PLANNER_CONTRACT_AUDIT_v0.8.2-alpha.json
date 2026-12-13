@@ -1,0 +1,1339 @@
+{
+  "audit_id": "FAHMYAR-PLANNER-CONTRACT-AUDIT-0.8.0-alpha",
+  "planner_version": "0.2.0",
+  "math_ir_preview_version": "1.1",
+  "operation_contract_schema_version": "1.0.0",
+  "method": "same-process exact-registry comparison, 126 fail-closed missing-field cases, 126 field-set-only acceptance cases, redaction, determinism, parser-hostile, and budget tests",
+  "operation_count": 126,
+  "check_count": 262,
+  "pass_count": 262,
+  "failure_count": 0,
+  "cases": [
+    {
+      "case": "contract_registry:matches_126_operation_registry",
+      "passed": true,
+      "output_sha256": "79a3499f33dd157a4f59fbc797e86d15c3964572c230e6c357de15b962f48a75"
+    },
+    {
+      "case": "missing_required:algebra.inequality.solve",
+      "passed": true,
+      "output_sha256": "06a32dc3dc7fcd39e0e689d45c631496496d7259ca60baf845f536ea7b74403b"
+    },
+    {
+      "case": "field_set_only_acceptance:algebra.inequality.solve",
+      "passed": true,
+      "output_sha256": "86740ab539f83f64ed61c62037c65e73a2afab6621f630ab485e2c72653e25ae"
+    },
+    {
+      "case": "missing_required:algebra.polynomial.derivative",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:algebra.polynomial.derivative",
+      "passed": true,
+      "output_sha256": "996969f673a7525523e57dfbaaf970eb712a630f3ac28ffeab1045ea3b8b1b77"
+    },
+    {
+      "case": "missing_required:algebra.polynomial.evaluate",
+      "passed": true,
+      "output_sha256": "4644f8e29b06a5142e8ff0254e6ba876aa2b903aba221a98a6f6187565e66a78"
+    },
+    {
+      "case": "field_set_only_acceptance:algebra.polynomial.evaluate",
+      "passed": true,
+      "output_sha256": "1b2a07e21ac933d8b77ddcfc573b1172cd6e86a765c07e5004eeeb00b6dbab96"
+    },
+    {
+      "case": "missing_required:algebra.polynomial.simplify",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:algebra.polynomial.simplify",
+      "passed": true,
+      "output_sha256": "849481cacf19d5516980eef88d892c5e229c7e801fcfefe780d983d269e1caea"
+    },
+    {
+      "case": "missing_required:algebra.polynomial.solve",
+      "passed": true,
+      "output_sha256": "caa75d8cb52e11ae8bf88c7e2769550f95b721259bf01eee55c100a86e4d4973"
+    },
+    {
+      "case": "field_set_only_acceptance:algebra.polynomial.solve",
+      "passed": true,
+      "output_sha256": "4c5e43950bca2c877584fa5e930d228dd947360a6512782d4761362e09773dcd"
+    },
+    {
+      "case": "missing_required:arithmetic.evaluate",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:arithmetic.evaluate",
+      "passed": true,
+      "output_sha256": "c18b4ea84ec4a7ad30770711fb1f5546cb40a03280dccd62eb006a9e2e00596e"
+    },
+    {
+      "case": "missing_required:arithmetic.sqrt",
+      "passed": true,
+      "output_sha256": "f7e1eebfb1987ec216bd8aa144d02d4cd7349c7de913b771d1c02ce9a7e38d68"
+    },
+    {
+      "case": "field_set_only_acceptance:arithmetic.sqrt",
+      "passed": true,
+      "output_sha256": "4e964ead1cee0f6d592efe144fe3c08829a2d60ecbfcdfb2edddd79692c89906"
+    },
+    {
+      "case": "missing_required:calculus.derivative",
+      "passed": true,
+      "output_sha256": "14b8ab29ba946234dfe2326b2760f5e2e21a749fad4e07dbc0fd34c3f709ce75"
+    },
+    {
+      "case": "field_set_only_acceptance:calculus.derivative",
+      "passed": true,
+      "output_sha256": "d9d1ebea5d841315e156728c219b1b9bb1a46ef89cd7b2a746e76288a5ef5262"
+    },
+    {
+      "case": "missing_required:calculus.integral",
+      "passed": true,
+      "output_sha256": "14b8ab29ba946234dfe2326b2760f5e2e21a749fad4e07dbc0fd34c3f709ce75"
+    },
+    {
+      "case": "field_set_only_acceptance:calculus.integral",
+      "passed": true,
+      "output_sha256": "cc5f5f04c2e3a7a52633e0115e60bb4c690115bd4a1a854712b2b6f379e93905"
+    },
+    {
+      "case": "missing_required:calculus.limit",
+      "passed": true,
+      "output_sha256": "cffa3e102661f06e4b282d13a5e0138d3d83a193e01708c6d54d2d6f01ea6211"
+    },
+    {
+      "case": "field_set_only_acceptance:calculus.limit",
+      "passed": true,
+      "output_sha256": "45fc3fd922e83f58f08ca4dce99fdb4b11650ff7c6df98092b70343b743df5d7"
+    },
+    {
+      "case": "missing_required:calculus.polynomial.definite_integral",
+      "passed": true,
+      "output_sha256": "3ace0bf52846286dd529a09bc559ed3242f407667ec4f4caaadb9475733da726"
+    },
+    {
+      "case": "field_set_only_acceptance:calculus.polynomial.definite_integral",
+      "passed": true,
+      "output_sha256": "5b9b83459b772d3acf31e3bdf18a3bfd0ef17ba4a51a344e5ef4c37c4acfb6a9"
+    },
+    {
+      "case": "missing_required:calculus.polynomial.integral",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:calculus.polynomial.integral",
+      "passed": true,
+      "output_sha256": "df72a991812bc23d3844bfd4e021c4fb4a0dfb01180819dcfc50ea632ac512ff"
+    },
+    {
+      "case": "missing_required:calculus.series",
+      "passed": true,
+      "output_sha256": "14b8ab29ba946234dfe2326b2760f5e2e21a749fad4e07dbc0fd34c3f709ce75"
+    },
+    {
+      "case": "field_set_only_acceptance:calculus.series",
+      "passed": true,
+      "output_sha256": "28c22f004733a689e588396b71e0f1d423eca1810599d2f4b39da53bc5b71f11"
+    },
+    {
+      "case": "missing_required:combinatorics.combination",
+      "passed": true,
+      "output_sha256": "0f234a4542c1fc4b7994172cca49bcc28b6743cdd6463e4cfd9dd0b383a0c038"
+    },
+    {
+      "case": "field_set_only_acceptance:combinatorics.combination",
+      "passed": true,
+      "output_sha256": "3c0dcf6027583873de738ac9989a77fce23d206ae4b69061fdf157dc7b185de6"
+    },
+    {
+      "case": "missing_required:combinatorics.factorial",
+      "passed": true,
+      "output_sha256": "9b5b6b965c1f78369b912fc861276d0457453b42c57887827e8f0d57cf2736ff"
+    },
+    {
+      "case": "field_set_only_acceptance:combinatorics.factorial",
+      "passed": true,
+      "output_sha256": "87f2a0eb71a62ad681b0e4b00ae005e531330ad041f77861cf2f58aaf76724bc"
+    },
+    {
+      "case": "missing_required:combinatorics.integer_partitions",
+      "passed": true,
+      "output_sha256": "9b5b6b965c1f78369b912fc861276d0457453b42c57887827e8f0d57cf2736ff"
+    },
+    {
+      "case": "field_set_only_acceptance:combinatorics.integer_partitions",
+      "passed": true,
+      "output_sha256": "c8edfaae7b7c3fb2ee0594fc22441f3bb5ca34f65c5b8b8ed5583fc3a72c7497"
+    },
+    {
+      "case": "missing_required:combinatorics.permutation",
+      "passed": true,
+      "output_sha256": "0f234a4542c1fc4b7994172cca49bcc28b6743cdd6463e4cfd9dd0b383a0c038"
+    },
+    {
+      "case": "field_set_only_acceptance:combinatorics.permutation",
+      "passed": true,
+      "output_sha256": "6f81f570b4f11bd137fdb0372fdc5a859456c5d84dc00d91ace28c74baf862ee"
+    },
+    {
+      "case": "missing_required:complex.add",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.add",
+      "passed": true,
+      "output_sha256": "0adfd86c01915d3de7ea7e8ff47907cf7537a2dc04224722dc7d76517c5207ce"
+    },
+    {
+      "case": "missing_required:complex.conjugate",
+      "passed": true,
+      "output_sha256": "f7e1eebfb1987ec216bd8aa144d02d4cd7349c7de913b771d1c02ce9a7e38d68"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.conjugate",
+      "passed": true,
+      "output_sha256": "947920f7054f60ce0c6549a68cc405ac09c304da2b34bba9de9d1d9f9e7fc7ff"
+    },
+    {
+      "case": "missing_required:complex.divide",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.divide",
+      "passed": true,
+      "output_sha256": "397eb60d5c3694e57786daf46d8075c0f05264bb513f0ade2ce59066e112f65f"
+    },
+    {
+      "case": "missing_required:complex.modulus",
+      "passed": true,
+      "output_sha256": "f7e1eebfb1987ec216bd8aa144d02d4cd7349c7de913b771d1c02ce9a7e38d68"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.modulus",
+      "passed": true,
+      "output_sha256": "c8d020caa8cad7512eb4bff9558fd9bab565ef728897e16691922e21e947041e"
+    },
+    {
+      "case": "missing_required:complex.multiply",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.multiply",
+      "passed": true,
+      "output_sha256": "5a3408fe81547b46a87c5c05376c02ee35ac4316b76ceb848a0cf03f647a4f24"
+    },
+    {
+      "case": "missing_required:complex.power_integer",
+      "passed": true,
+      "output_sha256": "003c889ee24b9403414860396b5892745153dd2717184bcf769cf7b326c19eda"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.power_integer",
+      "passed": true,
+      "output_sha256": "14f6a5a21a1af4124e22da2598396f283a394b4de02fb1ece0fe53b67a898cc4"
+    },
+    {
+      "case": "missing_required:complex.subtract",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:complex.subtract",
+      "passed": true,
+      "output_sha256": "fde197070640d255d7256cfe3a7ed572e7910f8ac28ad1c04aac49569b8b4343"
+    },
+    {
+      "case": "missing_required:coordinate_geometry.distance",
+      "passed": true,
+      "output_sha256": "4e1a4950165b49cd1d75fbc3d5b0ad5f4dbe5350e7da1e690c9454c6dcadefa0"
+    },
+    {
+      "case": "field_set_only_acceptance:coordinate_geometry.distance",
+      "passed": true,
+      "output_sha256": "e3f266a47993720bed94d4bcc0709dafc40b9abdda1e82b7f71eb4731eb783d4"
+    },
+    {
+      "case": "missing_required:coordinate_geometry.midpoint",
+      "passed": true,
+      "output_sha256": "4e1a4950165b49cd1d75fbc3d5b0ad5f4dbe5350e7da1e690c9454c6dcadefa0"
+    },
+    {
+      "case": "field_set_only_acceptance:coordinate_geometry.midpoint",
+      "passed": true,
+      "output_sha256": "4edb38d845d4367fe8a3e1abb44653ecffae95c5f15429240bca8ce637b55ecc"
+    },
+    {
+      "case": "missing_required:coordinate_geometry.slope",
+      "passed": true,
+      "output_sha256": "4e1a4950165b49cd1d75fbc3d5b0ad5f4dbe5350e7da1e690c9454c6dcadefa0"
+    },
+    {
+      "case": "field_set_only_acceptance:coordinate_geometry.slope",
+      "passed": true,
+      "output_sha256": "594215a00aba202f56b97738db738c7b5c7da43de13004a85899b3b9e0f6a2fb"
+    },
+    {
+      "case": "missing_required:differential_equations.solve_linear_ode",
+      "passed": true,
+      "output_sha256": "a273733c35b16b4e4bcc9a03b4245c7de8c4b024a03eb32d4f19eeadca0a14f3"
+    },
+    {
+      "case": "field_set_only_acceptance:differential_equations.solve_linear_ode",
+      "passed": true,
+      "output_sha256": "bb9fd5d12034df8bf72bce11afb525d21bb288a08cfbe549fc67d9c8cdffb880"
+    },
+    {
+      "case": "missing_required:discrete.shortest_path",
+      "passed": true,
+      "output_sha256": "b77be3a016bc7ff97befb612ded204c9be576f7f5fdab6b088156f2d5f333231"
+    },
+    {
+      "case": "field_set_only_acceptance:discrete.shortest_path",
+      "passed": true,
+      "output_sha256": "5c6ecab5b3fa7454b108b41f47a0e4267850cc1852ffa51df272a6ef228a397d"
+    },
+    {
+      "case": "missing_required:fraction.simplify",
+      "passed": true,
+      "output_sha256": "750b4a42291e2a8176b8a19c194767a91e3282c9c8ef9d5e60c70912ecb62ec4"
+    },
+    {
+      "case": "field_set_only_acceptance:fraction.simplify",
+      "passed": true,
+      "output_sha256": "8f3f458ee3d3d54b13bca445fdac4f4131c1a4ce0c82d8cf808ed3eebd500020"
+    },
+    {
+      "case": "missing_required:geometry.area",
+      "passed": true,
+      "output_sha256": "88a5c72d00bed9e9e9d4d7f64835de1d094d8fe921b93e3b88dad971faa1de3e"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.area",
+      "passed": true,
+      "output_sha256": "3f96b2c64e5d647ac26006c2eba772169cb164b2b8b75d31f8701c6f1b0afa69"
+    },
+    {
+      "case": "missing_required:geometry.perimeter",
+      "passed": true,
+      "output_sha256": "88a5c72d00bed9e9e9d4d7f64835de1d094d8fe921b93e3b88dad971faa1de3e"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.perimeter",
+      "passed": true,
+      "output_sha256": "21ba016e1c7ae1d4561e246422b486ac977681e34938f387a3b5b50e32204e93"
+    },
+    {
+      "case": "missing_required:geometry.point_in_polygon",
+      "passed": true,
+      "output_sha256": "745db5c1c1133accdeac176da0e1afd1f934343a8acaebeea2b6484eb0b5c3c1"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.point_in_polygon",
+      "passed": true,
+      "output_sha256": "519a892476c686bfc77b4e4c57d7e6f59507cbb6dbdc56f2177557a0ce4da43c"
+    },
+    {
+      "case": "missing_required:geometry.polygon_area",
+      "passed": true,
+      "output_sha256": "745db5c1c1133accdeac176da0e1afd1f934343a8acaebeea2b6484eb0b5c3c1"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.polygon_area",
+      "passed": true,
+      "output_sha256": "e1da80a09b381beecb167d489ccfb2e6851170d4238d0ab4603f8be788bbb628"
+    },
+    {
+      "case": "missing_required:geometry.surface_area",
+      "passed": true,
+      "output_sha256": "88a5c72d00bed9e9e9d4d7f64835de1d094d8fe921b93e3b88dad971faa1de3e"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.surface_area",
+      "passed": true,
+      "output_sha256": "8504ce400694853380816d671e4a653f6504d45f40c7bb313417c74a4ed16f36"
+    },
+    {
+      "case": "missing_required:geometry.triangle_classify",
+      "passed": true,
+      "output_sha256": "026350e4d78eaae5c65eab2256148ded8f4f75c19eee8ae763eddcd0b3426f98"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.triangle_classify",
+      "passed": true,
+      "output_sha256": "e3fa4afb285fd66fe485d590bbd1c832d40dd0fb877a42e7230db0156c9a273d"
+    },
+    {
+      "case": "missing_required:geometry.volume",
+      "passed": true,
+      "output_sha256": "88a5c72d00bed9e9e9d4d7f64835de1d094d8fe921b93e3b88dad971faa1de3e"
+    },
+    {
+      "case": "field_set_only_acceptance:geometry.volume",
+      "passed": true,
+      "output_sha256": "ddbbe014d10199712dbf200c1f172484831d8233f7cb6030a78ddec68d2b42dc"
+    },
+    {
+      "case": "missing_required:graph.dijkstra",
+      "passed": true,
+      "output_sha256": "36b6c8a521bc098f5e15202e82abade2852175c6fde214acbc6d1f418377d18b"
+    },
+    {
+      "case": "field_set_only_acceptance:graph.dijkstra",
+      "passed": true,
+      "output_sha256": "a5796d9928a5ed2cc723dcdbdb518422d40e1c51f9c9f8c6724b36545b42397c"
+    },
+    {
+      "case": "missing_required:graph.maximum_flow",
+      "passed": true,
+      "output_sha256": "36b6c8a521bc098f5e15202e82abade2852175c6fde214acbc6d1f418377d18b"
+    },
+    {
+      "case": "field_set_only_acceptance:graph.maximum_flow",
+      "passed": true,
+      "output_sha256": "9a5e28fbeacf28cb4d40b315a04d27a07f6b08564f597c6b889610250fa77e35"
+    },
+    {
+      "case": "missing_required:graph.minimum_spanning_tree",
+      "passed": true,
+      "output_sha256": "36b6c8a521bc098f5e15202e82abade2852175c6fde214acbc6d1f418377d18b"
+    },
+    {
+      "case": "field_set_only_acceptance:graph.minimum_spanning_tree",
+      "passed": true,
+      "output_sha256": "c4aee6bce1f66a669b1ac9f37cb67b2e73d2f076c8c6f913eb8d2bb006422922"
+    },
+    {
+      "case": "missing_required:graph.strongly_connected_components",
+      "passed": true,
+      "output_sha256": "36b6c8a521bc098f5e15202e82abade2852175c6fde214acbc6d1f418377d18b"
+    },
+    {
+      "case": "field_set_only_acceptance:graph.strongly_connected_components",
+      "passed": true,
+      "output_sha256": "d6ac1373033d619e295611f92d3115627d251ec4ee3a057481b606d59e080cb1"
+    },
+    {
+      "case": "missing_required:graph.topological_sort",
+      "passed": true,
+      "output_sha256": "36b6c8a521bc098f5e15202e82abade2852175c6fde214acbc6d1f418377d18b"
+    },
+    {
+      "case": "field_set_only_acceptance:graph.topological_sort",
+      "passed": true,
+      "output_sha256": "a765fa3ced9cbd67176327ed163299440e151e74950f2c778a5aca5bac6e7e4d"
+    },
+    {
+      "case": "missing_required:linear_algebra.characteristic_polynomial",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.characteristic_polynomial",
+      "passed": true,
+      "output_sha256": "a818f70059af115573bbc935774aefd504030f19d68e3bc3b320f8a6bbf70016"
+    },
+    {
+      "case": "missing_required:linear_algebra.determinant",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.determinant",
+      "passed": true,
+      "output_sha256": "90fd120ad32c04bfb0221b577752bf94a1e762c2243a4294667559af169ddf55"
+    },
+    {
+      "case": "missing_required:linear_algebra.diagonalize",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.diagonalize",
+      "passed": true,
+      "output_sha256": "6fbdcdeed48a5e6f76143f1aae8fbf7e7a017d5abc760bb63659c46ae557cce0"
+    },
+    {
+      "case": "missing_required:linear_algebra.eigenvalues",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.eigenvalues",
+      "passed": true,
+      "output_sha256": "a79913bbeea25a2ec5b48c8e8c0f1cb79a7a884a8a0d5732a61723b3daceaff1"
+    },
+    {
+      "case": "missing_required:linear_algebra.eigenvectors",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.eigenvectors",
+      "passed": true,
+      "output_sha256": "9c865806134f5cc3029121faf6e8110462b1a33a7e9fa67fbe32758b65e3eac1"
+    },
+    {
+      "case": "missing_required:linear_algebra.inverse",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.inverse",
+      "passed": true,
+      "output_sha256": "b9e8bd76378ed518fb10d22a907223f1d78cff2536ece21d1888581f90ec37d4"
+    },
+    {
+      "case": "missing_required:linear_algebra.nullspace",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.nullspace",
+      "passed": true,
+      "output_sha256": "5d4aa01c1b57f82b622b331832d2177460cedbb6b036cb0b65ecee312b1df1c5"
+    },
+    {
+      "case": "missing_required:linear_algebra.rank",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.rank",
+      "passed": true,
+      "output_sha256": "170db493e9b9aec828e10c918334f1d974a75dda81db4b8022aa3f4b06002ac4"
+    },
+    {
+      "case": "missing_required:linear_algebra.rref",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.rref",
+      "passed": true,
+      "output_sha256": "dde1aa181f89109447028c64aed3cab7089164d259abbe9b5733e191145c10ad"
+    },
+    {
+      "case": "missing_required:linear_algebra.solve_system",
+      "passed": true,
+      "output_sha256": "fca1d60fff53763d67c2bb178a426c65415a6897f8927ce19e73e13b43fbfad7"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.solve_system",
+      "passed": true,
+      "output_sha256": "ddb9479c27377df2717bc1029e68ec15de63c4ef9257d1bf8e9d31ae81058c5d"
+    },
+    {
+      "case": "missing_required:linear_algebra.trace",
+      "passed": true,
+      "output_sha256": "b4822ff08cb5bfd13916e4842b7b77666a872b57cef37055937642025c3d395a"
+    },
+    {
+      "case": "field_set_only_acceptance:linear_algebra.trace",
+      "passed": true,
+      "output_sha256": "93f1f10f4923aa533e8b22b6911cf92822c912a1f52b7ba8ce6f35f0416ba7a8"
+    },
+    {
+      "case": "missing_required:logic.truth_table",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:logic.truth_table",
+      "passed": true,
+      "output_sha256": "8acf0bcb72cac4114724aae1159b05d1b4ee11141ff7281386c65bc09e6d8b5c"
+    },
+    {
+      "case": "missing_required:multivariable.critical_points",
+      "passed": true,
+      "output_sha256": "e1548cd418e53a49295125d84a175211ccdc838e03a3b6b4274e67bb90b4d005"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.critical_points",
+      "passed": true,
+      "output_sha256": "0b4fd1d9b68da97cedc5f66f6b1e2b9a250e2e36b3cc2af4c525b7b9739ffbdb"
+    },
+    {
+      "case": "missing_required:multivariable.curl",
+      "passed": true,
+      "output_sha256": "24a0e58a6590e059df49e97ef25b1740285198a53e6fa29c2d791f48dfaabcb8"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.curl",
+      "passed": true,
+      "output_sha256": "a362f158627b939245e76e1c8044d5769fdf7996e9d1422ecb4c775e73716993"
+    },
+    {
+      "case": "missing_required:multivariable.divergence",
+      "passed": true,
+      "output_sha256": "24a0e58a6590e059df49e97ef25b1740285198a53e6fa29c2d791f48dfaabcb8"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.divergence",
+      "passed": true,
+      "output_sha256": "7b69a1113a9c2a3b435c9780d970aa4bc51aa2b54dd59058c7305593a47667ef"
+    },
+    {
+      "case": "missing_required:multivariable.double_integral",
+      "passed": true,
+      "output_sha256": "ad17f2cb58554b36c47aedae57bdc239bca11bfd5db988ff93fdb43a1bb80a05"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.double_integral",
+      "passed": true,
+      "output_sha256": "037662dbfde5c8d47f1964bb73607d56a8a8b6b9ca531fe9e5d0691a1642e6f9"
+    },
+    {
+      "case": "missing_required:multivariable.gradient",
+      "passed": true,
+      "output_sha256": "e1548cd418e53a49295125d84a175211ccdc838e03a3b6b4274e67bb90b4d005"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.gradient",
+      "passed": true,
+      "output_sha256": "0476e893ed75608f8e484cca9058adf610895ca2c2b31d20a1848eb26511513e"
+    },
+    {
+      "case": "missing_required:multivariable.hessian",
+      "passed": true,
+      "output_sha256": "e1548cd418e53a49295125d84a175211ccdc838e03a3b6b4274e67bb90b4d005"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.hessian",
+      "passed": true,
+      "output_sha256": "842198b943cf09d385621fb1537bbf79352375f5df686d723f768a816d676421"
+    },
+    {
+      "case": "missing_required:multivariable.jacobian",
+      "passed": true,
+      "output_sha256": "bd2444a7e31ef78d7dcc70afe85bbdf8f33d26936511c757cef97bd419804559"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.jacobian",
+      "passed": true,
+      "output_sha256": "744656cf653302cabb8a2deca844299b15ec839a7623bb5fa5c4fa39d6cfef11"
+    },
+    {
+      "case": "missing_required:multivariable.laplacian",
+      "passed": true,
+      "output_sha256": "e1548cd418e53a49295125d84a175211ccdc838e03a3b6b4274e67bb90b4d005"
+    },
+    {
+      "case": "field_set_only_acceptance:multivariable.laplacian",
+      "passed": true,
+      "output_sha256": "a3bfb531e956aeacc75149a5e5c7f7873cc083eacdfb4d8049c09d299074be4e"
+    },
+    {
+      "case": "missing_required:number_theory.chinese_remainder",
+      "passed": true,
+      "output_sha256": "dc1f497ce81949b18d6472dea9567441cb568a70f0cceae06098cbfcaaf46a4f"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.chinese_remainder",
+      "passed": true,
+      "output_sha256": "d79a337f55ba931f7058080fc48357685acdddf95cfdb54dff8b4bd95f534b75"
+    },
+    {
+      "case": "missing_required:number_theory.chinese_remainder_general",
+      "passed": true,
+      "output_sha256": "dc1f497ce81949b18d6472dea9567441cb568a70f0cceae06098cbfcaaf46a4f"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.chinese_remainder_general",
+      "passed": true,
+      "output_sha256": "4a6159f321e73c233d7e1d604142ceacd708dbfec026997f4179ac15941d4f9e"
+    },
+    {
+      "case": "missing_required:number_theory.divisors",
+      "passed": true,
+      "output_sha256": "f7e1eebfb1987ec216bd8aa144d02d4cd7349c7de913b771d1c02ce9a7e38d68"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.divisors",
+      "passed": true,
+      "output_sha256": "5f8cf5746bc946ac2c2b680c5e044f6746440c76bf2d7b36b1fc6b32ef72710a"
+    },
+    {
+      "case": "missing_required:number_theory.euler_totient",
+      "passed": true,
+      "output_sha256": "9b5b6b965c1f78369b912fc861276d0457453b42c57887827e8f0d57cf2736ff"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.euler_totient",
+      "passed": true,
+      "output_sha256": "777b08caf32e32fa9bfb8757f0f94bdf94f66417d390583264f13b17f79c6900"
+    },
+    {
+      "case": "missing_required:number_theory.factorize",
+      "passed": true,
+      "output_sha256": "f7e1eebfb1987ec216bd8aa144d02d4cd7349c7de913b771d1c02ce9a7e38d68"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.factorize",
+      "passed": true,
+      "output_sha256": "c8376f86a9cd71ec3a5cf13231a11fec581820f8c4d19a6c6bf58e3bdeb2f25f"
+    },
+    {
+      "case": "missing_required:number_theory.gcd",
+      "passed": true,
+      "output_sha256": "dde0a111c4fb58090f381145d444b334ea42d6acedd454d259f83484e4982550"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.gcd",
+      "passed": true,
+      "output_sha256": "8a4300fa4d99a62edf1b15f13bccca305d9dabee830eb86a983494fa610063be"
+    },
+    {
+      "case": "missing_required:number_theory.is_prime",
+      "passed": true,
+      "output_sha256": "f7e1eebfb1987ec216bd8aa144d02d4cd7349c7de913b771d1c02ce9a7e38d68"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.is_prime",
+      "passed": true,
+      "output_sha256": "fee6df621e4ea15d1784ae0ee22b8d48f5b7f2d1a5eb587ee3421b201e5d3358"
+    },
+    {
+      "case": "missing_required:number_theory.lcm",
+      "passed": true,
+      "output_sha256": "dde0a111c4fb58090f381145d444b334ea42d6acedd454d259f83484e4982550"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.lcm",
+      "passed": true,
+      "output_sha256": "71ff58a06bb4d3f127c92395efa534d4e9eba6aa9fb5548e8baf3bde62dcf056"
+    },
+    {
+      "case": "missing_required:number_theory.miller_rabin_64",
+      "passed": true,
+      "output_sha256": "9b5b6b965c1f78369b912fc861276d0457453b42c57887827e8f0d57cf2736ff"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.miller_rabin_64",
+      "passed": true,
+      "output_sha256": "c27ddcffc81b43f36576abe3f65b92923b192f4975e397d6e9c9a01a29045d41"
+    },
+    {
+      "case": "missing_required:number_theory.mobius",
+      "passed": true,
+      "output_sha256": "9b5b6b965c1f78369b912fc861276d0457453b42c57887827e8f0d57cf2736ff"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.mobius",
+      "passed": true,
+      "output_sha256": "cdea97bf80bf9b7c2f92b872bd0f256cb5bd58c761070571a83df5fe2f20b71c"
+    },
+    {
+      "case": "missing_required:number_theory.modular_inverse",
+      "passed": true,
+      "output_sha256": "39e84d5c6309c7e4ada2bbb29d7576cc1b71fb8529a01cd3a26645cfc1a285d7"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.modular_inverse",
+      "passed": true,
+      "output_sha256": "9ecba8784b5c059fa922fe91b44b0e14e7880883e685d61400372500d98dc850"
+    },
+    {
+      "case": "missing_required:number_theory.modular_power",
+      "passed": true,
+      "output_sha256": "b6dae41883f7c76538a4f25d0b47dc269510005bcf7beeb84438a1976b9dd5b8"
+    },
+    {
+      "case": "field_set_only_acceptance:number_theory.modular_power",
+      "passed": true,
+      "output_sha256": "7d6b289e21b565315434c4493242dd8e347038546561cb4201ce0c443f747f21"
+    },
+    {
+      "case": "missing_required:numerical.adaptive_simpson_integral",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.adaptive_simpson_integral",
+      "passed": true,
+      "output_sha256": "b9e68800458f124f9350066a2375dc6279adcb830127a855677c556d8b5fce25"
+    },
+    {
+      "case": "missing_required:numerical.bisection",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.bisection",
+      "passed": true,
+      "output_sha256": "5cb57908eb5f0bb0e80fd3e0f72592d0c285db009d65960c5ce7d69ae965e2f1"
+    },
+    {
+      "case": "missing_required:numerical.linear_solve",
+      "passed": true,
+      "output_sha256": "fca1d60fff53763d67c2bb178a426c65415a6897f8927ce19e73e13b43fbfad7"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.linear_solve",
+      "passed": true,
+      "output_sha256": "95a0fa71742ad8a8955a513c1ba7ec27e8b664fd26385b4e48d6f63561aa153e"
+    },
+    {
+      "case": "missing_required:numerical.newton",
+      "passed": true,
+      "output_sha256": "a8443e8237389dbb5ec236bbcb2f40478eadf3d540fd36d74a80bd637a0c8a64"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.newton",
+      "passed": true,
+      "output_sha256": "1e89d8d86ca830f151f7b88b08e61bb35cb3baa2be6e8e0489be09f734b3dbb9"
+    },
+    {
+      "case": "missing_required:numerical.newton_system",
+      "passed": true,
+      "output_sha256": "3d78fd09e88f107037e65cb868eae5ad7fcb41549e4ad8df44d6bda632b0b99f"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.newton_system",
+      "passed": true,
+      "output_sha256": "3309a22d867799f9a822a2aa1d66a42e4fe830bcf18ac05ec154c6f200a031c6"
+    },
+    {
+      "case": "missing_required:numerical.rk4_ivp",
+      "passed": true,
+      "output_sha256": "39a5e221e081febb93f63197c2ec8699e4675e9083f1ab60b59ed0c86e8b4e39"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.rk4_ivp",
+      "passed": true,
+      "output_sha256": "b8111cce9f6bd5bab706341db0151e5cdc7c350abf734617504654ae474bcbf6"
+    },
+    {
+      "case": "missing_required:numerical.simpson_integral",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.simpson_integral",
+      "passed": true,
+      "output_sha256": "422d7c661ddedea74f291b394e7a53634c6b3092d3893eba73193206f8b16722"
+    },
+    {
+      "case": "missing_required:numerical.trapezoid_integral",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:numerical.trapezoid_integral",
+      "passed": true,
+      "output_sha256": "b6562ca2996e4f0d781211bc9d8ad83590b4c5bee782a59a51b8860a85fb8b40"
+    },
+    {
+      "case": "missing_required:optimization.maximize_interval",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:optimization.maximize_interval",
+      "passed": true,
+      "output_sha256": "fad9c1ea0e54b73d4c5f38b1bf931be07a8ebd6adf13089a45b2963355cf26c2"
+    },
+    {
+      "case": "missing_required:optimization.minimize_interval",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:optimization.minimize_interval",
+      "passed": true,
+      "output_sha256": "ed83098dc134e49d7327ee2ba5046951a96515d7c2605a0dc34ebac0f58e86c5"
+    },
+    {
+      "case": "missing_required:optimization.stationary_points",
+      "passed": true,
+      "output_sha256": "14b8ab29ba946234dfe2326b2760f5e2e21a749fad4e07dbc0fd34c3f709ce75"
+    },
+    {
+      "case": "field_set_only_acceptance:optimization.stationary_points",
+      "passed": true,
+      "output_sha256": "57332c79516eae48068240ae8bf081cc07c2440bd17d52d8aa92f96304612b41"
+    },
+    {
+      "case": "missing_required:percentage.change",
+      "passed": true,
+      "output_sha256": "6672b6b94d2245bba905464fa842cbaa847482a41f419ae8e61e567fb92cecac"
+    },
+    {
+      "case": "field_set_only_acceptance:percentage.change",
+      "passed": true,
+      "output_sha256": "e60975252b2c31d2f44f0cb7393603ac5332de4461397bf78e06f739b5870521"
+    },
+    {
+      "case": "missing_required:percentage.of",
+      "passed": true,
+      "output_sha256": "786740be01cd7a5eddce85b481b9ef24d12cda9a6273f9da547643f69a59ed8c"
+    },
+    {
+      "case": "field_set_only_acceptance:percentage.of",
+      "passed": true,
+      "output_sha256": "1ab7dc629062adcd0e2428485e74c8b7126585f50050d170a61dae5f23b689c3"
+    },
+    {
+      "case": "missing_required:probability.classical",
+      "passed": true,
+      "output_sha256": "703264a7f94ec0e1ff4ff9fd603b1036ceffc5054a9d27e7d8b38166ef82f6c5"
+    },
+    {
+      "case": "field_set_only_acceptance:probability.classical",
+      "passed": true,
+      "output_sha256": "ab3b84102161598119c58931fa4ac35e0029c8abc5cd181b1bb1ff05c046a3be"
+    },
+    {
+      "case": "missing_required:probability.complement",
+      "passed": true,
+      "output_sha256": "12e4d3fab33687e0be464756f5c65d05640477874ca93d8e29c3045328df131f"
+    },
+    {
+      "case": "field_set_only_acceptance:probability.complement",
+      "passed": true,
+      "output_sha256": "a6c9b433982c6ebad12e3ca61240f20215fb968717752666add141d08f45d81c"
+    },
+    {
+      "case": "missing_required:probability.conditional",
+      "passed": true,
+      "output_sha256": "14a9baaefef6f845c3adf3e00beee8468037fb347ccc87aa225d6d2b8c701451"
+    },
+    {
+      "case": "field_set_only_acceptance:probability.conditional",
+      "passed": true,
+      "output_sha256": "a9cdd31e33542a04f09daf2501b0d3e16e86c778c24f4271cf2c863fdf641c1b"
+    },
+    {
+      "case": "missing_required:probability.distribution_summary",
+      "passed": true,
+      "output_sha256": "7e730c519836166b33b9ca9b9ea2a6069139c6cb6409e19c3c9e31dc82f3350a"
+    },
+    {
+      "case": "field_set_only_acceptance:probability.distribution_summary",
+      "passed": true,
+      "output_sha256": "d5752d25654be135e2bd4d38d909613aa10aeb94a8f4deeb1bcc04812191a939"
+    },
+    {
+      "case": "missing_required:probability.independent_product",
+      "passed": true,
+      "output_sha256": "745c61920353f0976b2e64ef35b75fcb19df63758275bc4920be262953a3aabc"
+    },
+    {
+      "case": "field_set_only_acceptance:probability.independent_product",
+      "passed": true,
+      "output_sha256": "8ff747c261f49d6d62821d70929765d3e4e83ee67f58efe29f7e3ab9694d1ae9"
+    },
+    {
+      "case": "missing_required:probability.union",
+      "passed": true,
+      "output_sha256": "90feb852d3c07a6963edfbf6190c1690ddc83a29b97f0e4eff750877a9853c34"
+    },
+    {
+      "case": "field_set_only_acceptance:probability.union",
+      "passed": true,
+      "output_sha256": "9ab425bd236f6d547b84d215bb471875b06767e9c67121de1f91d7cbb698abda"
+    },
+    {
+      "case": "missing_required:proof.verify_identity",
+      "passed": true,
+      "output_sha256": "a6b8871e087b6f8f0a2c26016532926ba12637adaa4461eb7969cf07fc8449f9"
+    },
+    {
+      "case": "field_set_only_acceptance:proof.verify_identity",
+      "passed": true,
+      "output_sha256": "6aba86fba13bee551d2007c5196d8c78b2f7101c121ae11e4707b0af64cfadc7"
+    },
+    {
+      "case": "missing_required:ratio.simplify",
+      "passed": true,
+      "output_sha256": "dde0a111c4fb58090f381145d444b334ea42d6acedd454d259f83484e4982550"
+    },
+    {
+      "case": "field_set_only_acceptance:ratio.simplify",
+      "passed": true,
+      "output_sha256": "da36787b7bebf29acd2a4513b95cf82851fe080afcfd5752fa3eda99ed572dbe"
+    },
+    {
+      "case": "missing_required:ratio.split",
+      "passed": true,
+      "output_sha256": "f66cade1cba683a44cae89f6fd7044bc363ac6b2e75405745a09cfb3589638b7"
+    },
+    {
+      "case": "field_set_only_acceptance:ratio.split",
+      "passed": true,
+      "output_sha256": "df2129ea024193e36aa0bf130e7650a6b4bb810f08f4368938f861a77716a64f"
+    },
+    {
+      "case": "missing_required:school.evaluate_function",
+      "passed": true,
+      "output_sha256": "aa439f59dcfb9a2f713e9f5ccdf36da6f78d48db9cb9b1334a4fc15570972ec4"
+    },
+    {
+      "case": "field_set_only_acceptance:school.evaluate_function",
+      "passed": true,
+      "output_sha256": "148d50b6cc6bb7dbe409db31f440366399ccccdd618eda4a0b9bf9499690751d"
+    },
+    {
+      "case": "missing_required:school.function_domain",
+      "passed": true,
+      "output_sha256": "14b8ab29ba946234dfe2326b2760f5e2e21a749fad4e07dbc0fd34c3f709ce75"
+    },
+    {
+      "case": "field_set_only_acceptance:school.function_domain",
+      "passed": true,
+      "output_sha256": "880aa31628f6e19cfb05f4cf0ec2ab73c64d4ffa345699c4d797c5e80d0e869d"
+    },
+    {
+      "case": "missing_required:school.function_range",
+      "passed": true,
+      "output_sha256": "14b8ab29ba946234dfe2326b2760f5e2e21a749fad4e07dbc0fd34c3f709ce75"
+    },
+    {
+      "case": "field_set_only_acceptance:school.function_range",
+      "passed": true,
+      "output_sha256": "1b1cdd85f7d3b06a72dc32d56e05167b1e80db47a15c9585d57fa9a69664811d"
+    },
+    {
+      "case": "missing_required:school.solve_equation",
+      "passed": true,
+      "output_sha256": "caa75d8cb52e11ae8bf88c7e2769550f95b721259bf01eee55c100a86e4d4973"
+    },
+    {
+      "case": "field_set_only_acceptance:school.solve_equation",
+      "passed": true,
+      "output_sha256": "7fd821d96888f472f6d155fe0175be8eb921efc56403f5f0639b177ab05e4ce8"
+    },
+    {
+      "case": "missing_required:school.solve_inequality",
+      "passed": true,
+      "output_sha256": "06a32dc3dc7fcd39e0e689d45c631496496d7259ca60baf845f536ea7b74403b"
+    },
+    {
+      "case": "field_set_only_acceptance:school.solve_inequality",
+      "passed": true,
+      "output_sha256": "e0523d3fee3d500b343dfe58255ead4df3ff9dbf0cc0924296330bb903b51059"
+    },
+    {
+      "case": "missing_required:school.solve_system",
+      "passed": true,
+      "output_sha256": "7beb1c7612b74ee344c3627240538c2375a68f700494f969e89797b84579b93c"
+    },
+    {
+      "case": "field_set_only_acceptance:school.solve_system",
+      "passed": true,
+      "output_sha256": "db65d3f473ed25dc751be2315fdb66d302070b7f7b16eea066e46e5e719042ef"
+    },
+    {
+      "case": "missing_required:sequences.arithmetic",
+      "passed": true,
+      "output_sha256": "0629332a2800487ef4d3e6fa0c971bb5595f66be8602f9e8d7305d79f2623501"
+    },
+    {
+      "case": "field_set_only_acceptance:sequences.arithmetic",
+      "passed": true,
+      "output_sha256": "66b75468a6e42a0aad3fe454dae3e3ee331090e820d39f7a5d852bd494e8be07"
+    },
+    {
+      "case": "missing_required:sequences.geometric",
+      "passed": true,
+      "output_sha256": "00be1177515b25f3055c28f1d5200d9c30d88330745d529f9b3c59bdb4232cb6"
+    },
+    {
+      "case": "field_set_only_acceptance:sequences.geometric",
+      "passed": true,
+      "output_sha256": "f8b8c28dc8773cbb25b3025a0ab4212199562a0dbe963a0681442c271cffa579"
+    },
+    {
+      "case": "missing_required:statistics.correlation",
+      "passed": true,
+      "output_sha256": "9aa93981117f7b3f6997c2a18ce58827aa737f683109584410ed20788a72ef2c"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.correlation",
+      "passed": true,
+      "output_sha256": "4634b2e6a42afde49092f94dab92c7833a0f2723fdc90cc935817434a8981417"
+    },
+    {
+      "case": "missing_required:statistics.covariance",
+      "passed": true,
+      "output_sha256": "9aa93981117f7b3f6997c2a18ce58827aa737f683109584410ed20788a72ef2c"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.covariance",
+      "passed": true,
+      "output_sha256": "891c14a34d51449b143e31338286c4056b714d9b582cf9d5bb66b6e823658df7"
+    },
+    {
+      "case": "missing_required:statistics.describe",
+      "passed": true,
+      "output_sha256": "dde0a111c4fb58090f381145d444b334ea42d6acedd454d259f83484e4982550"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.describe",
+      "passed": true,
+      "output_sha256": "0168bdd2d10989f6df54f78557b74a773df5c4883fba4986b3a8f8040866dd1c"
+    },
+    {
+      "case": "missing_required:statistics.linear_regression",
+      "passed": true,
+      "output_sha256": "9aa93981117f7b3f6997c2a18ce58827aa737f683109584410ed20788a72ef2c"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.linear_regression",
+      "passed": true,
+      "output_sha256": "9a95bba56fcf0d65a6138242469c2d1048c9ae2348c1c1e8ca3674fc569d615b"
+    },
+    {
+      "case": "missing_required:statistics.mean_t_interval",
+      "passed": true,
+      "output_sha256": "b48f0fa0478199fb9bc331f663c7b65225f646139899b8c0f6a5abfafad7c797"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.mean_t_interval",
+      "passed": true,
+      "output_sha256": "82960d905e7fcbde273b18d55d4273941014d2b4631dc355afddf97ba62c8079"
+    },
+    {
+      "case": "missing_required:statistics.mean_z_interval",
+      "passed": true,
+      "output_sha256": "28da2afd29642df61ef444b6551900519fdb1b4471c83a4507166e9c5378b859"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.mean_z_interval",
+      "passed": true,
+      "output_sha256": "dd88ac7703299bb797ce291752423bdc7a7edf92a1ca0018ca47eae72f0f7818"
+    },
+    {
+      "case": "missing_required:statistics.one_sample_t_test",
+      "passed": true,
+      "output_sha256": "e53385d7089bc87a0f269e5635671bf76bc8b51d848a3d01a5d832a51351ec8d"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.one_sample_t_test",
+      "passed": true,
+      "output_sha256": "8838281aa1253be8a38ceb0b27295ea469ab801360ffe28873ce2d1729802c30"
+    },
+    {
+      "case": "missing_required:statistics.one_sample_z_test",
+      "passed": true,
+      "output_sha256": "e29d944a6cb0af9ec337197bfcd60a643f76299f360ff88e2b639f868fb650e7"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.one_sample_z_test",
+      "passed": true,
+      "output_sha256": "5eb613e8723a655dccdfe0f0ba563e676210a1f27e3325020c826c44db6db454"
+    },
+    {
+      "case": "missing_required:statistics.proportion_wilson_interval",
+      "passed": true,
+      "output_sha256": "b46d2bec63bb39522d58ddffe781c1702ed0910d2362171f40bfbe9b839b6c59"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.proportion_wilson_interval",
+      "passed": true,
+      "output_sha256": "5972f46c6743bfa87c6debf398f7ffc1114dbae442127648bace260e1b14bdee"
+    },
+    {
+      "case": "missing_required:statistics.welch_t_test",
+      "passed": true,
+      "output_sha256": "4387902e3037e91ed05ce992a8a2b06b5c302371a44060dc83e5acb906c9edb9"
+    },
+    {
+      "case": "field_set_only_acceptance:statistics.welch_t_test",
+      "passed": true,
+      "output_sha256": "e82dbe6d16dd92f095af4666f0e44f6b46804eadc831dd1e2a4fed1f0fa91058"
+    },
+    {
+      "case": "missing_required:symbolic.apart",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:symbolic.apart",
+      "passed": true,
+      "output_sha256": "fe6d0b30df6634c17d49d1adc2230843b090a488186a25328d139d053a8414f4"
+    },
+    {
+      "case": "missing_required:symbolic.cancel",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:symbolic.cancel",
+      "passed": true,
+      "output_sha256": "6331749eb86cbda1830c2c6c581ac78dbab1ec51c5bd71a42d76dfe953de009c"
+    },
+    {
+      "case": "missing_required:symbolic.expand",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:symbolic.expand",
+      "passed": true,
+      "output_sha256": "39c1cf2d7f5b74aabf9c03f472c5ea92f183418b809de25133e4ed9376b883d6"
+    },
+    {
+      "case": "missing_required:symbolic.factor",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:symbolic.factor",
+      "passed": true,
+      "output_sha256": "bfd4068d924ccf1b2dce99ce1ab28e2f8101a1f94308943f9682ceecd46df149"
+    },
+    {
+      "case": "missing_required:symbolic.simplify",
+      "passed": true,
+      "output_sha256": "4ffa00580f51e3bf8854a1fdb6b3e32beff6aff250c932db82c3345b4f04a31d"
+    },
+    {
+      "case": "field_set_only_acceptance:symbolic.simplify",
+      "passed": true,
+      "output_sha256": "a9e6450f97945215998363efc7584e729d4e1a677e7ecd0bd5338a2bc10bad2f"
+    },
+    {
+      "case": "missing_required:trigonometry.special_angle",
+      "passed": true,
+      "output_sha256": "23332907eef85f21492d3c6b3458513e02531bdb4f16e4b4106263a0704919e4"
+    },
+    {
+      "case": "field_set_only_acceptance:trigonometry.special_angle",
+      "passed": true,
+      "output_sha256": "edb7e0b5560e46c0555b4616640b64e74981b1cadcaf9b30be22fba0dc39d2d9"
+    },
+    {
+      "case": "missing_required:vectors.add",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:vectors.add",
+      "passed": true,
+      "output_sha256": "e982542e42575fa9eb06047417e5157dc63f6bfed1bc735a18a6858916fc9a86"
+    },
+    {
+      "case": "missing_required:vectors.cross",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:vectors.cross",
+      "passed": true,
+      "output_sha256": "8eb1fc05e9fcdc9b5c244cc1fc49428024b6c81eee69e8ef594dc4a50f48279f"
+    },
+    {
+      "case": "missing_required:vectors.dot",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:vectors.dot",
+      "passed": true,
+      "output_sha256": "bd05ab06fe41bc37f4bad71a6dec7f7b5a5e867958bebe4904a966a732ddaf80"
+    },
+    {
+      "case": "missing_required:vectors.magnitude",
+      "passed": true,
+      "output_sha256": "849cf9421e372c7ebf8de576c023fc8a51787ffedad6be0960d866ce365bba30"
+    },
+    {
+      "case": "field_set_only_acceptance:vectors.magnitude",
+      "passed": true,
+      "output_sha256": "ece1ab10a1fed6305fca5fb627136a0bd3de7ab5ef820f746d4956add93f648b"
+    },
+    {
+      "case": "missing_required:vectors.subtract",
+      "passed": true,
+      "output_sha256": "33c2359f00dddff25dd870c66af705026663f095dc99314342b4253841a0d94b"
+    },
+    {
+      "case": "field_set_only_acceptance:vectors.subtract",
+      "passed": true,
+      "output_sha256": "240564b483a70be1af971174ab2582bbaaecae0ed427952b642ff3c96c6e9be3"
+    },
+    {
+      "case": "missing_required:visualization.sample_function_2d",
+      "passed": true,
+      "output_sha256": "cb9241585e04ee2c0834e034a6871ad19577bad00934e4174ef7f6d56554b7e6"
+    },
+    {
+      "case": "field_set_only_acceptance:visualization.sample_function_2d",
+      "passed": true,
+      "output_sha256": "b80cca479c5f29f5f91e1e0bfe37ad6f62db1d553069d695af674dbbb68819d8"
+    },
+    {
+      "case": "determinism:identical_request",
+      "passed": true,
+      "output_sha256": "c2dd56d24fa9667e42f1e4721e79ad491afbe64a413dbd11ebbb7be68f6d1a7b"
+    },
+    {
+      "case": "redaction:unknown_key_and_value",
+      "passed": true,
+      "output_sha256": "9fea95f8ddc2e279a53714f805d0bc7f148098b42fcea6edeebdb3629f081a6d"
+    },
+    {
+      "case": "parser_rejection:1",
+      "passed": true,
+      "output_sha256": "720393baa6f6b98b7b605168467aeeec7f72b2ba28235fc0cb4a2948e642a8d4",
+      "input_sha256": "2c717b82500330d5e306e5f4a3814f32181858dc66d6c5668c209de47df7edb0"
+    },
+    {
+      "case": "parser_rejection:2",
+      "passed": true,
+      "output_sha256": "720393baa6f6b98b7b605168467aeeec7f72b2ba28235fc0cb4a2948e642a8d4",
+      "input_sha256": "84ffd85fc6c028491b6a7bc1103f6498a2393c7d17b2fbfc0e474ecdb43c38e1"
+    },
+    {
+      "case": "parser_rejection:3",
+      "passed": true,
+      "output_sha256": "720393baa6f6b98b7b605168467aeeec7f72b2ba28235fc0cb4a2948e642a8d4",
+      "input_sha256": "ed59a9fc6f0b8c125c63de6ea668f988db6e05f2b8903f52b54bdb587eb81eb4"
+    },
+    {
+      "case": "parser_rejection:4",
+      "passed": true,
+      "output_sha256": "720393baa6f6b98b7b605168467aeeec7f72b2ba28235fc0cb4a2948e642a8d4",
+      "input_sha256": "d26a154f1f4e8dd053ac47f95ea2643786cca2161f6a2a61c0170c6246d5f6d9"
+    },
+    {
+      "case": "parser_rejection:5",
+      "passed": true,
+      "output_sha256": "720393baa6f6b98b7b605168467aeeec7f72b2ba28235fc0cb4a2948e642a8d4",
+      "input_sha256": "9c0181da61b1336a5b6d4954e9e173154a4a27a99a8612fb20db0772e3bab43b"
+    },
+    {
+      "case": "parser_rejection:6",
+      "passed": true,
+      "output_sha256": "720393baa6f6b98b7b605168467aeeec7f72b2ba28235fc0cb4a2948e642a8d4",
+      "input_sha256": "e23f764c6aea896ab48cba8784e07ed10f6f2a950cf73870c90be121c93cae84"
+    },
+    {
+      "case": "budget:too_many_fields",
+      "passed": true,
+      "output_sha256": "160f281c8ce99965d4ff48567ddbf4886b84c48828e977312c70f592a602e821"
+    }
+  ],
+  "failures": [],
+  "status": "PASS",
+  "scope_qualifier": "structural field-name contract preview only; not value/schema semantic validation, solver correctness, verifier correctness, third-party review, or production deployment",
+  "explicit_not_run": [
+    "json_value_type_validation",
+    "value_range_and_semantic_validation",
+    "solver_execution",
+    "independent_verifier_execution",
+    "independent_external_review"
+  ]
+}

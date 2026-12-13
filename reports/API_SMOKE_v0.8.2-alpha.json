@@ -1,0 +1,304 @@
+{
+  "report_id": "FAHMYAR-API-SMOKE-0.8.2-alpha",
+  "product_version": "0.8.2-alpha",
+  "operation_count": 126,
+  "operation_contract_count": 126,
+  "check_count": 18,
+  "pass_count": 18,
+  "fail_count": 0,
+  "checks": [
+    {
+      "check": "GET /api/health",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "eb61863a2f79a4972a60619d0000cb3c88f68bc53a4d87d5a6289b0954cbec45",
+      "detail": {
+        "product_version": "0.8.2-alpha",
+        "math_operations": 126
+      }
+    },
+    {
+      "check": "GET /api/math/capabilities",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "1512694a51e0881ebddf09d95ac14297c20578bd04f4afe7b5cb0ea3adbaac17",
+      "detail": {
+        "operation_count": 126,
+        "phase_counts": {
+          "A": 0,
+          "B": 64,
+          "C": 28,
+          "D": 19,
+          "E": 14,
+          "F": 1
+        }
+      }
+    },
+    {
+      "check": "GET /api/math/operations",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "6590554f00bcc5c341aa4650a5d4284a32e6a05561bca9c1fb1181ec1c525cd6",
+      "detail": {
+        "count": 126
+      }
+    },
+    {
+      "check": "GET /api/ops/preflight reflects installed dependency floors",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "51489fcc8ea97a937e9b1e35c717523edcba0c87a80817537444d654002335f2",
+      "detail": {
+        "overall_status": "FAIL",
+        "dependency_security_status": "FAIL",
+        "expected_dependency_status": "FAIL",
+        "observed_versions": {
+          "fastapi": "0.128.2",
+          "pydantic": "2.13.5"
+        },
+        "minimum_versions": {
+          "fastapi": "0.163.2",
+          "pydantic": "2.14.2"
+        }
+      }
+    },
+    {
+      "check": "POST /api/math/plan missing fields fails closed",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "f85bfd7db9fb41db572ac337ff920563bafbded7dc93be071a7b9253bb415755",
+      "detail": {
+        "planner_status": "invalid_input",
+        "code": "operation_input_contract_mismatch"
+      }
+    },
+    {
+      "check": "POST /api/math/plan field-set only",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "7e768f8046d85559ebb6d0a6bac825756aa1d357354093e19823678425ebd96f",
+      "detail": {
+        "planner_status": "planned",
+        "solver_execution": "NOT_RUN"
+      }
+    },
+    {
+      "check": "POST /api/math/solve arithmetic smoke",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "7944f15e95853a37905b2d8c3f580d16fa83e627662eb71d249de7e5fb10d402",
+      "detail": {
+        "solve_status": "solved"
+      }
+    },
+    {
+      "check": "GET /api/learning/skills",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "ddd12b64613afab762876639005b1aa8dcf8ef3c7929d58ffdb84bc7dbce1e6d",
+      "detail": {
+        "skills": 5
+      }
+    },
+    {
+      "check": "GET /",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "e38c94a77785702af8abca452f179e078209370ca0ea730824b28c7dc700fb86",
+      "detail": {
+        "bytes": 29532
+      }
+    },
+    {
+      "check": "GET /static/app.js",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "61134da26f167f49d0491580b63c6415672198257c76ccc4f3edb5f98c0f18e6",
+      "detail": {
+        "bytes": 52675
+      }
+    },
+    {
+      "check": "GET /static/style.css",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "b5271b92bb31d45968761c59da0d5a3f2f1d883dd4fa9b9341b897d3395b6cdf",
+      "detail": {
+        "bytes": 16302
+      }
+    },
+    {
+      "check": "GET /docs disabled",
+      "status": "PASS",
+      "http_status": 404,
+      "response_sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "detail": {
+        "expected": "404"
+      }
+    },
+    {
+      "check": "GET /openapi.json disabled",
+      "status": "PASS",
+      "http_status": 404,
+      "response_sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "detail": {
+        "expected": "404"
+      }
+    },
+    {
+      "check": "GET /api/chat/capabilities provider-free",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "a3f9e67497e981f4697b0ea46527d3fa172dd8653ad6cb794e7687caed966617",
+      "detail": {
+        "provider": "none",
+        "persistence": "disabled"
+      }
+    },
+    {
+      "check": "POST /api/chat/propose no-execution",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "ed7216c9fc3a093ac6505b83c5a732632b438b45fd06a3352f7c372b9d66286d",
+      "detail": {
+        "status": "proposal_ready",
+        "requires_confirmation": true
+      }
+    },
+    {
+      "check": "POST /api/chat/execute verified equation",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "5f3a0e0b8f88fe33d96f322029e6004b7617bfa81e91b5b4ffe3c6811c50286e",
+      "detail": {
+        "pipeline_status": "verified",
+        "verification": "pass"
+      }
+    },
+    {
+      "check": "GET /api/ai/provider-status disabled",
+      "status": "PASS",
+      "http_status": 200,
+      "response_sha256": "92788f1921ecc0f41fe489ec38a40ec940b8cb8f2ef0a7a1fafff415625f1b93",
+      "detail": {
+        "status": "disabled",
+        "network_calls_enabled": false
+      }
+    },
+    {
+      "check": "API parameter surface inspection",
+      "status": "PASS",
+      "http_status": null,
+      "response_sha256": null,
+      "detail": {
+        "route_count": 16,
+        "query_header_form_declarations": 0
+      }
+    }
+  ],
+  "api_parameter_surface": [
+    {
+      "path": "/api/math/operations",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/math/capabilities",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/ops/preflight",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/learning/skills",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/learning/practice",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/learning/hint",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/learning/check",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/health",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/analyze",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/math/interpret-fa",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/math/plan",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/math/solve",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/ai/provider-status",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/chat/capabilities",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/chat/propose",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    },
+    {
+      "path": "/api/chat/execute",
+      "query_parameter_count": 0,
+      "header_parameter_count": 0,
+      "form_parameter_count": 0
+    }
+  ],
+  "observed_versions": {
+    "fastapi": "0.128.2",
+    "pydantic": "2.13.5",
+    "sympy": "1.14.0",
+    "starlette": "0.50.0"
+  },
+  "interpretation": "Local TestClient smoke only. Not patched-dependency compatibility, Cloud edge, internet-facing penetration test, or deployment proof."
+}

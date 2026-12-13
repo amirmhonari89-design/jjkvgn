@@ -1,0 +1,40 @@
+{
+  "schema": "fahmyar.g1.windows-job-object-probe.v1",
+  "platform": "nt",
+  "production_limits_unchanged": true,
+  "memory_probe": {
+    "status": "pass",
+    "memory_limit_enforced": true,
+    "allocated_chunks_before_stop": 7,
+    "test_memory_limit_bytes": 45858816,
+    "armed_profile": {
+      "status": "armed",
+      "baseline_committed_bytes": 12304384,
+      "test_memory_limit_bytes": 45858816,
+      "profile": {
+        "platform": "windows_job_object",
+        "cpu_seconds": 8,
+        "process_memory_bytes": 45858816,
+        "memory_enforced": true
+      }
+    }
+  },
+  "cpu_probe": {
+    "status": "fail",
+    "reason": "cpu_job_limit_not_triggered",
+    "armed_profile": {
+      "status": "armed",
+      "profile": {
+        "platform": "windows_job_object",
+        "cpu_seconds": 1,
+        "process_memory_bytes": 536870912,
+        "memory_enforced": true
+      }
+    }
+  },
+  "limitations": [
+    "Run only on native Windows; POSIX compatibility layers are not equivalent.",
+    "These are bounded test-only probes, not worst-case tests of all math operations.",
+    "A successful native probe still requires host-level load testing for deployment."
+  ]
+}

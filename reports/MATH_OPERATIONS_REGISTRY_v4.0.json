@@ -1,0 +1,902 @@
+{
+  "registry_version": "4.0",
+  "product_version": "0.5.0-alpha",
+  "engine_version": "0.5.0-alpha",
+  "count": 126,
+  "phase_counts": {
+    "A": 0,
+    "B": 64,
+    "C": 28,
+    "D": 19,
+    "E": 14,
+    "F": 1
+  },
+  "solver_mode": "closed_deterministic_registry",
+  "universal_math_claim": false,
+  "records": [
+    {
+      "operation": "algebra.inequality.solve",
+      "domain": "algebra",
+      "phase": "B",
+      "label_fa": "حل نامعادلهٔ تا درجهٔ دو",
+      "entry_sha256": "37bc96be18d3f4339d54a769bdf498c742371aa49ec84ef0e679698b0926c2f5"
+    },
+    {
+      "operation": "algebra.polynomial.derivative",
+      "domain": "calculus",
+      "phase": "B",
+      "label_fa": "مشتق چندجمله‌ای",
+      "entry_sha256": "1740b0c561d11ffda3a3b64e27c7a289f193228aeb04ecc408c42f9248b85091"
+    },
+    {
+      "operation": "algebra.polynomial.evaluate",
+      "domain": "algebra",
+      "phase": "B",
+      "label_fa": "مقداردهی چندجمله‌ای",
+      "entry_sha256": "f0579fc3b35041898b5d9142d88f05ff840c01d354fd9b3aea639f2db2d1e26e"
+    },
+    {
+      "operation": "algebra.polynomial.simplify",
+      "domain": "algebra",
+      "phase": "B",
+      "label_fa": "ساده‌سازی چندجمله‌ای",
+      "entry_sha256": "aca3be8ba6429f20742a8ea6deb7775eecfd929066e5b5eaf1df907f0494e91b"
+    },
+    {
+      "operation": "algebra.polynomial.solve",
+      "domain": "algebra",
+      "phase": "B",
+      "label_fa": "حل معادله تا درجهٔ دو",
+      "entry_sha256": "5039948f0736bc5917f90034ffd273205cfe03d607a894f5a11540e49996e67c"
+    },
+    {
+      "operation": "arithmetic.evaluate",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "محاسبهٔ عبارت عددی",
+      "entry_sha256": "00db77e31c6ea7fc69f43542c19f70aa905cd74032d840cadb024544c7a76796"
+    },
+    {
+      "operation": "arithmetic.sqrt",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "ریشهٔ دوم دقیق/تقریبی",
+      "entry_sha256": "6065f604943f8cb1277da00f3b35c6cbeaf067d2cbbe8f8f47b5b5519a0e2acd"
+    },
+    {
+      "operation": "calculus.derivative",
+      "domain": "calculus",
+      "phase": "C",
+      "label_fa": "مشتق تابع عمومی",
+      "entry_sha256": "c6647001e65e89d57de21179781ebdc8f2ec5f30747a7885cd89f200dfe51eca"
+    },
+    {
+      "operation": "calculus.integral",
+      "domain": "calculus",
+      "phase": "C",
+      "label_fa": "انتگرال نامعین/معین عمومی",
+      "entry_sha256": "fe7d83d914e9c395ce0339803397f7f84af22b5b8e759db846de5314afa068a4"
+    },
+    {
+      "operation": "calculus.limit",
+      "domain": "calculus",
+      "phase": "C",
+      "label_fa": "حد چپ، راست و دوطرفه",
+      "entry_sha256": "050a9c663c8c7828a125c34bd74fe8492a55e53b293acfecd9968afbb8d4d36c"
+    },
+    {
+      "operation": "calculus.polynomial.definite_integral",
+      "domain": "calculus",
+      "phase": "B",
+      "label_fa": "انتگرال معین چندجمله‌ای",
+      "entry_sha256": "1da8130aae068b88f6229e6d83e172cc8d6774b46ed0845b51e030d6f98056f9"
+    },
+    {
+      "operation": "calculus.polynomial.integral",
+      "domain": "calculus",
+      "phase": "B",
+      "label_fa": "انتگرال نامعین چندجمله‌ای",
+      "entry_sha256": "4a0bda4264886a6ab76974bc01c6f7bd2e693b609dff9805566bda42ac52bd23"
+    },
+    {
+      "operation": "calculus.series",
+      "domain": "calculus",
+      "phase": "C",
+      "label_fa": "بسط سری تیلور",
+      "entry_sha256": "66697772b18247bf51c9b8a3245a8e933ec88b04dd4fe3f249aee2de63e35936"
+    },
+    {
+      "operation": "combinatorics.combination",
+      "domain": "discrete_math",
+      "phase": "B",
+      "label_fa": "ترکیب",
+      "entry_sha256": "8c99bc47b67e3f89ef1436eca0340fa7acfe01649f0e7d7bfeb7cc50a1e51d44"
+    },
+    {
+      "operation": "combinatorics.factorial",
+      "domain": "discrete_math",
+      "phase": "B",
+      "label_fa": "فاکتوریل",
+      "entry_sha256": "b7c4f5d5047d92ed3097f38d3ab6fc740ae691204c966e43e2c05a1de5378ffa"
+    },
+    {
+      "operation": "combinatorics.integer_partitions",
+      "domain": "combinatorics",
+      "phase": "D",
+      "label_fa": "تعداد افرازهای صحیح",
+      "entry_sha256": "96e01ff7f833527f2281c6e9fd634045e2f728e9f0b62cddf2d619da05969892"
+    },
+    {
+      "operation": "combinatorics.permutation",
+      "domain": "discrete_math",
+      "phase": "B",
+      "label_fa": "جایگشت",
+      "entry_sha256": "33e08589cfbe9bd01e92f8c11b2ce4bb261a8fb17c2d4ba1f0e6139753d374f9"
+    },
+    {
+      "operation": "complex.add",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "جمع اعداد مختلط",
+      "entry_sha256": "66bec6bb7a5ecdceb81617f1c79c142ee8470cff2534acd98e7d9ed626da1000"
+    },
+    {
+      "operation": "complex.conjugate",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "مزدوج عدد مختلط",
+      "entry_sha256": "c9eb48d544c63e26c7405343ac0d43d391ae6cc820b809f90e608cb788f8951b"
+    },
+    {
+      "operation": "complex.divide",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "تقسیم اعداد مختلط",
+      "entry_sha256": "88028ed99e0e6d8b4a4b423f984bd28b93fba16db6d991375202e28a3bd2b0e0"
+    },
+    {
+      "operation": "complex.modulus",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "اندازهٔ عدد مختلط",
+      "entry_sha256": "36ec96edcf00330378994d10c5afcd19b89b6a055f5f1c417fd7640d0bc1161f"
+    },
+    {
+      "operation": "complex.multiply",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "ضرب اعداد مختلط",
+      "entry_sha256": "0608e5a685d4222d821240097482f76b18b225fa0ccfafe44f0574320b3b15fa"
+    },
+    {
+      "operation": "complex.power_integer",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "توان صحیح عدد مختلط",
+      "entry_sha256": "08eb09a446706a1e4ff9bf2f9a0586392c84087cb4b4624eb10c24a98ce79bac"
+    },
+    {
+      "operation": "complex.subtract",
+      "domain": "complex_numbers",
+      "phase": "B",
+      "label_fa": "تفریق اعداد مختلط",
+      "entry_sha256": "255c26a340696c26c3aa8db9a060f69870e3774486b8f68232904fa411e44993"
+    },
+    {
+      "operation": "coordinate_geometry.distance",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "فاصلهٔ دو نقطه",
+      "entry_sha256": "4362437e8687599003371d443b3af5f5558ab25bf191cdc3a52440ef3a0bd3b5"
+    },
+    {
+      "operation": "coordinate_geometry.midpoint",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "نقطهٔ میانی",
+      "entry_sha256": "6aa9949c421f387e2d9a4138bbe286aef0e90ffe1bf0005e051f8275fc71264f"
+    },
+    {
+      "operation": "coordinate_geometry.slope",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "شیب و معادلهٔ خط",
+      "entry_sha256": "4621af86777bd1aa5d3ce786cfaeefbfd35616d86cd0485341b17ae0d191d23c"
+    },
+    {
+      "operation": "differential_equations.solve_linear_ode",
+      "domain": "ordinary_differential_equations",
+      "phase": "C",
+      "label_fa": "حل ODE خطی با ضرایب تابعی",
+      "entry_sha256": "e4aa34bf65912a0a3a834733a1997dcea97ae2017b8bb02c0c5a90050c9847b9"
+    },
+    {
+      "operation": "discrete.shortest_path",
+      "domain": "graph_theory",
+      "phase": "B",
+      "label_fa": "کوتاه‌ترین مسیر در گراف کوچک",
+      "entry_sha256": "376c4bb131cd461fc746dd671b6c91df75201dc9a771ee1300ed4c899d7ea038"
+    },
+    {
+      "operation": "fraction.simplify",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "ساده‌سازی کسر",
+      "entry_sha256": "1cb64371727bbfd4f5b97ceca9fd87509f9b1db41d579b525644c200b6e97609"
+    },
+    {
+      "operation": "geometry.area",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "مساحت",
+      "entry_sha256": "ad7cb5c93f59a831867c0153193cf20aefdab999be25209066e41bf9a1234198"
+    },
+    {
+      "operation": "geometry.perimeter",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "محیط",
+      "entry_sha256": "d8472dbafd7b39e527d5a52c7337d5d042d974f83c44e2990b38e959545654cb"
+    },
+    {
+      "operation": "geometry.point_in_polygon",
+      "domain": "computational_geometry",
+      "phase": "E",
+      "label_fa": "آزمون نقطه در چندضلعی",
+      "entry_sha256": "7f73e99358f1bf7d2fd9f5ffe0c75dd6fd0da49b8b53c7e6fd953c1cd9a068ac"
+    },
+    {
+      "operation": "geometry.polygon_area",
+      "domain": "computational_geometry",
+      "phase": "E",
+      "label_fa": "مساحت دقیق چندضلعی ساده",
+      "entry_sha256": "0fd57d0d8000350a7ae3eacb02c10fcbd3b327536b89401ffac35712ba55c2ac"
+    },
+    {
+      "operation": "geometry.surface_area",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "مساحت کل سطح",
+      "entry_sha256": "4e1f5207b0eddf30fb727f91b04d4d3ac100b5bc8180453e514072974c2095e4"
+    },
+    {
+      "operation": "geometry.triangle_classify",
+      "domain": "geometry",
+      "phase": "D",
+      "label_fa": "دسته‌بندی مثلث و مساحت هرون",
+      "entry_sha256": "d71942645e7489c88ad16800ba1afb7dd4c6f39c2d8dd22712e449f76b7028a8"
+    },
+    {
+      "operation": "geometry.volume",
+      "domain": "geometry",
+      "phase": "B",
+      "label_fa": "حجم",
+      "entry_sha256": "16a01cb76470e0a95dadc62f43dc016faeeafaad4c9ae4ed9d61016b1a43e905"
+    },
+    {
+      "operation": "graph.dijkstra",
+      "domain": "graph_theory",
+      "phase": "D",
+      "label_fa": "کوتاه‌ترین مسیر جهت‌دار",
+      "entry_sha256": "089392ba9068ba80e67f98c5dfb5a23c0b4255434e4a673e46d3b04d0a5ee374"
+    },
+    {
+      "operation": "graph.maximum_flow",
+      "domain": "advanced_graph_theory",
+      "phase": "E",
+      "label_fa": "جریان بیشینه و برش کمینه",
+      "entry_sha256": "69559619c4a522a13a05b21f380f450617dad139f9525c99ebbb45dd6f767a9a"
+    },
+    {
+      "operation": "graph.minimum_spanning_tree",
+      "domain": "graph_theory",
+      "phase": "D",
+      "label_fa": "درخت پوشای کمینه / جنگل پوشا",
+      "entry_sha256": "d991411d512519a41600f0126d4a5fe3628e8bae4531da323ccff04cee6b15f7"
+    },
+    {
+      "operation": "graph.strongly_connected_components",
+      "domain": "advanced_graph_theory",
+      "phase": "E",
+      "label_fa": "مؤلفه‌های قویاً همبند",
+      "entry_sha256": "16c99981d2141f430b1bfa137be5831a8ab12e11ad6e40614b6030cb3665f727"
+    },
+    {
+      "operation": "graph.topological_sort",
+      "domain": "advanced_graph_theory",
+      "phase": "E",
+      "label_fa": "مرتب‌سازی توپولوژیک",
+      "entry_sha256": "ec5a56cdc13662eb8b3daf8fe6e8555ebbe211c52c61db3af3fb769c78234204"
+    },
+    {
+      "operation": "linear_algebra.characteristic_polynomial",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "چندجمله‌ای مشخصه",
+      "entry_sha256": "d59d3001f26c9b0ad1f1bd269c89fadaf097f3e308ad121a7ecb43df71d6dda6"
+    },
+    {
+      "operation": "linear_algebra.determinant",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "دترمینان ماتریس",
+      "entry_sha256": "93e62796238af40078ed592402c526a246a29113c2dc884fe9f54a75a0257f83"
+    },
+    {
+      "operation": "linear_algebra.diagonalize",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "قطری‌سازی ماتریس",
+      "entry_sha256": "8a27f6aeb09ca528fe30fe11ee79d99796be0ef4c66a6d315153fcda850f86cf"
+    },
+    {
+      "operation": "linear_algebra.eigenvalues",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "مقادیر ویژه",
+      "entry_sha256": "6feaa470f94fa8449cf9d7b1d14c8c335a096da53c0b0baaeb1bc51c96c2dfc7"
+    },
+    {
+      "operation": "linear_algebra.eigenvectors",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "بردارهای ویژه",
+      "entry_sha256": "f5e651321046e5834ded8f28bc69d2baa37b41541b066937ec3e5749ce67272e"
+    },
+    {
+      "operation": "linear_algebra.inverse",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "وارون ماتریس",
+      "entry_sha256": "525099f740a2953cc42249188debffda7f78f8f19f3f268bd4020c0e96518537"
+    },
+    {
+      "operation": "linear_algebra.nullspace",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "فضای پوچ",
+      "entry_sha256": "38a5f1d2c3fff66a4f563dea2ea82231bb6a464fdc4d633d7407ff0c41ee656d"
+    },
+    {
+      "operation": "linear_algebra.rank",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "رتبهٔ ماتریس",
+      "entry_sha256": "ab5da4a97558ee1c4cd2f3b16c326b5c28ebfe210dfbfcea5b19499af87c3eb1"
+    },
+    {
+      "operation": "linear_algebra.rref",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "فرم پلکانی کاهش‌یافته",
+      "entry_sha256": "c690e063975070f04099cfd5d3d5b19744d371609de39819c28f91d39c0d9dad"
+    },
+    {
+      "operation": "linear_algebra.solve_system",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "حل دستگاه خطی",
+      "entry_sha256": "dd6fb37e7b947b2eb53299a6202d0b6525615502cccf6fcd9a907fd42ace08a6"
+    },
+    {
+      "operation": "linear_algebra.trace",
+      "domain": "linear_algebra",
+      "phase": "C",
+      "label_fa": "رد ماتریس",
+      "entry_sha256": "6e94213b81187a8eb71a5d844c0e38184201731243104e335d6a3869e7c38359"
+    },
+    {
+      "operation": "logic.truth_table",
+      "domain": "propositional_logic",
+      "phase": "D",
+      "label_fa": "جدول ارزش منطق گزاره‌ها",
+      "entry_sha256": "bea05cd55de4e389d1560da34fee047ec305dfecc6121fd9df04a92e9bbb772f"
+    },
+    {
+      "operation": "multivariable.critical_points",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "نقاط بحرانی چندمتغیره",
+      "entry_sha256": "f115898ea9f1242a687362f4cf413e1a5ee4ecdf2bb8780d58677329171d2df6"
+    },
+    {
+      "operation": "multivariable.curl",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "چرخش میدان برداری",
+      "entry_sha256": "04073d10f2c217537f4792ec00d204689a79f8e526a6c7edb7410a1ec934f47d"
+    },
+    {
+      "operation": "multivariable.divergence",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "واگرایی",
+      "entry_sha256": "b84099b88b3b9dacde3b6180a548bca617a2943935b05c60766681ef72ee90c0"
+    },
+    {
+      "operation": "multivariable.double_integral",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "انتگرال دوگانهٔ مستطیلی",
+      "entry_sha256": "20e7b7f483c2575aaa70bd55458c9ae16f86b162fec94d7f3ffc8e7cbc48b1ba"
+    },
+    {
+      "operation": "multivariable.gradient",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "گرادیان",
+      "entry_sha256": "68da22bdad1656081188f1755bc37e3615ffe9d433987b45c63c6ad33bf49cf8"
+    },
+    {
+      "operation": "multivariable.hessian",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "هسین",
+      "entry_sha256": "df573d10a3ec1669c40d107f58c53c253c9ecbb61b4281227032f708d3439783"
+    },
+    {
+      "operation": "multivariable.jacobian",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "ژاکوبین",
+      "entry_sha256": "680d310e4b4845b40d182ed9c21172400ab345ce369536ca765abb4723bf6070"
+    },
+    {
+      "operation": "multivariable.laplacian",
+      "domain": "multivariable_calculus",
+      "phase": "C",
+      "label_fa": "لاپلاسین",
+      "entry_sha256": "53747bcf2bdfecacacd94046813928e7e133afb0047c873a61f8b63583136c95"
+    },
+    {
+      "operation": "number_theory.chinese_remainder",
+      "domain": "number_theory_advanced",
+      "phase": "D",
+      "label_fa": "قضیهٔ باقیماندهٔ چینی",
+      "entry_sha256": "82518b0262dde0ab916d2ffe4ac5e7750b9e5eb8ed329df52678ec4273598f11"
+    },
+    {
+      "operation": "number_theory.chinese_remainder_general",
+      "domain": "advanced_number_theory",
+      "phase": "E",
+      "label_fa": "CRT تعمیم‌یافته با سازگاری gcd",
+      "entry_sha256": "230cb1752777e730da1920dc99830764f5fc4b1f424e400811fad319f6befb34"
+    },
+    {
+      "operation": "number_theory.divisors",
+      "domain": "number_theory_advanced",
+      "phase": "D",
+      "label_fa": "فهرست مقسوم‌علیه‌ها",
+      "entry_sha256": "8741897bd133b47791aefa7eb5810862a4595440c18748cf59fe9b556019d406"
+    },
+    {
+      "operation": "number_theory.euler_totient",
+      "domain": "advanced_number_theory",
+      "phase": "E",
+      "label_fa": "تابع فی اویلر",
+      "entry_sha256": "6babb32ebf91f1904a603cf74c34d18cc4fa7c44f4f00ee744d31a7ddccf94c4"
+    },
+    {
+      "operation": "number_theory.factorize",
+      "domain": "number_theory",
+      "phase": "B",
+      "label_fa": "تجزیه به عوامل اول",
+      "entry_sha256": "bc7a4db0c4ad4a63fd07e1f1356b81f2ba50219eaedba3baf4cd6421261c3290"
+    },
+    {
+      "operation": "number_theory.gcd",
+      "domain": "number_theory",
+      "phase": "B",
+      "label_fa": "ب.م.م",
+      "entry_sha256": "7b46cae57f278ac6e7cb22d7d2518097afd42d0c54b4e4e98e5e15247155fff9"
+    },
+    {
+      "operation": "number_theory.is_prime",
+      "domain": "number_theory",
+      "phase": "B",
+      "label_fa": "آزمون اول بودن",
+      "entry_sha256": "ea3061ecfaccf9718e6ae9ff0beb283e3abc92c318a1208268f9be97b23f801c"
+    },
+    {
+      "operation": "number_theory.lcm",
+      "domain": "number_theory",
+      "phase": "B",
+      "label_fa": "ک.م.م",
+      "entry_sha256": "ab22e104315f30cfe254159c0a8e795e156d39f9372e3ecfb5f7c1e979ed03b1"
+    },
+    {
+      "operation": "number_theory.miller_rabin_64",
+      "domain": "advanced_number_theory",
+      "phase": "E",
+      "label_fa": "آزمون قطعی میلر–رابین تا ۶۴ بیت",
+      "entry_sha256": "82b5fbbdc13ec6fb2e3ef8b15c64d18d6e4cfa30889919c987f60023685dd800"
+    },
+    {
+      "operation": "number_theory.mobius",
+      "domain": "advanced_number_theory",
+      "phase": "E",
+      "label_fa": "تابع موئبیوس",
+      "entry_sha256": "aebe017d6a41bebd145100b494b7a5be47502648994dd411f8f05129e8fb14b6"
+    },
+    {
+      "operation": "number_theory.modular_inverse",
+      "domain": "number_theory_advanced",
+      "phase": "D",
+      "label_fa": "وارون پیمانه‌ای",
+      "entry_sha256": "b8a4ecb4863b281962d279266dc41809d5f48eb3882672531636591536d14e25"
+    },
+    {
+      "operation": "number_theory.modular_power",
+      "domain": "number_theory_advanced",
+      "phase": "D",
+      "label_fa": "توان‌رسانی پیمانه‌ای",
+      "entry_sha256": "3b595cc46cbefa09930381397acaee46b828e322b646a418101d1de5b96bf8a6"
+    },
+    {
+      "operation": "numerical.adaptive_simpson_integral",
+      "domain": "numerical_analysis",
+      "phase": "E",
+      "label_fa": "انتگرال‌گیری تطبیقی سیمپسون",
+      "entry_sha256": "3f805a92533aac30e2ce39b50489a3dd75b43290b57b5872dfc90d662b5a9d0d"
+    },
+    {
+      "operation": "numerical.bisection",
+      "domain": "numerical_methods",
+      "phase": "D",
+      "label_fa": "ریشه‌یابی دونیم‌سازی با بازهٔ محصور",
+      "entry_sha256": "02c6f9262e34c9d10b5cd6424f1deac5175003ed0a198f028f809e106cb67776"
+    },
+    {
+      "operation": "numerical.linear_solve",
+      "domain": "numerical_linear_algebra",
+      "phase": "E",
+      "label_fa": "حل عددی دستگاه خطی با pivoting",
+      "entry_sha256": "b1cd93f9c210adc94e7fa1a620c9a27f5d5a43e9f2adf82c6db64e1d9dde7d5d"
+    },
+    {
+      "operation": "numerical.newton",
+      "domain": "numerical_methods",
+      "phase": "D",
+      "label_fa": "ریشه‌یابی نیوتن یک‌متغیره",
+      "entry_sha256": "dd0ac4b4435fc30f731b25ea1c88d5dd9f2ad05ebd083dfd3eb052f485e8292a"
+    },
+    {
+      "operation": "numerical.newton_system",
+      "domain": "numerical_methods",
+      "phase": "D",
+      "label_fa": "حل عددی دستگاه غیرخطی ۲ یا ۳ متغیره",
+      "entry_sha256": "52487f609e02b3c7f90f6017df937ecdf161869d5e1f20b381a4ed72b7b32c27"
+    },
+    {
+      "operation": "numerical.rk4_ivp",
+      "domain": "numerical_methods",
+      "phase": "D",
+      "label_fa": "حل عددی مسئلهٔ مقدار اولیه با RK4",
+      "entry_sha256": "65885a554c043f8f6b16469a8b0ec93ee71e343eb8ec0b726b5f7e85f474a555"
+    },
+    {
+      "operation": "numerical.simpson_integral",
+      "domain": "numerical_methods",
+      "phase": "D",
+      "label_fa": "انتگرال‌گیری عددی سیمپسون",
+      "entry_sha256": "8ac202f67d6122569bfe291f511f6b3bc6b837d6ab40203249e98424992ae83b"
+    },
+    {
+      "operation": "numerical.trapezoid_integral",
+      "domain": "numerical_methods",
+      "phase": "D",
+      "label_fa": "انتگرال‌گیری عددی ذوزنقه‌ای",
+      "entry_sha256": "865e367945b9e9fb779898ea2aa161b81d8609d73939c5bd316c539eb3b1df3c"
+    },
+    {
+      "operation": "optimization.maximize_interval",
+      "domain": "optimization",
+      "phase": "C",
+      "label_fa": "بیشینهٔ تابع روی بازهٔ بسته",
+      "entry_sha256": "4501e1b3032a4fcae382eeb183cb6486ee37d9839e8930648e8a15b9d552dfc5"
+    },
+    {
+      "operation": "optimization.minimize_interval",
+      "domain": "optimization",
+      "phase": "C",
+      "label_fa": "کمینهٔ تابع روی بازهٔ بسته",
+      "entry_sha256": "2ba86cf08cd8dca7ca3d5c234d9b38979b1dcab2bbd3023b077c69640621b0a0"
+    },
+    {
+      "operation": "optimization.stationary_points",
+      "domain": "optimization",
+      "phase": "C",
+      "label_fa": "نقاط مانا",
+      "entry_sha256": "04dec562387353016766a2943456d88002b56599f867d76a121dffb8e9a9142a"
+    },
+    {
+      "operation": "percentage.change",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "درصد تغییر",
+      "entry_sha256": "10f16f7e0e71e72276d3736b4a71b87f791caa6c597e148a0746d162c856ae65"
+    },
+    {
+      "operation": "percentage.of",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "درصدِ یک مقدار",
+      "entry_sha256": "c57e087449c987d721abad5a974d37641e6c2a69ca8ac47aa462eb0a8aace152"
+    },
+    {
+      "operation": "probability.classical",
+      "domain": "probability",
+      "phase": "B",
+      "label_fa": "احتمال کلاسیک",
+      "entry_sha256": "a818cc4fbe0c0cf83a6551d5fcdca62fd0be0504167971f3074edd8cb5f7fd6d"
+    },
+    {
+      "operation": "probability.complement",
+      "domain": "probability",
+      "phase": "B",
+      "label_fa": "احتمال متمم",
+      "entry_sha256": "ada19cf9c60e92482c1cc60a9bbdc042f653ca7c306a4b487cedb70a57811013"
+    },
+    {
+      "operation": "probability.conditional",
+      "domain": "probability",
+      "phase": "B",
+      "label_fa": "احتمال شرطی",
+      "entry_sha256": "2123c692efa926a95db6d2b5b345c846fd845f59accf8c9db2406a59b4f4a2f3"
+    },
+    {
+      "operation": "probability.distribution_summary",
+      "domain": "probability_distributions",
+      "phase": "C",
+      "label_fa": "خلاصهٔ توزیع‌های احتمال",
+      "entry_sha256": "9f335efb9b8bc5b8aee85841e5353a0eba0db5abc8b0f7224c573a174a3e72ea"
+    },
+    {
+      "operation": "probability.independent_product",
+      "domain": "probability",
+      "phase": "B",
+      "label_fa": "ضرب رویدادهای مستقل",
+      "entry_sha256": "ca0a1e7ad7696c3a36fe4447404c34ff659c713248b4f81a691a429774965b88"
+    },
+    {
+      "operation": "probability.union",
+      "domain": "probability",
+      "phase": "B",
+      "label_fa": "احتمال اجتماع",
+      "entry_sha256": "93517787eeb595ab69eaad452f93f8983cd0a9349075bdb67dc913a4aba83ed9"
+    },
+    {
+      "operation": "proof.verify_identity",
+      "domain": "bounded_symbolic_verification",
+      "phase": "D",
+      "label_fa": "بررسی همانی نمادین محدود",
+      "entry_sha256": "70508c0d96908c9894dafd9cdf2e69993ebd2ec989d83518e10188b035a12976"
+    },
+    {
+      "operation": "ratio.simplify",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "ساده‌سازی نسبت",
+      "entry_sha256": "9e14e63150afc6e4d9dfd0e90378a31fca014c9cba1479cf2ead0280321b48d3"
+    },
+    {
+      "operation": "ratio.split",
+      "domain": "arithmetic",
+      "phase": "B",
+      "label_fa": "تقسیم مقدار بر اساس نسبت",
+      "entry_sha256": "048c891708511cca4b9bd6ebea8aad121b4649e5d08de29286d0ed94d2dca101"
+    },
+    {
+      "operation": "school.evaluate_function",
+      "domain": "school_mathematics",
+      "phase": "B",
+      "label_fa": "مقدار تابع با جایگذاری",
+      "entry_sha256": "66d264feec1f0ff1751e31a6ef8262779fd4f516d96b39729bd91f88d79c0561"
+    },
+    {
+      "operation": "school.function_domain",
+      "domain": "school_mathematics",
+      "phase": "B",
+      "label_fa": "دامنهٔ تابع",
+      "entry_sha256": "7542c3ffec39ec71816cc955ca570d75e551f46685f396b74ecf5bef4b6fb792"
+    },
+    {
+      "operation": "school.function_range",
+      "domain": "school_mathematics",
+      "phase": "B",
+      "label_fa": "برد تابع روی بازه",
+      "entry_sha256": "5c414ba645a3eae790b6f0afa517d6cd73da48f27c1dc22931cf8497a257eb05"
+    },
+    {
+      "operation": "school.solve_equation",
+      "domain": "school_mathematics",
+      "phase": "B",
+      "label_fa": "حل معادلهٔ عمومی تک‌متغیره",
+      "entry_sha256": "ace99e436573958a9cd6a6a1629621dee9459d406b577040b97712f0b1975970"
+    },
+    {
+      "operation": "school.solve_inequality",
+      "domain": "school_mathematics",
+      "phase": "B",
+      "label_fa": "حل نامعادلهٔ عمومی تک‌متغیره",
+      "entry_sha256": "e87a84bd71c898c0de7b768b6d538c61facf9e24f2da36d2c3be1c9403edce25"
+    },
+    {
+      "operation": "school.solve_system",
+      "domain": "school_mathematics",
+      "phase": "B",
+      "label_fa": "حل دستگاه معادلات",
+      "entry_sha256": "85be68949a9cd024b687233574bbd9deafa41eef0213dfca3c8ad7d9a81c35d1"
+    },
+    {
+      "operation": "sequences.arithmetic",
+      "domain": "discrete_math",
+      "phase": "B",
+      "label_fa": "دنباله و مجموع حسابی",
+      "entry_sha256": "4c793ce8b7df9c94887669756fa492990b63975af1a7b013144acbd013680b17"
+    },
+    {
+      "operation": "sequences.geometric",
+      "domain": "discrete_math",
+      "phase": "B",
+      "label_fa": "دنباله و مجموع هندسی",
+      "entry_sha256": "21aa460df55f3b136c41e0eeb6453424dca3ae9ab4f585e29ec8c478ff9b11ee"
+    },
+    {
+      "operation": "statistics.correlation",
+      "domain": "inferential_statistics",
+      "phase": "C",
+      "label_fa": "همبستگی پیرسون نمونه",
+      "entry_sha256": "6c77a276c945a547a531e31c61d590b90d99e944ccde79ec3ec857800e73c30a"
+    },
+    {
+      "operation": "statistics.covariance",
+      "domain": "inferential_statistics",
+      "phase": "C",
+      "label_fa": "کوواریانس نمونه",
+      "entry_sha256": "73f95366cfd9d76ed4eccc31a92258e1f42820151bc09ffbde4f068174c4fd5f"
+    },
+    {
+      "operation": "statistics.describe",
+      "domain": "statistics",
+      "phase": "B",
+      "label_fa": "آمار توصیفی",
+      "entry_sha256": "b3925c81379ce9d6848138b56ccb0fd07276fb6672b26232fd78b3046bb0219c"
+    },
+    {
+      "operation": "statistics.linear_regression",
+      "domain": "inferential_statistics",
+      "phase": "C",
+      "label_fa": "رگرسیون خطی کمترین مربعات",
+      "entry_sha256": "f981b67677c5c9c7330f6dd755a16a369fce1bb0b1f5b1a3766227650187b22b"
+    },
+    {
+      "operation": "statistics.mean_t_interval",
+      "domain": "advanced_inference",
+      "phase": "E",
+      "label_fa": "فاصلهٔ اطمینان t میانگین",
+      "entry_sha256": "e938c1be420d52abcc52ea48c4a954dc447e678be873db56580a4a69d95968a0"
+    },
+    {
+      "operation": "statistics.mean_z_interval",
+      "domain": "inferential_statistics",
+      "phase": "D",
+      "label_fa": "فاصلهٔ اطمینان میانگین با σ معلوم",
+      "entry_sha256": "9ee41c20ff39702daa7a545b112f416033930bb7485454f5e6992a5925cbfdc0"
+    },
+    {
+      "operation": "statistics.one_sample_t_test",
+      "domain": "advanced_inference",
+      "phase": "E",
+      "label_fa": "آزمون t تک‌نمونه‌ای",
+      "entry_sha256": "541adf61917beeb007bb61cab74720f932bc3dc00d3da07a006a5de95bc9e42f"
+    },
+    {
+      "operation": "statistics.one_sample_z_test",
+      "domain": "inferential_statistics",
+      "phase": "D",
+      "label_fa": "آزمون Z تک‌نمونه‌ای",
+      "entry_sha256": "5988ff5a5fe534c89f3435abbfb9686d6519474f3f6b75f6b072ec4193e67333"
+    },
+    {
+      "operation": "statistics.proportion_wilson_interval",
+      "domain": "inferential_statistics",
+      "phase": "D",
+      "label_fa": "فاصلهٔ ویلسون برای نسبت",
+      "entry_sha256": "0190031e19ef52367bbacbfdd8796b168647aa13325bf8179412250aca87ea36"
+    },
+    {
+      "operation": "statistics.welch_t_test",
+      "domain": "advanced_inference",
+      "phase": "E",
+      "label_fa": "آزمون t ولچ دو نمونه‌ای",
+      "entry_sha256": "21d291ecbad27a42f1e000aaff008759e5394452a360d31b72b69a1d11ac0fc8"
+    },
+    {
+      "operation": "symbolic.apart",
+      "domain": "symbolic_algebra",
+      "phase": "B",
+      "label_fa": "کسرهای جزئی",
+      "entry_sha256": "5b690fab2a01da4b73fe5f1148bbb0b3b89222abdc51b75f20e374e28fa03042"
+    },
+    {
+      "operation": "symbolic.cancel",
+      "domain": "symbolic_algebra",
+      "phase": "B",
+      "label_fa": "حذف عوامل مشترک",
+      "entry_sha256": "fd16e0de72bbb719307cdf1a16263dea24e03a2e10c264cf249cb226df9ac8f1"
+    },
+    {
+      "operation": "symbolic.expand",
+      "domain": "symbolic_algebra",
+      "phase": "B",
+      "label_fa": "بسط عبارت",
+      "entry_sha256": "e59dc856aa99e4801a9685048f890f6e12fd7b3cfbbb393cf8938df113bebacb"
+    },
+    {
+      "operation": "symbolic.factor",
+      "domain": "symbolic_algebra",
+      "phase": "B",
+      "label_fa": "تجزیهٔ عبارت",
+      "entry_sha256": "0272acf4f438b8683ccac1568ddcee9bdce20727081530b06229d70eb490cb61"
+    },
+    {
+      "operation": "symbolic.simplify",
+      "domain": "symbolic_algebra",
+      "phase": "B",
+      "label_fa": "ساده‌سازی نمادین",
+      "entry_sha256": "728c9b8225ed88b371c52a8e24350c24d30dae0882e8230ffa0e92f0944d581e"
+    },
+    {
+      "operation": "trigonometry.special_angle",
+      "domain": "trigonometry",
+      "phase": "B",
+      "label_fa": "نسبت مثلثاتی زاویهٔ ویژه",
+      "entry_sha256": "7646cf4c50ba870e35b7bd64adcd43cc189bf2a11b67ed3f4ca3b5392e1bef9c"
+    },
+    {
+      "operation": "vectors.add",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "جمع بردارها",
+      "entry_sha256": "0438bbfa067c6a01561c158ce9e943a4ddd5b056d054c26dc5a5a751b9d4a1d1"
+    },
+    {
+      "operation": "vectors.cross",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "ضرب برداری",
+      "entry_sha256": "383f886af55fabe163a5d7fedb8629eb70d920e1db2c812f13d31b8af4285d6e"
+    },
+    {
+      "operation": "vectors.dot",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "ضرب داخلی بردارها",
+      "entry_sha256": "d53efcd48994b0c201453e431037605c3d8a31479bfc4fee7f630d079054b376"
+    },
+    {
+      "operation": "vectors.magnitude",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "اندازهٔ بردار",
+      "entry_sha256": "f63b0413ac848b865800ee365e2796a04fb552efb7e3d61e088ebb4a5443925c"
+    },
+    {
+      "operation": "vectors.subtract",
+      "domain": "linear_algebra",
+      "phase": "B",
+      "label_fa": "تفریق بردارها",
+      "entry_sha256": "1daeb84f044786bc8fe8c9bfc0ed32dc05c6f4b669f324122080396578865f91"
+    },
+    {
+      "operation": "visualization.sample_function_2d",
+      "domain": "mathematical_visualization",
+      "phase": "F",
+      "label_fa": "نمونه‌برداری و نمودار تابع دوبعدی",
+      "entry_sha256": "c38e4f82af344f5a8434ea5c3dfbc936048f2496ee98eca2a64f81fb863fd59c"
+    }
+  ],
+  "registry_sha256": "30e5519e904d1a58e2cf27fb9a6ef1a91d20f6bd7ef3c6694fdd2db0a227d778",
+  "merkle_root_sha256": "c2d31f42fb1209cb2bdbea8d07bb2ed3742dab4fb8de16b5e9cb73b0f651ce8a"
+}

@@ -1,0 +1,102 @@
+FAHYMAR CORE MVP — EXECUTION EVIDENCE
+Version: 0.1.6-alpha
+Date UTC: 2026-12-09
+Scope: code hardening, corpus regression, independent oracles, supply-chain inventory, hosting/festival/privacy research, and reviewer-packet preparation.
+
+1) FULL AUTOMATED TEST SUITE
+Command: python -m pytest -q
+Raw output summary: 153 passed in 1.70s
+Status: PASS (153/153; no failures)
+
+2) TARGETED REGISTRIES AND RED-TEAM TESTS
+- python -m pytest -q tests/test_api_hardening.py
+  11 passed in 1.21s
+- python -m pytest -q tests/test_task010_registries.py -k v6
+  6 passed, 37 deselected in 0.85s
+- python -m pytest -q tests/test_task010_registries.py -k ab
+  13 passed, 30 deselected in 0.89s
+- python -m pytest -q tests/test_independent_first_error_oracle.py
+  24 passed in 0.10s
+- python -m pytest -q tests/test_red_team_input_handling.py
+  4 passed in 1.29s
+- python -m pytest -q tests/test_coverage_r6_structure.py
+  8 passed in 0.13s
+- python -m pytest -q tests/test_source_reconstruction.py
+  4 passed in 0.05s
+- python -m compileall -q fahmyar_core tools verify_corpus.py
+  exit code 0
+- node --check web/app.js
+  exit code 0
+
+3) API HARDENING FINDINGS AND FIXES
+- Finding A: oversized chunked request without Content-Length received 413 before FastAPI's security middleware; the outer middleware now applies the same security headers/no-store.
+- Finding B: Pydantic RequestValidationError default response reflected unknown-field/input values; a generic response handler now returns a fixed 422 message without submitted values.
+- Regression evidence: 11/11 dedicated hardening tests pass.
+- Existing boundaries: 32 KiB request cap; equation <=500 chars; <=30 steps; each step <=500 chars; extra request fields forbidden; no wildcard CORS; OCR-unconfirmed input produces no candidate.
+- No auth, distributed rate-limit, WAF, tenant model, DB, logs backend, or deployment was added.
+
+4) TASK-010 RECONSTRUCTION / CORPUS
+Command: python tools/reconstruct_task010.py --source-dir source_parts --output-dir /tmp/fahmyar_reconstructed_016
+Result: 27 Dataset + 154 Vector = 181 records from eight source parts.
+Deep equality against shipped R1 JSON artifacts: verified by independent comparison; exact objects equal.
+Command: python verify_corpus.py --dataset tests/fixtures/task010/Dataset_v0.3.3-R1.json --vectors tests/fixtures/task010/Vectors_v0.1.6-R1.json --schema schemas/runtime_output_v1.json --out reports/task010_r1_v12_full_independent_oracle.json
+Result:
+- 181 records; 2,634 field comparisons; 0 mismatches.
+- Runtime JSON Schema: 181/181 valid; 0 errors.
+- Semantic V1-V11: 0 issues.
+- Independent V12 source_solution_set oracle: 181/181 matches; 0 mismatches.
+- Independent V12 expected_first_error_step oracle: 181/181 matches; 37 definite errors reproduced; 0 mismatches; 0 unresolved.
+- Status histogram matches reference.
+- evidence_coverage is curator metadata and is not part of runtime output validation.
+
+5) COVERAGE / ANNOTATION CHECKS
+- R6 structural audit: 70 non-atomization records checked; 70/70 source class matches; 0 mismatch; read-only.
+- R1-R5 model-assisted manual reapplication: 110/111 assessable records agree; one discrepancy remains D:USR-003.
+- No Dataset/Vector/annotation changed; D:USR-003 remains human-pending.
+- A structural PASS on R6 does not imply R1-R5 atomization or human adjudication passed.
+
+6) LOCAL MICROBENCHMARK
+Command: python tools/benchmark_engine.py --iterations 1000 --api-iterations 150 --out reports/LOCAL_BENCHMARK_0.1.6-alpha.json
+- direct typical: median 0.208144ms; p95 0.352875ms; p99 1.278372ms; max 1.444479ms.
+- direct fraction: median 0.168486ms; p95 0.258004ms; p99 0.425974ms; max 1.977742ms.
+- FastAPI TestClient: 150/150 HTTP 200; median process CPU 2.992352ms; p95 3.642929ms; p99 4.178368ms; max 10.601208ms; sample status=correct, answer=11.
+Critical limitation: local process/TestClient timing is not Cloudflare Workers CPU accounting. It proves neither compliance nor non-compliance with a hosted 10ms CPU limit.
+
+7) WHEEL BUILD / INSTALLATION / API SMOKE
+Build: python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist
+Wheel: dist/fahmyar_core-0.1.6a0-py3-none-any.whl
+Size: 41,401 bytes
+SHA-256: a943cb6445d6ed6d882eabdcf03fedc56cfdec9269a2204bdcbaed3de99c1071
+Installed with --no-deps to /tmp/fahmyar_install_016, outside the source tree. Runtime dependencies came from the already available environment; this is not a blank-system provisioning test.
+- GET /api/health: HTTP 200
+- GET /: HTTP 200
+- GET /static/app.js: HTTP 200
+- GET /static/style.css: HTTP 200
+- POST /api/analyze: HTTP 200; equation 3(x-4)=21; output status=correct; answer=11
+- Health: runtime_mode=server_only; persistence=disabled
+
+8) DEPENDENCY / LICENSING
+- Observed runtime SBOM: 24 components; direct dependencies fastapi, jsonschema, pydantic, uvicorn.
+- Missing license metadata in observed environment: click.
+- No portable lockfile; pip-audit unavailable; vulnerability database scan NOT_RUN.
+- Project license NOT_SET; SBOM is not legal review or source-signature verification.
+
+9) CODE-ONLY EXTERNAL REVIEW HANDOFF (NOT SENT)
+- Data-free code-only packet: review_handoff/Fahmyar_CodeOnly_Review_v0.1.6-alpha.zip
+- ZIP entries: 30; internal manifest: 29 content files; private source-record marker scan: 0 hits.
+- Extracted code-only packet tests: 69 passed; JS syntax check and Python compileall pass.
+- Packet SHA-256: 8906eef7243038cefa15884e2973029433220f0527b14d23ddfce4a3cf876bee
+- Prepared only. No external AI/model/person received the packet; no data was sent.
+
+10) HARD-CONSTRAINTS / LIMITATIONS
+- No paid API/hosting/domain/hardware/subscription, payment card, new account, credential, or deployment used.
+- Cloud-only remains mandatory for product runtime; all local execution above is development/test only.
+- Official current-year Programming & AI festival guide was not authoritatively recovered; festival rules status UNKNOWN.
+- Cloudflare Workers toolchain absent; pywrangler/dev/deploy not run; host quota/region/logging/payment eligibility not verified.
+- Blind/generalization/classroom/inter-rater/educational-effect tests NOT_RUN.
+- Independent human annotation review NOT_RUN; two external model audits NOT_SENT.
+- Final festival acceptance BLOCKED.
+
+11) BUILD ENVIRONMENT NOTE
+- `pip check` reports one global-environment conflict: moviepy 2.2.1 requires Pillow <12.0, but Pillow 12.3.0 is installed. Neither moviepy nor Pillow is a direct Fahmyar dependency; this is recorded as an environment warning, not hidden.
+- `pip-audit`, `wrangler`, and `pywrangler` executables are not available.

@@ -1,0 +1,5 @@
+FAHMYAR CORE MVP — WHEEL SHA-256
+Version: 0.8.3-alpha
+Wheel: dist/fahmyar_core-0.8.3a0-py3-none-any.whl
+SHA-256: 1bd5bedb49bc030cd18be6e4725ed2b3c258961e0e79276cf4d575851bcc18c6
+Build: pip wheel . --no-deps --no-build-isolation

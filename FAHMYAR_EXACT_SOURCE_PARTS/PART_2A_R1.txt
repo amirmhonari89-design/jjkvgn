@@ -1,0 +1,653 @@
+FAHMYAR — TASK-010 SOURCE BUNDLE v1.0 — PART 2A-R1 (REVISED PART 2A)
+TASK_ID: TASK-010
+ROLE: INDEPENDENT_PATCH_DESIGNER
+STATUS: PARTIAL (audit corrections complete; Dataset v0.3.3-R1 merge defined; Vectors v0.1.6-R1
+        ships in PART 2B + PART 2C; implementation BLOCKED)
+DATE: 2026-11-28
+ENCODING: UTF-8 plain text. JSON artifacts are formatted text blocks, not attachments.
+INPUTS_SEEN: FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt (Spec v0.2.3 / Dataset v0.3.2 / Vectors v0.1.5 /
+  Protocol v0.3.4); TASK009_GEMINI_QWEN_ADJUDICATION_v1_0.txt; TASK010_PATCH_AND_REAUDIT_BRIEF_v1_0.txt;
+  TASK010_MODEL_HANDOFF_PROMPT_v1_0.txt; TASK010_QWEN_PART1_PRELIMINARY_AUDIT_v1_0.txt;
+  TASK010_QWEN_PART2A_INDEPENDENT_AUDIT_v1_0.txt; own PART 1 and PART 2A.
+VERIFIED_FACTS: inventory and histogram arithmetic recomputed MANUAL (Section 6); all 29 new/changed
+  fixture solution sets verified MANUAL with exact fractions; baseline counts carried from hand
+  enumeration in PART 1 (matched by two prior reviewer reports).
+DECISIONS: QP2A-01 option (a); M21 activated with distinct renderings; USR history field added;
+  R4 wording corrected; closed status/reason pair table; schema+semantic split (Sections 1-4).
+ASSUMPTIONS: none hidden. Assembly order for the final merged bundle is normative (Section 8).
+UNKNOWNS: all SHA-256 values NOT_RUN; historical parent hashes UNKNOWN; fingerprint counts are
+  MANUAL projections, tool run NOT_RUN.
+CONTRADICTIONS: none with the adjudication record. Option (b) of QP2A-01 would contradict A2 and
+  was REJECTED for that reason. PART 2A's own witness rule was self-identified as defective and
+  is replaced here (disclosed, not silent).
+METHOD_AND_TESTS: MANUAL hand computation and design-level invariant review. No code environment.
+  Hashes, fingerprints, JSON Schema execution, SymPy re-run, parser/OCR/cloud/blind: NOT_RUN.
+COST_AND_CLOUD_RISKS: zero mandatory spend and Cloud-only remain hard constraints; NOT_RUN,
+  no feasibility claim.
+PRIVACY_AND_INTEGRITY_RISKS: USR-001..003 math content, steps, roles and shipped labels untouched;
+  only the user-requested annotation_review_history metadata field was added (Section 7).
+  USR-003 compressed proposal remains PENDING_HUMAN_ADJUDICATION, not applied.
+LIMITATIONS: text handoff, not a saved/verified artifact (QP2A-07 acknowledged); PART 2B/2C pending.
+RECOMMENDATION: keep IMPLEMENTATION BLOCKED; deliver PART 2B/2C; curator hash/fingerprint run;
+  two fresh independent audits of the identical final merged package.
+NEXT_ACTION: deliver PART 2B (71 records) on request, then PART 2C (83 records) + closing gate.
+====================================================================================================
+SECTION 1 — AUDIT RESOLUTIONS QP2A-01..07
+====================================================================================================
+QP2A-01 (ALL_REAL witness asymmetry) — ACCEPTED. The PART 2A rule was MY design error: it imported
+  the UNIQUE-source conflict rule into ALL_REAL, where no unique solution exists to compete for.
+  FACT: under ALL_REAL, 5 and 7 are both valid members (12=12; 16=16); cardinality of valid
+  witnesses is not evidence of any invalid displayed line.
+  DECISION: option (a). Process completeness and answer completeness are separate axes (§9).
+  A substitution-verified trace is process-complete iff every recognized substitution_check is
+  valid, regardless of witness cardinality/agreement under ALL_REAL. answer_check carries the
+  "no complete set answer stated" information and stays not_verifiable in ALL three cases.
+  REJECTED: option (b) (require explicit ALL_REAL answer_statement for completeness), because it
+  would relabel TASK009-M10 correct->incomplete, contradicting adjudicated A2, which explicitly
+  legitimizes M10's correct/complete labels via the substitution-completion clause. Option (a)
+  EXTENDS A2's rationale to all-valid witness sets; A2's letter did not address distinct-valid
+  witnesses under ALL_REAL. This extension is disclosed for the fresh audits.
+  Three-case coverage (all ALL_REAL, source 2(x+1)=2x+2):
+  | case | fixture | status | process | answer_check | candidate_source | candidate |
+  | one witness | V:TASK009-M10 (retained) | correct | visible_steps_verified | not_verifiable |
+    substitution_check | 5@1 |
+  | two agreeing, distinct renderings | V:TASK010-M21 (NEW, activated) | correct |
+    visible_steps_verified | not_verifiable | multiple_agreeing_candidates | 5@2 (last agreeing) |
+  | two distinct valid | V:TASK010-M17 (RELABELED) | correct | visible_steps_verified |
+    not_verifiable | membership_witnesses_only | null (occurrences 5@1, 7@2 retained) |
+  Contrasts preserved: V:TASK009-M09 (UNIQUE, identical duplicate lines, agreeing -> correct,
+  candidate 11@2, answer_check correct); V:TASK009-M08 (UNIQUE, distinct values force a failing
+  check -> incorrect/substitution_check_failure + conflicting_candidates + not_verifiable);
+  V:TASK009-M11 (EMPTY, check fails -> incorrect, answer_check not_verifiable).
+  KEY SEMANTIC FACT: under UNIQUE/EMPTY, "all-valid + distinct values" is impossible (only q
+  passes under UNIQUE; nothing passes under EMPTY). Therefore conflicting_candidates always
+  co-occurs with a failing check, and membership_witnesses_only is the ONLY all-valid-distinct
+  state, possible only under ALL_REAL. The two source values are now provably disjoint contexts.
+QP2A-02 (status/reason mapping) — ACCEPTED. Closed pair table in Section 2.5; enforced in JSON
+  Schema blocks A3-A7 (Section 3). No incompatible pair can pass schema validation.
+QP2A-03 (cross-field invariants) — ACCEPTED. Full split: S1-S15 JSON-Schema-enforced (Section 3);
+  V1-V12 semantic-validator-enforced (Section 4). The contract is now explicitly labeled
+  "JSON Schema + semantic validator", not schema-only.
+QP2A-04 (R4 wording) — ACCEPTED. Replacement text in Section 2.3: "one side exactly x, opposite
+  side a single literal rational, EITHER orientation". USR re-review history added as a separate
+  field without erasing rubric_v1 provenance (Section 7).
+QP2A-05 (M21 identity) — ACCEPTED. DECISION: M21 ACTIVATED within v0.1.6 pre-merge (supersedes
+  the PART 2A reservation; a v0.1.7 bump would only be needed for post-release activation).
+  Redesigned as two DIFFERENTLY RENDERED but AST-equivalent checks for q=5: step 1
+  "2(5+1)=2*5+2", step 2 "2(5+1)=2×5+2" (× normalizes to *; both match the §7.3 AST rule;
+  both evaluate 12=12). It is NOT a duplicate-line test; TASK009-M09 remains the identical-
+  duplicate/tie-break fixture under UNIQUE. M21 tests ALL_REAL agreeing-witness completion AND
+  last-agreeing-occurrence tie-break AND glyph-variant agreement. Full definition Section 5.2.
+  COUNT IMPACT (disclosed loudly): vectors 153 -> 154; combined 180 -> 181. All histograms
+  recomputed (Section 6). Rationale: user instruction requires covering one/agreeing/distinct
+  witness cases; agreeing-under-ALL_REAL had no active fixture while M21 was reserved.
+QP2A-06 (USR method metadata) — ACCEPTED. annotation_review_history field added to USR-001..003
+  only; original evidence_coverage_annotation_method string (rubric_v1) preserved verbatim;
+  shipped labels unchanged; USR-003 outcome recorded as pending proposal. Full records Section 7.
+QP2A-07 (text handoff, not verified artifact) — ACCEPTED AS FACT. This package is conversation
+  text; I have not saved any file or computed any hash. The user saves the TXT; curator runs the
+  canonical hash tool. All SHA-256 entries remain NOT_RUN; parent hashes UNKNOWN.
+====================================================================================================
+SECTION 2 — NORMATIVE REPLACEMENTS (Spec v0.2.4-R1 / Protocol v0.3.5-R1)
+====================================================================================================
+2.1 REPLACES Spec §8.3 clause 3 (completion by substitution verification):
+  If no answer_statement and no terminal solved-form line exists, the trace is COMPLETE for
+  process-completeness purposes iff at least one recognized substitution_check exists and EVERY
+  recognized substitution_check line is valid (both sides exactly equal after safe normalization).
+  - ALL_REAL source: every passing check is a membership witness; completeness holds for one
+    witness, multiple agreeing witnesses, or multiple distinct witnesses alike.
+  - UNIQUE(q) source: completeness holds when all extracted values agree (necessarily = q).
+  - EMPTY source: no check can pass; completeness via this clause is impossible.
+  A failing recognized check => incorrect / substitution_check_failure at that step.
+  An unrecognized pattern => abstain_ambiguous_input / substitution_pattern_unrecognized at that
+  step. Completeness here concerns the PROCESS axis only. A scalar witness (or set of witnesses)
+  against ALL_REAL/EMPTY is never a complete solution-set answer: answer_check stays
+  not_verifiable (§9.2). A correct/visible_steps_verified membership-only trace does NOT certify
+  that the student stated the full solution set.
+2.2 REPLACES Spec §9.1 witness bullets and §9.2 witness paragraph; Protocol §4 mirrored:
+  answer_candidate_source closed enum (6 + null): answer_statement | terminal_solved_equation |
+  substitution_check | multiple_agreeing_candidates | conflicting_candidates |
+  membership_witnesses_only | null.
+  - UNIQUE source, distinct substitution values => conflicting_candidates; candidate=null;
+    answer_check=not_verifiable; at least one check necessarily fails => status incorrect.
+  - ALL_REAL source: single valid witness => source=substitution_check, candidate=that value;
+    agreeing witnesses => multiple_agreeing_candidates, candidate=LAST agreeing occurrence;
+    distinct valid witnesses => membership_witnesses_only, candidate=null (no basis to privilege
+    one member as "the answer"), occurrences all retained. In all three: answer_check=
+    not_verifiable; status/process per general precedence (correct/visible when no other barrier).
+  - EMPTY source: any recognized check fails => incorrect/substitution_check_failure;
+    answer_check=not_verifiable; single tested value may be recorded as the occurrence.
+  - Set-valued selection uses answer_candidate_solution_set(+_source/_step/_sets) only;
+    answer_candidate_source stays null for set-only records (baseline convention preserved).
+2.3 REPLACES rubric_v2_1 R4 (Spec §10 / Protocol §8), wording corrected per QP2A-04:
+  R4 An unknown-role TERMINAL solved-form line in which ONE SIDE is exactly x (after safe
+     normalization and exact simplification, including 1x -> x) and the OPPOSITE SIDE is a single
+     literal rational (integer, negative, fraction, or finite decimal), in EITHER orientation
+     (x=q or q=x), is a converged answer claim (candidate kind terminal_solved_equation) and is
+     exempt from compression counting like R3. Examples: x=11, 1x=11, 11=x, x=11/2, x=-3, -3=x
+     (ROLE-035, TASK008-M22/M23/M27, TASK010-M11). With a COMPOSITE opposite side (e.g. x=1+2)
+     the line displays computational work and R1/R2 apply (TASK009-M04 compressed). Residual
+     interpretive risk disclosed unchanged: literal-vs-composite is a declared convention.
+  R1/R2/R3/R5/R6 and the coverage precedence are unchanged from PART 2A.
+2.4 NEW Spec §3/§9 addendum (candidate-extraction gating; grounds M02 vs AB-001 convention):
+  Candidate extraction from displayed steps proceeds only when input_mode is typed or
+  ocr_confirmed. Under ocr_unconfirmed, NO step interpretation or extraction occurs: all
+  candidate fields are null/empty (TASK010-M02). A source-level abstention with typed/confirmed
+  steps does NOT suppress step candidate extraction (baseline V:AB-001/AB-006/AB-007 convention);
+  the extracted candidate's answer_check is not_verifiable per §9.3 rule 1.
+2.5 NEW normative closed status/reason pair table (mirrors L0-L5 + role layer; enforced by
+  JSON Schema A3-A7; any pair not listed here is INVALID):
+  correct | incorrect | incomplete_no_visible_error  =>  abstain_reason=null, abstain_step=null.
+  abstain_missing_context (L0) => {missing_context}. Problem-level only: abstain_step=null.
+  abstain_ambiguous_input => {ocr_unconfirmed_input (L0.5; problem-level only, abstain_step=null),
+    unknown_character, ambiguous_decimal_separator, whitespace_token_boundary,
+    unsupported_adjacency, ambiguous_implicit_product_after_division, ambiguous_variable_product
+    (L1); line_role_undefined, line_role_structure_mismatch, substitution_pattern_unrecognized,
+    answer_line_form_undefined, answer_statement_not_terminal (role/structure layer)}. [12 values]
+  abstain_parse_failure => {malformed_syntax, unbalanced_parentheses, missing_operand (L4);
+    line_role_structure_mismatch (equation-role line without '=' )}. [4 values]
+  abstain_unsupported_scope => {unsupported_scope, unsupported_power, unsupported_root,
+    unsupported_absolute_value, unsupported_function, unsupported_variable, nonlinear_equation,
+    nonlinear_product, variable_denominator, unsupported_operator (L3)}. [10 values]
+  abstain_invalid_expression => {invalid_numeric_literal (L2), division_by_zero (L5, source
+    only)}. [2 values]
+  Distinct reasons: 1+12+4+10+2 - 1 (line_role_structure_mismatch counted twice) = 28. CLOSED.
+  Dual-status reason disambiguation (semantic V6): line_role_structure_mismatch with declared
+  role=equation => abstain_parse_failure (TASK008-M05); with declared role=arithmetic_check =>
+  abstain_ambiguous_input (TASK008-M02). Step-level division by zero is NEVER an abstention:
+  incorrect / error_type=division_by_zero (ROLE-009, TASK009-M20).
+====================================================================================================
+SECTION 3 — CLOSED RUNTIME JSON SCHEMA R1 (draft 2020-12; execution NOT_RUN; contract normative)
+====================================================================================================
+{
+"$schema":"https://json-schema.org/draft/2020-12/schema",
+"$id":"fahmyar:runtime_output:linear_equations_1var_v0.2.4:r1",
+"type":"object","additionalProperties":false,
+"required":["status","first_error_step","abstain_step","error_type","evidence","explanation",
+"answer_check","answer_candidate","answer_candidate_source","answer_candidates",
+"answer_candidate_solution_set","answer_candidate_solution_sets","process_assessment",
+"abstain_reason","scope_version"],
+"$defs":{
+"rational":{"type":"string","pattern":"^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"},
+"role":{"enum":["equation","arithmetic_check","substitution_check","answer_statement","unknown"]},
+"kind":{"enum":["answer_statement","terminal_solved_equation","substitution_check"]},
+"scalar_candidate":{"type":"object","additionalProperties":false,
+"required":["value","source_step","source_role","source_kind"],
+"properties":{"value":{"$ref":"#/$defs/rational"},"source_step":{"type":"integer","minimum":1},
+"source_role":{"$ref":"#/$defs/role"},"source_kind":{"$ref":"#/$defs/kind"}}},
+"set_claim":{"type":"object","additionalProperties":false,
+"required":["solution_set","source_step","source_role","source_kind"],
+"properties":{"solution_set":{"enum":["ALL_REAL","EMPTY"]},
+"source_step":{"type":"integer","minimum":1},
+"source_role":{"const":"answer_statement"},"source_kind":{"const":"answer_statement"}}},
+"reason":{"enum":["missing_context","unknown_character","ocr_unconfirmed_input",
+"ambiguous_decimal_separator","whitespace_token_boundary","unsupported_adjacency",
+"ambiguous_implicit_product_after_division","ambiguous_variable_product","line_role_undefined",
+"line_role_structure_mismatch","answer_line_form_undefined","answer_statement_not_terminal",
+"substitution_pattern_unrecognized","unsupported_scope","unsupported_power","unsupported_root",
+"unsupported_absolute_value","unsupported_function","unsupported_variable","nonlinear_equation",
+"nonlinear_product","variable_denominator","unsupported_operator","malformed_syntax",
+"unbalanced_parentheses","missing_operand","invalid_numeric_literal","division_by_zero"]},
+"abstain_status":{"enum":["abstain_missing_context","abstain_ambiguous_input",
+"abstain_parse_failure","abstain_unsupported_scope","abstain_invalid_expression"]}
+},
+"properties":{
+"status":{"enum":["correct","incorrect","incomplete_no_visible_error","abstain_missing_context",
+"abstain_ambiguous_input","abstain_parse_failure","abstain_unsupported_scope",
+"abstain_invalid_expression"]},
+"first_error_step":{"type":["integer","null"],"minimum":1},
+"abstain_step":{"type":["integer","null"],"minimum":1},
+"error_type":{"enum":["arithmetic_error","substitution_check_failure","distributive_property",
+"variable_transposition_sign","constant_sign_or_transposition_error","division_by_zero",
+"equivalence_violation",null]},
+"evidence":{"type":["object","null"],"additionalProperties":false,
+"required":["previous_expression","current_expression","previous_solution_set",
+"current_solution_set","failed_assertion","line_role"],
+"properties":{"previous_expression":{"type":["string","null"]},
+"current_expression":{"type":["string","null"]},
+"previous_solution_set":{"type":["string","null"]},
+"current_solution_set":{"type":["string","null"]},
+"failed_assertion":{"type":["string","null"]},
+"line_role":{"anyOf":[{"$ref":"#/$defs/role"},{"type":"null"}]}}},
+"explanation":{"type":"string"},
+"answer_check":{"enum":["correct","incorrect","not_available","not_verifiable"]},
+"answer_candidate":{"anyOf":[{"$ref":"#/$defs/scalar_candidate"},{"type":"null"}]},
+"answer_candidate_source":{"enum":["answer_statement","terminal_solved_equation",
+"substitution_check","multiple_agreeing_candidates","conflicting_candidates",
+"membership_witnesses_only",null]},
+"answer_candidates":{"type":"array","items":{"$ref":"#/$defs/scalar_candidate"}},
+"answer_candidate_solution_set":{"anyOf":[{"$ref":"#/$defs/set_claim"},{"type":"null"}]},
+"answer_candidate_solution_sets":{"type":"array","items":{"$ref":"#/$defs/set_claim"}},
+"process_assessment":{"enum":["visible_steps_verified","partially_verified","not_verifiable"]},
+"abstain_reason":{"anyOf":[{"$ref":"#/$defs/reason"},{"type":"null"}]},
+"scope_version":{"const":"linear_equations_1var_v0.2.4"}
+},
+"allOf":[
+{"$comment":"A1 abstention nullness",
+"if":{"properties":{"status":{"$ref":"#/$defs/abstain_status"}}},
+"then":{"properties":{"abstain_reason":{"not":{"const":null}}}},
+"else":{"properties":{"abstain_reason":{"const":null},"abstain_step":{"const":null}}}},
+{"$comment":"A2 error fields",
+"if":{"properties":{"status":{"const":"incorrect"}}},
+"then":{"properties":{"first_error_step":{"not":{"const":null}},
+"error_type":{"not":{"const":null}}}},
+"else":{"properties":{"first_error_step":{"const":null},"error_type":{"const":null}}}},
+{"$comment":"A3 missing_context pair",
+"if":{"properties":{"status":{"const":"abstain_missing_context"}}},
+"then":{"properties":{"abstain_reason":{"enum":["missing_context"]}}}},
+{"$comment":"A4 ambiguous_input pairs (12)",
+"if":{"properties":{"status":{"const":"abstain_ambiguous_input"}}},
+"then":{"properties":{"abstain_reason":{"enum":["ocr_unconfirmed_input","unknown_character",
+"ambiguous_decimal_separator","whitespace_token_boundary","unsupported_adjacency",
+"ambiguous_implicit_product_after_division","ambiguous_variable_product","line_role_undefined",
+"line_role_structure_mismatch","substitution_pattern_unrecognized","answer_line_form_undefined",
+"answer_statement_not_terminal"]}}}},
+{"$comment":"A5 parse_failure pairs (4)",
+"if":{"properties":{"status":{"const":"abstain_parse_failure"}}},
+"then":{"properties":{"abstain_reason":{"enum":["malformed_syntax","unbalanced_parentheses",
+"missing_operand","line_role_structure_mismatch"]}}}},
+{"$comment":"A6 unsupported_scope pairs (10)",
+"if":{"properties":{"status":{"const":"abstain_unsupported_scope"}}},
+"then":{"properties":{"abstain_reason":{"enum":["unsupported_scope","unsupported_power",
+"unsupported_root","unsupported_absolute_value","unsupported_function","unsupported_variable",
+"nonlinear_equation","nonlinear_product","variable_denominator","unsupported_operator"]}}}},
+{"$comment":"A7 invalid_expression pairs (2)",
+"if":{"properties":{"status":{"const":"abstain_invalid_expression"}}},
+"then":{"properties":{"abstain_reason":{"enum":["invalid_numeric_literal","division_by_zero"]}}}},
+{"$comment":"A8 problem-level-only reasons",
+"if":{"properties":{"abstain_reason":{"enum":["missing_context","ocr_unconfirmed_input"]}}},
+"then":{"properties":{"abstain_step":{"const":null}}}},
+{"$comment":"A9 scalar selected",
+"if":{"properties":{"answer_candidate":{"not":{"const":null}}}},
+"then":{"properties":{"answer_candidate_solution_set":{"const":null},
+"answer_candidate_solution_sets":{"maxItems":0},
+"answer_candidate_source":{"enum":["answer_statement","terminal_solved_equation",
+"substitution_check","multiple_agreeing_candidates"]},
+"answer_candidates":{"minItems":1}}}},
+{"$comment":"A10 set selected",
+"if":{"properties":{"answer_candidate_solution_set":{"not":{"const":null}}}},
+"then":{"properties":{"answer_candidate":{"const":null},"answer_candidates":{"maxItems":0},
+"answer_candidate_source":{"const":null},"answer_candidate_solution_sets":{"minItems":1}}}},
+{"$comment":"A11 conflict / membership states",
+"if":{"properties":{"answer_candidate_source":{"enum":["conflicting_candidates",
+"membership_witnesses_only"]}}},
+"then":{"properties":{"answer_candidate":{"const":null},
+"answer_check":{"const":"not_verifiable"},"answer_candidates":{"minItems":2},
+"answer_candidate_solution_set":{"const":null},"answer_candidate_solution_sets":{"maxItems":0}}}},
+{"$comment":"A12 null source => no scalar selection/occurrences",
+"if":{"properties":{"answer_candidate_source":{"const":null}}},
+"then":{"properties":{"answer_candidate":{"const":null},"answer_candidates":{"maxItems":0}}}},
+{"$comment":"A13 visible => correct",
+"if":{"properties":{"process_assessment":{"const":"visible_steps_verified"}}},
+"then":{"properties":{"status":{"const":"correct"}}}},
+{"$comment":"A14 not_available => empty candidate state + non-correct status",
+"if":{"properties":{"answer_check":{"const":"not_available"}}},
+"then":{"properties":{"answer_candidate":{"const":null},
+"answer_candidate_solution_set":{"const":null},"answer_candidate_source":{"const":null},
+"answer_candidates":{"maxItems":0},"answer_candidate_solution_sets":{"maxItems":0},
+"status":{"enum":["incorrect","incomplete_no_visible_error","abstain_ambiguous_input",
+"abstain_parse_failure"]}}}},
+{"$comment":"A15 evaluated answer => a selection exists",
+"if":{"properties":{"answer_check":{"enum":["correct","incorrect"]}}},
+"then":{"anyOf":[
+{"properties":{"answer_candidate":{"not":{"const":null}}}},
+{"properties":{"answer_candidate_solution_set":{"not":{"const":null}}}}]}}
+]
+}
+Schema-enforced invariant index: S1 types/enums/required/closed objects; S2=A1; S3=A2;
+S4=A3..A7 (QP2A-02); S5=A8; S6=A9; S7=A10; S8=A11; S9=A13; S10=A14 (incl. QP2A-03h);
+S11=A12; S12=contrapositive of A12; S13=set_claim role/kind consts; S14=scalar kind enum;
+S15=A15. Execution of this schema: NOT_RUN. MANUAL design-level conformance review of all
+invariant classes against baseline conventions and all 29 new/changed records: 0 violations
+found; full per-record machine validation pending merged file (NOT_RUN).
+====================================================================================================
+SECTION 4 — SEMANTIC VALIDATOR CONTRACT V1-V12 (exhaustive; execution NOT_RUN)
+====================================================================================================
+These invariants require cross-item value comparison or access to the INPUT (steps, roles,
+input_mode, source solution set), which JSON Schema cannot see. They are normative and must be
+implemented by the curator validator before any audit PASS claim.
+V1 INDEX BOUNDS: every non-null abstain_step / occurrence source_step / candidate source_step /
+   set source_step is an integer in [1, len(steps)].
+V2 LAST-OCCURRENCE SELECTION: answer_candidate equals the last qualifying occurrence:
+   source=answer_statement => last answer_statement occurrence (even if non-terminal; all
+   answer_statement occurrences retained); source=terminal_solved_equation => last terminal
+   solved-form equation/unknown line, and NO answer_statement occurrence exists;
+   source=substitution_check => exactly one distinct value among substitution occurrences, last
+   occurrence selected, no answer_statement/solved-form occurrence exists;
+   source=multiple_agreeing_candidates => >=2 occurrences, ALL values equal, last occurrence
+   selected, no answer_statement/solved-form occurrence exists.
+V3 ROLE/KIND COMPATIBILITY: occurrence.source_role equals declared line_roles[source_step];
+   kind=answer_statement => role=answer_statement; kind=substitution_check =>
+   role=substitution_check; kind=terminal_solved_equation => role in {equation, unknown} AND the
+   line satisfies the either-orientation solved-form predicate AND is the final equation-state
+   line.
+V4 CANONICAL RATIONAL: value is reduced (gcd(|p|,q)=1), q>0, no leading zeros (regex covers
+   syntax; reduction is semantic).
+V5 SET SELECTION: answer_candidate_solution_set equals the LAST set-valued answer_statement
+   occurrence and is a member of answer_candidate_solution_sets.
+V6 PRECEDENCE COHERENCE: status/reason/step follow the single L0-L5 + role-layer order given the
+   actual input; first provable barrier wins; an earlier definite first_error_step is never
+   overwritten. Dual-status line_role_structure_mismatch: role=equation => parse_failure;
+   role=arithmetic_check => ambiguous_input (Section 2.5).
+V7 ANSWER_CHECK (§9.3): source-level abstention => not_verifiable always; conflict =>
+   not_verifiable; membership-only scalar vs ALL_REAL/EMPTY => not_verifiable; selected
+   checkable candidate => correct/incorrect; no candidate and no answer-bearing unresolved line
+   => not_available; answer-bearing unresolved line => not_verifiable.
+V8 PROCESS PREFIX RULE: partially_verified iff >=1 line fully evaluated before stopping;
+   visible_steps_verified iff all lines evaluated, trace complete, no error/abstention;
+   otherwise not_verifiable.
+V9 CONFLICT CONTEXT: source=conflicting_candidates => source solution set is UNIQUE(q) or EMPTY;
+   >=2 distinct values; at least one recognized check fails => status=incorrect AND
+   error_type=substitution_check_failure. (All-valid-distinct is impossible here.)
+V10 MEMBERSHIP CONTEXT: source=membership_witnesses_only => source solution set is ALL_REAL;
+   >=2 distinct values; ALL occurrences kind=substitution_check; ALL checks valid. Status follows
+   general precedence (correct iff no other barrier); the state itself never forces incomplete.
+V11 EXTRACTION GATING: input_mode=ocr_unconfirmed => all candidate fields null/empty;
+   typed/ocr_confirmed with source-level abstention => extraction permitted, answer_check
+   not_verifiable (Section 2.4).
+V12 FIXTURE-ONLY GOLD CHECKS: expected_solution_set recomputed from the ORIGINAL problem with
+   exact rational arithmetic; expected_first_error_step recomputed from displayed lines;
+   coverage label consistent with rubric_v2_1 and precedence; expected_* fields never appear in
+   runtime output.
+====================================================================================================
+SECTION 5 — CHANGELOG AND EXACT DELTAS (PART 2A -> PART 2A-R1)
+====================================================================================================
+5.1 Changelog:
+  QP2A-01: Spec §8.3.3, §9.1, §9.2 replaced (Sections 2.1-2.2); V:TASK010-M17 relabeled (5.3);
+    counts recomputed. QP2A-02: pair table 2.5 + schema A3-A7. QP2A-03: schema A8-A15 + semantic
+    V1-V12. QP2A-04: R4 replaced (2.3); USR history field (Section 7). QP2A-05: M21 activated,
+    redesigned (5.2); inventory 154/181. QP2A-06: annotation_review_history on USR-001..003.
+    QP2A-07: acknowledged; all hashes NOT_RUN. New extraction-gating rule 2.4 (grounds M02).
+5.2 NEW RECORD V:TASK010-M21 (ships fully expanded in PART 2C; complete field set here):
+  test_id=TASK010-M21; category=all_real_agreeing_witnesses_distinct_renderings;
+  problem="2(x+1)=2x+2"; steps=["2(5+1)=2*5+2","2(5+1)=2×5+2"];
+  line_roles={"1":"substitution_check","2":"substitution_check"}; input_mode=typed;
+  expected_status=correct; expected_first_error_step=null; expected_abstain_step=null;
+  expected_abstain_reason=null; expected_error_type=null; expected_solution_set=ALL_REAL;
+  expected_solution_set_semantics=original_problem_not_current_step;
+  expected_answer_check=not_verifiable; expected_process_assessment=visible_steps_verified;
+  expected_evidence_coverage=expanded; basis=EXP;
+  expected_scope_version=linear_equations_1var_v0.2.4; template_family_id=FAM-014;
+  labeling_status=synthetic_expected_label; adjudication_status=not_applicable_synthetic;
+  expected_candidate_answer="5"; expected_candidate_source=multiple_agreeing_candidates;
+  expected_candidate_step=2; expected_candidate_answers=[
+   {"value":"5","source_step":1,"source_role":"substitution_check","source_kind":"substitution_check"},
+   {"value":"5","source_step":2,"source_role":"substitution_check","source_kind":"substitution_check"}];
+  expected_candidate_solution_set=null; _source=null; _step=null; _sets=[];
+  evidence_coverage_annotation_method=single_curator_provisional_rubric_v2_1; not independently
+  adjudicated; source_provenance={kind:synthetic_regression_fixture, origin:"TASK-010 design
+  addition; hand-authored; not product-executed", test_id:TASK010-M21, record_sha256:null,
+  hash_status:NOT_RUN_pending_canonical_recomputation, artifact_version:"Vectors v0.1.6",
+  parent_bundle:"FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"};
+  note="Two differently rendered but AST-equivalent substitution checks for q=5 ('*' vs '×';
+  both 12=12). Tests ALL_REAL agreeing-witness completion (§8.3.3-R1), last-agreeing tie-break,
+  and glyph-variant agreement. NOT a duplicate-line test (TASK009-M09 covers identical duplicate
+  lines under UNIQUE). Activated within v0.1.6 pre-merge per QP2A-05; supersedes the PART 2A
+  reservation. MANUAL math: 2(5+1)=12; 2*5+2=12; 2×5+2=12; source 2x+2=2x+2 => ALL_REAL."
+5.3 EXACT DELTA V:TASK010-M17 (ships in PART 2C; all other fields unchanged from PART 1/2A):
+  expected_status: incomplete_no_visible_error -> correct
+  expected_process_assessment: partially_verified -> visible_steps_verified
+  expected_evidence_coverage: incomplete -> expanded
+  expected_evidence_coverage_basis: INC -> EXP
+  expected_candidate_source: membership_witnesses_only (UNCHANGED from 2A)
+  expected_candidate_answer=null, step=null, occurrences [5@1, 7@2] (UNCHANGED)
+  expected_answer_check: not_verifiable (UNCHANGED)
+  note -> "Both checks are valid ALL_REAL membership witnesses (12=12; 16=16). Distinct valid
+  members are not competing solution claims. Under §8.3.3-R1 the trace is process-complete
+  (correct / visible_steps_verified); answer_check stays not_verifiable because no explicit
+  ALL_REAL set answer was stated. Contrast TASK009-M08 (UNIQUE: distinct values force a failing
+  check => conflicting_candidates)."
+5.4 Unchanged from PART 2A: all BLANKET-M1/M2 metadata rules; D:AB-002 / V:AB-004 / V:ROLE-016
+  prefix relabels; six coverage relabels + SR-02 (V:ROLE-018 compressed); V:TASK009-M17 relabel;
+  SR-01 (V:TASK010-F04 compressed); prose fixes; L1-L5 precedence; rubric R1/R2/R3/R5/R6.
+  USR PROTECTION: math content/steps/roles/shipped labels untouched; only the requested
+  annotation_review_history metadata added; PROPOSED-USR-003-ANN-01 remains PENDING, not applied.
+====================================================================================================
+SECTION 6 — UPDATED VALIDATION REPORT (181 records; MANUAL unless marked NOT_RUN)
+====================================================================================================
+Inventory: Dataset v0.3.3-R1 = 27. Vectors v0.1.6-R1 = 154 (125 retained + 29 TASK-010:
+F01-F07=7, M01-M22=22). Combined = 181. No reserved IDs remain. Qualified keys D:<id>/V:<id>.
+Derivation (baseline 152 after PART1/2A deltas -> +29 new):
+  baseline-after-deltas status {correct 62, incorrect 33, missing 2, ambiguous 28, incomplete 5,
+  unsupported 15, parse 4, invalid 3} = 152.
+  new-29 status {correct 13, incorrect 4, ambiguous 8, unsupported 3, incomplete 1} = 29.
+STATUS (sum 181): correct 75; incorrect 37; incomplete_no_visible_error 6;
+abstain_missing_context 2; abstain_ambiguous_input 36; abstain_parse_failure 4;
+abstain_unsupported_scope 18; abstain_invalid_expression 3.
+ANSWER_CHECK (sum 181): correct 81; incorrect 30; not_verifiable 55; not_available 15.
+PROCESS (sum 181): visible_steps_verified 75; partially_verified 46; not_verifiable 60.
+Invariant visible==correct holds (75=75).
+COVERAGE (sum 181): expanded 98; compressed 13; missing_context 2; ambiguous 37; incomplete 6;
+not_assessable 25. Derivation: baseline-after-deltas {82,12,2,29,5,22}=152; new-29 {16,1,8,3,1}
+=29 (M17 now expanded; M21 expanded; F04 compressed per SR-01).
+ERROR_TYPE (n=37 == incorrect): distributive_property 7; arithmetic_error 6;
+constant_sign_or_transposition_error 5; variable_transposition_sign 2; equivalence_violation 11;
+division_by_zero 2; substitution_check_failure 4.
+ABSTENTIONS: 63 = 26 step-level + 37 problem-level (== 2+36+18+4+3). Reason tally (sum 63):
+missing_context 2; unknown_character 4; ocr_unconfirmed_input 2; ambiguous_decimal_separator 2;
+whitespace_token_boundary 1; unsupported_adjacency 4; ambiguous_implicit_product_after_division 3;
+ambiguous_variable_product 1; line_role_undefined 9; line_role_structure_mismatch 2;
+answer_line_form_undefined 2; answer_statement_not_terminal 5; substitution_pattern_unrecognized 2;
+unsupported_power 3; unsupported_root 1; unsupported_absolute_value 1; unsupported_function 1;
+unsupported_variable 2; nonlinear_equation 2; nonlinear_product 2; variable_denominator 5;
+unsupported_operator 1; unbalanced_parentheses 2; missing_operand 1; invalid_numeric_literal 1;
+division_by_zero 2; unsupported_scope 0; malformed_syntax 0. All 28 enum values listed.
+SOLUTION SETS: non-null 144 (119 baseline + 25 new); null 37 (33 baseline + M02/M06/M10/M20).
+New-29 exact sets: MANUAL exact-fraction verification, all pass (24 unchanged from PART 1;
+M21 ALL_REAL verified 5.2). Baseline 119 carried; independent SymPy re-run here: NOT_RUN.
+FIRST ERRORS: 37 = 10 seed + 23 retained vector + 4 new (F03/M12/M13/M14, all step 1). No delta
+touches any first_error_step. MANUAL spot checks pass; systematic tool re-run NOT_RUN.
+CANDIDATES: selected scalar records 108 (91 baseline + 17 new); scalar occurrences 116 (95+21);
+selected set records 12 (9+3); no-selection records 61, of which conflicting_candidates 1
+(V:TASK009-M08) and membership_witnesses_only 1 (V:TASK010-M17). New-29 check: 17 scalar + 3 set
++ 9 none = 29. M17 occurrences [5@1,7@2] and M21 occurrences [5@1,5@2] retained; all four
+witness equalities verified by hand.
+NA/NV re-audit (§9.3): 0 baseline label changes (PART 1 result stands). M17/M21 answer_check NV.
+REGRESSION TARGETS (fixture expectations, NOT observed accuracy): seed errors 10/10; retained
+vector errors 23/23; correct paths 75 (14 dataset + 48 retained vectors + 13 new), zero false
+alarms; TASK-008 27/27; TASK-009 27/27 (M17 relabeled); TASK-010 29/29; structural 27+154=181.
+HASHES: all 181 record_sha256=null, hash_status=NOT_RUN_pending_canonical_recomputation.
+Preimage (documented, execution NOT_RUN): remove only source_provenance; UTF-8 JSON, sorted
+keys, separators (',',':'), ensure_ascii=False; SHA-256. Parent hashes: UNKNOWN.
+FINGERPRINTS: NOT_RUN (tool). MANUAL projection: role-aware 171 distinct / 10 excess / 9 groups;
+role-free 164 distinct / 17 excess / 15 groups. M21 adds one distinct key in both modes (two
+steps; no existing record shares problem+steps+roles). M17 relabel does not enter the key.
+Baseline duplicate groups unchanged; new role-free groups [ROLE-029,TASK010-F01],
+[TASK008-M07,TASK010-F02]. Blind splits must be by template_family_id.
+AUTOMATED SCHEMA/SEMANTIC VALIDATION: NOT_RUN. MANUAL design-level review: Section 3 index.
+====================================================================================================
+SECTION 7 — DATASET v0.3.3-R1 MERGE INSTRUCTIONS + USR RECORDS
+====================================================================================================
+Merge rule (normative): Dataset v0.3.3-R1 = the PART 2A Dataset JSON block with EXACTLY these
+changes: (1) replace USR-001, USR-002, USR-003 wholesale with the three records below;
+(2) add one schema key: "annotation_review_history": "Optional fixture metadata array recording
+rubric versions, re-review events and adjudication outcomes; original annotation provenance is
+never erased. Currently present on USR-001..003 only."; (3) append to migration_from_v0_2:
+" R1 (2026-11-28): QP2A audit corrections; USR-001..003 gain annotation_review_history (metadata
+only; source content and shipped labels untouched); USR-003 compressed proposal remains
+PENDING." All other 24 records and all other top-level fields are byte-identical to PART 2A.
+Version stays 0.3.3 (R1 is a pre-release revision; scope string unchanged).
+{
+"sample_id": "USR-001",
+"source_type": "user_submitted",
+"equation": "3(x+2)=18",
+"student_steps": [
+{"step": 1, "expression": "3x+6=18", "line_role": "equation"},
+{"step": 2, "expression": "3x=12", "line_role": "equation"},
+{"step": 3, "expression": "x=4", "line_role": "answer_statement"}
+],
+"expected_status": "correct",
+"first_error_step": null,
+"error_type": null,
+"gold_answer": "4",
+"diagnostic_note": "راه‌حل واقعیِ ارسال‌شده توسط کاربر؛ هر سه تبدیل درست‌اند.",
+"template_family_id": "FAM-001",
+"expected_solution_set": "UNIQUE(4)",
+"expected_answer_check": "correct",
+"expected_process_assessment": "visible_steps_verified",
+"abstain_step": null,
+"expected_evidence_coverage": "expanded",
+"expected_scope_version": "linear_equations_1var_v0.2.4",
+"expected_abstain_reason": null,
+"labeling_status": "single_review_only",
+"adjudication_status": "not_independently_adjudicated",
+"source_provenance": {
+"kind": "user_submitted_math_work",
+"origin": "current_project_conversation; no personal identifiers included",
+"sample_id": "USR-001",
+"record_sha256": null,
+"hash_status": "NOT_RUN_pending_canonical_recomputation",
+"artifact_version": "Dataset v0.3.3",
+"parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+},
+"expected_candidate_answer": "4",
+"input_mode": "typed",
+"expected_candidate_source": "answer_statement",
+"expected_candidate_step": 3,
+"expected_candidate_answers": [
+{"value": "4", "source_step": 3, "source_role": "answer_statement", "source_kind": "answer_statement"}
+],
+"expected_candidate_solution_set": null,
+"expected_candidate_solution_set_source": null,
+"expected_candidate_solution_set_step": null,
+"expected_candidate_solution_sets": [],
+"expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+"evidence_coverage_annotation_method": "single_curator_provisional_rubric_v1; not independently adjudicated",
+"annotation_review_history": [
+{"rubric_version": "rubric_v1", "event": "original_provisional_annotation", "review_status": "single_curator_provisional"},
+{"rubric_version": "rubric_v2_1", "event": "TASK-010_re_review", "date": "2026-11-28", "outcome": "expanded_label_confirmed", "adjudication_status": "not_independently_adjudicated"}
+]
+},
+{
+"sample_id": "USR-002",
+"source_type": "user_submitted",
+"equation": "2(x-5)=14",
+"student_steps": [
+{"step": 1, "expression": "2x-10=14", "line_role": "equation"},
+{"step": 2, "expression": "2x=24", "line_role": "equation"},
+{"step": 3, "expression": "x=12", "line_role": "answer_statement"}
+],
+"expected_status": "correct",
+"first_error_step": null,
+"error_type": null,
+"gold_answer": "12",
+"diagnostic_note": "راه‌حل واقعیِ ارسال‌شده توسط کاربر؛ هر سه تبدیل درست‌اند.",
+"template_family_id": "FAM-002",
+"expected_solution_set": "UNIQUE(12)",
+"expected_answer_check": "correct",
+"expected_process_assessment": "visible_steps_verified",
+"abstain_step": null,
+"expected_evidence_coverage": "expanded",
+"expected_scope_version": "linear_equations_1var_v0.2.4",
+"expected_abstain_reason": null,
+"labeling_status": "single_review_only",
+"adjudication_status": "not_independently_adjudicated",
+"source_provenance": {
+"kind": "user_submitted_math_work",
+"origin": "current_project_conversation; no personal identifiers included",
+"sample_id": "USR-002",
+"record_sha256": null,
+"hash_status": "NOT_RUN_pending_canonical_recomputation",
+"artifact_version": "Dataset v0.3.3",
+"parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+},
+"expected_candidate_answer": "12",
+"input_mode": "typed",
+"expected_candidate_source": "answer_statement",
+"expected_candidate_step": 3,
+"expected_candidate_answers": [
+{"value": "12", "source_step": 3, "source_role": "answer_statement", "source_kind": "answer_statement"}
+],
+"expected_candidate_solution_set": null,
+"expected_candidate_solution_set_source": null,
+"expected_candidate_solution_set_step": null,
+"expected_candidate_solution_sets": [],
+"expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+"evidence_coverage_annotation_method": "single_curator_provisional_rubric_v1; not independently adjudicated",
+"annotation_review_history": [
+{"rubric_version": "rubric_v1", "event": "original_provisional_annotation", "review_status": "single_curator_provisional"},
+{"rubric_version": "rubric_v2_1", "event": "TASK-010_re_review", "date": "2026-11-28", "outcome": "expanded_label_confirmed", "adjudication_status": "not_independently_adjudicated"}
+]
+},
+{
+"sample_id": "USR-003",
+"source_type": "user_submitted",
+"equation": "4x+8=2x+18",
+"student_steps": [
+{"step": 1, "expression": "4x-2x=18-8", "line_role": "equation"},
+{"step": 2, "expression": "2x=10", "line_role": "equation"},
+{"step": 3, "expression": "x=5", "line_role": "answer_statement"}
+],
+"expected_status": "correct",
+"first_error_step": null,
+"error_type": null,
+"gold_answer": "5",
+"diagnostic_note": "راه‌حل واقعیِ ارسال‌شده توسط کاربر؛ هر سه تبدیل درست‌اند.",
+"template_family_id": "FAM-003",
+"expected_solution_set": "UNIQUE(5)",
+"expected_answer_check": "correct",
+"expected_process_assessment": "visible_steps_verified",
+"abstain_step": null,
+"expected_evidence_coverage": "expanded",
+"expected_scope_version": "linear_equations_1var_v0.2.4",
+"expected_abstain_reason": null,
+"labeling_status": "single_review_only",
+"adjudication_status": "not_independently_adjudicated",
+"source_provenance": {
+"kind": "user_submitted_math_work",
+"origin": "current_project_conversation; no personal identifiers included",
+"sample_id": "USR-003",
+"record_sha256": null,
+"hash_status": "NOT_RUN_pending_canonical_recomputation",
+"artifact_version": "Dataset v0.3.3",
+"parent_bundle": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+},
+"expected_candidate_answer": "5",
+"input_mode": "typed",
+"expected_candidate_source": "answer_statement",
+"expected_candidate_step": 3,
+"expected_candidate_answers": [
+{"value": "5", "source_step": 3, "source_role": "answer_statement", "source_kind": "answer_statement"}
+],
+"expected_candidate_solution_set": null,
+"expected_candidate_solution_set_source": null,
+"expected_candidate_solution_set_step": null,
+"expected_candidate_solution_sets": [],
+"expected_evidence_coverage_basis": "Provisional curator label: every assessable displayed transition shows one elementary operation or one explicit check.",
+"evidence_coverage_annotation_method": "single_curator_provisional_rubric_v1; not independently adjudicated",
+"annotation_review_history": [
+{"rubric_version": "rubric_v1", "event": "original_provisional_annotation", "review_status": "single_curator_provisional"},
+{"rubric_version": "rubric_v2_1", "event": "TASK-010_re_review", "date": "2026-11-28", "outcome": "compressed_proposal_recorded; shipped_label_remains_expanded", "proposal_id": "PROPOSED-USR-003-ANN-01", "adjudication_status": "pending_human_adjudication"}
+]
+}
+====================================================================================================
+SECTION 8 — MANIFEST, ASSEMBLY ORDER, FINAL GATE
+====================================================================================================
+ID INVENTORY (181): Dataset 27 = USR-001..003; REF-T1..T5; SYN-001..010; HN-001..005; AB-001..004.
+Vectors 154 = SUP-001..011; SP-001..002; ERR-001..007; AB-001..010; INC-001; FIN-001..002;
+ROLE-001..038; TASK008-M01..M27; TASK009-M01..M27; TASK010-F01..F07; TASK010-M01..M22.
+No reserved IDs. Raw-ID overlap D:AB-001..004 vs V:AB-001..004 resolved by qualified keys.
+ASSEMBLY ORDER for the final merged TXT (normative):
+ 1. Spec = PART 1 §1-18, with PART 2A §2.1-2.4 replacements, then R1 §2.1-2.5 replacements.
+ 2. Protocol = PART 1 protocol, with PART 2A §8 replacement, then R1 §2.2/§2.3/§2.5 mirrors.
+ 3. Runtime schema = R1 Section 3 (supersedes PART 2A Section 3). Semantic contract = R1 §4.
+ 4. Dataset = PART 2A Dataset block + R1 Section 7 merge changes.
+ 5. Vectors = PART 2B (71) + PART 2C (83), with R1 §5.2/§5.3 already applied in 2C.
+ 6. Reports = R1 Section 6 (supersedes PART 2A Section 4); patch reports PART1+2A+R1 changelog.
+SHA-256 MANIFEST: PART1.txt NOT_RUN; PART2A.txt NOT_RUN (superseded in part); PART2A_R1.txt
+NOT_RUN; PART2B.txt NOT_RUN (pending); PART2C.txt NOT_RUN (pending); five historical parent
+artifacts UNKNOWN (preimages absent). No file saved or hash computed by me (QP2A-07).
+REMAINING DELIVERY: PART 2B = Vectors cases 1-71 (SUP/SP/ERR/AB/INC/FIN/ROLE), fully expanded,
+all deltas applied once. PART 2C = Vectors cases 72-154 (TASK008 27 + TASK009 27 + TASK010 29,
+including relabeled M17 and new M21) + closing gate.
+FINAL GATE (PART 2A-R1):
+ QP2A-01..07: RESOLVED and documented. Inventory change 180->181: DISCLOSED (M21 activation).
+ Dataset v0.3.3-R1: merge fully specified; 3 revised USR records delivered; 24 unchanged.
+ Vectors v0.1.6-R1: PENDING (PART 2B/2C). Counts/histograms: RECOMPUTED MANUAL.
+ Hashes/fingerprints/schema execution/SymPy re-run/parser/OCR/cloud/blind: NOT_RUN.
+ PACKAGE STATUS: PARTIAL — do not label COMPLETE or PASS until 2B/2C are merged.
+ IMPLEMENTATION GATE: BLOCKED — requires merged package, curator hash/fingerprint/schema run,
+ and two fresh independent audits (identical final package; neither reviewer sees the other's
+ report before submitting). Zero mandatory spend, Cloud-only, privacy, student ownership remain
+ hard constraints, not runtime-validated.
+END OF PART 2A-R1

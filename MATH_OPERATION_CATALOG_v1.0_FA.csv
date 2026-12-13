@@ -1,0 +1,53 @@
+﻿operation,domain,title_fa,scope_fa
+algebra.inequality.solve,algebra,حل نامعادله,حل نامعادلهٔ چندجمله‌ای تک‌متغیره تا درجهٔ دو.
+algebra.polynomial.derivative,calculus,مشتق چندجمله‌ای,مشتق نمادی چندجمله‌ای.
+algebra.polynomial.evaluate,algebra,مقداردهی چندجمله‌ای,جایگذاری مقدار دقیق در چندجمله‌ای.
+algebra.polynomial.simplify,algebra,ساده‌سازی چندجمله‌ای,ساده‌سازی چندجمله‌ای تک‌متغیره با درجه و توان محدود.
+algebra.polynomial.solve,algebra,حل معادله چندجمله‌ای,حل معادلهٔ تک‌متغیرهٔ خطی/درجهٔ دو.
+arithmetic.evaluate,arithmetic,محاسبهٔ عبارت عددی,عملیات +، −، ×، ÷، توان و پرانتز با کسر دقیق؛ grammar محدود.
+arithmetic.sqrt,arithmetic,ریشهٔ دوم,ریشهٔ دوم عدد نامنفی؛ exact رادیکال یا مقدار اعشاری تقریبی.
+calculus.polynomial.definite_integral,calculus,انتگرال معین,انتگرال معین چندجمله‌ای بین دو کران.
+calculus.polynomial.integral,calculus,انتگرال نامعین,انتگرال نامعین چندجمله‌ای به‌همراه C.
+combinatorics.combination,discrete_math,ترکیب,انتخاب r شیء از n شیء بدون ترتیب.
+combinatorics.factorial,discrete_math,فاکتوریل,فاکتوریل n با n حداکثر ۱۰۰۰.
+combinatorics.permutation,discrete_math,جایگشت,جایگشت n شیء به r جایگاه.
+complex.add,complex_numbers,جمع مختلط,جمع مؤلفه‌های حقیقی و موهومی.
+complex.conjugate,complex_numbers,مزدوج مختلط,تغییر علامت مؤلفهٔ موهومی.
+complex.divide,complex_numbers,تقسیم مختلط,تقسیم با مزدوج مخرج و کسر دقیق.
+complex.modulus,complex_numbers,اندازهٔ مختلط,ریشهٔ مجموع مربع مؤلفه‌های حقیقی و موهومی.
+complex.multiply,complex_numbers,ضرب مختلط,ضرب با استفاده از i²=-1.
+complex.power_integer,complex_numbers,توان صحیح مختلط,توان صحیح محدود با توان‌رسانی دودویی.
+complex.subtract,complex_numbers,تفریق مختلط,تفریق مؤلفه‌های حقیقی و موهومی.
+coordinate_geometry.distance,geometry,فاصلهٔ دو نقطه,فاصلهٔ اقلیدسی در صفحه.
+coordinate_geometry.midpoint,geometry,نقطهٔ میانی,نقطهٔ میانی دو نقطهٔ دوبعدی.
+coordinate_geometry.slope,geometry,شیب و عرض از مبدأ,شیب و معادلهٔ خط؛ خط قائم جداگانه گزارش می‌شود.
+fraction.simplify,arithmetic,ساده‌سازی کسر,کاهش صورت و مخرج به ساده‌ترین شکل.
+geometry.area,geometry,مساحت,مساحت شکل‌های ثبت‌شده در handler هندسه.
+geometry.perimeter,geometry,محیط,محیط شکل‌های ثبت‌شده در handler هندسه.
+geometry.surface_area,geometry,مساحت سطح,مساحت سطح چند جسم منتخب.
+geometry.volume,geometry,حجم,حجم چند جسم هندسی منتخب.
+linear_algebra.determinant,linear_algebra,دترمینان,دترمینان ماتریس مربعی محدود.
+linear_algebra.inverse,linear_algebra,وارون ماتریس,وارون دقیق ماتریس مربعی حداکثر ۶×۶.
+linear_algebra.solve_system,linear_algebra,حل دستگاه خطی,تشخیص جواب یکتا/بی‌نهایت/بدون جواب برای دستگاه محدود.
+number_theory.factorize,number_theory,تجزیه به عوامل اول,تجزیهٔ عدد صحیح مثبت تا ۱۰^۱۰ با تقسیم آزمایشی.
+number_theory.gcd,number_theory,ب.م.م,بزرگ‌ترین مقسوم‌علیه مشترک ۲ تا ۱۰۰ عدد.
+number_theory.is_prime,number_theory,آزمون اول بودن,آزمون عدد صحیح غیرمنفی تا سقف ثبت‌شده.
+number_theory.lcm,number_theory,ک.م.م,کوچک‌ترین مضرب مشترک ۲ تا ۱۰۰ عدد.
+percentage.change,arithmetic,درصد تغییر,درصد افزایش/کاهش از مقدار مبنا؛ مبنای صفر رد می‌شود.
+percentage.of,arithmetic,درصد یک مقدار,محاسبهٔ درصد مشخص از مقدار.
+probability.classical,probability,احتمال کلاسیک,حالات مطلوب تقسیم بر کل حالات هم‌احتمال.
+probability.complement,probability,احتمال متمم,یک منهای احتمال رویداد.
+probability.conditional,probability,احتمال شرطی,P(A|B) با ورودی P(A∩B) و P(B).
+probability.independent_product,probability,ضرب رویدادهای مستقل,P(A∩B) فقط با اعلام صریح استقلال.
+probability.union,probability,احتمال اجتماع,P(A∪B) با داشتن P(A)، P(B)، P(A∩B).
+ratio.simplify,arithmetic,ساده‌سازی نسبت,تبدیل اجزای صحیح/کسری نسبت به کوچک‌ترین نسبت معادل.
+ratio.split,arithmetic,تقسیم بر اساس نسبت,تقسیم کل بین اجزای نسبت و کنترل جمع سهم‌ها.
+sequences.arithmetic,discrete_math,دنبالهٔ حسابی,جملهٔ nام و مجموع n جمله.
+sequences.geometric,discrete_math,دنبالهٔ هندسی,جملهٔ nام و مجموع n جمله با سقف اندازهٔ خروجی.
+statistics.describe,statistics,آمار توصیفی,تعداد، مرتب‌سازی، میانگین، میانه، نما، دامنه و واریانس.
+trigonometry.special_angle,trigonometry,زاویهٔ ویژه,sin/cos/tan برای زاویه‌های ویژهٔ ثبت‌شده.
+vectors.add,linear_algebra,جمع بردار,جمع مؤلفه‌ای بردارهای ۲ یا ۳ بعدی.
+vectors.cross,linear_algebra,ضرب برداری,ضرب برداری سه‌بعدی.
+vectors.dot,linear_algebra,ضرب داخلی,ضرب نقطه‌ای بردارهای هم‌بعد.
+vectors.magnitude,linear_algebra,اندازهٔ بردار,ریشهٔ مجموع مربع مؤلفه‌ها.
+vectors.subtract,linear_algebra,تفریق بردار,تفریق مؤلفه‌ای بردارها.

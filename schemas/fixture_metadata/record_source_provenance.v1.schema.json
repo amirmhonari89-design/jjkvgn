@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fahmyar:fixture_metadata:record_source_provenance:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "origin",
+    "record_sha256",
+    "hash_status",
+    "artifact_version",
+    "parent_bundle"
+  ],
+  "properties": {
+    "kind": {
+      "enum": [
+        "user_submitted_math_work",
+        "assistant_generated_reference_solution",
+        "synthetic_fixture",
+        "synthetic_regression_fixture"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^(USR|REF|SYN|HN|AB)-[A-Z0-9-]+$"
+    },
+    "test_id": {
+      "type": "string",
+      "pattern": "^(SUP|SP|ERR|AB|INC|FIN|ROLE|TASK008|TASK009|TASK010)-[A-Z0-9-]+$"
+    },
+    "record_sha256": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "hash_status": {
+      "enum": [
+        "NOT_RUN_pending_canonical_recomputation",
+        "VERIFIED_by_canonical_recomputation",
+        "MISMATCH_reported"
+      ]
+    },
+    "artifact_version": {
+      "enum": [
+        "Dataset v0.3.3",
+        "Vectors v0.1.6"
+      ]
+    },
+    "parent_bundle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "migration_parent_bundle": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "P1 Dataset records use sample_id; Vector records use test_id",
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "synthetic_regression_fixture"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "test_id"
+        ],
+        "not": {
+          "required": [
+            "sample_id"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "sample_id"
+        ],
+        "not": {
+          "required": [
+            "test_id"
+          ]
+        }
+      }
+    },
+    {
+      "$comment": "P2 null hash <=> NOT_RUN status",
+      "if": {
+        "properties": {
+          "record_sha256": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hash_status": {
+            "const": "NOT_RUN_pending_canonical_recomputation"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "hash_status": {
+            "enum": [
+              "VERIFIED_by_canonical_recomputation",
+              "MISMATCH_reported"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "P3 migration_parent_bundle presence is deterministic",
+      "if": {
+        "properties": {
+          "parent_bundle": {
+            "const": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+          }
+        },
+        "required": [
+          "parent_bundle"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "migration_parent_bundle"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "migration_parent_bundle"
+        ],
+        "properties": {
+          "migration_parent_bundle": {
+            "const": "FAHMYAR_TASK009_SOURCE_BUNDLE_v1_0.txt"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+/* FAHMYAR 1.4 — two-state visual system.
+   Rich Persian craft belongs to the welcome canvas; active conversation stays calm. */
+:root {
+  --fy-home-ink: #1b3148;
+  --fy-home-muted: #71808a;
+  --fy-home-line: rgba(120, 103, 74, .18);
+  --fy-home-paper: #fbf8f0;
+  --fy-home-teal: #176d70;
+  --fy-home-gold: #b58a4b;
+}
+
+/* Normalize only the welcome screen; leave the existing app layout and provider logic intact. */
+.welcome[hidden] { display: none !important; }
+html.fy-home-screen .conversation {
+  width: min(1160px, 100%) !important;
+  padding: clamp(22px, 4vh, 42px) clamp(18px, 3vw, 38px) 20px !important;
+}
+html.fy-home-screen .welcome {
+  width: min(1050px, 100%) !important;
+  max-width: 1050px !important;
+  margin: clamp(14px, 3vh, 34px) auto 24px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+  grid-template-areas: "copy art";
+  align-items: center;
+  gap: clamp(20px, 4vw, 54px);
+  direction: rtl;
+  text-align: right !important;
+  padding: clamp(18px, 2.4vw, 30px) 0 !important;
+  animation: fy-home-enter .55s cubic-bezier(.2,.72,.22,1) both;
+}
+html.fy-home-screen .fy-welcome-copy { grid-area: copy; min-width: 0; position: relative; z-index: 2; }
+html.fy-home-screen .fy-home-heritage {
+  grid-area: art;
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: clamp(270px, 31vw, 390px);
+  isolation: isolate;
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(208, 187, 143, .20), transparent 70%),
+    linear-gradient(145deg, rgba(255,255,255,.66), rgba(241,233,214,.22));
+  border: 1px solid rgba(181,138,75,.18);
+  box-shadow: 0 15px 38px rgba(37,47,55,.06), inset 0 1px 0 rgba(255,255,255,.8);
+  overflow: hidden;
+}
+html.fy-home-screen .fy-home-heritage::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(181,138,75,.25);
+  border-radius: 28px;
+  background: url("/static/cognitive/girih-field.svg") center/184px repeat;
+  opacity: .15;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, #000 0%, rgba(0,0,0,.72) 58%, transparent 100%);
+}
+html.fy-home-screen .fy-home-heritage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  left: 8%;
+  top: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(57,160,153,.18), rgba(57,160,153,0) 68%);
+  filter: blur(12px);
+}
+html.fy-home-screen .fy-rug-fragment {
+  position: absolute;
+  z-index: 1;
+  width: 112%;
+  max-width: none;
+  height: auto;
+  left: -10%;
+  bottom: -4%;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 15px rgba(27,34,44,.19));
+  transform: rotate(-2.2deg);
+  transform-origin: 50% 60%;
+  animation: fy-rug-arrive .72s .08s cubic-bezier(.2,.72,.22,1) both;
+}
+html.fy-home-screen .fy-mirror-rosette {
+  position: absolute;
+  z-index: 2;
+  width: clamp(112px, 17vw, 190px);
+  height: auto;
+  right: 4%;
+  top: 2%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(28,43,58,.16));
+  animation: fy-mirror-arrive .68s .18s cubic-bezier(.2,.72,.22,1) both;
+}
+html.fy-home-screen .fy-heritage-caption {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  top: 17px;
+  color: #637775;
+  font-size: 10px;
+  letter-spacing: .04em;
+  padding: 6px 10px;
+  border: 1px solid rgba(181,138,75,.20);
+  border-radius: 999px;
+  background: rgba(255,253,247,.76);
+  backdrop-filter: blur(4px);
+}
+html.fy-home-screen .welcome-mark {
+  width: 68px !important;
+  height: 68px !important;
+  margin: 0 0 17px 0 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 9px 25px rgba(23,63,104,.12), 0 0 0 5px rgba(181,138,75,.055) !important;
+}
+html.fy-home-screen .welcome-logo { width: 61px !important; height: 61px !important; }
+html.fy-home-screen .welcome h1 {
+  margin: 0 0 11px !important;
+  color: var(--fy-home-ink) !important;
+  font-size: clamp(25px, 2.7vw, 33px) !important;
+  font-weight: 800 !important;
+  line-height: 1.55 !important;
+  letter-spacing: -.35px !important;
+}
+html.fy-home-screen .welcome > .fy-welcome-copy > p,
+html.fy-home-screen .fy-welcome-copy > p {
+  max-width: 560px !important;
+  margin: 0 !important;
+  color: var(--fy-home-muted) !important;
+  font-size: 14px !important;
+  line-height: 2.15 !important;
+}
+html.fy-home-screen .suggestions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: clamp(20px, 3vh, 30px) !important;
+  text-align: right;
+}
+html.fy-home-screen .suggestion {
+  min-height: 76px !important;
+  padding: 12px 13px !important;
+  border-radius: 19px !important;
+  background: rgba(255,253,248,.91) !important;
+  box-shadow: 0 5px 14px rgba(45,48,51,.035), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+}
+html.fy-home-screen .suggestion strong { font-size: 13px !important; line-height: 1.65 !important; }
+html.fy-home-screen .suggestion small { font-size: 11px !important; line-height: 1.65 !important; }
+@media (hover:hover) and (pointer:fine) {
+  html.fy-home-screen .suggestion:hover { transform: translateY(-2px) !important; box-shadow: 0 10px 23px rgba(36,57,65,.08) !important; }
+  html.fy-home-screen .fy-home-heritage:hover .fy-rug-fragment { transform: rotate(-1deg) translateY(-2px); }
+  html.fy-home-screen .fy-home-heritage:hover .fy-mirror-rosette { transform: rotate(3deg) scale(1.025); }
+}
+
+/* After the first user message: remove the decorative stage and restore a quiet reading canvas. */
+html.fy-conversation-screen body {
+  background: var(--fy-bg, #f8f9fc) !important;
+}
+html.fy-conversation-screen body::before { opacity: .012 !important; }
+html.fy-conversation-screen body::after { opacity: .12 !important; }
+html.fy-conversation-screen .conversation {
+  width: min(940px, 100%) !important;
+  padding: 25px clamp(18px, 4vw, 46px) 16px !important;
+  background: transparent !important;
+}
+html.fy-conversation-screen .message-list {
+  width: min(100%, 820px) !important;
+  gap: 25px !important;
+  padding: 8px 0 28px !important;
+}
+html.fy-conversation-screen .message { gap: 13px !important; }
+html.fy-conversation-screen .message-body { max-width: min(86%, 760px) !important; }
+html.fy-conversation-screen .message-text {
+  font-size: 15.5px !important;
+  line-height: 2.05 !important;
+}
+html.fy-conversation-screen .message.assistant .message-text {
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.fy-conversation-screen .message.user .message-text {
+  padding: 11px 16px !important;
+  border-radius: 21px 8px 21px 21px !important;
+}
+html.fy-conversation-screen .composer-wrap { width: min(940px, 100%) !important; }
+html.fy-conversation-screen .composer {
+  border-radius: 23px !important;
+  box-shadow: 0 5px 20px rgba(30,44,57,.055) !important;
+}
+html.fy-conversation-screen .sidebar::after { opacity: .035 !important; }
+
+@keyframes fy-home-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fy-rug-arrive {
+  from { opacity: 0; transform: translateY(16px) rotate(-4deg); }
+  to { opacity: 1; transform: translateY(0) rotate(-2.2deg); }
+}
+@keyframes fy-mirror-arrive {
+  from { opacity: 0; transform: translateY(-8px) rotate(-5deg) scale(.96); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@media (max-width: 900px) {
+  html.fy-home-screen .welcome { gap: 18px; grid-template-columns: minmax(0,1fr) minmax(220px,.78fr); }
+  html.fy-home-screen .fy-home-heritage { min-height: 290px; }
+  html.fy-home-screen .fy-rug-fragment { width: 125%; left: -15%; }
+}
+@media (max-width: 700px) {
+  html.fy-home-screen .welcome {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "art" "copy";
+    gap: 15px;
+    margin: 10px auto 22px !important;
+    padding: 4px 0 !important;
+  }
+  html.fy-home-screen .fy-home-heritage { min-height: 190px; border-radius: 25px; }
+  html.fy-home-screen .fy-rug-fragment { width: 78%; left: -4%; bottom: -13%; }
+  html.fy-home-screen .fy-mirror-rosette { width: 112px; top: 0; right: 3%; }
+  html.fy-home-screen .fy-heritage-caption { right: 12px; top: 11px; font-size: 9px; }
+  html.fy-home-screen .welcome-mark { width: 56px !important; height: 56px !important; margin-bottom: 12px !important; }
+  html.fy-home-screen .welcome-logo { width: 51px !important; height: 51px !important; }
+  html.fy-home-screen .welcome h1 { font-size: 24px !important; }
+  html.fy-home-screen .suggestions { grid-template-columns: 1fr !important; gap: 8px !important; margin-top: 17px !important; }
+  html.fy-home-screen .suggestion { min-height: 66px !important; }
+  html.fy-conversation-screen .conversation { padding: 18px 13px 10px !important; }
+  html.fy-conversation-screen .message-body { max-width: calc(100% - 45px) !important; }
+  html.fy-conversation-screen .message-text { font-size: 14.5px !important; line-height: 1.95 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.fy-home-screen .welcome,
+  html.fy-home-screen .fy-rug-fragment,
+  html.fy-home-screen .fy-mirror-rosette { animation: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

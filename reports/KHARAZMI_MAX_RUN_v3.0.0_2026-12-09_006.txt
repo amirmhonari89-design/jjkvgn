@@ -1,0 +1,52 @@
+KHARAZMI_MAX_RUN
+PROTOCOL_VERSION: 3.0.0
+PROTOCOL_SHA256: b281d7fa0e4ca0d595adc776769545a7778559e90466110a8efbac1c231ca62a
+TASK_ID: KMX-FAHMYAR-20261209-006
+DATE_UTC: 2026-12-09
+SELECTED_EFFORT_LEVEL: E3
+SETTING_STATUS: NOT_OBSERVABLE
+EXECUTION_MODE: CODE_EXECUTED
+MODE: combined engineering, verification, red-team, cloud/festival/privacy/licensing review, and external audit preparation
+
+INPUTS_AND_BASELINES:
+- Product baseline: FAHMYAR_CORE_MVP_v0.1.5-alpha; detached archive hash d32d38b004379ae508ab937b623731d10a41fa0f0c4d601bbcd8cf117adde4ef.
+- Source parts: TASK-010 eight-part source archive; reconstructed 27 Dataset + 154 Vector records.
+- Protocol: MAX-KHWARAZMI v3.0.0; hash above.
+- Current work tree: fahmyar-core 0.1.6a0 (version alignment included).
+
+EXECUTION_EVIDENCE:
+- `pytest -q`: 153 passed, 0 failed (includes 11 new API/security tests).
+- `compileall`: PASS.
+- `node --check web/app.js`: PASS.
+- TASK-010 reconstruction: 27 + 154 = 181; Dataset/Vector records reconstructed from exact eight source parts.
+- Corpus comparison: 2,634 field comparisons, 0 mismatches; runtime schema 181/181; semantic V1-V11 0 issues.
+- Independent V12 source_solution_set: 181/181 matches.
+- Independent V12 expected_first_error_step: 181/181 matches; 37 definite errors reproduced; 0 unresolved.
+- R6 structural audit: 70/70 non-atomization rows match source classes; annotations unchanged.
+- R1-R5 coverage: 110/111 assessable matches; D:USR-003 remains unchanged and requires human adjudication.
+- Local benchmark: 1,000 direct iterations each for typical/fraction examples + 150 FastAPI TestClient POSTs; not cloud/Workers CPU. See LOCAL_BENCHMARK_0.1.6-alpha.json.
+- API hardening: 11 tests including sanitized 422, chunked oversized 413 with security headers, body/field/step limits, no wildcard CORS, and instruction-like input handling.
+- SBOM: observed runtime dependency closure 24 components; no portable lockfile; pip-audit unavailable; license metadata incomplete for click; project license NOT_SET.
+
+HARD_CONSTRAINTS:
+- Zero required spend preserved; no payment/card/paid plan/API/hosting used.
+- Cloud-only remains binding for product runtime; local execution is development/test only.
+- No account, deployment, credential, public release, data transfer or external model call occurred.
+- No source labels, Dataset/Vector objects or D:USR-003 annotation changed.
+- External audit handoff packet is code-only and excludes source corpus/USR records; prepared locally only, NOT_SENT.
+
+RESEARCH:
+- Cloudflare Python Workers/FastAPI appears technically feasible, but free 10ms CPU, logging/retention, region and actual account eligibility require live verification. Local TestClient max 10.60ms is not comparable to Workers CPU accounting.
+- Vercel Hobby terms/data use create a privacy concern for real student inputs; Koyeb card requirement conflicts with no-card; Deno Deploy sunset/uptime limits make it a poor critical dependency. No host selected.
+- Official current-year programming/AI festival guide was not established from an authoritative source; FESTIVAL_RULES_STATUS=UNKNOWN.
+
+GATES:
+G0_SCOPE_RULES_ZERO_COST: PARTIAL / UNKNOWN
+G1_CORE_CORRECTNESS: PARTIAL (fixed corpus/oracles pass; R1-R5 110/111; exhaustive syntax-role combinations not established)
+G2_GENERALIZATION_EDUCATION: NOT_RUN
+G3_CLOUD_PRIVACY_OPERATIONS: BLOCKED
+G4_INDEPENDENT_COMPETITION_READINESS: NOT_RUN
+FINAL_ACCEPTANCE: BLOCKED
+
+PROVISIONAL_MER_SCORE: 79/100 (self-assessment only; gates remain authoritative)
+NEXT_ACTION: freeze the code-only external review packet; after explicit operation-specific approval, send identical hash-locked copies independently to two reviewers without cross-exposure. Keep user corpus private.

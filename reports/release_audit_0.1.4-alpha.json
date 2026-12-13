@@ -1,0 +1,139 @@
+{
+  "task_id": "KMX-FAHMYAR-20261209-004",
+  "product": "Fahmyar Core MVP",
+  "version": "0.1.4-alpha",
+  "date": "2026-12-09",
+  "status": "PARTIAL",
+  "source_inputs": {
+    "task010_source_bundle_sha256": "b9b4214bce839ce106b682bcb6ef4aa86ff9450e707a361d4532a86d41e11124",
+    "source_parts": 8,
+    "reconstructed_dataset_records": 27,
+    "reconstructed_vector_records": 154,
+    "reconstruction_matches_product_fixtures": true
+  },
+  "tests": {
+    "full_pytest": {
+      "passed": 134,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "v6_registry": {
+      "passed": 6,
+      "selected": 6,
+      "status": "PASS"
+    },
+    "ab_registry": {
+      "passed": 13,
+      "selected": 13,
+      "status": "PASS"
+    },
+    "independent_first_error_oracle_tests": {
+      "passed": 24,
+      "status": "PASS"
+    },
+    "core_red_team_input_tests": {
+      "passed": 4,
+      "status": "PASS"
+    },
+    "precedence_pair_matrix": {
+      "passed": 21,
+      "pairs": 21,
+      "status": "PASS",
+      "scope": "representative synthetic counterexamples; not exhaustive grammar/role combinations"
+    },
+    "javascript_syntax": {
+      "status": "PASS",
+      "command": "node --check web/app.js"
+    }
+  },
+  "corpus_verification": {
+    "dataset": 27,
+    "vectors": 154,
+    "total": 181,
+    "field_comparisons": 2634,
+    "field_mismatches": 0,
+    "runtime_schema_validated": 181,
+    "runtime_schema_errors": 0,
+    "semantic_rules_executed": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11"
+    ],
+    "semantic_issues": 0,
+    "v12_source_solution_oracle": {
+      "checked": 181,
+      "matches": 181,
+      "mismatches": 0,
+      "status": "PASS"
+    },
+    "v12_first_error_oracle": {
+      "checked": 181,
+      "matches": 181,
+      "definite_errors_reproduced": 37,
+      "mismatches": 0,
+      "unresolved": 0,
+      "status": "PASS"
+    },
+    "warning": "Frozen development/regression corpus only; not blind, representative, classroom, or competition performance evidence."
+  },
+  "coverage_annotation_audit": {
+    "status": "PARTIAL",
+    "method": "model-assisted structured manual reapplication of rubric R1-R5; not independent human adjudication",
+    "assessable_transitions": 111,
+    "compressed_agreement": 13,
+    "expanded_agreement": 97,
+    "agreements": 110,
+    "known_discrepancies": 1,
+    "open_record": "D:USR-003",
+    "human_adjudication": "PENDING_HUMAN_ADJUDICATION",
+    "other_coverage_labels_inventoried_only": 70,
+    "labels_modified": false
+  },
+  "wheel_smoke": {
+    "wheel": "fahmyar_core-0.1.4a0-py3-none-any.whl",
+    "sha256": "1f76b947b53dcba33ba519a2d90c55f0f6df93bc9e2b5b67c1ea299f7b3999a5",
+    "installed_outside_source_tree": true,
+    "http_checks": {
+      "/api/health": 200,
+      "/": 200,
+      "/static/app.js": 200,
+      "/static/style.css": 200,
+      "/api/analyze": 200
+    },
+    "analysis_status": "correct",
+    "answer": "11",
+    "status": "PASS"
+  },
+  "integrity": {
+    "task010_reconstruction_deep_equal": true,
+    "zip_archive_validation": "Executed after archive creation; see detached FAHMYAR_CORE_MVP_v0.1.4-alpha.RELEASE_VALIDATION.txt",
+    "release_manifest": "Generated for all package files except the manifest itself; manifest entries verified before archive creation"
+  },
+  "gates": {
+    "G0": "PARTIAL / UNKNOWN — current official festival details and zero-cost Cloud feasibility/region/account requirements not fully verified",
+    "G1": "PARTIAL — core fixture/oracle tests pass; precedence matrix is representative not exhaustive; coverage annotation audit partial",
+    "G2": "NOT_RUN — blind split, fresh student data, inter-rater agreement, classroom/learning effect, baseline comparison",
+    "G3": "BLOCKED — no cloud deployment; cost, card, quota, regional processing, retention/logging, TLS and abuse controls not validated end-to-end",
+    "G4": "NOT_RUN — no two independent audits on identical final hash, no student live-defense assessment, no complete official rule compliance dossier",
+    "festival_acceptance": "BLOCKED"
+  },
+  "hard_constraints": {
+    "zero_mandatory_spend": "UNKNOWN / not deployed; no paid service or payment action used",
+    "cloud_only_runtime": "NOT_YET_ESTABLISHED; local execution was used for development/test only, not product deployment",
+    "privacy_hosting": "UNKNOWN; no real student data uploaded to external services",
+    "student_mastery": "NOT_ASSESSED; defense guide provided, live demonstration not performed",
+    "D_USR_003": "UNCHANGED"
+  },
+  "package": {
+    "wheel_sha256": "1f76b947b53dcba33ba519a2d90c55f0f6df93bc9e2b5b67c1ea299f7b3999a5",
+    "zip_sha256": "Recorded in detached FAHMYAR_CORE_MVP_v0.1.4-alpha.SHA256.txt to avoid self-referential hash"
+  }
+}

@@ -1,0 +1,1064 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T15:00:32Z",
+    "tools": [
+      {
+        "vendor": "OpenAI",
+        "name": "emit_runtime_sbom.py",
+        "version": "1.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "fahmyar-core",
+      "version": "0.9.3a0"
+    },
+    "properties": [
+      {
+        "name": "generation_basis",
+        "value": "installed environment dependency closure"
+      },
+      {
+        "name": "not_a_lockfile",
+        "value": "true"
+      },
+      {
+        "name": "license_review",
+        "value": "metadata-only; project license is not set"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-doc@0.0.4",
+      "name": "annotated-doc",
+      "version": "0.0.4",
+      "purl": "pkg:pypi/annotated-doc@0.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Document parameters, class attributes, return types, and variables inline, with Annotated.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/fastapi/annotated-doc"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/annotated-types@0.8.0",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Reusable constraint types to use with typing.Annotated",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/annotated-types/annotated-types"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/anyio@4.13.0",
+      "name": "anyio",
+      "version": "4.13.0",
+      "purl": "pkg:pypi/anyio@4.13.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "High-level concurrency and networking framework on top of asyncio or Trio",
+      "externalReferences": [],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/attrs@26.1.0",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Classes Without Boilerplate",
+      "externalReferences": [],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/click@8.1.8",
+      "name": "click",
+      "version": "8.1.8",
+      "purl": "pkg:pypi/click@8.1.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Composable command line interface toolkit",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pallets/click/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "bundled_license_file:click-8.1.8.dist-info/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/fastapi@0.128.2",
+      "name": "fastapi",
+      "version": "0.128.2",
+      "purl": "pkg:pypi/fastapi@0.128.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/fastapi/fastapi"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/h11@0.16.0",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "description": "A pure-Python, bring-your-own-I/O implementation of HTTP/1.1",
+      "externalReferences": [],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/httptools@0.8.0",
+      "name": "httptools",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/httptools@0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "A collection of framework independent HTTP protocol utils.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/MagicStack/httptools"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/idna@3.17",
+      "name": "idna",
+      "version": "3.17",
+      "purl": "pkg:pypi/idna@3.17",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Internationalized Domain Names in Applications (IDNA)",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/kjd/idna"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "An implementation of JSON Schema validation for Python",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/python-jsonschema/jsonschema"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "The JSON Schema meta-schemas and vocabularies, exposed as a Registry",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/python-jsonschema/jsonschema-specifications"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/mpmath@1.3.0",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/mpmath@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Python library for arbitrary-precision floating-point arithmetic",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/fredrik-johansson/mpmath"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "license_evidence",
+          "value": "bundled_license_file:mpmath-1.3.0.dist-info/LICENSE"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic@2.13.5",
+      "name": "pydantic",
+      "version": "2.13.5",
+      "purl": "pkg:pypi/pydantic@2.13.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Data validation using Python type hints",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic/pydantic"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pydantic-core@2.46.5",
+      "name": "pydantic-core",
+      "version": "2.46.5",
+      "purl": "pkg:pypi/pydantic-core@2.46.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Core functionality for Pydantic validation and serialization",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-dotenv@1.2.2",
+      "name": "python-dotenv",
+      "version": "1.2.2",
+      "purl": "pkg:pypi/python-dotenv@1.2.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Read key-value pairs from a .env file and set them as environment variables",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/theskumar/python-dotenv"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "description": "YAML parser and emitter for Python",
+      "externalReferences": [],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/referencing@0.37.0",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "JSON Referencing + Python",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/python-jsonschema/referencing"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rpds-py@2026.5.1",
+      "name": "rpds-py",
+      "version": "2026.5.1",
+      "purl": "pkg:pypi/rpds-py@2026.5.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Python bindings to Rust's persistent data structures (rpds)",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/crate-py/rpds"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/starlette@0.50.0",
+      "name": "starlette",
+      "version": "0.50.0",
+      "purl": "pkg:pypi/starlette@0.50.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "The little ASGI library that shines.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/Kludex/starlette"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/sympy@1.14.0",
+      "name": "sympy",
+      "version": "1.14.0",
+      "purl": "pkg:pypi/sympy@1.14.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Computer algebra system (CAS) in Python",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/sympy/sympy"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "license_evidence",
+          "value": "bundled_license_file:sympy-1.14.0.dist-info/licenses/LICENSE"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions@4.16.0",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "description": "Backported and Experimental Type Hints for Python 3.9+",
+      "externalReferences": [],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-inspection@0.4.4",
+      "name": "typing-inspection",
+      "version": "0.4.4",
+      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "description": "Runtime typing introspection tools",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pydantic/typing-inspection"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvicorn@0.48.0",
+      "name": "uvicorn",
+      "version": "0.48.0",
+      "purl": "pkg:pypi/uvicorn@0.48.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "The lightning-fast ASGI server.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://uvicorn.dev/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "true"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/uvloop@0.22.1",
+      "name": "uvloop",
+      "version": "0.22.1",
+      "purl": "pkg:pypi/uvloop@0.22.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT License"
+          }
+        }
+      ],
+      "description": "Fast implementation of asyncio event loop on top of libuv",
+      "externalReferences": [],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/watchfiles@1.2.0",
+      "name": "watchfiles",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/watchfiles@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "description": "Simple, modern and high performance file watching and code reload in python.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/samuelcolvin/watchfiles"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_name"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/websockets@16.0",
+      "name": "websockets",
+      "version": "16.0",
+      "purl": "pkg:pypi/websockets@16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "An implementation of the WebSocket Protocol (RFC 6455 & 7692)",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/python-websockets/websockets"
+        }
+      ],
+      "properties": [
+        {
+          "name": "observed_environment",
+          "value": "current_build_interpreter"
+        },
+        {
+          "name": "direct_dependency",
+          "value": "false"
+        },
+        {
+          "name": "license_evidence",
+          "value": "core_metadata_license_expression"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/annotated-doc@0.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/annotated-types@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/anyio@4.13.0",
+      "dependsOn": [
+        "pkg:pypi/idna@3.17"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/attrs@26.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/click@8.1.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/fastapi@0.128.2",
+      "dependsOn": [
+        "pkg:pypi/annotated-doc@0.0.4",
+        "pkg:pypi/pydantic@2.13.5",
+        "pkg:pypi/starlette@0.50.0",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/h11@0.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/httptools@0.8.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/idna@3.17",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/jsonschema@4.26.0",
+      "dependsOn": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/jsonschema-specifications@2025.9.1",
+        "pkg:pypi/referencing@0.37.0",
+        "pkg:pypi/rpds-py@2026.5.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "dependsOn": [
+        "pkg:pypi/referencing@0.37.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/mpmath@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pydantic@2.13.5",
+      "dependsOn": [
+        "pkg:pypi/annotated-types@0.8.0",
+        "pkg:pypi/pydantic-core@2.46.5",
+        "pkg:pypi/typing-extensions@4.16.0",
+        "pkg:pypi/typing-inspection@0.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pydantic-core@2.46.5",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/python-dotenv@1.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/pyyaml@6.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/referencing@0.37.0",
+      "dependsOn": [
+        "pkg:pypi/attrs@26.1.0",
+        "pkg:pypi/rpds-py@2026.5.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/rpds-py@2026.5.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/starlette@0.50.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.13.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/sympy@1.14.0",
+      "dependsOn": [
+        "pkg:pypi/mpmath@1.3.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/typing-extensions@4.16.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/typing-inspection@0.4.4",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions@4.16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/uvicorn@0.48.0",
+      "dependsOn": [
+        "pkg:pypi/click@8.1.8",
+        "pkg:pypi/h11@0.16.0",
+        "pkg:pypi/httptools@0.8.0",
+        "pkg:pypi/python-dotenv@1.2.2",
+        "pkg:pypi/pyyaml@6.0.3",
+        "pkg:pypi/uvloop@0.22.1",
+        "pkg:pypi/watchfiles@1.2.0",
+        "pkg:pypi/websockets@16.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/uvloop@0.22.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/watchfiles@1.2.0",
+      "dependsOn": [
+        "pkg:pypi/anyio@4.13.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/websockets@16.0",
+      "dependsOn": []
+    }
+  ]
+}

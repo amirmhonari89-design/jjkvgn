@@ -1,0 +1,475 @@
+{
+  "registry_id": "FAHMYAR-MATH-OPERATIONS-REGISTRY",
+  "version": "2.0",
+  "product_version": "0.3.0-alpha",
+  "engine_version": "phase-bc-symbolic-1.0",
+  "operation_count": 92,
+  "phase_counts": {
+    "B": 64,
+    "C": 28
+  },
+  "source": "fahmyar_core.math_workbench.supported_math_operations",
+  "operations": [
+    {
+      "operation": "algebra.inequality.solve",
+      "domain": "algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "algebra.polynomial.derivative",
+      "domain": "calculus",
+      "phase": "B"
+    },
+    {
+      "operation": "algebra.polynomial.evaluate",
+      "domain": "algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "algebra.polynomial.simplify",
+      "domain": "algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "algebra.polynomial.solve",
+      "domain": "algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "arithmetic.evaluate",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "arithmetic.sqrt",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "calculus.derivative",
+      "domain": "calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "calculus.integral",
+      "domain": "calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "calculus.limit",
+      "domain": "calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "calculus.polynomial.definite_integral",
+      "domain": "calculus",
+      "phase": "B"
+    },
+    {
+      "operation": "calculus.polynomial.integral",
+      "domain": "calculus",
+      "phase": "B"
+    },
+    {
+      "operation": "calculus.series",
+      "domain": "calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "combinatorics.combination",
+      "domain": "discrete_math",
+      "phase": "B"
+    },
+    {
+      "operation": "combinatorics.factorial",
+      "domain": "discrete_math",
+      "phase": "B"
+    },
+    {
+      "operation": "combinatorics.permutation",
+      "domain": "discrete_math",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.add",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.conjugate",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.divide",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.modulus",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.multiply",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.power_integer",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "complex.subtract",
+      "domain": "complex_numbers",
+      "phase": "B"
+    },
+    {
+      "operation": "coordinate_geometry.distance",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "coordinate_geometry.midpoint",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "coordinate_geometry.slope",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "differential_equations.solve_linear_ode",
+      "domain": "ordinary_differential_equations",
+      "phase": "C"
+    },
+    {
+      "operation": "discrete.shortest_path",
+      "domain": "graph_theory",
+      "phase": "B"
+    },
+    {
+      "operation": "fraction.simplify",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "geometry.area",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "geometry.perimeter",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "geometry.surface_area",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "geometry.volume",
+      "domain": "geometry",
+      "phase": "B"
+    },
+    {
+      "operation": "linear_algebra.characteristic_polynomial",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.determinant",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "linear_algebra.diagonalize",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.eigenvalues",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.eigenvectors",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.inverse",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "linear_algebra.nullspace",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.rank",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.rref",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "linear_algebra.solve_system",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "linear_algebra.trace",
+      "domain": "linear_algebra",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.critical_points",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.curl",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.divergence",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.double_integral",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.gradient",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.hessian",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.jacobian",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "multivariable.laplacian",
+      "domain": "multivariable_calculus",
+      "phase": "C"
+    },
+    {
+      "operation": "number_theory.factorize",
+      "domain": "number_theory",
+      "phase": "B"
+    },
+    {
+      "operation": "number_theory.gcd",
+      "domain": "number_theory",
+      "phase": "B"
+    },
+    {
+      "operation": "number_theory.is_prime",
+      "domain": "number_theory",
+      "phase": "B"
+    },
+    {
+      "operation": "number_theory.lcm",
+      "domain": "number_theory",
+      "phase": "B"
+    },
+    {
+      "operation": "optimization.maximize_interval",
+      "domain": "optimization",
+      "phase": "C"
+    },
+    {
+      "operation": "optimization.minimize_interval",
+      "domain": "optimization",
+      "phase": "C"
+    },
+    {
+      "operation": "optimization.stationary_points",
+      "domain": "optimization",
+      "phase": "C"
+    },
+    {
+      "operation": "percentage.change",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "percentage.of",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "probability.classical",
+      "domain": "probability",
+      "phase": "B"
+    },
+    {
+      "operation": "probability.complement",
+      "domain": "probability",
+      "phase": "B"
+    },
+    {
+      "operation": "probability.conditional",
+      "domain": "probability",
+      "phase": "B"
+    },
+    {
+      "operation": "probability.distribution_summary",
+      "domain": "probability_distributions",
+      "phase": "C"
+    },
+    {
+      "operation": "probability.independent_product",
+      "domain": "probability",
+      "phase": "B"
+    },
+    {
+      "operation": "probability.union",
+      "domain": "probability",
+      "phase": "B"
+    },
+    {
+      "operation": "ratio.simplify",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "ratio.split",
+      "domain": "arithmetic",
+      "phase": "B"
+    },
+    {
+      "operation": "school.evaluate_function",
+      "domain": "school_mathematics",
+      "phase": "B"
+    },
+    {
+      "operation": "school.function_domain",
+      "domain": "school_mathematics",
+      "phase": "B"
+    },
+    {
+      "operation": "school.function_range",
+      "domain": "school_mathematics",
+      "phase": "B"
+    },
+    {
+      "operation": "school.solve_equation",
+      "domain": "school_mathematics",
+      "phase": "B"
+    },
+    {
+      "operation": "school.solve_inequality",
+      "domain": "school_mathematics",
+      "phase": "B"
+    },
+    {
+      "operation": "school.solve_system",
+      "domain": "school_mathematics",
+      "phase": "B"
+    },
+    {
+      "operation": "sequences.arithmetic",
+      "domain": "discrete_math",
+      "phase": "B"
+    },
+    {
+      "operation": "sequences.geometric",
+      "domain": "discrete_math",
+      "phase": "B"
+    },
+    {
+      "operation": "statistics.correlation",
+      "domain": "inferential_statistics",
+      "phase": "C"
+    },
+    {
+      "operation": "statistics.covariance",
+      "domain": "inferential_statistics",
+      "phase": "C"
+    },
+    {
+      "operation": "statistics.describe",
+      "domain": "statistics",
+      "phase": "B"
+    },
+    {
+      "operation": "statistics.linear_regression",
+      "domain": "inferential_statistics",
+      "phase": "C"
+    },
+    {
+      "operation": "symbolic.apart",
+      "domain": "symbolic_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "symbolic.cancel",
+      "domain": "symbolic_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "symbolic.expand",
+      "domain": "symbolic_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "symbolic.factor",
+      "domain": "symbolic_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "symbolic.simplify",
+      "domain": "symbolic_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "trigonometry.special_angle",
+      "domain": "trigonometry",
+      "phase": "B"
+    },
+    {
+      "operation": "vectors.add",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "vectors.cross",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "vectors.dot",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "vectors.magnitude",
+      "domain": "linear_algebra",
+      "phase": "B"
+    },
+    {
+      "operation": "vectors.subtract",
+      "domain": "linear_algebra",
+      "phase": "B"
+    }
+  ],
+  "limitations": "Registry entries are bounded operations with defined input contracts; this is not coverage of all mathematics."
+}

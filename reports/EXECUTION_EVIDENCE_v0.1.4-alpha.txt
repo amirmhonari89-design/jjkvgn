@@ -1,0 +1,66 @@
+FAHMYAR CORE MVP v0.1.4-alpha — EXECUTION EVIDENCE
+Date: 2026-12-09
+Source tree: /mnt/data/FAHMYAR_CORE_MVP_v0.1.4-alpha_build
+
+1) FULL TEST SUITE
+Command: pytest -q
+Raw output:
+........................................................................ [ 53%]
+..............................................................           [100%]
+134 passed in 1.46s
+Result: PASS (134 passed; 0 failed)
+
+2) TARGETED REGISTRIES / DEFENSIVE TESTS
+- pytest -q tests/test_task010_registries.py -k v6
+  6 passed, 37 deselected
+- pytest -q tests/test_task010_registries.py -k ab
+  13 passed, 30 deselected
+- pytest -q tests/test_independent_first_error_oracle.py
+  24 passed
+- pytest -q tests/test_red_team_input_handling.py
+  4 passed
+- node --check web/app.js
+  exit code 0
+
+3) TASK-010 SOURCE RECONSTRUCTION
+Command: python tools/reconstruct_task010.py --source-dir source_parts --output-dir /tmp/fahmyar_reconstructed_task010
+Raw result: Dataset 27 records; Vectors 154 records; total 181.
+Deep equality against product fixtures:
+- Dataset_v0.3.3-R1.json: True; same byte count 75,302
+- Vectors_v0.1.6-R1.json: True; same byte count 370,791
+The reconstruction utility preserves supplied record hash status; it does not rewrite record_sha256 fields.
+
+4) CORPUS / V1-V12 VERIFICATION
+Command:
+python verify_corpus.py --dataset tests/fixtures/task010/Dataset_v0.3.3-R1.json --vectors tests/fixtures/task010/Vectors_v0.1.6-R1.json --schema schemas/runtime_output_v1.json --out reports/task010_r1_v12_full_independent_oracle.json
+Observed results:
+- 181 records; 2,634 field comparisons; 0 mismatches
+- Runtime schema 181 valid; 0 schema errors
+- Semantic V1-V11: 0 issues
+- Independent source_solution_set oracle: 181/181, 0 mismatches
+- Independent expected_first_error_step oracle: 181/181, 37 definite errors reproduced, 0 mismatches, 0 unresolved
+- evidence_coverage is not included in these runtime output checks; the separate curator annotation audit is PARTIAL.
+
+5) WHEEL BUILD AND INSTALLATION SMOKE
+Build command: python -m pip wheel . --no-build-isolation --no-deps --wheel-dir dist
+Result: fahmyar_core-0.1.4a0-py3-none-any.whl built successfully (40,545 bytes).
+SHA-256: 1f76b947b53dcba33ba519a2d90c55f0f6df93bc9e2b5b67c1ea299f7b3999a5
+Installed with --no-deps to /tmp/fahmyar_wheel_install_014, outside source tree. Runtime dependencies were available in the active environment.
+HTTP results:
+- GET /api/health: 200
+- GET /: 200
+- GET /static/app.js: 200
+- GET /static/style.css: 200
+- POST /api/analyze: 200; status=correct; answer_candidate.value=11
+Package __version__: 0.1.4-alpha
+
+6) PRECEDENCE MATRIX
+Pairwise representative matrix: 21/21 PASS across priority levels L0, L0.5, L1-L5.
+This does not prove exhaustive coverage of every syntax, role combination, or multi-fault overlap.
+
+7) SCOPE / NON-CLAIMS
+- Frozen TASK-010 regression data only; no blind/generalization, school/classroom, or learning-effect test.
+- D:USR-003 unchanged and pending human adjudication.
+- No external independent model/human review conducted in this release turn.
+- No cloud deployment, no paid plan/API, no card/payment action.
+- Zero-cost Cloud-only hosting, geographic region, provider retention/logging, quota, and current festival rule compliance remain UNKNOWN/BLOCKED as specified in BUILD_STATUS_FA.md.

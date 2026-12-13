@@ -1,0 +1,6 @@
+{
+  "cases": [
+    {"case_id": "hold-001", "template_family_id": "linear_multiplication_v2", "source_class": "synthetic", "input": {"equation": "5(x-2)=10"}, "expected": {"root": "4"}},
+    {"case_id": "hold-002", "template_family_id": "percentage_of_v1", "source_class": "synthetic", "input": {"percent": 15, "value": 80}, "expected": {"value": "12"}}
+  ]
+}
