@@ -215,7 +215,7 @@ _RULES: dict[str, dict[str, str]] = {
     "numerical.trapezoid_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
     "numerical.adaptive_simpson_integral": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
     "numerical.rk4_ivp": {"rhs":"safe_expression","independent":"symbol_1_3","dependent":"symbol_1_3","x0":"number","y0":"number","x_end":"number","steps":"integer_1_1200"},
-    "numerical.linear_solve": {"matrix":"number_square_matrix_1_8","vector":"number_list_1_8"},
+    "numerical.linear_solve": {"matrix":"number_matrix_1_8","vector":"number_list_1_8"},
     "numerical.newton_system": {"equations":"expression_list_2_3","variables":"symbol_list_2_3","initial":"numeric_substitution_map"},
     "visualization.sample_function_2d": {"expression":"safe_expression","variable":"symbol_1_3","lower":"number","upper":"number"},
 }
