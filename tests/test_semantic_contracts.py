@@ -10,6 +10,8 @@ class SemanticOperationContractTests(unittest.TestCase):
         self.assertEqual(report["semantic_contract_implemented_count"],126)
         self.assertEqual(report["semantic_contract_not_implemented_count"],0)
         self.assertTrue(all(item["status"] == "IMPLEMENTED" for item in report["operations"].values()))
+        self.assertEqual(report["unexpected_semantic_rules"],[])
+        self.assertEqual(report["required_field_coverage_status"],"PASS")
     def test_probability_bounds(self):
         self.assertEqual(validate_operation_semantics("probability.complement",{"p":"1/3"}).status,"PASS")
         self.assertEqual(validate_operation_semantics("probability.complement",{"p":"4/3"}).status,"FAIL")
@@ -77,6 +79,26 @@ class SemanticOperationContractTests(unittest.TestCase):
         self.assertEqual(validate_operation_semantics(
             "geometry.polygon_area", {"vertices":[[0,0],[4,0],[4,3]]}
         ).status, "PASS")
+
+    def test_all_126_registry_identifiers_have_a_semantic_contract_entry(self):
+        from fahmyar_core.math_workbench import supported_math_operations
+        registry={item["operation"] for item in supported_math_operations()}
+        coverage=semantic_contract_coverage()
+        self.assertEqual(registry,set(coverage["operations"]))
+
+    def test_symbol_bindings_and_rectangular_matrix_contracts(self):
+        self.assertEqual(validate_operation_semantics(
+            "calculus.derivative", {"expression":"x+y","variable":"x"}
+        ).status,"FAIL")
+        self.assertEqual(validate_operation_semantics(
+            "calculus.derivative", {"expression":"x^2","variable":"x"}
+        ).status,"PASS")
+        self.assertEqual(validate_operation_semantics(
+            "linear_algebra.rank", {"matrix":[["1","2","3"],["2","4","6"]]}
+        ).status,"PASS")
+        self.assertEqual(validate_operation_semantics(
+            "linear_algebra.determinant", {"matrix":[["1","2","3"],["2","4","6"]]}
+        ).status,"FAIL")
 
     def test_sqrt_and_fraction_guards(self):
         self.assertEqual(validate_operation_semantics("arithmetic.sqrt",{"value":"-1"}).status,"FAIL")
