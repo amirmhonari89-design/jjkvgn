@@ -25,8 +25,8 @@ from .typed_ir_v2 import (
 
 @dataclass(frozen=True)
 class IRV2OperationAdapterResult:
-    status: str
     operation: str
+    status: str
     data: dict[str, Any] | None = None
     unit_context: dict[str, str] | None = None
     errors: tuple[str, ...] = ()
@@ -211,7 +211,7 @@ def adapt_ir_v2_to_operation_input(
     numeric inputs must originate from exact IR quantities.
     """
     if not isinstance(operation, str) or not operation or len(operation) > 80:
-        return IRV2OperationAdapterResult("REJECTED", "", errors=("invalid_operation",))
+        return IRV2OperationAdapterResult(operation="", status="REJECTED", errors=("invalid_operation",))
     if not isinstance(field_bindings, Mapping):
         return IRV2OperationAdapterResult(operation=operation, status="REJECTED", errors=("field_bindings_must_be_object",))
     constants = constants or {}
