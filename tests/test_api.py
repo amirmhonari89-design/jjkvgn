@@ -40,6 +40,20 @@ def _simple_ir_v2_payload(confirmed=False):
     }
 
 
+def test_persian_interpret_v2_api_returns_multi_unknown_ir_without_raw_prompt():
+    prompt = "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+    response = client.post("/api/math/interpret-fa-v2", json={"text": prompt})
+    assert response.status_code == 200
+    output = response.json()
+    assert output["status"] == "candidate_ready"
+    assert output["problem_structure"]["unknown_count"] == 2
+    assert len(output["ir"]["constraints"]) == 2
+    assert output["ir"]["raw_text_present"] is False
+    assert prompt not in response.text
+    assert output["execution_performed"] is False
+    assert output["persistence"] == "disabled"
+
+
 def test_ir_v2_plan_endpoint_adapts_semantics_without_execution():
     response = client.post("/api/math/plan-ir-v2", json=_simple_ir_v2_payload())
     assert response.status_code == 200

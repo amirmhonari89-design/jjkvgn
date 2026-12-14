@@ -461,6 +461,15 @@ def interpret_fa_route(payload: InterpretFaRequest) -> dict:
     return interpret_fa_text(payload.text)
 
 
+@app.post("/api/math/interpret-fa-v2")
+def interpret_fa_v2_route(payload: InterpretFaRequest) -> dict:
+    """Parse a Persian word problem into a bounded IR v2 candidate; never execute it."""
+    from .persian_word_problems import parse_persian_word_problem
+    candidate = parse_persian_word_problem(payload.text)
+    # Do not echo the original prompt or include a copy in diagnostics.
+    return candidate
+
+
 @app.post("/api/math/plan")
 def plan_math_route(payload: MathPlanRequest) -> dict:
     """Preview a redacted typed-IR/solver plan without executing or persisting math."""
