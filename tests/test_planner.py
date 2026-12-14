@@ -349,3 +349,27 @@ def test_planner_dag_marks_non_expression_operations_without_claiming_parse():
     )
     assert node["status"] == "NOT_APPLICABLE"
     assert node["parsed_expression_count"] == 0
+
+
+def test_typed_ir_v2_planner_uses_adapter_and_never_executes():
+    from fahmyar_core.planner import plan_typed_ir_v2_operation_request
+    from fahmyar_core.typed_ir_v2 import (
+        IRV2Constraint, IRV2Variable, IR_SCHEMA_V2_VERSION, TypedMathIRV2
+    )
+    ir = TypedMathIRV2(
+        IR_SCHEMA_V2_VERSION, "solve_equation",
+        variables=(IRV2Variable("v_x", "x"),),
+        unknowns=("v_x",),
+        constraints=(IRV2Constraint("c1", "equation", "2*x+1=9", ("v_x",)),),
+    )
+    output = plan_typed_ir_v2_operation_request(
+        ir, "school.solve_equation",
+        {"equation": {"ref": "c1"}, "variable": {"ref": "v_x"}},
+        constants={"domain": "real"},
+    )
+    assert output["status"] == "planned"
+    assert output["ir"]["source_kind"] == "typed_math_ir_v2"
+    assert output["ir"]["schema_version"] == "2.0"
+    assert output["input_contract"]["semantic_adapter_status"] == "ADAPTED"
+    assert output["execution_performed"] is False
+    assert output["persistence"] == "disabled"

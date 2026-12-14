@@ -454,3 +454,64 @@ def plan_math_request(payload: dict[str, Any]) -> dict[str, Any]:
         "persistence": "disabled",
         "privacy_note": "مقادیر ورودی در خروجی تکرار نمی‌شوند و این endpoint دادهٔ مسئله را ذخیره نمی‌کند.",
     }
+
+
+def plan_typed_ir_v2_operation_request(
+    ir: Any,
+    operation: str,
+    field_bindings: dict[str, Any],
+    constants: dict[str, Any] | None = None,
+    source_lengths: dict[str, int] | None = None,
+) -> dict[str, Any]:
+    """Plan a typed IR v2 request using the operation's semantic input contract.
+
+    This is still a preview: it never invokes a solver, persists the IR, or
+    echoes input values. Operation-specific adapters fail closed on ambiguity.
+    """
+    from .typed_ir_v2 import TypedMathIRV2
+    from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
+
+    if not isinstance(ir, TypedMathIRV2):
+        return {
+            "status": "invalid_input",
+            "code": "typed_ir_v2_required",
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    adapted = adapt_ir_v2_to_operation_input(
+        ir, operation, field_bindings, constants, source_lengths=source_lengths
+    )
+    if adapted.status != "ADAPTED" or adapted.data is None:
+        return {
+            "status": "invalid_input" if adapted.status == "REJECTED" else adapted.status.lower(),
+            "code": "typed_ir_v2_adapter_" + adapted.status.lower(),
+            "input_contract": "typed_math_ir_v2",
+            "semantic_adapter_status": adapted.status,
+            "adapter_errors": list(adapted.errors),
+            "adapter_warnings": list(adapted.warnings),
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+
+    plan = plan_math_request({"operation": operation, "data": adapted.data})
+    if plan.get("status") != "planned":
+        return {
+            "status": plan.get("status", "invalid_input"),
+            "code": plan.get("code", "typed_ir_v2_planner_rejected"),
+            "input_contract": "typed_math_ir_v2",
+            "semantic_adapter_status": adapted.status,
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    if isinstance(plan.get("ir"), dict):
+        plan["ir"]["source_kind"] = "typed_math_ir_v2"
+        plan["ir"]["schema_version"] = ir.schema_version
+    if isinstance(plan.get("input_contract"), dict):
+        plan["input_contract"]["source_schema"] = ir.schema_version
+        plan["input_contract"]["semantic_adapter_status"] = adapted.status
+    plan["input_contract"] = plan.get("input_contract", {})
+    plan["input_contract"]["unit_context"] = adapted.unit_context or {}
+    plan["adapter_warnings"] = list(adapted.warnings)
+    plan["execution_performed"] = False
+    plan["persistence"] = "disabled"
+    return plan
