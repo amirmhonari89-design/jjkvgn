@@ -312,6 +312,16 @@ class ChatExecuteRequest(BaseModel):
     confirmed: bool
 
 
+class ChatExecuteIRV2Request(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    proposal_id: str = Field(pattern=r"^[0-9a-f]{64}$")
+    operation: str = Field(min_length=1, max_length=80)
+    ir: dict[str, Any]
+    field_bindings: dict[str, Any]
+    constants: dict[str, Any] = Field(default_factory=dict)
+    confirmed: StrictBool
+
+
 class AnalyzeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     equation: str | None = Field(default=None, max_length=500)
@@ -637,6 +647,18 @@ def chat_execute_route(payload: ChatExecuteRequest) -> dict:
         raise HTTPException(status_code=422, detail=exc.message) from exc
     except Exception as exc:
         raise HTTPException(status_code=422, detail="اجرای پیشنهاد متوقف شد؛ ورودی را دوباره بررسی کن.") from exc
+
+@app.post("/api/chat/execute-ir-v2")
+def chat_execute_ir_v2_route(payload: ChatExecuteIRV2Request) -> dict:
+    """Execute a confirmed IR v2 chat proposal through isolated compute and verification."""
+    from .conversation import execute_chat_ir_v2_proposal
+    try:
+        return execute_chat_ir_v2_proposal(payload.model_dump())
+    except ProposalError as exc:
+        raise HTTPException(status_code=422, detail=exc.message) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail="اجرای پیشنهاد IR v2 متوقف شد؛ ورودی را دوباره بررسی کن.") from exc
+
 
 # FAHMYAR Cognitive Core 1.0-alpha1 (opt-in provider; no default outbound calls)
 from .cognitive.factory import build_default_agent as _build_cognitive_agent

@@ -40,6 +40,41 @@ def _simple_ir_v2_payload(confirmed=False):
     }
 
 
+def test_chat_api_proposes_two_unknown_ir_v2_system():
+    prompt = "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+    response = client.post("/api/chat/propose", json={"text": prompt})
+    assert response.status_code == 200
+    output = response.json()
+    assert output["status"] == "proposal_ready"
+    assert output["operation"] == "school.solve_system"
+    assert output["ir"]["schema_version"] == "2.0"
+    assert output["plan"]["status"] == "planned"
+    assert prompt not in response.text
+    assert output["execution_performed"] is False
+
+
+def test_chat_api_executes_v2_only_after_confirmation_and_verifier_pass():
+    prompt = "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+    proposal = client.post("/api/chat/propose", json={"text": prompt}).json()
+    payload = {
+        key: proposal[key]
+        for key in ("proposal_id", "operation", "ir", "field_bindings", "constants")
+    }
+    payload["confirmed"] = False
+    rejected = client.post("/api/chat/execute-ir-v2", json=payload)
+    assert rejected.status_code == 422
+
+    payload["confirmed"] = True
+    response = client.post("/api/chat/execute-ir-v2", json=payload)
+    assert response.status_code == 200, response.text
+    output = response.json()
+    assert output["pipeline_status"] == "verified"
+    assert output["answer"]["solution_count"] == 1
+    assert output["answer"]["solutions"][0] == {"a": "12", "b": "9"}
+    assert output["persistence"] == "disabled"
+    assert output["execution_performed"] is True
+
+
 def test_persian_interpret_v2_api_returns_multi_unknown_ir_without_raw_prompt():
     prompt = "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
     response = client.post("/api/math/interpret-fa-v2", json={"text": prompt})
