@@ -41,6 +41,8 @@ jobs:
         run: python tools/extract_operation_contracts.py --check
       - name: Audit verifier coverage
         run: python tools/audit_verifier_coverage.py
+      - name: Build evidence-aware 126-operation acceptance matrix
+        run: python tools/audit_operation_acceptance_matrix.py --check
       - name: Audit Math IR and MRE quality gates
         run: python tools/audit_mre_quality.py --check
       - name: Audit Persian word-problem development and holdout splits
