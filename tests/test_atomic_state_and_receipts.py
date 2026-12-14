@@ -19,7 +19,53 @@ def _try_acquire_slot_from_process(args):
     return store.acquire_worker_slot(limit, expires_at, now) is not None
 
 
+class _FakeRedisClient:
+    def __init__(self):
+        self.values = {}
+        self.zsets = {}
+        self.eval_result = 1
+        self.last_script = ""
+
+    def set(self, key, value, nx=False, ex=None):
+        if nx and key in self.values:
+            return None
+        self.values[key] = (value, ex)
+        return True
+
+    def eval(self, script, numkeys, key, *args):
+        self.last_script = script
+        self.last_key = key
+        self.last_args = args
+        return self.eval_result
+
+    def zrem(self, key, member):
+        self.zsets.setdefault(key, set()).discard(member)
+        return 1
+
+
 class AtomicAdmissionAndReceiptTests(unittest.TestCase):
+    def test_redis_adapter_uses_atomic_one_time_receipts_and_lua_leases(self):
+        from fahmyar_core.atomic_state import RedisAtomicStateStore
+        client = _FakeRedisClient()
+        store = RedisAtomicStateStore(client)
+        self.assertTrue(store.consume_receipt_once("nonce-one", 200, now=100))
+        self.assertFalse(store.consume_receipt_once("nonce-one", 200, now=100))
+        lease = store.acquire_worker_slot(2, 200, now=100)
+        self.assertIsNotNone(lease)
+        self.assertIn("ZREMRANGEBYSCORE", client.last_script)
+        self.assertIn("ZADD", client.last_script)
+        self.assertIn("ZCARD", client.last_script)
+        client.eval_result = 0
+        self.assertIsNone(store.acquire_worker_slot(2, 200, now=100))
+        store.release_worker_slot(lease)
+
+    def test_redis_adapter_rejects_invalid_worker_parameters(self):
+        from fahmyar_core.atomic_state import RedisAtomicStateStore
+        store = RedisAtomicStateStore(_FakeRedisClient())
+        with self.assertRaises(ValueError):
+            store.acquire_worker_slot(0, 200, now=100)
+        self.assertFalse(store.consume_receipt_once("", 200, now=100))
+
     def test_worker_slots_are_atomic_and_released(self):
         with tempfile.TemporaryDirectory() as directory:
             store=SQLiteAtomicStateStore(Path(directory)/"state.db")

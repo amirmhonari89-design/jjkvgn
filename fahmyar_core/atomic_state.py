@@ -93,3 +93,73 @@ class SQLiteAtomicStateStore:
             return
         with self._session() as connection:
             connection.execute("DELETE FROM worker_leases WHERE lease_id = ?", (lease_id,))
+
+
+
+class RedisAtomicStateStore:
+    """Optional multi-host atomic backend using Redis transactions/Lua scripts.
+
+    The caller must supply a shared, authenticated Redis client configured with
+    TLS, ACLs, network restrictions, and an appropriate persistence/failover
+    policy. This class does not create a client or choose a cloud provider.
+    """
+
+    _ACQUIRE_SCRIPT = """
+    local t = redis.call('TIME')
+    local now = tonumber(t[1])
+    redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', now)
+    local active = redis.call('ZCARD', KEYS[1])
+    local limit = tonumber(ARGV[2])
+    if active >= limit then
+        return 0
+    end
+    redis.call('ZADD', KEYS[1], ARGV[1], ARGV[3])
+    local latest = redis.call('ZREVRANGE', KEYS[1], 0, 0, 'WITHSCORES')
+    if latest and #latest >= 2 then
+        redis.call('EXPIREAT', KEYS[1], tonumber(latest[2]))
+    end
+    return 1
+    """
+
+    def __init__(self, client, key_prefix: str = "fahmyar:atomic:v1:"):
+        if not isinstance(key_prefix, str) or not key_prefix or len(key_prefix) > 100:
+            raise ValueError("redis_atomic_key_prefix_invalid")
+        required = ("set", "eval", "zrem")
+        if any(not callable(getattr(client, name, None)) for name in required):
+            raise TypeError("redis_client_missing_atomic_methods")
+        self.client = client
+        self.key_prefix = key_prefix
+
+    def consume_receipt_once(self, nonce: str, expires_at: int, now: int | None = None) -> bool:
+        current = int(time.time()) if now is None else int(now)
+        if not isinstance(nonce, str) or not nonce or expires_at <= current:
+            return False
+        digest = __import__("hashlib").sha256(nonce.encode("utf-8")).hexdigest()
+        ttl = int(expires_at) - current
+        result = self.client.set(
+            self.key_prefix + "receipt:" + digest,
+            "1",
+            nx=True,
+            ex=ttl,
+        )
+        return bool(result)
+
+    def acquire_worker_slot(self, limit: int, expires_at: int, now: int | None = None) -> str | None:
+        current = int(time.time()) if now is None else int(now)
+        if type(limit) is not int or not 1 <= limit <= 128 or expires_at <= current:
+            raise ValueError("invalid_worker_admission_parameters")
+        lease_id = __import__("uuid").uuid4().hex
+        result = self.client.eval(
+            self._ACQUIRE_SCRIPT,
+            1,
+            self.key_prefix + "worker_leases",
+            int(expires_at),
+            limit,
+            lease_id,
+        )
+        return lease_id if int(result or 0) == 1 else None
+
+    def release_worker_slot(self, lease_id: str) -> None:
+        if not isinstance(lease_id, str) or not lease_id:
+            return
+        self.client.zrem(self.key_prefix + "worker_leases", lease_id)

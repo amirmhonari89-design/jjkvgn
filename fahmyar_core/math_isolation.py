@@ -20,9 +20,12 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def configured_global_admission():
-    """Return optional single-host SQLite admission backend, or process-local scope."""
-    path = os.environ.get("FAHMYAR_GLOBAL_STATE_DB", "").strip()
-    if not path:
+    """Select an explicitly configured atomic backend; otherwise remain process-local."""
+    sqlite_path = os.environ.get("FAHMYAR_GLOBAL_STATE_DB", "").strip()
+    redis_url = os.environ.get("FAHMYAR_REDIS_URL", "").strip()
+    if sqlite_path and redis_url:
+        raise MathIsolationError("global_admission_backend_ambiguous")
+    if not sqlite_path and not redis_url:
         return None, MAX_CONCURRENT_WORKERS, "per_process_semaphore_only"
     try:
         limit = int(os.environ.get("FAHMYAR_GLOBAL_WORKER_LIMIT", str(MAX_CONCURRENT_WORKERS)))
@@ -31,8 +34,25 @@ def configured_global_admission():
     if not 1 <= limit <= 128:
         raise MathIsolationError("global_admission_configuration_invalid")
     try:
+        if redis_url:
+            try:
+                import redis
+            except ImportError as exc:
+                raise MathIsolationError("redis_optional_dependency_missing") from exc
+            client = redis.Redis.from_url(
+                redis_url,
+                decode_responses=True,
+                socket_connect_timeout=2,
+                socket_timeout=2,
+                health_check_interval=30,
+            )
+            client.ping()
+            from .atomic_state import RedisAtomicStateStore
+            return RedisAtomicStateStore(client), limit, "shared_redis"
         from .atomic_state import SQLiteAtomicStateStore
-        return SQLiteAtomicStateStore(path), limit, "shared_host_sqlite"
+        return SQLiteAtomicStateStore(sqlite_path), limit, "shared_host_sqlite"
+    except MathIsolationError:
+        raise
     except Exception as exc:
         raise MathIsolationError("global_admission_store_unavailable") from exc
 
