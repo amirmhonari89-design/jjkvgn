@@ -59,7 +59,7 @@ def test_chat_api_executes_v2_only_after_confirmation_and_verifier_pass():
     proposal = client.post("/api/chat/propose", json={"text": prompt}).json()
     payload = {
         key: proposal[key]
-        for key in ("proposal_id", "operation", "ir", "field_bindings", "constants")
+        for key in ("proposal_id", "operation", "ir", "field_bindings", "constants", "source_lengths")
     }
     payload["confirmed"] = False
     rejected = client.post("/api/chat/execute-ir-v2", json=payload)

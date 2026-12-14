@@ -28,18 +28,18 @@ class TypedMathIRV2Tests(unittest.TestCase):
 
     def test_typed_ir_v2_round_trips_through_strict_json_decoder(self):
         ir = self.make_ir()
-        decoded = typed_math_ir_v2_from_dict(ir.to_dict())
+        decoded = typed_math_ir_v2_from_dict(ir.to_dict(), source_lengths={"synthetic_case": 4})
         self.assertEqual(decoded, ir)
 
     def test_typed_ir_v2_decoder_rejects_unknown_fields_and_raw_text(self):
         payload = self.make_ir().to_dict()
         payload["unexpected"] = "value"
         with self.assertRaisesRegex(ValueError, "ir_schema_validation_failed"):
-            typed_math_ir_v2_from_dict(payload)
+            typed_math_ir_v2_from_dict(payload, source_lengths={"synthetic_case": 4})
         payload = self.make_ir().to_dict()
         payload["raw_text_present"] = True
         with self.assertRaisesRegex(ValueError, "ir_schema_validation_failed"):
-            typed_math_ir_v2_from_dict(payload)
+            typed_math_ir_v2_from_dict(payload, source_lengths={"synthetic_case": 4})
 
     def test_valid_structured_ir_passes_without_raw_text(self):
         ir = self.make_ir()

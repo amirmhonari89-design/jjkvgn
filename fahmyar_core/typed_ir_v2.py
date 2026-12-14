@@ -414,6 +414,14 @@ def typed_math_ir_v2_from_dict(
     """
     if not isinstance(payload, Mapping):
         raise ValueError("ir_payload_must_be_object")
+    schema = json.loads(IR_V2_SCHEMA_PATH.read_text(encoding="utf-8"))
+    try:
+        errors = list(Draft202012Validator(schema).iter_errors(dict(payload)))
+    except Exception as exc:
+        raise ValueError("ir_schema_validation_failed") from exc
+    if errors:
+        raise ValueError("ir_schema_validation_failed")
+
     has_source_spans = bool(payload.get("source_spans")) or any(
         item.get("source_span") is not None
         for group in ("quantities", "relations", "constraints")
@@ -427,13 +435,6 @@ def typed_math_ir_v2_from_dict(
                for key, value in source_lengths.items())
     ):
         raise ValueError("ir_source_lengths_invalid")
-    schema = json.loads(IR_V2_SCHEMA_PATH.read_text(encoding="utf-8"))
-    try:
-        errors = list(Draft202012Validator(schema).iter_errors(dict(payload)))
-    except Exception as exc:
-        raise ValueError("ir_schema_validation_failed") from exc
-    if errors:
-        raise ValueError("ir_schema_validation_failed")
 
     def span(value: Any) -> IRV2SourceSpan | None:
         if value is None:
