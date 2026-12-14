@@ -20,9 +20,12 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def configured_global_admission():
-    """Return optional single-host SQLite admission backend, or process-local scope."""
+    """Select an explicitly configured atomic backend; never silently downgrade."""
+    dsn = os.environ.get("FAHMYAR_GLOBAL_STATE_DSN", "").strip()
     path = os.environ.get("FAHMYAR_GLOBAL_STATE_DB", "").strip()
-    if not path:
+    if dsn and path:
+        raise MathIsolationError("global_admission_configuration_ambiguous")
+    if not dsn and not path:
         return None, MAX_CONCURRENT_WORKERS, "per_process_semaphore_only"
     try:
         limit = int(os.environ.get("FAHMYAR_GLOBAL_WORKER_LIMIT", str(MAX_CONCURRENT_WORKERS)))
@@ -31,6 +34,9 @@ def configured_global_admission():
     if not 1 <= limit <= 128:
         raise MathIsolationError("global_admission_configuration_invalid")
     try:
+        if dsn:
+            from .postgres_atomic_state import PostgreSQLAtomicStateStore
+            return PostgreSQLAtomicStateStore(dsn), limit, "shared_postgresql"
         from .atomic_state import SQLiteAtomicStateStore
         return SQLiteAtomicStateStore(path), limit, "shared_host_sqlite"
     except Exception as exc:
