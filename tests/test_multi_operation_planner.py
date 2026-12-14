@@ -95,7 +95,7 @@ def test_multi_operation_preview_fails_closed_when_node_contract_is_invalid() ->
     graph = {
         "nodes": [
             {"node_id": "a", "operation": "arithmetic.evaluate", "data": {"expression": "1+1"}},
-            {"node_id": "b", "operation": "arithmetic.sqrt", "data": {"value": "-1"}},
+            {"node_id": "b", "operation": "percentage.of", "data": {"percent": "120", "value": "80"}},
         ]
     }
 
@@ -131,4 +131,4 @@ def test_multi_operation_api_is_a_non_executing_redacted_preview() -> None:
     assert body["execution_performed"] is False
     assert body["inter_node_value_binding"] == "NOT_IMPLEMENTED"
     assert "2 + 2" not in response.text
-    assert response.headers.get("cache-control", "").lower().startswith("no-store")
+    assert response.headers.get("cache-control", "").lower() == "no-store"

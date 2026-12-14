@@ -497,12 +497,18 @@ def solve_math_route(payload: MathSolveRequest) -> dict:
             raise HTTPException(status_code=503, detail="قرارداد ورودی موتور ریاضی در دسترس نیست؛ اجرا متوقف شد.")
         raise HTTPException(status_code=422, detail="اعتبارسنجی ساختاری و معنایی ورودی موفق نبود؛ اجرا متوقف شد.")
     ir_v2_fingerprint = None
+    execution_payload = payload.model_dump()
     if preflight.get("status") == "planned":
         try:
             from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
-            ir_v2_fingerprint = typed_ir_v2_fingerprint(
-                build_operation_ir_v2(payload.operation, payload.data).ir
-            )
+            from .ir_v2_operation_adapter import can_lower_operation, lower_typed_ir_v2
+            ir_v2 = build_operation_ir_v2(payload.operation, payload.data).ir
+            ir_v2_fingerprint = typed_ir_v2_fingerprint(ir_v2)
+            if can_lower_operation(payload.operation):
+                # These operations now execute from the authoritative typed IR v2
+                # representation. Other operations remain on the guarded legacy
+                # input path until their complete v2 lowering contract is defined.
+                execution_payload["data"] = lower_typed_ir_v2(ir_v2)
         except Exception as exc:
             raise HTTPException(
                 status_code=422,
@@ -510,7 +516,7 @@ def solve_math_route(payload: MathSolveRequest) -> dict:
             ) from exc
     try:
         output, verification, execution_controls = execute_isolated_math_request(
-            payload.model_dump(), typed_ir_v2_fingerprint=ir_v2_fingerprint
+            execution_payload, typed_ir_v2_fingerprint=ir_v2_fingerprint
         )
     except MathIsolationBusy as exc:
         raise HTTPException(status_code=503, detail="ظرفیت هم‌زمان موتور ریاضی تکمیل است؛ کمی بعد درخواست را تکرار کنید.") from exc
