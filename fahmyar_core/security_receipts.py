@@ -168,7 +168,11 @@ def verify_and_consume_consent_receipt(
         _validate_context(expected)
     except ValueError:
         return ReceiptDecision(False, "expected_context_invalid")
-    if not isinstance(secret, bytes) or len(secret) < 32 or not isinstance(token, str) or len(token) > 8192:
+    secret_valid = (
+        isinstance(secret, HMACSigningKeyRing)
+        or (isinstance(secret, bytes) and len(secret) >= 32)
+    )
+    if not secret_valid or not isinstance(token, str) or len(token) > 8192:
         return ReceiptDecision(False, "receipt_or_secret_invalid")
     try:
         encoded_payload, encoded_signature = token.split(".", 1)
