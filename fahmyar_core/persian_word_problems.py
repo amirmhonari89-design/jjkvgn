@@ -18,7 +18,7 @@ from .typed_ir_v2 import (
     format_exact_number, unit_dimension, validate_typed_ir_v2,
 )
 
-PARSER_VERSION = "fa-word-problem-grammar/0.2.0"
+PARSER_VERSION = "fa-word-problem-grammar/0.3.0"
 MAX_SOURCE_CHARS = 500
 _DIGITS = str.maketrans({
     **{chr(0x06F0+i): str(i) for i in range(10)},
@@ -56,7 +56,9 @@ _PATTERNS = {
     "two_unknowns": re.compile(
         rf"^عدد\s+اول\s+{_NUM.format(name='difference')}\s*(?:واحد\s+)?(?P<direction>بیشتر|کمتر)\s+از\s+عدد\s+دوم\s+است\s+و\s+مجموع\s+(?:آن\s+ها|آنها|شان)\s+{_NUM.format(name='total')}\s+است(?:[.!؟?]\s*(?:دو\s+عدد\s+را\s+پیدا\s+کن|دو\s+عدد\s+چیست))?[.!؟?]?$"
     ),
-}
+    "two_unknowns_sum_then_difference": re.compile(
+        rf"^(?:مجموع|جمع)\s+دو\s+عدد\s+{_NUM.format(name='total')}\s+است\s+و\s+عدد\s+اول\s+{_NUM.format(name='difference')}\s*(?:واحد\s+)?(?P<direction>بیشتر|کمتر)\s+از\s+عدد\s+دوم\s+است(?:[.!؟?]\s*(?:دو\s+عدد\s+را\s+پیدا\s+کن|دو\s+عدد\s+چیست))?[.!؟?]?$"
+    ),}
 
 
 def _normalize(source: str) -> str:
@@ -343,6 +345,70 @@ def parse_persian_word_problem(source: str) -> dict[str, Any]:
             "persistence":"disabled",
             "provider":"none",
             "message":"دو مجهول و دو رابطهٔ صریح استخراج شدند؛ این فقط پیشنهاد ساختاری است و هنوز اجرا نمی‌شود.",
+        }
+
+    # Alternate sentence order: sum first, then an explicitly directed difference.
+    match = _PATTERNS["two_unknowns_sum_then_difference"].fullmatch(text)
+    if match:
+        difference = _canonical_decimal(match.group("difference"))
+        total = _canonical_decimal(match.group("total"))
+        total_span = _span("request", match, "total")
+        difference_span = _span("request", match, "difference")
+        first_minus_second = (
+            "x - y" if match.group("direction") == "بیشتر" else "y - x"
+        )
+        quantities = (
+            IRV2Quantity("q_total", total, None, (), total_span),
+            IRV2Quantity("q_difference", difference, None, (), difference_span),
+        )
+        entities = (
+            IRV2Entity("e_first", "عدد اول", "measurement", ()),
+            IRV2Entity("e_second", "عدد دوم", "measurement", ()),
+            IRV2Entity("e_total", "مجموع", "measurement", ("q_total",)),
+            IRV2Entity("e_difference", "اختلاف جهت‌دار", "measurement", ("q_difference",)),
+        )
+        variables = (
+            IRV2Variable("v_first", "x", "real"),
+            IRV2Variable("v_second", "y", "real"),
+        )
+        relations = (
+            IRV2Relation("r_sum", "sum_of", ("e_total",), ("e_first", "e_second")),
+            IRV2Relation(
+                "r_difference", "difference_of", ("e_difference",),
+                ("e_first", "e_second") if match.group("direction") == "بیشتر"
+                else ("e_second", "e_first"),
+            ),
+        )
+        constraints = (
+            IRV2Constraint("c_sum", "equation", f"x + y = {total}", ("v_first", "v_second")),
+            IRV2Constraint(
+                "c_difference", "equation", f"{first_minus_second} = {difference}",
+                ("v_first", "v_second"),
+            ),
+        )
+        ir = TypedMathIRV2(
+            IR_SCHEMA_V2_VERSION, "solve_two_unknowns_from_sum_and_ordered_difference",
+            variables, quantities, entities, relations, ("v_first", "v_second"),
+            constraints,
+            ("bounded_persian_grammar", "difference_direction_explicit",
+             "no_unit_conversion_performed"),
+            (total_span, difference_span), (), False,
+        )
+        validation = validate_typed_ir_v2(ir, source_lengths={"request": len(text)})
+        if not validation.valid:
+            return {"status":"parser_internal_validation_failed","errors":list(validation.errors),
+                    "execution_performed":False,"persistence":"disabled"}
+        return {
+            "status":"candidate_ready",
+            "parser_version":PARSER_VERSION,
+            "matched_template":"two_unknowns_sum_then_difference",
+            "ir":ir.to_dict(),
+            "ir_validation":{"status":"PASS","warnings":list(validation.warnings)},
+            "requires_confirmation":True,
+            "execution_performed":False,
+            "persistence":"disabled",
+            "provider":"none",
+            "message":"مجموع و اختلاف جهت‌دار دو مجهول استخراج شدند؛ این فقط پیشنهاد ساختاری است و هنوز اجرا نمی‌شود.",
         }
 
     # Incomplete units/relations should trigger clarification rather than a guess.

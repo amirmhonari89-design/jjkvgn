@@ -317,6 +317,11 @@ class InterpretFaRequest(BaseModel):
     text: str = Field(min_length=3, max_length=500)
 
 
+class InterpretFaPlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    text: str = Field(min_length=3, max_length=500)
+
+
 class ChatProposeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     text: str = Field(min_length=3, max_length=500)
@@ -489,6 +494,86 @@ def interpret_fa_route(payload: InterpretFaRequest) -> dict:
     """Return a deterministic proposal only; never execute the proposed math operation."""
     from .phase_f import interpret_fa_text
     return interpret_fa_text(payload.text)
+
+
+@app.post("/api/math/interpret-fa-plan")
+def interpret_fa_plan_route(payload: InterpretFaPlanRequest) -> dict:
+    """Convert supported Persian two-unknown candidates into a redacted Planner preview."""
+    from .persian_word_problems import parse_persian_word_problem
+    from .multi_operation_planner import plan_multi_operation_request
+
+    candidate = parse_persian_word_problem(payload.text)
+    if candidate.get("status") != "candidate_ready":
+        return {
+            "schema": "fahmyar.persian_planner_candidate",
+            "version": "1.0.0",
+            "status": candidate.get("status", "not_interpreted"),
+            "reason": candidate.get("reason"),
+            "message": candidate.get("message", "مسئله در دستور زبان محدود فعلی قابل‌تبدیل به برنامه نیست."),
+            "execution_performed": False,
+            "persistence": "disabled",
+            "provider": "none",
+            "source_text_returned": False,
+        }
+
+    ir = candidate.get("ir")
+    if (
+        not isinstance(ir, dict)
+        or ir.get("raw_text_present") is not False
+        or ir.get("intent") not in {
+            "solve_two_unknowns_from_ordered_difference_and_sum",
+            "solve_two_unknowns_from_sum_and_ordered_difference",
+        }
+        or len(ir.get("constraints", [])) != 2
+        or any(item.get("kind") != "equation" for item in ir.get("constraints", []))
+    ):
+        return {
+            "schema": "fahmyar.persian_planner_candidate",
+            "version": "1.0.0",
+            "status": "unsupported_candidate_shape",
+            "execution_performed": False,
+            "persistence": "disabled",
+            "provider": "none",
+            "source_text_returned": False,
+        }
+
+    variables = ir.get("variables", [])
+    equations = [item["expression"] for item in ir["constraints"]]
+    symbols = [item.get("symbol") for item in variables if isinstance(item, dict)]
+    if len(symbols) != 2 or any(not isinstance(item, str) for item in symbols):
+        return {
+            "schema": "fahmyar.persian_planner_candidate",
+            "version": "1.0.0",
+            "status": "unsupported_candidate_shape",
+            "execution_performed": False,
+            "persistence": "disabled",
+            "provider": "none",
+            "source_text_returned": False,
+        }
+
+    graph = plan_multi_operation_request({
+        "nodes": [{
+            "node_id": "solve_system",
+            "operation": "school.solve_system",
+            "data": {"equations": equations, "variables": symbols},
+            "depends_on": [],
+        }]
+    })
+    accepted = graph.get("status") == "planned"
+    return {
+        "schema": "fahmyar.persian_planner_candidate",
+        "version": "1.0.0",
+        "status": "planned" if accepted else "planner_rejected_candidate",
+        "parser_version": candidate.get("parser_version"),
+        "matched_template": candidate.get("matched_template"),
+        "typed_ir_v2_validation": candidate.get("ir_validation", {}).get("status", "UNKNOWN"),
+        "planner_preview": graph if accepted else None,
+        "requires_confirmation": True,
+        "execution_performed": False,
+        "persistence": "disabled",
+        "provider": "none",
+        "source_text_returned": False,
+    }
 
 
 @app.post("/api/math/plan")
