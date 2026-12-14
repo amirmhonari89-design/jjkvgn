@@ -397,6 +397,96 @@ def _constraint_names(expression: str, expected_symbols: set[str]) -> tuple[set[
     return discovered, None
 
 
+
+def typed_math_ir_v2_from_dict(payload: Mapping[str, Any]) -> TypedMathIRV2:
+    """Decode an untrusted JSON object into a typed IR v2 value.
+
+    The JSON Schema is checked before constructing dataclasses. Unknown fields,
+    malformed nested objects, non-finite numbers, and raw-text-bearing payloads
+    are rejected with stable error codes; submitted values are never echoed.
+    """
+    if not isinstance(payload, Mapping):
+        raise ValueError("ir_payload_must_be_object")
+    schema = json.loads(IR_V2_SCHEMA_PATH.read_text(encoding="utf-8"))
+    try:
+        errors = list(Draft202012Validator(schema).iter_errors(dict(payload)))
+    except Exception as exc:
+        raise ValueError("ir_schema_validation_failed") from exc
+    if errors:
+        raise ValueError("ir_schema_validation_failed")
+
+    def span(value: Any) -> IRV2SourceSpan | None:
+        if value is None:
+            return None
+        if not isinstance(value, Mapping):
+            raise ValueError("ir_source_span_invalid")
+        return IRV2SourceSpan(
+            source_id=value["source_id"], start=value["start"], end=value["end"]
+        )
+
+    try:
+        variables = tuple(
+            IRV2Variable(
+                id=item["id"], symbol=item["symbol"],
+                domain=item["domain"], unit=item.get("unit"),
+            )
+            for item in payload["variables"]
+        )
+        quantities = tuple(
+            IRV2Quantity(
+                id=item["id"], value=item["value"], unit=item.get("unit"),
+                dimension=tuple((axis, power) for axis, power in item["dimension"]),
+                source_span=span(item.get("source_span")),
+            )
+            for item in payload["quantities"]
+        )
+        entities = tuple(
+            IRV2Entity(
+                id=item["id"], label=item["label"], kind=item["kind"],
+                quantity_refs=tuple(item["quantity_refs"]),
+            )
+            for item in payload["entities"]
+        )
+        relations = tuple(
+            IRV2Relation(
+                id=item["id"], predicate=item["predicate"],
+                subject_refs=tuple(item["subject_refs"]),
+                object_refs=tuple(item["object_refs"]),
+                source_span=span(item.get("source_span")),
+            )
+            for item in payload["relations"]
+        )
+        constraints = tuple(
+            IRV2Constraint(
+                id=item["id"], kind=item["kind"], expression=item["expression"],
+                variable_refs=tuple(item["variable_refs"]),
+                source_span=span(item.get("source_span")),
+            )
+            for item in payload["constraints"]
+        )
+        result = TypedMathIRV2(
+            schema_version=payload["schema_version"],
+            intent=payload["intent"],
+            variables=variables,
+            quantities=quantities,
+            entities=entities,
+            relations=relations,
+            unknowns=tuple(payload["unknowns"]),
+            constraints=constraints,
+            assumptions=tuple(payload["assumptions"]),
+            source_spans=tuple(span(item) for item in payload["source_spans"]),
+            ambiguity_flags=tuple(payload["ambiguity_flags"]),
+            raw_text_present=payload["raw_text_present"],
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError("ir_payload_decode_failed") from exc
+
+    validation = validate_typed_ir_v2(result)
+    if not validation.valid:
+        raise ValueError("ir_semantic_validation_failed")
+    return result
+
+
 def validate_typed_ir_v2(
     ir: TypedMathIRV2,
     source_length: int | None = None,
