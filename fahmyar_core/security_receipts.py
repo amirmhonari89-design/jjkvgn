@@ -13,7 +13,8 @@ import json
 import re
 import secrets
 import time
-from typing import Protocol
+from typing import Mapping, Protocol
+import os
 
 _ALLOWED_FIELDS = {"typed_math_ir", "normalized_math_expression", "operation_id"}
 _MAX_TTL_SECONDS = 300
@@ -21,6 +22,66 @@ _MAX_TTL_SECONDS = 300
 
 class AtomicNonceStore(Protocol):
     def consume_receipt_once(self, nonce: str, expires_at: int, now: int | None = None) -> bool: ...
+
+
+@dataclass(frozen=True)
+class HMACSigningKeyRing:
+    """Versioned HMAC keys: one active signer plus bounded verify-only rotation keys.
+
+    Keep a retired key in the ring for at least the maximum receipt TTL, then
+    remove it. Secrets should be injected through a deployment secret store;
+    this helper never writes them to disk or logs them.
+    """
+    active_key_id: str
+    keys: Mapping[str, bytes]
+
+    def __post_init__(self):
+        if not isinstance(self.active_key_id, str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,32}", self.active_key_id):
+            raise ValueError("receipt_active_key_id_invalid")
+        if not isinstance(self.keys, Mapping) or not 1 <= len(self.keys) <= 4:
+            raise ValueError("receipt_key_ring_size_invalid")
+        for key_id, secret in self.keys.items():
+            if (
+                not isinstance(key_id, str)
+                or not re.fullmatch(r"[A-Za-z0-9._-]{1,32}", key_id)
+                or not isinstance(secret, bytes)
+                or len(secret) < 32
+            ):
+                raise ValueError("receipt_key_ring_entry_invalid")
+        if self.active_key_id not in self.keys:
+            raise ValueError("receipt_active_key_missing")
+
+    @property
+    def active_secret(self) -> bytes:
+        return self.keys[self.active_key_id]
+
+    def verification_secret(self, key_id: str) -> bytes | None:
+        return self.keys.get(key_id)
+
+
+def load_receipt_key_ring_from_env(environ: Mapping[str, str] | None = None) -> HMACSigningKeyRing | None:
+    """Load base64url-encoded secrets from process env populated by a secret manager."""
+    env = os.environ if environ is None else environ
+    active_id = env.get("FAHMYAR_RECEIPT_ACTIVE_KEY_ID", "").strip()
+    raw_keys = env.get("FAHMYAR_RECEIPT_KEYS_JSON", "").strip()
+    if not active_id and not raw_keys:
+        return None
+    if not active_id or not raw_keys or len(raw_keys) > 16384:
+        raise ValueError("receipt_key_ring_configuration_invalid")
+    try:
+        encoded = json.loads(raw_keys)
+        if not isinstance(encoded, dict) or not 1 <= len(encoded) <= 4:
+            raise ValueError("receipt_key_ring_configuration_invalid")
+        decoded: dict[str, bytes] = {}
+        for key_id, value in encoded.items():
+            if not isinstance(value, str) or len(value) > 256:
+                raise ValueError("receipt_key_ring_configuration_invalid")
+            decoded[key_id] = base64.b64decode(
+                value.encode("ascii"), altchars=b"-_", validate=True
+            )
+        return HMACSigningKeyRing(active_key_id=active_id, keys=decoded)
+    except (ValueError, TypeError, UnicodeEncodeError, json.JSONDecodeError) as exc:
+        raise ValueError("receipt_key_ring_configuration_invalid") from exc
 
 
 @dataclass(frozen=True)
@@ -74,13 +135,16 @@ def issue_consent_receipt(
 ) -> str:
     """Issue a signed receipt after the UI has recorded explicit user approval."""
     _validate_context(context)
-    if not isinstance(secret, bytes) or len(secret) < 32:
+    key_ring = secret if isinstance(secret, HMACSigningKeyRing) else None
+    signing_secret = key_ring.active_secret if key_ring is not None else secret
+    if not isinstance(signing_secret, bytes) or len(signing_secret) < 32:
         raise ValueError("receipt_signing_secret_must_be_32_bytes")
     if type(ttl_seconds) is not int or not 1 <= ttl_seconds <= _MAX_TTL_SECONDS:
         raise ValueError("receipt_ttl_out_of_range")
     issued = int(time.time()) if now is None else int(now)
     claims = {
-        "version": 1,
+        "version": 2 if key_ring is not None else 1,
+        **({"kid": key_ring.active_key_id} if key_ring is not None else {}),
         **asdict(context),
         "data_fields": sorted(set(context.data_fields)),
         "issued_at": issued,
@@ -88,7 +152,7 @@ def issue_consent_receipt(
         "nonce": secrets.token_urlsafe(24),
     }
     payload = json.dumps(claims, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
-    signature = hmac.new(secret, payload, hashlib.sha256).digest()
+    signature = hmac.new(signing_secret, payload, hashlib.sha256).digest()
     return _b64(payload) + "." + _b64(signature)
 
 
@@ -109,11 +173,25 @@ def verify_and_consume_consent_receipt(
     try:
         encoded_payload, encoded_signature = token.split(".", 1)
         payload, signature = _unb64(encoded_payload), _unb64(encoded_signature)
-        expected_signature = hmac.new(secret, payload, hashlib.sha256).digest()
+        claims = json.loads(payload.decode("utf-8"))
+        version = claims.get("version")
+        if isinstance(secret, HMACSigningKeyRing):
+            if version != 2:
+                return ReceiptDecision(False, "receipt_key_version_unsupported")
+            key_id = claims.get("kid")
+            if not isinstance(key_id, str):
+                return ReceiptDecision(False, "receipt_key_id_invalid")
+            verification_key = secret.verification_secret(key_id)
+            if verification_key is None:
+                return ReceiptDecision(False, "receipt_key_id_unknown")
+        else:
+            if version != 1:
+                return ReceiptDecision(False, "receipt_key_version_unsupported")
+            verification_key = secret
+        expected_signature = hmac.new(verification_key, payload, hashlib.sha256).digest()
         if not hmac.compare_digest(signature, expected_signature):
             return ReceiptDecision(False, "receipt_signature_invalid")
-        claims = json.loads(payload.decode("utf-8"))
-    except (ValueError, UnicodeDecodeError, json.JSONDecodeError):
+    except (ValueError, TypeError, UnicodeDecodeError, json.JSONDecodeError):
         return ReceiptDecision(False, "receipt_format_invalid")
 
     issued = claims.get("issued_at")

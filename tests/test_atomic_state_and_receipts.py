@@ -7,7 +7,8 @@ import multiprocessing
 
 from fahmyar_core.atomic_state import SQLiteAtomicStateStore
 from fahmyar_core.security_receipts import (
-    ConsentContext, issue_consent_receipt, verify_and_consume_consent_receipt,
+    ConsentContext, HMACSigningKeyRing, load_receipt_key_ring_from_env,
+    issue_consent_receipt, verify_and_consume_consent_receipt,
 )
 
 
@@ -61,6 +62,46 @@ class AtomicAdmissionAndReceiptTests(unittest.TestCase):
             store=SQLiteAtomicStateStore(Path(directory)/"state.db")
             self.assertIsNotNone(store.acquire_worker_slot(1,101,now=100))
             self.assertIsNotNone(store.acquire_worker_slot(1,200,now=102))
+
+    def test_hmac_key_rotation_accepts_previous_key_until_removed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            store = SQLiteAtomicStateStore(Path(directory) / "state.db")
+            context = ConsentContext("p", "s", hashlib.sha256(b"payload").hexdigest(),
+                "https://provider.example", "provider", "model", "purpose", ("operation_id",))
+            old_ring = HMACSigningKeyRing("k1", {"k1": b"1" * 32})
+            old_receipt = issue_consent_receipt(context, old_ring, now=100, ttl_seconds=60)
+            rotated_ring = HMACSigningKeyRing("k2", {"k1": b"1" * 32, "k2": b"2" * 32})
+            new_receipt = issue_consent_receipt(context, rotated_ring, now=101, ttl_seconds=60)
+            self.assertTrue(verify_and_consume_consent_receipt(
+                old_receipt, context, rotated_ring, store, now=110
+            ).authorized)
+            self.assertTrue(verify_and_consume_consent_receipt(
+                new_receipt, context, rotated_ring, store, now=110
+            ).authorized)
+            retired_ring = HMACSigningKeyRing("k2", {"k2": b"2" * 32})
+            removed = verify_and_consume_consent_receipt(
+                issue_consent_receipt(context, old_ring, now=120), context,
+                retired_ring, store, now=121,
+            )
+            self.assertEqual(removed.reason, "receipt_key_id_unknown")
+
+    def test_receipt_key_ring_loads_only_valid_env_injected_secrets(self):
+        import base64
+        env = {
+            "FAHMYAR_RECEIPT_ACTIVE_KEY_ID": "current",
+            "FAHMYAR_RECEIPT_KEYS_JSON": json.dumps({
+                "current": base64.urlsafe_b64encode(b"a" * 32).decode("ascii"),
+                "previous": base64.urlsafe_b64encode(b"b" * 32).decode("ascii"),
+            }),
+        }
+        ring = load_receipt_key_ring_from_env(env)
+        self.assertEqual(ring.active_key_id, "current")
+        self.assertEqual(ring.active_secret, b"a" * 32)
+        with self.assertRaisesRegex(ValueError, "receipt_key_ring_configuration_invalid"):
+            load_receipt_key_ring_from_env({
+                "FAHMYAR_RECEIPT_ACTIVE_KEY_ID": "missing",
+                "FAHMYAR_RECEIPT_KEYS_JSON": "{}",
+            })
 
     def test_receipt_is_bound_and_one_use(self):
         with tempfile.TemporaryDirectory() as directory:
