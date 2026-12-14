@@ -109,7 +109,8 @@ def build_acceptance_matrix() -> dict[str, Any]:
         contract = contracts.get(operation)
         semantic_item = semantic_ops.get(operation)
         if operation in core_names:
-            domain, phase, handler_callable = OPERATIONS[operation]
+            domain, handler_callable = OPERATIONS[operation]
+            phase = "B"
             handler, tier = getattr(handler_callable, "__name__", type(handler_callable).__name__), "core"
         elif operation in advanced_names:
             domain, phase, handler_callable = ADVANCED_OPERATIONS[operation]
