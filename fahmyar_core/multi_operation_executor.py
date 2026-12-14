@@ -9,6 +9,7 @@ from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
 from .ir_v2_operation_adapter import can_lower_operation, lower_typed_ir_v2
 from .math_isolation import execute_isolated_math_request
 from .typed_ir_v2 import format_exact_number, parse_exact_number
+from .trace_explanations import build_verified_execution_explanation
 
 MAX_NODES = 8
 MAX_TOTAL_EXECUTION_SECONDS = 40.0
@@ -135,6 +136,7 @@ def execute_multi_operation_request(payload: dict[str, Any]) -> dict[str, Any]:
     exact_results: dict[str, str] = {}
     node_statuses: list[dict[str, str]] = []
     public_results: list[dict[str, str]] = []
+    execution_trace: list[dict[str, Any]] = []
     for node_id in order:
         if time.monotonic() >= deadline:
             return {
@@ -142,6 +144,8 @@ def execute_multi_operation_request(payload: dict[str, Any]) -> dict[str, Any]:
                 "status": "execution_timeout", "code": "multi_operation_total_deadline_exceeded",
                 "execution_performed": True, "persistence": "disabled", "provider": "none",
                 "result_values_released": False, "nodes": node_statuses,
+                "execution_trace": execution_trace,
+                "explanation": build_verified_execution_explanation(execution_trace, complete=False),
             }
         if node_id in bindings:
             exact = exact_results.get(bindings[node_id]["source_node"])
@@ -163,8 +167,19 @@ def execute_multi_operation_request(payload: dict[str, Any]) -> dict[str, Any]:
         )
         solver_status = str(solver_output.get("status", "UNKNOWN")).upper()
         verifier_status = str(verification.get("status", "UNKNOWN")).upper()
-        node_statuses.append({
+        status_record = {
             "node_id": node_id, "solver_status": solver_status,
+            "verifier_status": verifier_status,
+        }
+        node_statuses.append(status_record)
+        execution_trace.append({
+            "node_id": node_id,
+            "operation": "arithmetic.evaluate",
+            "input_source": (
+                "verified_upstream_exact_result" if node_id in bindings
+                else "explicit_numeric_expression"
+            ),
+            "solver_status": solver_status,
             "verifier_status": verifier_status,
         })
         if solver_status != "SOLVED" or verifier_status != "PASS":
@@ -174,7 +189,8 @@ def execute_multi_operation_request(payload: dict[str, Any]) -> dict[str, Any]:
                 "code": "node_did_not_receive_solver_and_verifier_pass",
                 "execution_performed": True, "persistence": "disabled",
                 "provider": "none", "result_values_released": False,
-                "nodes": node_statuses,
+                "nodes": node_statuses, "execution_trace": execution_trace,
+                "explanation": build_verified_execution_explanation(execution_trace, complete=False),
             }
         result = solver_output.get("result")
         raw_exact = result.get("exact") if isinstance(result, dict) else None
@@ -189,12 +205,15 @@ def execute_multi_operation_request(payload: dict[str, Any]) -> dict[str, Any]:
             }
         canonical = format_exact_number(parsed_result)
         exact_results[node_id] = canonical
+        execution_trace[-1]["exact_result"] = canonical
         public_results.append({"node_id": node_id, "exact": canonical})
 
     return {
         "schema": "fahmyar.multi_operation_execution", "version": "1.0.0",
         "status": "solved", "node_count": len(order), "topological_order": list(order),
         "nodes": node_statuses, "results": public_results,
+        "execution_trace": execution_trace,
+        "explanation": build_verified_execution_explanation(execution_trace, complete=True),
         "binding_policy": "exact_numeric_result_to_expression_after_verifier_pass",
         "execution_performed": True, "persistence": "disabled", "provider": "none",
         "result_values_released": True,
