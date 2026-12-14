@@ -97,3 +97,15 @@ def test_execute_multi_api_returns_only_verifier_passed_values(monkeypatch):
     assert response.status_code==200
     assert response.json()["status"]=="solved"
     assert response.json()["result_values_released"] is True
+
+
+
+def test_executor_executes_two_nodes_in_real_isolated_workers():
+    result = execute_multi_operation_request(_chain())
+    assert result["status"] == "solved"
+    assert result["node_count"] == 2
+    assert all(item["solver_status"] == "SOLVED" for item in result["nodes"])
+    assert all(item["verifier_status"] == "PASS" for item in result["nodes"])
+    assert result["results"][-1] == {"node_id": "second", "exact": "4"}
+    assert result["persistence"] == "disabled"
+    assert result["provider"] == "none"
