@@ -252,10 +252,15 @@ def execute_chat_proposal(payload: dict[str, Any]) -> dict[str, Any]:
         from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
         from .ir_v2_operation_adapter import can_lower_operation, lower_typed_ir_v2
         v2_ir = build_operation_ir_v2(operation, data).ir
-        v2_fingerprint = typed_ir_v2_fingerprint(v2_ir)
         execution_data = data
         if can_lower_operation(operation):
             execution_data = lower_typed_ir_v2(v2_ir)
+            # The worker must receive a fingerprint of the same lowered
+            # canonical payload it validates on its own side.
+            execution_ir = build_operation_ir_v2(operation, execution_data).ir
+            v2_fingerprint = typed_ir_v2_fingerprint(execution_ir)
+        else:
+            v2_fingerprint = typed_ir_v2_fingerprint(v2_ir)
         output, verification, execution_controls = execute_isolated_math_request(
             {"operation": operation, "data": execution_data},
             typed_ir_v2_fingerprint=v2_fingerprint,

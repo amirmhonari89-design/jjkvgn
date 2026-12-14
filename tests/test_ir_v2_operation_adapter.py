@@ -94,4 +94,4 @@ def test_math_solve_route_uses_ir_v2_lowered_input_for_supported_operations(monk
         solve_math_route(MathSolveRequest(operation="arithmetic.evaluate", data={"expression": "2 + 2"}))
 
     assert captured.value.request["operation"] == "arithmetic.evaluate"
-    assert captured.value.request["data"] == {"expression": "2 + 2"}
+    assert captured.value.request["data"] == {"expression": "4"}

@@ -503,12 +503,16 @@ def solve_math_route(payload: MathSolveRequest) -> dict:
             from .ir_bridge_v2 import build_operation_ir_v2, typed_ir_v2_fingerprint
             from .ir_v2_operation_adapter import can_lower_operation, lower_typed_ir_v2
             ir_v2 = build_operation_ir_v2(payload.operation, payload.data).ir
-            ir_v2_fingerprint = typed_ir_v2_fingerprint(ir_v2)
             if can_lower_operation(payload.operation):
-                # These operations now execute from the authoritative typed IR v2
-                # representation. Other operations remain on the guarded legacy
-                # input path until their complete v2 lowering contract is defined.
+                # Bind the worker receipt to the exact canonical IR that the
+                # worker will reconstruct from the lowered typed payload.
                 execution_payload["data"] = lower_typed_ir_v2(ir_v2)
+                execution_ir_v2 = build_operation_ir_v2(
+                    payload.operation, execution_payload["data"]
+                ).ir
+                ir_v2_fingerprint = typed_ir_v2_fingerprint(execution_ir_v2)
+            else:
+                ir_v2_fingerprint = typed_ir_v2_fingerprint(ir_v2)
         except Exception as exc:
             raise HTTPException(
                 status_code=422,
