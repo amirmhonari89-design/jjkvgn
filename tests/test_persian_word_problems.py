@@ -41,6 +41,22 @@ class PersianWordProblemParserTests(unittest.TestCase):
         self.assertEqual(result["status"],"candidate_ready")
         self.assertEqual(result["ir"]["relations"][0]["predicate"],"ratio_of")
 
+    def test_two_unknown_age_problem_produces_two_equations_and_entity_links(self):
+        result = parse_persian_word_problem(
+            "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+        )
+        self.assertEqual(result["status"], "candidate_ready")
+        self.assertEqual(result["matched_template"], "age_difference_and_total")
+        ir = result["ir"]
+        self.assertEqual(len(ir["variables"]), 2)
+        self.assertEqual(len(ir["constraints"]), 2)
+        self.assertEqual(len(ir["relations"]), 2)
+        self.assertEqual(ir["unknowns"], ["v_age_a", "v_age_b"])
+        self.assertEqual(ir["variables"][0]["entity_ref"], "e_person_a")
+        self.assertEqual(ir["variables"][1]["entity_ref"], "e_person_b")
+        self.assertFalse(ir["raw_text_present"])
+        self.assertFalse(result["execution_performed"])
+
     def test_two_entities_are_linked_to_their_quantities(self):
         result=parse_persian_word_problem("علی ۳ سیب دارد و رضا ۲ سیب دارد؛ روی هم چند سیب دارند؟")
         self.assertEqual(result["status"],"candidate_ready")

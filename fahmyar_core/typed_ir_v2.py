@@ -28,6 +28,7 @@ _UNIT_DIMENSIONS: dict[str, dict[str, int]] = {
     "1": {}, "%": {}, "percent": {},
     "m": {"L": 1}, "cm": {"L": 1}, "mm": {"L": 1}, "km": {"L": 1},
     "s": {"T": 1}, "sec": {"T": 1}, "min": {"T": 1}, "h": {"T": 1},
+    "year": {"T": 1}, "yr": {"T": 1},
     "kg": {"M": 1}, "g": {"M": 1}, "A": {"I": 1}, "K": {"Theta": 1},
     "mol": {"N": 1}, "cd": {"J": 1},
     "m^2": {"L": 2}, "cm^2": {"L": 2}, "m^3": {"L": 3}, "L": {"L": 3},
@@ -52,6 +53,7 @@ class IRV2Variable:
     symbol: str
     domain: str = "real"
     unit: str | None = None
+    entity_ref: str | None = None
 
 
 @dataclass(frozen=True)
@@ -186,6 +188,7 @@ _UNIT_SCALE_TO_BASE: dict[str, Fraction] = {
     "m": Fraction(1), "cm": Fraction(1, 100), "mm": Fraction(1, 1000),
     "km": Fraction(1000),
     "s": Fraction(1), "sec": Fraction(1), "min": Fraction(60), "h": Fraction(3600),
+    "year": Fraction(31557600), "yr": Fraction(31557600),
     "kg": Fraction(1), "g": Fraction(1, 1000),
     "A": Fraction(1), "K": Fraction(1), "mol": Fraction(1), "cd": Fraction(1),
     "m^2": Fraction(1), "cm^2": Fraction(1, 10000),
@@ -199,6 +202,7 @@ _UNIT_CONVERSION_FAMILY: dict[str, str] = {
     "1": "dimensionless", "%": "dimensionless", "percent": "dimensionless",
     "m": "length", "cm": "length", "mm": "length", "km": "length",
     "s": "time", "sec": "time", "min": "time", "h": "time",
+    "year": "time", "yr": "time",
     "kg": "mass", "g": "mass",
     "A": "current", "K": "temperature", "mol": "amount", "cd": "luminous_intensity",
     "m^2": "area", "cm^2": "area", "m^3": "volume", "L": "volume",
@@ -429,6 +433,7 @@ def typed_math_ir_v2_from_dict(payload: Mapping[str, Any]) -> TypedMathIRV2:
             IRV2Variable(
                 id=item["id"], symbol=item["symbol"],
                 domain=item["domain"], unit=item.get("unit"),
+                entity_ref=item.get("entity_ref"),
             )
             for item in payload["variables"]
         )
@@ -538,6 +543,8 @@ def validate_typed_ir_v2(
             errors.append("unsupported_variable_domain")
         if item.unit is not None and item.unit not in _UNIT_DIMENSIONS:
             errors.append("unsupported_variable_unit")
+        if item.entity_ref is not None and item.entity_ref not in entity_ids:
+            errors.append("variable_entity_reference_unresolved")
 
     for item in ir.quantities:
         exact = parse_exact_number(item.value)

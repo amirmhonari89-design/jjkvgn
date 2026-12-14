@@ -125,6 +125,13 @@ class TypedMathIRV2Tests(unittest.TestCase):
             validate_typed_ir_v2(bad).errors,
         )
 
+    def test_variable_entity_reference_must_resolve(self):
+        ir = TypedMathIRV2(
+            "2.0", "entity_binding",
+            variables=(IRV2Variable("v_x", "x", "real", None, "missing_entity"),),
+        )
+        self.assertIn("variable_entity_reference_unresolved", validate_typed_ir_v2(ir).errors)
+
     def test_entity_quantity_reference_must_resolve(self):
         ir = self.make_ir()
         entity = IRV2Entity("e_a", "Ali", "person", ("missing",))

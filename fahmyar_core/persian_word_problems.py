@@ -50,6 +50,9 @@ _PATTERNS = {
     "ratio": re.compile(
         rf"^نسبت\s+{_NUM.format(name='a')}\s+به\s+{_NUM.format(name='b')}\s*(?:را\s+)?(?:ساده\s*کن|ساده\s*کنید)?[.!؟?]?$"
     ),
+    "age_difference_and_total": re.compile(
+        rf"^سن\\s+(?P<name_a>[\\u0600-\\u06FF]{{2,24}})\\s+{_NUM.format(name='difference')}\\s*سال\\s+بیشتر\\s+از\\s+(?:سن\\s+)?(?P<name_b>[\\u0600-\\u06FF]{{2,24}})\\s+است\\s+و\\s+مجموع\\s+سن\\s+(?:آنها|آن\\s+ها|دو\\s+نفر)\\s+{_NUM.format(name='total')}\\s*سال\\s+است[.!؟?]?$"
+    ),
     "two_entities": re.compile(
         rf"^(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='a')}\s+(?P<ua>{_UNIT_PATTERN})\s+دارد\s+و\s+(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='b')}\s+(?P<ub>{_UNIT_PATTERN})\s+دارد[؛،.]?\s*(?:روی\s*هم|در\s*مجموع|مجموعاً)\s*(?:چند|چقدر)\s*(?:{_UNIT_PATTERN}\s*)?(?:دارد|دارند)?[.!؟?]?$"
     ),
@@ -172,6 +175,80 @@ def parse_persian_word_problem(source: str) -> dict[str, Any]:
     if not isinstance(source, str) or not source.strip() or len(source) > MAX_SOURCE_CHARS:
         return {"status":"not_interpreted","reason":"source_out_of_bounds"}
     text = _normalize(source)
+
+    match = _PATTERNS["age_difference_and_total"].fullmatch(text)
+    if match:
+        difference = _canonical_decimal(match.group("difference"))
+        total = _canonical_decimal(match.group("total"))
+        difference_span = _span("request", match, "difference")
+        total_span = _span("request", match, "total")
+        year_dimension = unit_dimension("year")
+        if year_dimension is None:
+            return {"status":"parser_internal_validation_failed","reason":"year_unit_missing",
+                    "execution_performed":False,"persistence":"disabled"}
+        quantities = (
+            IRV2Quantity("q_age_difference", difference, "year", year_dimension, difference_span),
+            IRV2Quantity("q_total_age", total, "year", year_dimension, total_span),
+        )
+        entities = (
+            IRV2Entity("e_person_a", match.group("name_a"), "person", ()),
+            IRV2Entity("e_person_b", match.group("name_b"), "person", ()),
+            IRV2Entity("e_total_age", "مجموع سن", "measurement", ("q_total_age",)),
+        )
+        variables = (
+            IRV2Variable("v_age_a", "a", "real", "year", "e_person_a"),
+            IRV2Variable("v_age_b", "b", "real", "year", "e_person_b"),
+        )
+        relations = (
+            IRV2Relation(
+                "r_age_difference", "sum_of", ("v_age_a",),
+                ("v_age_b", "q_age_difference"), difference_span,
+            ),
+            IRV2Relation(
+                "r_total_age", "sum_of", ("e_total_age",),
+                ("e_person_a", "e_person_b"), total_span,
+            ),
+        )
+        constraints = (
+            IRV2Constraint(
+                "c_age_difference", "equation",
+                f"a = b + {difference}", ("v_age_a", "v_age_b"), difference_span,
+            ),
+            IRV2Constraint(
+                "c_total_age", "equation",
+                f"a + b = {total}", ("v_age_a", "v_age_b"), total_span,
+            ),
+        )
+        ir = TypedMathIRV2(
+            schema_version=IR_SCHEMA_V2_VERSION,
+            intent="solve_two_person_age_system",
+            variables=variables,
+            quantities=quantities,
+            entities=entities,
+            relations=relations,
+            unknowns=("v_age_a", "v_age_b"),
+            constraints=constraints,
+            assumptions=("candidate_from_bounded_persian_grammar",),
+            source_spans=(difference_span, total_span),
+            raw_text_present=False,
+        )
+        validation = validate_typed_ir_v2(ir, source_lengths={"request": len(text)})
+        if not validation.valid:
+            return {"status":"parser_internal_validation_failed","errors":list(validation.errors),
+                    "execution_performed":False,"persistence":"disabled"}
+        return {
+            "status":"candidate_ready",
+            "parser_version":PARSER_VERSION,
+            "matched_template":"age_difference_and_total",
+            "ir":ir.to_dict(),
+            "ir_validation":{"status":"PASS","warnings":list(validation.warnings)},
+            "requires_confirmation":True,
+            "execution_performed":False,
+            "persistence":"disabled",
+            "provider":"none",
+            "problem_structure":{"unknown_count":2,"equation_count":2,"entity_count":3},
+            "message":"دو مجهول، دو موجودیت و دو رابطهٔ مستقل استخراج شدند؛ هیچ حل‌گری اجرا نشده است.",
+        }
 
     match = _PATTERNS["sum"].fullmatch(text)
     if match:

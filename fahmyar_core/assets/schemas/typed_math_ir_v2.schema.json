@@ -150,6 +150,13 @@
             "null"
           ],
           "maxLength": 40
+        },
+        "entity_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
         }
       }
     },
