@@ -51,6 +51,20 @@ class TypedMathIRV2Tests(unittest.TestCase):
         self.assertFalse(result.valid)
         self.assertIn("quantity_value_not_canonical_exact_number", result.errors)
 
+    def test_exact_unit_conversions_use_rational_arithmetic(self):
+        self.assertEqual(convert_exact_unit_value("150", "cm", "m"), "1.5")
+        self.assertEqual(convert_exact_unit_value("30", "min", "s"), "1800")
+        self.assertEqual(convert_exact_unit_value("25", "%", "1"), "0.25")
+        self.assertEqual(convert_exact_unit_value("1/3", "km", "m"), "1000/3")
+
+    def test_unit_conversion_rejects_incompatible_and_semantically_distinct_units(self):
+        with self.assertRaisesRegex(ValueError, "incompatible_unit_dimensions"):
+            convert_exact_unit_value("1", "m", "s")
+        with self.assertRaisesRegex(ValueError, "incompatible_unit_families"):
+            convert_exact_unit_value("3", "person", "item")
+        with self.assertRaisesRegex(ValueError, "unit_conversion_not_supported"):
+            convert_exact_unit_value("1", "m", "km/h")
+
     def test_exact_formatter_never_uses_float(self):
         self.assertEqual(format_exact_number(Fraction(1, 8)), "0.125")
         self.assertEqual(format_exact_number(Fraction(1, 3)), "1/3")

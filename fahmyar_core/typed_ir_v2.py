@@ -178,6 +178,82 @@ def _is_canonical_exact_number(text: str, exact: Fraction) -> bool:
     return format_exact_number(exact) == text
 
 
+
+# Exact rational multipliers to SI base units. Offset-based units (for example
+# Celsius) are intentionally absent; they require affine conversion semantics.
+_UNIT_SCALE_TO_BASE: dict[str, Fraction] = {
+    "1": Fraction(1), "%": Fraction(1, 100), "percent": Fraction(1, 100),
+    "m": Fraction(1), "cm": Fraction(1, 100), "mm": Fraction(1, 1000),
+    "km": Fraction(1000),
+    "s": Fraction(1), "sec": Fraction(1), "min": Fraction(60), "h": Fraction(3600),
+    "kg": Fraction(1), "g": Fraction(1, 1000),
+    "A": Fraction(1), "K": Fraction(1), "mol": Fraction(1), "cd": Fraction(1),
+    "m^2": Fraction(1), "cm^2": Fraction(1, 10000),
+    "m^3": Fraction(1), "L": Fraction(1, 1000),
+    "m/s": Fraction(1), "m/s^2": Fraction(1),
+    "Hz": Fraction(1), "N": Fraction(1), "J": Fraction(1), "W": Fraction(1),
+    "item": Fraction(1), "items": Fraction(1),
+    "person": Fraction(1), "people": Fraction(1),
+}
+_UNIT_CONVERSION_FAMILY: dict[str, str] = {
+    "1": "dimensionless", "%": "dimensionless", "percent": "dimensionless",
+    "m": "length", "cm": "length", "mm": "length", "km": "length",
+    "s": "time", "sec": "time", "min": "time", "h": "time",
+    "kg": "mass", "g": "mass",
+    "A": "current", "K": "temperature", "mol": "amount", "cd": "luminous_intensity",
+    "m^2": "area", "cm^2": "area", "m^3": "volume", "L": "volume",
+    "m/s": "speed", "m/s^2": "acceleration", "Hz": "frequency",
+    "N": "force", "J": "energy", "W": "power",
+    "item": "item_count", "items": "item_count",
+    "person": "person_count", "people": "person_count",
+}
+
+
+def convert_exact_unit_value(
+    value: str | Fraction | Decimal | int,
+    source_unit: str,
+    target_unit: str,
+) -> str:
+    """Convert a quantity exactly; reject unknown, incompatible, or affine units.
+
+    Conversion uses rational scale factors only, so no binary float is created.
+    Units with the same physical dimension but different semantic count families
+    (such as persons and items) are not interchangeable.
+    """
+    if not isinstance(source_unit, str) or not isinstance(target_unit, str):
+        raise TypeError("unit_names_must_be_strings")
+    source_dimension = unit_dimension(source_unit)
+    target_dimension = unit_dimension(target_unit)
+    if source_dimension is None or target_dimension is None:
+        raise ValueError("unknown_unit")
+    if source_dimension != target_dimension:
+        raise ValueError("incompatible_unit_dimensions")
+    if _UNIT_CONVERSION_FAMILY.get(source_unit) != _UNIT_CONVERSION_FAMILY.get(target_unit):
+        raise ValueError("incompatible_unit_families")
+    if source_unit not in _UNIT_SCALE_TO_BASE or target_unit not in _UNIT_SCALE_TO_BASE:
+        raise ValueError("unit_conversion_not_supported")
+
+    if isinstance(value, bool):
+        raise TypeError("boolean_is_not_a_number")
+    if isinstance(value, str):
+        exact = parse_exact_number(value)
+        if exact is None or not _is_canonical_exact_number(value, exact):
+            raise ValueError("value_must_be_canonical_exact_number")
+    elif isinstance(value, int):
+        exact = Fraction(value)
+    elif isinstance(value, Decimal):
+        if not value.is_finite():
+            raise ValueError("non_finite_number")
+        exact = Fraction(value)
+    elif isinstance(value, Fraction):
+        exact = value
+    else:
+        raise TypeError("unsupported_exact_number_type")
+
+    converted = exact * _UNIT_SCALE_TO_BASE[source_unit] / _UNIT_SCALE_TO_BASE[target_unit]
+    return format_exact_number(converted)
+
+
 def unit_dimension(unit: str | None) -> tuple[tuple[str, int], ...] | None:
     """Return a canonical dimension vector, or None for an unregistered unit."""
     if unit is None:
