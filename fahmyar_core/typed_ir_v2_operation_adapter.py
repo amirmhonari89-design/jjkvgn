@@ -20,6 +20,8 @@ from .typed_ir_v2 import (
     TypedMathIRV2,
     convert_exact_unit_value,
     validate_typed_ir_v2,
+    parse_exact_number,
+    format_exact_number,
 )
 
 
@@ -162,28 +164,65 @@ def _resolve_reference(
     raise _AdaptationError("unsupported_ir_reference_type")
 
 
+def _resolve_node_output_reference(
+    spec: Mapping[str, Any],
+    node_outputs: Mapping[str, Any],
+) -> str:
+    if set(spec) != {"node_id", "path"}:
+        raise _AdaptationError("invalid_node_output_reference")
+    node_id = spec.get("node_id")
+    path = spec.get("path")
+    if not isinstance(node_id, str) or not node_id or len(node_id) > 48:
+        raise _AdaptationError("invalid_node_output_id")
+    if not isinstance(path, list) or not 1 <= len(path) <= 4:
+        raise _AdaptationError("invalid_node_output_path")
+    record = node_outputs.get(node_id)
+    if not isinstance(record, Mapping) or record.get("verification_status") != "PASS":
+        raise _AdaptationError("node_output_not_independently_verified")
+    current: Any = record.get("result")
+    for segment in path:
+        if isinstance(current, dict) and isinstance(segment, str) and segment in current:
+            current = current[segment]
+        elif isinstance(current, list) and type(segment) is int and 0 <= segment < len(current):
+            current = current[segment]
+        else:
+            raise _AdaptationError("node_output_path_unresolved")
+    if isinstance(current, bool) or isinstance(current, float) or not isinstance(current, (str, int)):
+        raise _AdaptationError("node_output_not_exact_scalar")
+    exact_text = str(current)
+    exact = parse_exact_number(exact_text)
+    if exact is None:
+        raise _AdaptationError("node_output_not_exact_number")
+    return format_exact_number(exact)
+
+
 def _resolve_tree(
     spec: Any,
     index: Mapping[str, tuple[str, Any]],
     unit_context: dict[str, str],
     path: str,
+    node_outputs: Mapping[str, Any],
 ) -> Any:
     if isinstance(spec, dict):
         if "ref" in spec:
             return _resolve_reference(spec, index, unit_context, path)
+        if "node_output" in spec:
+            if set(spec) != {"node_output"} or not isinstance(spec["node_output"], Mapping):
+                raise _AdaptationError("invalid_node_output_binding")
+            return _resolve_node_output_reference(spec["node_output"], node_outputs)
         if not spec:
             raise _AdaptationError("empty_binding_object")
         result: dict[str, Any] = {}
         for key, value in spec.items():
             if not isinstance(key, str) or not key or len(key) > 80:
                 raise _AdaptationError("invalid_binding_object_key")
-            result[key] = _resolve_tree(value, index, unit_context, f"{path}.{key}")
+            result[key] = _resolve_tree(value, index, unit_context, f"{path}.{key}", node_outputs)
         return result
     if isinstance(spec, list):
         if not spec:
             raise _AdaptationError("empty_binding_list")
         return [
-            _resolve_tree(value, index, unit_context, f"{path}[{position}]")
+            _resolve_tree(value, index, unit_context, f"{path}[{position}]", node_outputs)
             for position, value in enumerate(spec)
         ]
     raise _AdaptationError("binding_leaf_must_be_ir_reference")
@@ -202,6 +241,7 @@ def adapt_ir_v2_to_operation_input(
     field_bindings: Mapping[str, Any],
     constants: Mapping[str, Any] | None = None,
     source_lengths: Mapping[str, int] | None = None,
+    node_outputs: Mapping[str, Any] | None = None,
 ) -> IRV2OperationAdapterResult:
     """Resolve explicit IR references into a validated operation request.
 
@@ -249,8 +289,10 @@ def adapt_ir_v2_to_operation_input(
     try:
         index = _index_ir_objects(ir)
         unit_context: dict[str, str] = {}
+        if node_outputs is not None and not isinstance(node_outputs, Mapping):
+            raise _AdaptationError("node_outputs_must_be_mapping")
         data = {
-            field: _resolve_tree(spec, index, unit_context, field)
+            field: _resolve_tree(spec, index, unit_context, field, node_outputs or {})
             for field, spec in field_bindings.items()
         }
         data.update(constants)

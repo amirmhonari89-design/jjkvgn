@@ -105,6 +105,44 @@ class TypedIRV2OperationAdapterTests(unittest.TestCase):
         self.assertEqual(literal.status, "REJECTED")
         self.assertIn("unreviewed_operation_constant:domain", literal.errors)
 
+    def test_verified_node_output_can_feed_next_operation(self):
+        ir = TypedMathIRV2(
+            IR_SCHEMA_V2_VERSION, "chained_calculation",
+            quantities=(
+                IRV2Quantity("q_percent", "25"),
+                IRV2Quantity("q_total", "80"),
+            ),
+        )
+        result = adapt_ir_v2_to_operation_input(
+            ir,
+            "arithmetic.sqrt",
+            {"value": {"node_output": {"node_id": "percent", "path": ["exact"]}}},
+            node_outputs={
+                "percent": {
+                    "verification_status": "PASS",
+                    "result": {"exact": "20", "decimal_approximation": "20"},
+                }
+            },
+        )
+        self.assertEqual(result.status, "ADAPTED", result.errors)
+        self.assertEqual(result.data, {"value": "20"})
+
+    def test_unverified_or_non_exact_node_output_is_rejected(self):
+        ir = TypedMathIRV2(IR_SCHEMA_V2_VERSION, "chained_calculation")
+        binding = {"value": {"node_output": {"node_id": "step1", "path": ["exact"]}}}
+        unverified = adapt_ir_v2_to_operation_input(
+            ir, "arithmetic.sqrt", binding,
+            node_outputs={"step1": {"verification_status": "UNKNOWN", "result": {"exact": "20"}}},
+        )
+        self.assertEqual(unverified.status, "REJECTED")
+        self.assertIn("node_output_not_independently_verified", unverified.errors)
+        approximate = adapt_ir_v2_to_operation_input(
+            ir, "arithmetic.sqrt", binding,
+            node_outputs={"step1": {"verification_status": "PASS", "result": {"exact": 20.0}}},
+        )
+        self.assertEqual(approximate.status, "REJECTED")
+        self.assertIn("node_output_not_exact_scalar", approximate.errors)
+
     def test_raw_text_is_never_passed_through(self):
         ir = TypedMathIRV2(
             IR_SCHEMA_V2_VERSION, "unsafe",
