@@ -123,6 +123,10 @@ class SemanticOperationContractTests(unittest.TestCase):
             "school.solve_system", {"equations":["x+z=3"],"variables":["x","y"]}
         )
         self.assertEqual(bad.status,"FAIL")
+        underdetermined=validate_operation_semantics(
+            "school.solve_system", {"equations":["x+y=3"],"variables":["x","y"]}
+        )
+        self.assertEqual(underdetermined.status,"PASS")
 
     def test_sqrt_and_fraction_guards(self):
         self.assertEqual(validate_operation_semantics("arithmetic.sqrt",{"value":"-1"}).status,"FAIL")

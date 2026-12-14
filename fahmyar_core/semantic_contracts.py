@@ -636,6 +636,27 @@ def validate_operation_semantics(operation: str, data: dict[str, Any]) -> Semant
                 if symbols is not None and not symbols.issubset(variables):
                     errors.append("multivariable_expression_uses_undeclared_variable")
                     break
+    if operation in {"school.solve_system", "numerical.newton_system"}:
+        declared_variables = set(data.get("variables", []))
+        equations = data.get("equations", [])
+        used_symbols: set[str] = set()
+        for equation in equations if isinstance(equations, list) else []:
+            if not isinstance(equation, str):
+                continue
+            comparisons = list(re.finditer(r"(<=|>=|==|!=|=|<|>)", equation))
+            if len(comparisons) != 1:
+                continue  # The operation-specific relation validator reports this.
+            comparison = comparisons[0]
+            for side in (
+                equation[:comparison.start()].strip(),
+                equation[comparison.end():].strip(),
+            ):
+                side_symbols = _safe_symbols(side)
+                if side_symbols is not None:
+                    used_symbols.update(side_symbols)
+        if used_symbols - declared_variables:
+            errors.append("system_equation_uses_undeclared_variable")
+
     if operation=="school.solve_equation" and "variable" in data:
         relation=data.get("equation","")
         symbols=set()
