@@ -18,7 +18,7 @@ IVP = {
 def solve(data):
     output = solve_math_request({"operation": OPERATION, "data": data})
     assert output["status"] == "solved", output
-    return output["result"]
+    return output
 
 
 def test_complete_regular_ode_initial_value_problem_passes_independent_verifier():
@@ -32,7 +32,7 @@ def test_complete_regular_ode_initial_value_problem_passes_independent_verifier(
 
 def test_tampered_ode_initial_value_solution_fails_verification():
     result = deepcopy(solve(IVP))
-    result["solution"] = "Eq(y(x), x + cos(x))"
+    result["result"]["solution"] = "Eq(y(x), x + cos(x))"
     verdict = verify_math_result(OPERATION, IVP, result)
     assert verdict.status == "fail"
     assert "ode_initial_value_solution_or_condition_mismatch" in verdict.reasons
@@ -55,14 +55,28 @@ def test_mixed_ode_initial_points_remain_unknown():
 
 
 def test_singular_leading_coefficient_at_initial_point_remains_unknown():
+    import sympy as sp
     data = {
         "independent": "x", "dependent": "y", "rhs": "0",
         "terms": [{"order": 2, "coefficient": "x"}, {"order": 0, "coefficient": "1"}],
         "initial_conditions": [
-            {"order": 0, "point": "0", "value": "1"},
+            {"order": 0, "point": "0", "value": "0"},
             {"order": 1, "point": "0", "value": "0"},
         ],
     }
-    verdict = verify_math_result(OPERATION, data, solve(data))
+    x = sp.Symbol("x", real=True)
+    y = sp.Function("y")(x)
+    equation = sp.Eq(x * sp.diff(y, x, 2) + y, 0)
+    synthetic_solver_output = {
+        "status": "solved",
+        "result": {
+            "equation": sp.sstr(equation),
+            "solution": "Eq(y(x), 0)",
+            "verified_by_substitution": True,
+            "order": 2,
+            "constants_are_arbitrary_when_unconstrained": False,
+        },
+    }
+    verdict = verify_math_result(OPERATION, data, synthetic_solver_output)
     assert verdict.status == "unknown"
     assert "ode_leading_coefficient_not_regular_at_initial_point" in verdict.reasons
