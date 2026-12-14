@@ -1,0 +1,2 @@
+# Preserve byte-exact uploaded source material on every OS.
+/source_parts/*.txt -text
