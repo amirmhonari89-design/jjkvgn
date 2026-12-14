@@ -11,6 +11,75 @@ client = TestClient(app)
 SCHEMA = json.loads((Path(__file__).resolve().parents[1] / "schemas" / "runtime_output_v1.json").read_text(encoding="utf-8"))
 
 
+def _simple_ir_v2_payload(confirmed=False):
+    return {
+        "operation": "school.solve_equation",
+        "ir": {
+            "schema_version": "2.0",
+            "intent": "solve_equation",
+            "variables": [{"id": "v_x", "symbol": "x", "domain": "real", "unit": None}],
+            "quantities": [],
+            "entities": [],
+            "relations": [],
+            "unknowns": ["v_x"],
+            "constraints": [{
+                "id": "c1", "kind": "equation", "expression": "2*x+1=9",
+                "variable_refs": ["v_x"], "source_span": None,
+            }],
+            "assumptions": [],
+            "source_spans": [],
+            "ambiguity_flags": [],
+            "raw_text_present": False,
+        },
+        "field_bindings": {
+            "equation": {"ref": "c1"},
+            "variable": {"ref": "v_x"},
+        },
+        "constants": {"domain": "real"},
+        "confirmed": confirmed,
+    }
+
+
+def test_ir_v2_plan_endpoint_adapts_semantics_without_execution():
+    response = client.post("/api/math/plan-ir-v2", json=_simple_ir_v2_payload())
+    assert response.status_code == 200
+    output = response.json()
+    assert output["status"] == "planned"
+    assert output["input_contract"] == "typed_math_ir_v2"
+    assert output["adapter_status"] == "ADAPTED"
+    assert output["execution_performed"] is False
+    assert output["persistence"] == "disabled"
+
+
+def test_ir_v2_solve_requires_explicit_confirmation():
+    response = client.post("/api/math/solve-ir-v2", json=_simple_ir_v2_payload())
+    assert response.status_code == 400
+    assert "تأیید" in response.json()["detail"]
+
+
+def test_ir_v2_solve_runs_through_isolated_verified_pipeline():
+    response = client.post("/api/math/solve-ir-v2", json=_simple_ir_v2_payload(confirmed=True))
+    assert response.status_code == 200, response.text
+    output = response.json()
+    assert output["status"] == "executed"
+    assert output["input_contract"] == "typed_math_ir_v2"
+    assert output["execution_performed"] is True
+    assert output["persistence"] == "disabled"
+    assert output["solver_output"]["pipeline_status"] == "verified"
+    assert output["solver_output"]["result"]["solutions"] == ["4"]
+
+
+def test_ir_v2_api_rejects_raw_text_and_extra_properties():
+    payload = _simple_ir_v2_payload()
+    payload["ir"]["raw_text_present"] = True
+    response = client.post("/api/math/plan-ir-v2", json=payload)
+    assert response.status_code == 422
+    payload = _simple_ir_v2_payload()
+    payload["ir"]["raw_prompt"] = "نباید پذیرفته شود"
+    response = client.post("/api/math/plan-ir-v2", json=payload)
+    assert response.status_code == 422
+
+
 def test_health_is_server_only_and_ephemeral():
     response = client.get("/api/health")
     assert response.status_code == 200

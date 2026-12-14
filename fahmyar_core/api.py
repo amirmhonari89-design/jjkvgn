@@ -14,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 from jsonschema import Draft202012Validator
 import json
 
@@ -264,6 +264,16 @@ class MathPlanRequest(BaseModel):
     data: dict[str, Any]
 
 
+class IRV2MathRequest(BaseModel):
+    """Typed Math IR v2 operation request; raw source text is never accepted."""
+    model_config = ConfigDict(extra="forbid")
+    operation: str = Field(min_length=1, max_length=80)
+    ir: dict[str, Any]
+    field_bindings: dict[str, Any]
+    constants: dict[str, Any] = Field(default_factory=dict)
+    confirmed: StrictBool = False
+
+
 class PracticeGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     skill_id: str = Field(min_length=1, max_length=40)
@@ -480,6 +490,106 @@ def solve_math_route(payload: MathSolveRequest) -> dict:
         raise HTTPException(status_code=500, detail="خطای داخلی در قرارداد خروجی موتور ریاضی.")
     return output
 
+
+
+@app.post("/api/math/plan-ir-v2")
+def plan_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
+    """Adapt a structured IR v2 request and preview its legacy typed operation input."""
+    from .typed_ir_v2 import typed_math_ir_v2_from_dict
+    from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
+
+    try:
+        ir = typed_math_ir_v2_from_dict(payload.ir)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="ساختار Typed Math IR v2 معتبر نیست.")
+    adapted = adapt_ir_v2_to_operation_input(
+        ir, payload.operation, payload.field_bindings, payload.constants
+    )
+    if adapted.status != "ADAPTED" or adapted.data is None:
+        return {
+            "status": adapted.status.lower(),
+            "operation": payload.operation,
+            "adapter_errors": list(adapted.errors),
+            "adapter_warnings": list(adapted.warnings),
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+
+    plan = plan_math_request({"operation": payload.operation, "data": adapted.data})
+    if plan.get("status") != "planned":
+        return {
+            "status": "planner_rejected",
+            "operation": payload.operation,
+            "adapter_status": "ADAPTED",
+            "planner_code": plan.get("code", "planner_rejected"),
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    return {
+        "status": "planned",
+        "operation": payload.operation,
+        "input_contract": "typed_math_ir_v2",
+        "adapter_status": adapted.status,
+        "adapter_warnings": list(adapted.warnings),
+        "unit_context": adapted.unit_context or {},
+        "planner": plan,
+        "execution_performed": False,
+        "persistence": "disabled",
+    }
+
+
+@app.post("/api/math/solve-ir-v2")
+def solve_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
+    """Execute only an explicitly confirmed IR v2 request through the isolated solver/verifier."""
+    if payload.confirmed is not True:
+        raise HTTPException(status_code=400, detail="برای اجرای محاسبه باید درخواست را صریحاً تأیید کنی.")
+
+    from .typed_ir_v2 import typed_math_ir_v2_from_dict
+    from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
+    try:
+        ir = typed_math_ir_v2_from_dict(payload.ir)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="ساختار Typed Math IR v2 معتبر نیست.")
+
+    adapted = adapt_ir_v2_to_operation_input(
+        ir, payload.operation, payload.field_bindings, payload.constants
+    )
+    if adapted.status != "ADAPTED" or adapted.data is None:
+        raise HTTPException(status_code=422, detail="تبدیل معنایی IR v2 به ورودی عملیات موفق نبود.")
+
+    plan = plan_math_request({"operation": payload.operation, "data": adapted.data})
+    if plan.get("status") != "planned":
+        raise HTTPException(status_code=422, detail="Planner ورودی معنایی را نپذیرفت؛ محاسبه انجام نشد.")
+
+    try:
+        output, verification, execution_controls = execute_isolated_math_request(
+            {"operation": payload.operation, "data": adapted.data}
+        )
+    except MathIsolationBusy as exc:
+        raise HTTPException(status_code=503, detail="ظرفیت هم‌زمان موتور ریاضی تکمیل است؛ درخواست اجرا نشد.") from exc
+    except MathIsolationTimeout as exc:
+        raise HTTPException(status_code=504, detail="محاسبه از سقف زمان مجاز عبور کرد؛ نتیجه‌ای منتشر نشد.") from exc
+    except MathIsolationInputError as exc:
+        raise HTTPException(status_code=413, detail="اندازه یا ساختار درخواست ریاضی مجاز نیست.") from exc
+    except MathIsolationError as exc:
+        raise HTTPException(status_code=503, detail="پردازش ایزولهٔ موتور ریاضی در دسترس نیست؛ نتیجه‌ای منتشر نشد.") from exc
+
+    from .math_result_policy import build_api_policy_fields
+    output.update(build_api_policy_fields(output, verification))
+    output["execution_isolation"] = public_execution_controls(execution_controls)
+    if list(MATH_SCHEMA_VALIDATOR.iter_errors(output)):
+        raise HTTPException(status_code=500, detail="خطای داخلی در قرارداد خروجی موتور ریاضی.")
+    return {
+        "status": "executed",
+        "operation": payload.operation,
+        "input_contract": "typed_math_ir_v2",
+        "adapter_status": adapted.status,
+        "adapter_warnings": list(adapted.warnings),
+        "unit_context": adapted.unit_context or {},
+        "solver_output": output,
+        "execution_performed": True,
+        "persistence": "disabled",
+    }
 
 
 @app.get("/api/ai/provider-status")
