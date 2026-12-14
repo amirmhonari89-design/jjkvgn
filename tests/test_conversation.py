@@ -1,5 +1,8 @@
 import unittest
-from fahmyar_core.conversation import propose_chat_turn, execute_chat_proposal, normalize_math_text, ProposalError
+from fahmyar_core.conversation import (
+    propose_chat_turn, execute_chat_proposal, execute_chat_ir_v2_proposal,
+    normalize_math_text, ProposalError,
+)
 from fahmyar_core.verification import verify_math_result
 from fahmyar_core.math_workbench import solve_math_request
 
@@ -13,6 +16,50 @@ class ConversationTests(unittest.TestCase):
         self.assertEqual(p["operation"], "school.solve_equation")
         self.assertTrue(p["requires_confirmation"])
         self.assertFalse(p["execution_performed"])
+
+    def test_two_unknown_age_problem_proposes_ir_v2_system_plan(self):
+        proposal = propose_chat_turn(
+            "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+        )
+        self.assertEqual(proposal["status"], "proposal_ready")
+        self.assertEqual(proposal["operation"], "school.solve_system")
+        self.assertEqual(proposal["ir"]["schema_version"], "2.0")
+        self.assertEqual(proposal["problem_structure"]["unknown_count"], 2)
+        self.assertFalse(proposal["execution_performed"])
+        self.assertEqual(proposal["plan"]["status"], "planned")
+
+    def test_ir_v2_chat_execution_requires_confirmation_and_integrity(self):
+        proposal = propose_chat_turn(
+            "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+        )
+        payload = {
+            key: proposal[key]
+            for key in ("proposal_id", "operation", "ir", "field_bindings", "constants")
+        }
+        payload["confirmed"] = False
+        with self.assertRaises(ProposalError):
+            execute_chat_ir_v2_proposal(payload)
+        payload["confirmed"] = True
+        payload["field_bindings"] = {
+            "equations": [{"ref": "c_age_difference"}],
+            "variables": [{"ref": "v_age_a"}, {"ref": "v_age_b"}],
+        }
+        with self.assertRaises(ProposalError):
+            execute_chat_ir_v2_proposal(payload)
+
+    def test_ir_v2_chat_system_executes_only_verified_result(self):
+        proposal = propose_chat_turn(
+            "سن علی ۳ سال بیشتر از رضا است و مجموع سن آن ها ۲۱ سال است."
+        )
+        payload = {
+            key: proposal[key]
+            for key in ("proposal_id", "operation", "ir", "field_bindings", "constants")
+        }
+        payload["confirmed"] = True
+        result = execute_chat_ir_v2_proposal(payload)
+        self.assertEqual(result["pipeline_status"], "verified")
+        self.assertEqual(result["answer"]["solution_count"], 1)
+        self.assertEqual(result["answer"][0] if isinstance(result["answer"], list) else result["answer"]["solutions"][0]["a"], "12")
 
     def test_proposal_has_typed_ir(self):
         p = propose_chat_turn("2*x+1=9 را حل کن")

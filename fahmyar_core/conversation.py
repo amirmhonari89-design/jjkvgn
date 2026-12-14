@@ -176,11 +176,198 @@ def _proposal_fingerprint(operation: str, data: dict[str, Any], ir: dict[str, An
                            ensure_ascii=False, separators=(",",":"), default=str)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
+
+def _ir_v2_proposal_fingerprint(
+    operation: str,
+    ir_data: dict[str, Any],
+    field_bindings: dict[str, Any],
+    constants: dict[str, Any],
+) -> str:
+    canonical = json.dumps(
+        {
+            "operation": operation,
+            "ir": ir_data,
+            "field_bindings": field_bindings,
+            "constants": constants,
+            "schema": "2.0",
+        },
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _propose_two_unknown_age_ir_v2(candidate: dict[str, Any]) -> dict[str, Any]:
+    """Build a reviewable school.solve_system proposal from one bounded grammar."""
+    from .planner import plan_typed_ir_v2_operation_request
+    from .typed_ir_v2 import typed_math_ir_v2_from_dict
+
+    operation = "school.solve_system"
+    field_bindings = {
+        "equations": [
+            {"ref": "c_age_difference"},
+            {"ref": "c_total_age"},
+        ],
+        "variables": [
+            {"ref": "v_age_a"},
+            {"ref": "v_age_b"},
+        ],
+    }
+    constants: dict[str, Any] = {}
+    ir_data = candidate.get("ir")
+    if not isinstance(ir_data, dict):
+        return {
+            "status": "invalid_input",
+            "message": "ساختار مسئله قابل بازخوانی نیست؛ هیچ محاسبه‌ای انجام نشد.",
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    try:
+        ir = typed_math_ir_v2_from_dict(ir_data)
+    except ValueError:
+        return {
+            "status": "invalid_input",
+            "message": "ساختار Typed Math IR v2 معتبر نیست؛ اجرا متوقف شد.",
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    plan = plan_typed_ir_v2_operation_request(
+        ir, operation, field_bindings, constants
+    )
+    if plan.get("status") != "planned":
+        return {
+            "status": "not_interpreted",
+            "message": "ساختار استخراج‌شده هنوز قرارداد اجرای دستگاه معادلات را نمی‌گذراند.",
+            "candidate": candidate,
+            "planner_status": plan.get("status"),
+            "execution_performed": False,
+            "persistence": "disabled",
+        }
+    return {
+        "status": "proposal_ready",
+        "proposal_id": _ir_v2_proposal_fingerprint(
+            operation, ir_data, field_bindings, constants
+        ),
+        "operation": operation,
+        "ir": ir_data,
+        "field_bindings": field_bindings,
+        "constants": constants,
+        "plan": {
+            "status": plan["status"],
+            "planner_dag": plan.get("planner_dag"),
+            "solver_plan": plan.get("solver_plan"),
+            "verification_plan": plan.get("verification_plan"),
+            "input_contract": plan.get("input_contract"),
+        },
+        "problem_structure": candidate.get("problem_structure"),
+        "requires_confirmation": True,
+        "execution_performed": False,
+        "persistence": "disabled",
+        "provider": "none",
+        "message": "دو معادله و دو مجهول استخراج و پیش‌بررسی شدند؛ برای اجرا باید این ساختار را صریحاً تأیید کنی.",
+    }
+
+
+def execute_chat_ir_v2_proposal(payload: dict[str, Any]) -> dict[str, Any]:
+    """Execute a confirmed, fingerprint-bound IR v2 system and expose only verified answers."""
+    from .math_isolation import (
+        MathIsolationBusy, MathIsolationError, MathIsolationInputError,
+        MathIsolationTimeout, execute_isolated_math_request, public_execution_controls,
+    )
+    from .math_result_policy import assess_math_result, verification_payload
+    from .planner import plan_typed_ir_v2_operation_request
+    from .typed_ir_v2 import typed_math_ir_v2_from_dict
+    from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
+
+    if not isinstance(payload, dict) or payload.get("confirmed") is not True:
+        raise ProposalError("confirmation_required", "برای اجرا باید پیشنهاد را صریحاً تأیید کنی.")
+    operation = payload.get("operation")
+    ir_data = payload.get("ir")
+    field_bindings = payload.get("field_bindings")
+    constants = payload.get("constants", {})
+    if (
+        operation != "school.solve_system"
+        or not isinstance(ir_data, dict)
+        or not isinstance(field_bindings, dict)
+        or not isinstance(constants, dict)
+    ):
+        raise ProposalError("invalid_ir_v2_proposal", "پیشنهاد IR v2 خارج از دامنهٔ گفت‌وگوی فعال است.")
+    expected_id = _ir_v2_proposal_fingerprint(
+        operation, ir_data, field_bindings, constants
+    )
+    if payload.get("proposal_id") != expected_id:
+        raise ProposalError("proposal_integrity_mismatch", "پیشنهاد پس از پیش‌نمایش تغییر کرده است؛ دوباره آن را بررسی کن.")
+    try:
+        ir = typed_math_ir_v2_from_dict(ir_data)
+    except ValueError as exc:
+        raise ProposalError("ir_validation_failed", "ساختار IR v2 معتبر نیست؛ اجرا متوقف شد.") from exc
+
+    adapted = adapt_ir_v2_to_operation_input(
+        ir, operation, field_bindings, constants
+    )
+    if adapted.status != "ADAPTED" or adapted.data is None:
+        raise ProposalError("semantic_adapter_rejected", "تبدیل معنایی ورودی معتبر نبود؛ اجرا متوقف شد.")
+    plan = plan_typed_ir_v2_operation_request(
+        ir, operation, field_bindings, constants
+    )
+    if plan.get("status") != "planned":
+        raise ProposalError("planner_rejected", "Planner دستگاه معادلات را نپذیرفت؛ محاسبه انجام نشد.")
+
+    try:
+        output, verification, execution_controls = execute_isolated_math_request(
+            {"operation": operation, "data": adapted.data}
+        )
+    except MathIsolationBusy as exc:
+        raise ProposalError("math_worker_busy", "ظرفیت پردازش ریاضی تکمیل است؛ درخواست اجرا نشد.") from exc
+    except MathIsolationTimeout as exc:
+        raise ProposalError("math_worker_timeout", "محاسبه از سقف زمان مجاز عبور کرد؛ نتیجه‌ای منتشر نشد.") from exc
+    except (MathIsolationError, MathIsolationInputError) as exc:
+        raise ProposalError("math_worker_unavailable", "پردازش ایزولهٔ موتور ریاضی در دسترس نیست؛ نتیجه‌ای منتشر نشد.") from exc
+
+    decision = assess_math_result(output, verification)
+    verdict = verification_payload(verification)
+    answer = output.get("result") if decision.answer_allowed else None
+    explanation = []
+    if decision.pipeline_status == "verified":
+        explanation = [
+            "دو معادلهٔ استخراج‌شده در محیط اجرای ایزوله حل شدند.",
+            "Verifier مستقل، مجموعهٔ جواب را دوباره محاسبه و با نتیجهٔ حل‌گر مقایسه کرد.",
+        ]
+    else:
+        explanation = [
+            "حل‌گر اجرا شد، اما پاسخ به دلیل نبود تأیید مستقل منتشر نمی‌شود."
+        ]
+    return {
+        "schema_version": "2.0",
+        "request_id": uuid.uuid4().hex[:24],
+        "operation": operation,
+        "pipeline_status": decision.pipeline_status,
+        "solver_status": output.get("status", "unknown"),
+        "solver_diagnostic": {
+            "code": output.get("code"),
+            "message": output.get("message"),
+        },
+        "verification": verdict,
+        "answer_policy": decision.to_dict(),
+        "answer": answer,
+        "explanation": explanation,
+        "limitations": list(output.get("limitations", [])),
+        "unit_context": adapted.unit_context or {},
+        "execution_isolation": public_execution_controls(execution_controls),
+        "execution_performed": True,
+        "persistence": "disabled",
+        "provider": "none",
+    }
+
+
 def propose_chat_turn(text: str) -> dict[str, Any]:
     normalized = normalize_math_text(text)
     from .persian_word_problems import parse_persian_word_problem
     word_problem = parse_persian_word_problem(normalized)
     if word_problem.get("status") != "not_interpreted":
+        if word_problem.get("matched_template") == "age_difference_and_total":
+            return _propose_two_unknown_age_ir_v2(word_problem)
         return word_problem
     parsed = _candidate_from_text(normalized)
     if parsed.get("status") != "proposal_ready":
