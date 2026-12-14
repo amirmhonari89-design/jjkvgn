@@ -6,7 +6,7 @@ from fahmyar_core.typed_ir import Constraint, Known, SourceSpan, TypedMathIR, Va
 from fahmyar_core.typed_ir_v2 import (
     IRV2Constraint, IRV2Entity, IRV2Quantity, IRV2Relation, IRV2SourceSpan,
     IRV2Variable, IR_SCHEMA_V2_VERSION, TypedMathIRV2, format_exact_number,
-    parse_exact_number, validate_typed_ir_v2,
+    parse_exact_number, validate_typed_ir_v2, convert_exact_unit_value,
 )
 from fahmyar_core.typed_ir_v2_adapter import migrate_typed_ir_v1_to_v2
 
@@ -62,7 +62,7 @@ class TypedMathIRV2Tests(unittest.TestCase):
             convert_exact_unit_value("1", "m", "s")
         with self.assertRaisesRegex(ValueError, "incompatible_unit_families"):
             convert_exact_unit_value("3", "person", "item")
-        with self.assertRaisesRegex(ValueError, "unit_conversion_not_supported"):
+        with self.assertRaisesRegex(ValueError, "unknown_unit"):
             convert_exact_unit_value("1", "m", "km/h")
 
     def test_exact_formatter_never_uses_float(self):
