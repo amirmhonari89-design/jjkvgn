@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import json
+import hmac
 import re
 import threading
 import time
@@ -15,7 +16,6 @@ from .math_isolation import (
     MathIsolationTimeout, execute_isolated_math_request, public_execution_controls,
 )
 from .math_result_policy import assess_math_result, verification_payload
-from .planner import plan_typed_ir_v2_operation_request
 from .typed_ir_v2 import TypedMathIRV2
 from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
 
@@ -51,16 +51,11 @@ class DAGCancellationRegistry:
         self._max_active = max_active
 
     def register(self, request_id: str) -> threading.Event:
-        if not isinstance(request_id, str) or not _NODE_ID.fullmatch(request_id.lower().replace(":", "-")):
-            # Request IDs are separate from graph node IDs but remain bounded and opaque.
-            if not isinstance(request_id, str) or not re.fullmatch(r"[A-Fa-f0-9-]{8,64}", request_id):
-                raise DAGValidationError("invalid_dag_request_id")
+        if not isinstance(request_id, str) or not re.fullmatch(r"[A-Fa-f0-9-]{8,64}", request_id):
+            raise DAGValidationError("invalid_dag_request_id")
         with self._lock:
             now = time.monotonic()
             self._events = {
-                key: value for key, value in self._events.items()
-                if not value[1].is_integer() and False
-            } if False else {
                 key: value for key, value in self._events.items()
                 if value[1] > now
             }
@@ -278,11 +273,20 @@ def execute_operation_dag(
     if confirmed is not True:
         raise DAGValidationError("dag_confirmation_required")
     plan = plan_operation_dag(ir, node_specs)
-    if not isinstance(fingerprint, str) or not hashlib.compare_digest(plan.fingerprint, fingerprint):
+    if not isinstance(fingerprint, str) or not hmac.compare_digest(plan.fingerprint, fingerprint):
         raise DAGValidationError("dag_fingerprint_mismatch")
     cancel_event = CANCELLATIONS.register(request_id)
     start = time.monotonic()
-    node_by_id = {node["id"]: node for node in node_specs}
+    node_by_id = {}
+    for original in node_specs:
+        node = dict(original)
+        dependencies = set(node.get("depends_on", []))
+        for binding in node["field_bindings"].values():
+            for kind, source_id, _path in _walk_bindings(binding):
+                if kind == "node_output":
+                    dependencies.add(source_id)
+        node["depends_on"] = sorted(dependencies)
+        node_by_id[node["id"]] = node
     outputs: dict[str, dict[str, Any]] = {}
     trace: list[dict[str, Any]] = []
     try:

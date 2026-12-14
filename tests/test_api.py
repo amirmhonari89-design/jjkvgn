@@ -89,6 +89,75 @@ def test_persian_interpret_v2_api_returns_multi_unknown_ir_without_raw_prompt():
     assert output["persistence"] == "disabled"
 
 
+def _simple_percentage_sqrt_dag():
+    return {
+        "ir": {
+            "schema_version": "2.0",
+            "intent": "verified_multi_operation_calculation",
+            "variables": [],
+            "quantities": [
+                {"id": "q_percent", "value": "25", "unit": None, "dimension": [], "source_span": None},
+                {"id": "q_total", "value": "80", "unit": None, "dimension": [], "source_span": None},
+            ],
+            "entities": [], "relations": [], "unknowns": [], "constraints": [],
+            "assumptions": [], "source_spans": [], "ambiguity_flags": [],
+            "raw_text_present": False,
+        },
+        "nodes": [
+            {
+                "id": "percent",
+                "operation": "percentage.of",
+                "field_bindings": {
+                    "percent": {"ref": "q_percent"},
+                    "value": {"ref": "q_total"},
+                },
+                "constants": {},
+                "depends_on": [],
+            },
+            {
+                "id": "root",
+                "operation": "arithmetic.sqrt",
+                "field_bindings": {
+                    "value": {"node_output": {"node_id": "percent", "path": ["exact"]}},
+                },
+                "constants": {},
+                "depends_on": ["percent"],
+            },
+        ],
+        "request_id": "12345678-aaaa",
+        "confirmed": False,
+        "plan_fingerprint": None,
+    }
+
+
+def test_dag_plan_api_previews_order_and_edges_without_running_solver():
+    payload = _simple_percentage_sqrt_dag()
+    response = client.post("/api/math/plan-dag", json=payload)
+    assert response.status_code == 200, response.text
+    plan = response.json()
+    assert plan["status"] == "planned"
+    assert plan["execution_order"] == ["percent", "root"]
+    assert any(edge["kind"] == "verified_data" for edge in plan["edges"])
+    assert plan["execution_performed"] is False
+    assert plan["persistence"] == "disabled"
+    payload["plan_fingerprint"] = plan["plan_fingerprint"]
+    payload["confirmed"] = True
+    solved = client.post("/api/math/solve-dag", json=payload)
+    assert solved.status_code == 200, solved.text
+    output = solved.json()
+    assert output["status"] == "completed"
+    assert [step["status"] for step in output["trace"]] == ["verified", "verified"]
+    assert output["final_answer"]["exact"] == "√(20)"
+    assert output["persistence"] == "disabled"
+
+
+def test_dag_cancel_api_is_principal_scoped_and_unknown_request_is_safe():
+    response = client.post("/api/math/cancel-dag", json={"request_id": "abcdef12-0000"})
+    assert response.status_code == 200
+    assert response.json()["status"] == "not_active"
+    assert response.json()["cancellation_requested"] is False
+
+
 def test_ir_v2_plan_endpoint_adapts_semantics_without_execution():
     response = client.post("/api/math/plan-ir-v2", json=_simple_ir_v2_payload())
     assert response.status_code == 200

@@ -89,8 +89,8 @@ def test_multi_operation_execution_verifies_each_predecessor_before_data_flow():
     assert output["execution_order"] == ["percent", "root"]
     assert [item["status"] for item in output["trace"]] == ["verified", "verified"]
     assert output["trace"][0]["result"]["exact"] == "20"
-    assert output["trace"][1]["result"]["exact"].startswith("2*sqrt(5)")
-    assert output["final_answer"]["exact"].startswith("2*sqrt(5)")
+    assert output["trace"][1]["result"]["exact"] == "√(20)"
+    assert output["final_answer"]["exact"] == "√(20)"
     assert output["persistence"] == "disabled"
 
 

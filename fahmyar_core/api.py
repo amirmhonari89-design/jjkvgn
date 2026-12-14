@@ -274,6 +274,20 @@ class IRV2MathRequest(BaseModel):
     confirmed: StrictBool = False
 
 
+class MathDAGRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    ir: dict[str, Any]
+    nodes: list[dict[str, Any]] = Field(min_length=1, max_length=8)
+    request_id: str = Field(pattern=r"^[A-Fa-f0-9-]{8,64}$")
+    confirmed: StrictBool = False
+    plan_fingerprint: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+
+
+class MathDAGCancelRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: str = Field(pattern=r"^[A-Fa-f0-9-]{8,64}$")
+
+
 class PracticeGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     skill_id: str = Field(min_length=1, max_length=40)
@@ -611,6 +625,73 @@ def solve_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
         "unit_context": adapted.unit_context or {},
         "solver_output": output,
         "execution_performed": True,
+        "persistence": "disabled",
+    }
+
+
+def _scoped_dag_request_id(request: Request, request_id: str) -> str:
+    principal = str(request.scope.get("state", {}).get("principal_id", "unknown"))
+    return hashlib.sha256(f"{principal}:{request_id}".encode("utf-8")).hexdigest()
+
+
+@app.post("/api/math/plan-dag")
+def plan_math_dag_route(payload: MathDAGRequest) -> dict:
+    from .multi_operation import DAGValidationError, plan_operation_dag
+    from .typed_ir_v2 import typed_math_ir_v2_from_dict
+
+    try:
+        ir = typed_math_ir_v2_from_dict(payload.ir)
+        plan = plan_operation_dag(ir, payload.nodes)
+    except ValueError as exc:
+        code = getattr(exc, "code", "typed_ir_or_dag_invalid")
+        raise HTTPException(status_code=422, detail=code) from exc
+    return {
+        "status": "planned",
+        "planner": "fahmyar-operation-dag/1.0",
+        "plan_fingerprint": plan.fingerprint,
+        "execution_order": list(plan.order),
+        "nodes": list(plan.nodes),
+        "edges": list(plan.edges),
+        "execution_performed": False,
+        "persistence": "disabled",
+        "provider": "none",
+    }
+
+
+@app.post("/api/math/solve-dag")
+def solve_math_dag_route(payload: MathDAGRequest, request: Request) -> dict:
+    from .multi_operation import DAGValidationError, execute_operation_dag
+    from .typed_ir_v2 import typed_math_ir_v2_from_dict
+
+    if payload.confirmed is not True:
+        raise HTTPException(status_code=400, detail="برای اجرای DAG باید آن را صریحاً تأیید کنی.")
+    if not payload.plan_fingerprint:
+        raise HTTPException(status_code=400, detail="شناسهٔ یکپارچگی پیش‌نمایش Planner لازم است.")
+    try:
+        ir = typed_math_ir_v2_from_dict(payload.ir)
+        result = execute_operation_dag(
+            ir,
+            payload.nodes,
+            payload.plan_fingerprint,
+            confirmed=payload.confirmed,
+            request_id=_scoped_dag_request_id(request, payload.request_id),
+        )
+    except DAGValidationError as exc:
+        raise HTTPException(status_code=422, detail=exc.code) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="ساختار Typed Math IR v2 معتبر نیست.") from exc
+    return result
+
+
+@app.post("/api/math/cancel-dag")
+def cancel_math_dag_route(payload: MathDAGCancelRequest, request: Request) -> dict:
+    from .multi_operation import CANCELLATIONS
+    scoped_id = _scoped_dag_request_id(request, payload.request_id)
+    requested = CANCELLATIONS.cancel(scoped_id)
+    return {
+        "status": "cancellation_requested" if requested else "not_active",
+        "cancellation_requested": requested,
+        "execution_performed": False,
         "persistence": "disabled",
     }
 
