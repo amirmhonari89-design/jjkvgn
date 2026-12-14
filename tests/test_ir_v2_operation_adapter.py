@@ -13,72 +13,70 @@ from fahmyar_core.ir_v2_operation_adapter import (
 
 
 @pytest.mark.parametrize(
-    ("operation", "data"),
-    [
-        ("arithmetic.evaluate", {"expression": "2 + 2"}),
-        ("algebra.polynomial.simplify", {"expression": "x^2 + 2*x + 1"}),
-        ("symbolic.simplify", {"expression": "x + x"}),
-        ("symbolic.expand", {"expression": "(x+1)^2"}),
-        ("symbolic.factor", {"expression": "x^2 - 1"}),
-        ("symbolic.cancel", {"expression": "(x^2-1)/(x-1)"}),
-    ],
+    "expression",
+    ["2 + 2", "7 * (3 - 1)", "12 / 3"],
 )
-def test_expression_operations_lower_from_ir_v2(operation: str, data: dict) -> None:
-    ir = build_operation_ir_v2(operation, data).ir
+def test_numeric_arithmetic_lowers_from_ir_v2(expression: str) -> None:
+    ir = build_operation_ir_v2("arithmetic.evaluate", {"expression": expression}).ir
 
     lowered = lower_typed_ir_v2(ir)
 
     assert lowered == {"expression": ir.constraints[0].expression}
+    assert lowered["expression"]
 
 
 @pytest.mark.parametrize(
-    ("operation", "field", "data"),
+    "operation",
     [
-        ("algebra.polynomial.solve", "equation", {"equation": "x^2 = 4"}),
-        ("school.solve_equation", "equation", {"equation": "x + 2 = 5", "variable": "x", "domain": "real"}),
-        ("school.solve_inequality", "inequality", {"inequality": "x^2 - 4 > 0", "variable": "x", "domain": "real"}),
+        "algebra.polynomial.simplify",
+        "algebra.polynomial.solve",
+        "school.solve_equation",
+        "school.solve_inequality",
+        "school.solve_system",
+        "symbolic.simplify",
+        "symbolic.cancel",
+        "vectors.add",
     ],
 )
-def test_single_relation_operations_lower_with_variable_provenance(
-    operation: str, field: str, data: dict
+def test_operations_without_lossless_domain_or_field_lowering_remain_legacy(
+    operation: str,
 ) -> None:
-    ir = build_operation_ir_v2(operation, data).ir
-
-    lowered = lower_typed_ir_v2(ir)
-
-    assert lowered[field] == ir.constraints[0].expression
-    if operation.startswith("school."):
-        assert lowered["variable"] == "x"
-        assert lowered["domain"] == "real"
+    assert not can_lower_operation(operation)
 
 
-def test_linear_system_lowers_equations_and_unknowns_in_ir_order() -> None:
-    data = {"equations": ["x+y=3", "x-y=1"], "variables": ["x", "y"]}
-    ir = build_operation_ir_v2("school.solve_system", data).ir
-
-    lowered = lower_typed_ir_v2(ir)
-
-    assert lowered["equations"] == [item.expression for item in ir.constraints]
-    assert lowered["variables"] == ["x", "y"]
-
-
-def test_unsupported_operation_is_not_silently_lowered() -> None:
-    assert not can_lower_operation("vectors.add")
-    ir = build_operation_ir_v2("vectors.add", {"a": [1, 2], "b": [3, 4]}).ir
+def test_symbolic_expression_is_not_lowered_when_variable_domain_is_not_preserved() -> None:
+    ir = build_operation_ir_v2(
+        "symbolic.simplify", {"expression": "(x^2 - 1)/(x - 1)"}
+    ).ir
 
     with pytest.raises(IRV2LoweringError, match="operation_lowering_not_implemented"):
         lower_typed_ir_v2(ir)
 
 
 def test_ambiguous_ir_cannot_be_lowered() -> None:
-    ir = build_operation_ir_v2("arithmetic.evaluate", {"expression": "2+2"}).ir
-    ambiguous = replace(ir, ambiguity_flags=("unrecognized_unit_for_structured_quantity",))
+    ir = build_operation_ir_v2(
+        "arithmetic.evaluate", {"expression": "2 + 2"}
+    ).ir
+    ambiguous = replace(
+        ir, ambiguity_flags=("unrecognized_unit_for_structured_quantity",)
+    )
 
     with pytest.raises(IRV2LoweringError, match="ambiguous_or_raw_text_present"):
         lower_typed_ir_v2(ambiguous)
 
 
-def test_math_solve_route_uses_ir_v2_lowered_input_for_supported_operations(monkeypatch) -> None:
+def test_variable_expression_cannot_be_lowered_as_numeric_arithmetic() -> None:
+    ir = build_operation_ir_v2(
+        "arithmetic.evaluate", {"expression": "x + 2"}
+    ).ir
+
+    with pytest.raises(IRV2LoweringError, match="numeric_expression_only_ir_required"):
+        lower_typed_ir_v2(ir)
+
+
+def test_math_solve_route_uses_ir_v2_lowered_input_for_supported_operations(
+    monkeypatch,
+) -> None:
     from fahmyar_core.api import MathSolveRequest, solve_math_route
 
     class CapturedExecution(Exception):
@@ -88,10 +86,17 @@ def test_math_solve_route_uses_ir_v2_lowered_input_for_supported_operations(monk
     def capture(request, *, typed_ir_v2_fingerprint=None):
         raise CapturedExecution(request)
 
-    monkeypatch.setattr("fahmyar_core.api.execute_isolated_math_request", capture)
+    monkeypatch.setattr(
+        "fahmyar_core.api.execute_isolated_math_request", capture
+    )
 
     with pytest.raises(CapturedExecution) as captured:
-        solve_math_route(MathSolveRequest(operation="arithmetic.evaluate", data={"expression": "2 + 2"}))
+        solve_math_route(
+            MathSolveRequest(
+                operation="arithmetic.evaluate",
+                data={"expression": "2 + 2"},
+            )
+        )
 
     assert captured.value.request["operation"] == "arithmetic.evaluate"
     assert captured.value.request["data"] == {"expression": "4"}
