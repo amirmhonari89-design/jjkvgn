@@ -51,7 +51,7 @@ _PATTERNS = {
         rf"^نسبت\s+{_NUM.format(name='a')}\s+به\s+{_NUM.format(name='b')}\s*(?:را\s+)?(?:ساده\s*کن|ساده\s*کنید)?[.!؟?]?$"
     ),
     "age_difference_and_total": re.compile(
-        rf"^سن\\s+(?P<name_a>[\\u0600-\\u06FF]{{2,24}})\\s+{_NUM.format(name='difference')}\\s*سال\\s+بیشتر\\s+از\\s+(?:سن\\s+)?(?P<name_b>[\\u0600-\\u06FF]{{2,24}})\\s+است\\s+و\\s+مجموع\\s+سن\\s+(?:آنها|آن\\s+ها|دو\\s+نفر)\\s+{_NUM.format(name='total')}\\s*سال\\s+است[.!؟?]?$"
+        rf"^سن\s+(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='difference')}\s*سال\s+بیشتر\s+از\s+(?:سن\s+)?(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+است\s+و\s+مجموع\s+سن\s+(?:آنها|آن\s+ها|دو\s+نفر)\s+{_NUM.format(name='total')}\s*سال\s+است[.!؟?]?$"
     ),
     "two_entities": re.compile(
         rf"^(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='a')}\s+(?P<ua>{_UNIT_PATTERN})\s+دارد\s+و\s+(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='b')}\s+(?P<ub>{_UNIT_PATTERN})\s+دارد[؛،.]?\s*(?:روی\s*هم|در\s*مجموع|مجموعاً)\s*(?:چند|چقدر)\s*(?:{_UNIT_PATTERN}\s*)?(?:دارد|دارند)?[.!؟?]?$"
