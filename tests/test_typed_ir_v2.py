@@ -7,6 +7,7 @@ from fahmyar_core.typed_ir_v2 import (
     IRV2Constraint, IRV2Entity, IRV2Quantity, IRV2Relation, IRV2SourceSpan,
     IRV2Variable, IR_SCHEMA_V2_VERSION, TypedMathIRV2, format_exact_number,
     parse_exact_number, validate_typed_ir_v2, convert_exact_unit_value,
+    typed_math_ir_v2_from_dict,
 )
 from fahmyar_core.typed_ir_v2_adapter import migrate_typed_ir_v1_to_v2
 
