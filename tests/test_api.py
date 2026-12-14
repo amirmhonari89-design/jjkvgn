@@ -65,8 +65,8 @@ def test_ir_v2_solve_runs_through_isolated_verified_pipeline():
     assert output["input_contract"] == "typed_math_ir_v2"
     assert output["execution_performed"] is True
     assert output["persistence"] == "disabled"
-    assert output["solver_output"]["pipeline_status"] == "verified"
-    assert output["solver_output"]["result"]["solutions"] == ["4"]
+    assert output["solver_output"]["answer_policy"]["pipeline_status"] == "verified"
+    assert output["solver_output"]["answer"]["solutions"] == ["4"]
 
 
 def test_ir_v2_api_rejects_raw_text_and_extra_properties():
