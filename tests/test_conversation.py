@@ -34,7 +34,7 @@ class ConversationTests(unittest.TestCase):
         )
         payload = {
             key: proposal[key]
-            for key in ("proposal_id", "operation", "ir", "field_bindings", "constants")
+            for key in ("proposal_id", "operation", "ir", "field_bindings", "constants", "source_lengths")
         }
         payload["confirmed"] = False
         with self.assertRaises(ProposalError):

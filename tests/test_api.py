@@ -36,6 +36,7 @@ def _simple_ir_v2_payload(confirmed=False):
             "variable": {"ref": "v_x"},
         },
         "constants": {"domain": "real"},
+        "source_lengths": {},
         "confirmed": confirmed,
     }
 
@@ -124,6 +125,7 @@ def _simple_percentage_sqrt_dag():
                 "depends_on": ["percent"],
             },
         ],
+        "source_lengths": {},
         "request_id": "12345678-aaaa",
         "confirmed": False,
         "plan_fingerprint": None,
@@ -185,6 +187,16 @@ def test_ir_v2_solve_runs_through_isolated_verified_pipeline():
     assert output["persistence"] == "disabled"
     assert output["solver_output"]["answer_policy"]["pipeline_status"] == "verified"
     assert output["solver_output"]["answer"]["solutions"] == ["4"]
+
+
+def test_ir_v2_api_requires_source_length_metadata_for_source_spans():
+    payload = _simple_ir_v2_payload()
+    payload["ir"]["source_spans"] = [{"source_id": "request", "start": 0, "end": 99}]
+    no_lengths = client.post("/api/math/plan-ir-v2", json=payload)
+    assert no_lengths.status_code == 422
+    payload["source_lengths"] = {"request": 10}
+    out_of_bounds = client.post("/api/math/plan-ir-v2", json=payload)
+    assert out_of_bounds.status_code == 422
 
 
 def test_ir_v2_api_rejects_raw_text_and_extra_properties():

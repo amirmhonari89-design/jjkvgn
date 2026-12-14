@@ -241,6 +241,7 @@ def parse_persian_word_problem(source: str) -> dict[str, Any]:
             "parser_version":PARSER_VERSION,
             "matched_template":"age_difference_and_total",
             "ir":ir.to_dict(),
+            "source_lengths":{"request":len(text)},
             "ir_validation":{"status":"PASS","warnings":list(validation.warnings)},
             "requires_confirmation":True,
             "execution_performed":False,

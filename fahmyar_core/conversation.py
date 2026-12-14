@@ -182,6 +182,7 @@ def _ir_v2_proposal_fingerprint(
     ir_data: dict[str, Any],
     field_bindings: dict[str, Any],
     constants: dict[str, Any],
+    source_lengths: dict[str, int] | None = None,
 ) -> str:
     canonical = json.dumps(
         {
@@ -189,6 +190,7 @@ def _ir_v2_proposal_fingerprint(
             "ir": ir_data,
             "field_bindings": field_bindings,
             "constants": constants,
+            "source_lengths": source_lengths or {},
             "schema": "2.0",
         },
         sort_keys=True,
@@ -216,7 +218,8 @@ def _propose_two_unknown_age_ir_v2(candidate: dict[str, Any]) -> dict[str, Any]:
     }
     constants: dict[str, Any] = {}
     ir_data = candidate.get("ir")
-    if not isinstance(ir_data, dict):
+    source_lengths = candidate.get("source_lengths")
+    if not isinstance(ir_data, dict) or not isinstance(source_lengths, dict):
         return {
             "status": "invalid_input",
             "message": "ساختار مسئله قابل بازخوانی نیست؛ هیچ محاسبه‌ای انجام نشد.",
@@ -224,7 +227,7 @@ def _propose_two_unknown_age_ir_v2(candidate: dict[str, Any]) -> dict[str, Any]:
             "persistence": "disabled",
         }
     try:
-        ir = typed_math_ir_v2_from_dict(ir_data)
+        ir = typed_math_ir_v2_from_dict(ir_data, source_lengths=source_lengths)
     except ValueError:
         return {
             "status": "invalid_input",
@@ -233,7 +236,7 @@ def _propose_two_unknown_age_ir_v2(candidate: dict[str, Any]) -> dict[str, Any]:
             "persistence": "disabled",
         }
     plan = plan_typed_ir_v2_operation_request(
-        ir, operation, field_bindings, constants
+        ir, operation, field_bindings, constants, source_lengths=source_lengths
     )
     if plan.get("status") != "planned":
         return {
@@ -247,10 +250,11 @@ def _propose_two_unknown_age_ir_v2(candidate: dict[str, Any]) -> dict[str, Any]:
     return {
         "status": "proposal_ready",
         "proposal_id": _ir_v2_proposal_fingerprint(
-            operation, ir_data, field_bindings, constants
+            operation, ir_data, field_bindings, constants, source_lengths
         ),
         "operation": operation,
         "ir": ir_data,
+        "source_lengths": source_lengths,
         "field_bindings": field_bindings,
         "constants": constants,
         "plan": {
@@ -286,30 +290,32 @@ def execute_chat_ir_v2_proposal(payload: dict[str, Any]) -> dict[str, Any]:
     ir_data = payload.get("ir")
     field_bindings = payload.get("field_bindings")
     constants = payload.get("constants", {})
+    source_lengths = payload.get("source_lengths")
     if (
         operation != "school.solve_system"
         or not isinstance(ir_data, dict)
         or not isinstance(field_bindings, dict)
         or not isinstance(constants, dict)
+        or not isinstance(source_lengths, dict)
     ):
         raise ProposalError("invalid_ir_v2_proposal", "پیشنهاد IR v2 خارج از دامنهٔ گفت‌وگوی فعال است.")
     expected_id = _ir_v2_proposal_fingerprint(
-        operation, ir_data, field_bindings, constants
+        operation, ir_data, field_bindings, constants, source_lengths
     )
     if payload.get("proposal_id") != expected_id:
         raise ProposalError("proposal_integrity_mismatch", "پیشنهاد پس از پیش‌نمایش تغییر کرده است؛ دوباره آن را بررسی کن.")
     try:
-        ir = typed_math_ir_v2_from_dict(ir_data)
+        ir = typed_math_ir_v2_from_dict(ir_data, source_lengths=source_lengths)
     except ValueError as exc:
         raise ProposalError("ir_validation_failed", "ساختار IR v2 معتبر نیست؛ اجرا متوقف شد.") from exc
 
     adapted = adapt_ir_v2_to_operation_input(
-        ir, operation, field_bindings, constants
+        ir, operation, field_bindings, constants, source_lengths=source_lengths
     )
     if adapted.status != "ADAPTED" or adapted.data is None:
         raise ProposalError("semantic_adapter_rejected", "تبدیل معنایی ورودی معتبر نبود؛ اجرا متوقف شد.")
     plan = plan_typed_ir_v2_operation_request(
-        ir, operation, field_bindings, constants
+        ir, operation, field_bindings, constants, source_lengths=source_lengths
     )
     if plan.get("status") != "planned":
         raise ProposalError("planner_rejected", "Planner دستگاه معادلات را نپذیرفت؛ محاسبه انجام نشد.")
@@ -332,11 +338,11 @@ def execute_chat_ir_v2_proposal(payload: dict[str, Any]) -> dict[str, Any]:
     if decision.pipeline_status == "verified":
         explanation = [
             "دو معادلهٔ استخراج‌شده در محیط اجرای ایزوله حل شدند.",
-            "Verifier مستقل، مجموعهٔ جواب را دوباره محاسبه و با نتیجهٔ حل‌گر مقایسه کرد.",
+            "مرحلهٔ راستی‌آزمایی، مجموعهٔ جواب را کنترل و با نتیجهٔ حل‌گر مقایسه کرد.",
         ]
     else:
         explanation = [
-            "حل‌گر اجرا شد، اما پاسخ به دلیل نبود تأیید مستقل منتشر نمی‌شود."
+            "حل‌گر اجرا شد، اما پاسخ از سیاست راستی‌آزمایی عبور نکرد و منتشر نمی‌شود."
         ]
     return {
         "schema_version": "2.0",

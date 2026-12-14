@@ -402,7 +402,10 @@ def _constraint_names(expression: str, expected_symbols: set[str]) -> tuple[set[
 
 
 
-def typed_math_ir_v2_from_dict(payload: Mapping[str, Any]) -> TypedMathIRV2:
+def typed_math_ir_v2_from_dict(
+    payload: Mapping[str, Any],
+    source_lengths: Mapping[str, int] | None = None,
+) -> TypedMathIRV2:
     """Decode an untrusted JSON object into a typed IR v2 value.
 
     The JSON Schema is checked before constructing dataclasses. Unknown fields,
@@ -411,6 +414,19 @@ def typed_math_ir_v2_from_dict(payload: Mapping[str, Any]) -> TypedMathIRV2:
     """
     if not isinstance(payload, Mapping):
         raise ValueError("ir_payload_must_be_object")
+    has_source_spans = bool(payload.get("source_spans")) or any(
+        item.get("source_span") is not None
+        for group in ("quantities", "relations", "constraints")
+        for item in payload.get(group, [])
+    )
+    if has_source_spans and source_lengths is None:
+        raise ValueError("ir_source_lengths_required")
+    if source_lengths is not None and (
+        not isinstance(source_lengths, Mapping)
+        or any(not isinstance(key, str) or not key or type(value) is not int or value < 0
+               for key, value in source_lengths.items())
+    ):
+        raise ValueError("ir_source_lengths_invalid")
     schema = json.loads(IR_V2_SCHEMA_PATH.read_text(encoding="utf-8"))
     try:
         errors = list(Draft202012Validator(schema).iter_errors(dict(payload)))
@@ -486,7 +502,7 @@ def typed_math_ir_v2_from_dict(payload: Mapping[str, Any]) -> TypedMathIRV2:
     except (KeyError, TypeError, ValueError) as exc:
         raise ValueError("ir_payload_decode_failed") from exc
 
-    validation = validate_typed_ir_v2(result)
+    validation = validate_typed_ir_v2(result, source_lengths=source_lengths)
     if not validation.valid:
         raise ValueError("ir_semantic_validation_failed")
     return result

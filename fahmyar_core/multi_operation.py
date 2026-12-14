@@ -17,7 +17,7 @@ from .math_isolation import (
     MathIsolationTimeout, execute_isolated_math_request, public_execution_controls,
 )
 from .math_result_policy import assess_math_result, verification_payload
-from .typed_ir_v2 import TypedMathIRV2
+from .typed_ir_v2 import TypedMathIRV2, validate_typed_ir_v2
 from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
 
 MAX_DAG_NODES = 8
@@ -129,21 +129,33 @@ def _walk_bindings(value: Any, *, depth: int = 0, leaves: list[int] | None = Non
     raise DAGValidationError("dag_binding_leaf_must_be_reference")
 
 
-def _fingerprint(ir: TypedMathIRV2, nodes: list[dict[str, Any]]) -> str:
+def _fingerprint(
+    ir: TypedMathIRV2,
+    nodes: list[dict[str, Any]],
+    source_lengths: Mapping[str, int] | None = None,
+) -> str:
     payload = {
         "schema_version": ir.schema_version,
         "ir": ir.to_dict(),
         "nodes": nodes,
+        "source_lengths": dict(source_lengths or {}),
         "planner": "fahmyar-operation-dag/1.0",
     }
     encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def plan_operation_dag(ir: TypedMathIRV2, node_specs: list[dict[str, Any]]) -> DAGPlan:
+def plan_operation_dag(
+    ir: TypedMathIRV2,
+    node_specs: list[dict[str, Any]],
+    source_lengths: Mapping[str, int] | None = None,
+) -> DAGPlan:
     """Validate a bounded graph without executing any operation or persisting data."""
     if not isinstance(ir, TypedMathIRV2):
         raise DAGValidationError("typed_ir_v2_required")
+    ir_validation = validate_typed_ir_v2(ir, source_lengths=source_lengths)
+    if not ir_validation.valid:
+        raise DAGValidationError("dag_typed_ir_validation_failed")
     if not isinstance(node_specs, list) or not 1 <= len(node_specs) <= MAX_DAG_NODES:
         raise DAGValidationError("dag_node_count_out_of_range")
 
@@ -237,7 +249,8 @@ def plan_operation_dag(ir: TypedMathIRV2, node_specs: list[dict[str, Any]]) -> D
         if not uses_outputs:
             from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
             adapted = adapt_ir_v2_to_operation_input(
-                ir, node["operation"], node["field_bindings"], node["constants"]
+                ir, node["operation"], node["field_bindings"], node["constants"],
+                source_lengths=source_lengths,
             )
             if adapted.status != "ADAPTED":
                 raise DAGValidationError("dag_static_input_rejected:" + adapted.status.lower())
@@ -251,7 +264,7 @@ def plan_operation_dag(ir: TypedMathIRV2, node_specs: list[dict[str, Any]]) -> D
         })
 
     canonical_specs = [by_id[node_id] for node_id in sorted(by_id)]
-    fingerprint = _fingerprint(ir, canonical_specs)
+    fingerprint = _fingerprint(ir, canonical_specs, source_lengths)
     return DAGPlan(
         status="PLANNED",
         fingerprint=fingerprint,
@@ -269,11 +282,12 @@ def execute_operation_dag(
     confirmed: bool,
     request_id: str,
     cancellation_check: Callable[[], bool] | None = None,
+    source_lengths: Mapping[str, int] | None = None,
 ) -> dict[str, Any]:
     """Run each node in isolation; only PASS-verified outputs may feed successors."""
     if confirmed is not True:
         raise DAGValidationError("dag_confirmation_required")
-    plan = plan_operation_dag(ir, node_specs)
+    plan = plan_operation_dag(ir, node_specs, source_lengths=source_lengths)
     if not isinstance(fingerprint, str) or not hmac.compare_digest(plan.fingerprint, fingerprint):
         raise DAGValidationError("dag_fingerprint_mismatch")
     cancel_event = CANCELLATIONS.register(request_id)
@@ -331,6 +345,7 @@ def execute_operation_dag(
                 node["field_bindings"],
                 node["constants"],
                 node_outputs=outputs,
+                source_lengths=source_lengths,
             )
             if adapted.status != "ADAPTED" or adapted.data is None:
                 trace.append({

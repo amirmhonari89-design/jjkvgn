@@ -14,7 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator
 from jsonschema import Draft202012Validator
 import json
 
@@ -271,6 +271,7 @@ class IRV2MathRequest(BaseModel):
     ir: dict[str, Any]
     field_bindings: dict[str, Any]
     constants: dict[str, Any] = Field(default_factory=dict)
+    source_lengths: dict[str, StrictInt] = Field(default_factory=dict)
     confirmed: StrictBool = False
 
 
@@ -278,6 +279,7 @@ class MathDAGRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ir: dict[str, Any]
     nodes: list[dict[str, Any]] = Field(min_length=1, max_length=8)
+    source_lengths: dict[str, StrictInt] = Field(default_factory=dict)
     request_id: str = Field(pattern=r"^[A-Fa-f0-9-]{8,64}$")
     confirmed: StrictBool = False
     plan_fingerprint: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
@@ -333,6 +335,7 @@ class ChatExecuteIRV2Request(BaseModel):
     ir: dict[str, Any]
     field_bindings: dict[str, Any]
     constants: dict[str, Any] = Field(default_factory=dict)
+    source_lengths: dict[str, StrictInt] = Field(default_factory=dict)
     confirmed: StrictBool
 
 
@@ -532,11 +535,11 @@ def plan_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
     from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
 
     try:
-        ir = typed_math_ir_v2_from_dict(payload.ir)
+        ir = typed_math_ir_v2_from_dict(payload.ir, source_lengths=payload.source_lengths)
     except ValueError:
         raise HTTPException(status_code=422, detail="ساختار Typed Math IR v2 معتبر نیست.")
     adapted = adapt_ir_v2_to_operation_input(
-        ir, payload.operation, payload.field_bindings, payload.constants
+        ir, payload.operation, payload.field_bindings, payload.constants, source_lengths=payload.source_lengths
     )
     if adapted.status != "ADAPTED" or adapted.data is None:
         return {
@@ -549,7 +552,7 @@ def plan_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
         }
 
     plan = plan_typed_ir_v2_operation_request(
-        ir, payload.operation, payload.field_bindings, payload.constants
+        ir, payload.operation, payload.field_bindings, payload.constants, source_lengths=payload.source_lengths
     )
     if plan.get("status") != "planned":
         return {
@@ -582,18 +585,18 @@ def solve_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
     from .typed_ir_v2 import typed_math_ir_v2_from_dict
     from .typed_ir_v2_operation_adapter import adapt_ir_v2_to_operation_input
     try:
-        ir = typed_math_ir_v2_from_dict(payload.ir)
+        ir = typed_math_ir_v2_from_dict(payload.ir, source_lengths=payload.source_lengths)
     except ValueError:
         raise HTTPException(status_code=422, detail="ساختار Typed Math IR v2 معتبر نیست.")
 
     adapted = adapt_ir_v2_to_operation_input(
-        ir, payload.operation, payload.field_bindings, payload.constants
+        ir, payload.operation, payload.field_bindings, payload.constants, source_lengths=payload.source_lengths
     )
     if adapted.status != "ADAPTED" or adapted.data is None:
         raise HTTPException(status_code=422, detail="تبدیل معنایی IR v2 به ورودی عملیات موفق نبود.")
 
     plan = plan_typed_ir_v2_operation_request(
-        ir, payload.operation, payload.field_bindings, payload.constants
+        ir, payload.operation, payload.field_bindings, payload.constants, source_lengths=payload.source_lengths
     )
     if plan.get("status") != "planned":
         raise HTTPException(status_code=422, detail="Planner ورودی معنایی را نپذیرفت؛ محاسبه انجام نشد.")
@@ -640,8 +643,8 @@ def plan_math_dag_route(payload: MathDAGRequest) -> dict:
     from .typed_ir_v2 import typed_math_ir_v2_from_dict
 
     try:
-        ir = typed_math_ir_v2_from_dict(payload.ir)
-        plan = plan_operation_dag(ir, payload.nodes)
+        ir = typed_math_ir_v2_from_dict(payload.ir, source_lengths=payload.source_lengths)
+        plan = plan_operation_dag(ir, payload.nodes, source_lengths=payload.source_lengths)
     except ValueError as exc:
         code = getattr(exc, "code", "typed_ir_or_dag_invalid")
         raise HTTPException(status_code=422, detail=code) from exc
@@ -668,13 +671,14 @@ def solve_math_dag_route(payload: MathDAGRequest, request: Request) -> dict:
     if not payload.plan_fingerprint:
         raise HTTPException(status_code=400, detail="شناسهٔ یکپارچگی پیش‌نمایش Planner لازم است.")
     try:
-        ir = typed_math_ir_v2_from_dict(payload.ir)
+        ir = typed_math_ir_v2_from_dict(payload.ir, source_lengths=payload.source_lengths)
         result = execute_operation_dag(
             ir,
             payload.nodes,
             payload.plan_fingerprint,
             confirmed=payload.confirmed,
             request_id=_scoped_dag_request_id(request, payload.request_id),
+            source_lengths=payload.source_lengths,
         )
     except DAGValidationError as exc:
         raise HTTPException(status_code=422, detail=exc.code) from exc
