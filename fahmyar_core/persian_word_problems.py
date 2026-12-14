@@ -54,10 +54,10 @@ _PATTERNS = {
         rf"^(?P<name_a>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='a')}\s+(?P<ua>{_UNIT_PATTERN})\s+دارد\s+و\s+(?P<name_b>[\u0600-\u06FF]{{2,24}})\s+{_NUM.format(name='b')}\s+(?P<ub>{_UNIT_PATTERN})\s+دارد[؛،.]?\s*(?:روی\s*هم|در\s*مجموع|مجموعاً)\s*(?:چند|چقدر)\s*(?:{_UNIT_PATTERN}\s*)?(?:دارد|دارند)?[.!؟?]?$"
     ),
     "two_unknowns": re.compile(
-        rf"^عدد\\s+اول\\s+{_NUM.format(name='difference')}\\s*(?:واحد\\s+)?(?P<direction>بیشتر|کمتر)\\s+از\\s+عدد\\s+دوم\\s+است\\s+و\\s+مجموع\\s+(?:آن\\s+ها|آنها|شان)\\s+{_NUM.format(name='total')}\\s+است(?:[.!؟?]\\s*(?:دو\\s+عدد\\s+را\\s+پیدا\\s+کن|دو\\s+عدد\\s+چیست))?[.!؟?]?$"
+        rf"^عدد\s+اول\s+{_NUM.format(name='difference')}\s*(?:واحد\s+)?(?P<direction>بیشتر|کمتر)\s+از\s+عدد\s+دوم\s+است\s+و\s+مجموع\s+(?:آن\s+ها|آنها|شان)\s+{_NUM.format(name='total')}\s+است(?:[.!؟?]\s*(?:دو\s+عدد\s+را\s+پیدا\s+کن|دو\s+عدد\s+چیست))?[.!؟?]?$"
     ),
     "two_unknowns_sum_then_difference": re.compile(
-        rf"^(?:مجموع|جمع)\\s+دو\\s+عدد\\s+{_NUM.format(name='total')}\\s+است\\s+و\\s+عدد\\s+اول\\s+{_NUM.format(name='difference')}\\s*(?:واحد\\s+)?(?P<direction>بیشتر|کمتر)\\s+از\\s+عدد\\s+دوم\\s+است(?:[.!؟?]\\s*(?:دو\\s+عدد\\s+را\\s+پیدا\\s+کن|دو\\s+عدد\\s+چیست))?[.!؟?]?$"
+        rf"^(?:مجموع|جمع)\s+دو\s+عدد\s+{_NUM.format(name='total')}\s+است\s+و\s+عدد\s+اول\s+{_NUM.format(name='difference')}\s*(?:واحد\s+)?(?P<direction>بیشتر|کمتر)\s+از\s+عدد\s+دوم\s+است(?:[.!؟?]\s*(?:دو\s+عدد\s+را\s+پیدا\s+کن|دو\s+عدد\s+چیست))?[.!؟?]?$"
     ),}
 
 

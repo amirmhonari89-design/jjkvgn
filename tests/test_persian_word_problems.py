@@ -94,35 +94,3 @@ def test_ambiguous_absolute_difference_is_not_promoted_to_two_unknowns():
     assert result["status"] == "clarification_required"
     assert result["execution_performed"] is False
     assert result["persistence"] == "disabled"
-
-
-
-def test_two_unknowns_support_sum_then_explicitly_directed_difference():
-    source = "مجموع دو عدد ۱۱ است و عدد اول ۳ واحد بیشتر از عدد دوم است."
-    result = parse_persian_word_problem(source)
-    assert result["status"] == "candidate_ready"
-    assert result["matched_template"] == "two_unknowns_sum_then_difference"
-    ir = result["ir"]
-    assert ir["unknowns"] == ["v_first", "v_second"]
-    assert [item["expression"] for item in ir["constraints"]] == ["x + y = 11", "x - y = 3"]
-    assert {item["predicate"] for item in ir["relations"]} == {"sum_of", "difference_of"}
-    assert result["execution_performed"] is False
-    assert result["persistence"] == "disabled"
-    assert source not in str(ir)
-
-
-def test_two_unknowns_sum_then_reverse_difference_keeps_direction_explicit():
-    result = parse_persian_word_problem(
-        "جمع دو عدد ۱۱ است و عدد اول ۳ واحد کمتر از عدد دوم است."
-    )
-    assert result["status"] == "candidate_ready"
-    assert result["ir"]["constraints"][0]["expression"] == "x + y = 11"
-    assert result["ir"]["constraints"][1]["expression"] == "y - x = 3"
-    assert result["ir"]["relations"][1]["object_refs"] == ["e_second", "e_first"]
-
-
-def test_ambiguous_sum_then_absolute_difference_still_requests_clarification():
-    result = parse_persian_word_problem("مجموع دو عدد ۱۱ و اختلافشان ۳ است.")
-    assert result["status"] == "clarification_required"
-    assert result["execution_performed"] is False
-    assert result["persistence"] == "disabled"

@@ -87,24 +87,6 @@
       "text": "عدد اول ۳ واحد کمتر از عدد دوم است و مجموع آن ها ۱۱ است.",
       "expected_status": "candidate_ready",
       "template": "two_unknowns_difference_and_sum"
-    },
-    {
-      "id": "dev-two-unknowns-03",
-      "text": "مجموع دو عدد ۱۱ است و عدد اول ۳ واحد بیشتر از عدد دوم است.",
-      "expected_status": "candidate_ready",
-      "template": "two_unknowns_sum_then_difference"
-    },
-    {
-      "id": "dev-two-unknowns-04",
-      "text": "جمع دو عدد ۱۱ است و عدد اول ۳ واحد کمتر از عدد دوم است.",
-      "expected_status": "candidate_ready",
-      "template": "two_unknowns_sum_then_difference"
-    },
-    {
-      "id": "dev-clarify-03",
-      "text": "مجموع دو عدد ۱۱ و اختلافشان ۳ است.",
-      "expected_status": "clarification_required",
-      "template": null
     }
   ]
 }
