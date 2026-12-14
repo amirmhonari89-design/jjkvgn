@@ -31,7 +31,7 @@ from .learning import (
     generate_practice, get_hint, list_skills,
 )
 from .ops import operational_preflight
-from .planner import IR_VERSION, PLANNER_VERSION, plan_math_request
+from .planner import IR_VERSION, PLANNER_VERSION, plan_math_request, plan_typed_ir_v2_operation_request
 from .conversation import (ProposalError, chat_capabilities, propose_chat_turn, execute_chat_proposal)
 
 MAX_REQUEST_BODY_BYTES = 32768
@@ -515,12 +515,14 @@ def plan_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
             "persistence": "disabled",
         }
 
-    plan = plan_math_request({"operation": payload.operation, "data": adapted.data})
+    plan = plan_typed_ir_v2_operation_request(
+        ir, payload.operation, payload.field_bindings, payload.constants
+    )
     if plan.get("status") != "planned":
         return {
             "status": "planner_rejected",
             "operation": payload.operation,
-            "adapter_status": "ADAPTED",
+            "adapter_status": plan.get("semantic_adapter_status", "REJECTED"),
             "planner_code": plan.get("code", "planner_rejected"),
             "execution_performed": False,
             "persistence": "disabled",
@@ -557,7 +559,9 @@ def solve_math_ir_v2_route(payload: IRV2MathRequest) -> dict:
     if adapted.status != "ADAPTED" or adapted.data is None:
         raise HTTPException(status_code=422, detail="تبدیل معنایی IR v2 به ورودی عملیات موفق نبود.")
 
-    plan = plan_math_request({"operation": payload.operation, "data": adapted.data})
+    plan = plan_typed_ir_v2_operation_request(
+        ir, payload.operation, payload.field_bindings, payload.constants
+    )
     if plan.get("status") != "planned":
         raise HTTPException(status_code=422, detail="Planner ورودی معنایی را نپذیرفت؛ محاسبه انجام نشد.")
 
