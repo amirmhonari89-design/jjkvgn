@@ -277,6 +277,22 @@ class MathMultiPlanRequest(BaseModel):
     nodes: list[MultiOperationNodeInput] = Field(min_length=1, max_length=32)
 
 
+class MultiOperationBindingInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source_node: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,47}$")
+    source_path: Literal["result.exact"]
+    target_node: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,47}$")
+    target_field: Literal["expression"]
+    value_type: Literal["exact_number"]
+
+
+class MathMultiExecuteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    nodes: list[MultiOperationNodeInput] = Field(min_length=1, max_length=8)
+    bindings: list[MultiOperationBindingInput] = Field(default_factory=list, max_length=8)
+    confirm_execution: bool
+
+
 class PracticeGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     skill_id: str = Field(min_length=1, max_length=40)
@@ -486,6 +502,24 @@ def plan_multi_math_route(payload: MathMultiPlanRequest) -> dict:
     """Validate an explicit dependency graph; never execute or transfer node results."""
     from .multi_operation_planner import plan_multi_operation_request
     return plan_multi_operation_request(payload.model_dump())
+
+
+@app.post("/api/math/execute-multi")
+def execute_multi_math_route(payload: MathMultiExecuteRequest) -> dict:
+    """Execute a bounded, explicitly confirmed graph with verified exact-value bindings."""
+    if payload.confirm_execution is not True:
+        raise HTTPException(status_code=409, detail="برای اجرای DAG باید تأیید صریح ارسال شود.")
+    from .multi_operation_executor import execute_multi_operation_request
+    try:
+        return execute_multi_operation_request(payload.model_dump())
+    except MathIsolationBusy as exc:
+        raise HTTPException(status_code=503, detail="ظرفیت هم‌زمان موتور ریاضی تکمیل است.") from exc
+    except MathIsolationTimeout as exc:
+        raise HTTPException(status_code=504, detail="اجرای گراف از سقف زمان مجاز عبور کرد.") from exc
+    except MathIsolationInputError as exc:
+        raise HTTPException(status_code=413, detail="اندازه یا ساختار درخواست مجاز نیست.") from exc
+    except MathIsolationError as exc:
+        raise HTTPException(status_code=503, detail="پردازش ایزولهٔ موتور ریاضی در دسترس نیست.") from exc
 
 
 @app.post("/api/math/solve")
