@@ -264,6 +264,19 @@ class MathPlanRequest(BaseModel):
     data: dict[str, Any]
 
 
+class MultiOperationNodeInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    node_id: str = Field(pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,47}$")
+    operation: str = Field(min_length=1, max_length=80)
+    data: dict[str, Any]
+    depends_on: list[str] = Field(default_factory=list, max_length=32)
+
+
+class MathMultiPlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    nodes: list[MultiOperationNodeInput] = Field(min_length=1, max_length=32)
+
+
 class PracticeGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     skill_id: str = Field(min_length=1, max_length=40)
@@ -466,6 +479,13 @@ def interpret_fa_route(payload: InterpretFaRequest) -> dict:
 def plan_math_route(payload: MathPlanRequest) -> dict:
     """Preview a redacted typed-IR/solver plan without executing or persisting math."""
     return plan_math_request(payload.model_dump())
+
+
+@app.post("/api/math/plan-multi")
+def plan_multi_math_route(payload: MathMultiPlanRequest) -> dict:
+    """Validate an explicit dependency graph; never execute or transfer node results."""
+    from .multi_operation_planner import plan_multi_operation_request
+    return plan_multi_operation_request(payload.model_dump())
 
 
 @app.post("/api/math/solve")
