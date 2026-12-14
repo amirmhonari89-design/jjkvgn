@@ -923,31 +923,47 @@ def semantic_contract_coverage() -> dict[str,Any]:
     operations={}
     for name,contract in sorted(registry.items()):
         field_rules=set(_RULES.get(name,{}))
-        allowed_fields=set(contract["required"]) | set(contract["optional"])
-        missing=sorted(set(contract["required"])-field_rules)
+        required_fields=set(contract["required"])
+        optional_fields=set(contract["optional"])
+        allowed_fields=required_fields | optional_fields
+        missing=sorted(required_fields-field_rules)
+        unvalidated_optional=sorted(optional_fields-field_rules)
         unexpected=sorted(field_rules-allowed_fields)
         has_rule=name in _RULES and not missing and not unexpected
+        full_field_coverage=has_rule and not unvalidated_optional
         operations[name]={
             "status":"IMPLEMENTED" if has_rule else "NOT_IMPLEMENTED",
+            "field_coverage_status":"FULL" if full_field_coverage else "PARTIAL",
             "fields":_RULES.get(name,{}),
             "missing_required_fields":missing,
+            "unvalidated_optional_fields":unvalidated_optional,
             "unexpected_rule_fields":unexpected,
         }
     implemented=sum(item["status"]=="IMPLEMENTED" for item in operations.values())
+    fully_covered=sum(item["field_coverage_status"]=="FULL" for item in operations.values())
+    optional_gaps={name:item["unvalidated_optional_fields"] for name,item in operations.items()
+                   if item["unvalidated_optional_fields"]}
     unexpected_rules=sorted(set(_RULES)-set(registry))
     unexpected_fields={name:item["unexpected_rule_fields"] for name,item in operations.items() if item["unexpected_rule_fields"]}
+    required_status="PASS" if implemented==len(registry) and not unexpected_rules and not unexpected_fields else "FAIL"
+    full_status="PASS" if fully_covered==len(registry) and required_status=="PASS" else "PARTIAL"
     return {
         "schema":"fahmyar.semantic_operation_contract_coverage",
-        "version":"1.0.0",
+        "version":"1.1.0",
         "operation_count":len(registry),
         "semantic_contract_implemented_count":implemented,
         "semantic_contract_not_implemented_count":len(registry)-implemented,
+        "full_declared_field_coverage_count":fully_covered,
+        "partial_declared_field_coverage_count":len(registry)-fully_covered,
+        "unvalidated_optional_fields":optional_gaps,
         "unexpected_semantic_rules":unexpected_rules,
         "unexpected_rule_fields":unexpected_fields,
-        "required_field_coverage_status":"PASS" if implemented==len(registry) and not unexpected_rules and not unexpected_fields else "FAIL",
+        "required_field_coverage_status":required_status,
+        "all_declared_field_coverage_status":full_status,
         "operations":operations,
         "non_claims":[
             "field validation is not a mathematical correctness proof",
+            "optional-field gaps are reported separately and are not silently treated as validated",
             "semantic preconditions do not replace independent result verification",
             "solver execution and independent verification remain separate",
         ],

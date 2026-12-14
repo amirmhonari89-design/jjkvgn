@@ -114,6 +114,22 @@ class SemanticOperationContractTests(unittest.TestCase):
         )
         self.assertEqual(autonomous.status,"PASS")
 
+    def test_coverage_reports_unvalidated_optional_fields_separately(self):
+        from fahmyar_core.semantic_contracts import semantic_contract_coverage
+        report = semantic_contract_coverage()
+        self.assertEqual(report["operation_count"], 126)
+        self.assertEqual(report["required_field_coverage_status"], "PASS")
+        self.assertIn(report["all_declared_field_coverage_status"], {"PASS", "PARTIAL"})
+        for operation, record in report["operations"].items():
+            self.assertIn("unvalidated_optional_fields", record)
+            self.assertIn("field_coverage_status", record)
+            self.assertTrue(set(record["unvalidated_optional_fields"]).issubset(
+                set(record["fields"]) | set(
+                    __import__("fahmyar_core.contracts", fromlist=["get_operation_contract"])
+                    .get_operation_contract(operation)["optional"]
+                )
+            ))
+
     def test_equation_systems_reject_undeclared_symbols_without_requiring_square_systems(self):
         good=validate_operation_semantics(
             "school.solve_system", {"equations":["x+y=3","x-y=1"],"variables":["x","y"]}
