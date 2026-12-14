@@ -3870,10 +3870,8 @@ def _verify_batch10(operation, data, result):
                 ("independent_series_recomputation", "expansion_order_check", "expansion_variable_check", "expansion_point_check"),
                 {"expected_series": sp.sstr(expected)}, "series_result_mismatch")
 
-        # LINEAR ODE: no initial-condition cases are claimed verified in this batch.
+        # LINEAR ODE: verify general solutions and a bounded regular IVP subset.
         if operation == "differential_equations.solve_linear_ode":
-            if data.get("initial_conditions") is not None:
-                raise ValueError("ode_initial_condition_verification_out_of_scope")
             independent = _var(data["independent"])
             dependent_name = data["dependent"]
             if not isinstance(dependent_name, str) or not re.fullmatch(r"[A-Za-z]{1,3}", dependent_name):
@@ -3932,7 +3930,6 @@ def _verify_batch10(operation, data, result):
             equation_ok = result.get("equation") == sp.sstr(expected_equation)
             order_ok = result.get("order") == highest
             flag_ok = result.get("verified_by_substitution") is True
-            constants_flag_ok = result.get("constants_are_arbitrary_when_unconstrained") is True
             constants = sorted(
                 [symbol for symbol in candidate.free_symbols if re.fullmatch(r"C[0-9]+", str(symbol))],
                 key=str,
@@ -3940,6 +3937,107 @@ def _verify_batch10(operation, data, result):
             unexpected_symbols = candidate.free_symbols - {independent} - set(constants)
             if unexpected_symbols:
                 raise ValueError("unexpected_ode_solution_symbols")
+
+            raw_initial_conditions = data.get("initial_conditions")
+            if raw_initial_conditions is not None:
+                checks = (
+                    "original_ode_reconstruction",
+                    "solution_substitution_residual_zero",
+                    "complete_initial_condition_orders",
+                    "single_finite_real_initial_point",
+                    "polynomial_coefficient_regularity",
+                    "nonzero_leading_coefficient_at_initial_point",
+                    "initial_value_substitution",
+                    "no_arbitrary_constants_after_initial_conditions",
+                )
+                if not isinstance(raw_initial_conditions, list) or highest < 1:
+                    return VerificationResult("unknown", verifier_id, checks,
+                        ("initial_condition_shape_or_ode_order_out_of_scope",))
+                if len(raw_initial_conditions) != highest:
+                    return VerificationResult("unknown", verifier_id, checks,
+                        ("complete_initial_condition_set_required",))
+
+                parsed_conditions = []
+                seen_orders: set[int] = set()
+                initial_point = None
+                for item in raw_initial_conditions:
+                    if not isinstance(item, dict) or set(item) != {"order", "point", "value"}:
+                        return VerificationResult("unknown", verifier_id, checks,
+                            ("initial_condition_record_out_of_scope",))
+                    condition_order = strict_integer(item["order"])
+                    if condition_order < 0 or condition_order >= highest or condition_order in seen_orders:
+                        return VerificationResult("unknown", verifier_id, checks,
+                            ("initial_condition_orders_incomplete_or_duplicate",))
+                    seen_orders.add(condition_order)
+                    point_value = parse(str(item["point"]))
+                    prescribed_value = parse(str(item["value"]))
+                    if (
+                        point_value.free_symbols or point_value.is_number is not True
+                        or point_value.is_real is not True or point_value.is_finite is not True
+                        or prescribed_value.free_symbols or prescribed_value.is_number is not True
+                        or prescribed_value.is_real is not True or prescribed_value.is_finite is not True
+                    ):
+                        return VerificationResult("unknown", verifier_id, checks,
+                            ("initial_conditions_must_be_finite_real_constants",))
+                    if initial_point is None:
+                        initial_point = point_value
+                    elif sp.simplify(point_value - initial_point) != 0:
+                        return VerificationResult("unknown", verifier_id, checks,
+                            ("initial_conditions_must_share_one_point",))
+                    parsed_conditions.append((condition_order, point_value, prescribed_value))
+
+                if seen_orders != set(range(highest)):
+                    return VerificationResult("unknown", verifier_id, checks,
+                        ("initial_condition_orders_incomplete",))
+
+                # Restrict uniqueness claims to regular linear ODEs: polynomial
+                # coefficients/RHS and a nonzero leading coefficient at x0.
+                coefficient_by_order: dict[int, Any] = {}
+                for term in terms:
+                    term_order = strict_integer(term["order"])
+                    coefficient = parse(str(term["coefficient"]))
+                    if not coefficient.is_polynomial(independent):
+                        return VerificationResult("unknown", verifier_id, checks,
+                            ("ode_coefficient_not_polynomial",))
+                    coefficient_by_order[term_order] = (
+                        coefficient_by_order.get(term_order, sp.Integer(0)) + coefficient
+                    )
+                if not rhs.is_polynomial(independent):
+                    return VerificationResult("unknown", verifier_id, checks,
+                        ("ode_rhs_not_polynomial",))
+                leading = coefficient_by_order.get(highest, sp.Integer(0))
+                leading_at_point = sp.simplify(leading.subs(independent, initial_point))
+                if (leading_at_point == 0 or leading_at_point.is_real is not True
+                        or leading_at_point.is_finite is not True):
+                    return VerificationResult("unknown", verifier_id, checks,
+                        ("ode_leading_coefficient_not_regular_at_initial_point",))
+
+                initial_checks = []
+                for condition_order, point_value, prescribed_value in parsed_conditions:
+                    derivative_value = sp.diff(candidate, independent, condition_order).subs(
+                        independent, point_value
+                    )
+                    initial_checks.append(sp.simplify(derivative_value - prescribed_value) == 0)
+                initial_values_ok = all(initial_checks)
+                no_constants_ok = not constants and candidate.free_symbols <= {independent}
+                constants_flag_ok = result.get("constants_are_arbitrary_when_unconstrained") is False
+                ok = (equation_ok and residual_ok and order_ok and flag_ok
+                      and constants_flag_ok and initial_values_ok and no_constants_ok)
+                return decision(
+                    ok, checks,
+                    {
+                        "equation_match": equation_ok,
+                        "substitution_residual_zero": residual_ok,
+                        "initial_condition_count": len(parsed_conditions),
+                        "initial_values_match": initial_values_ok,
+                        "initial_value_checks": initial_checks,
+                        "leading_coefficient_at_initial_point_nonzero": True,
+                        "no_arbitrary_constants": no_constants_ok,
+                    },
+                    "ode_initial_value_solution_or_condition_mismatch",
+                )
+
+            constants_flag_ok = result.get("constants_are_arbitrary_when_unconstrained") is True
             constant_count_ok = len(constants) == highest
             affine_ok = True
             for first in constants:

@@ -19,8 +19,14 @@ if str(ROOT) not in sys.path:
 
 from fahmyar_core.advanced_math import ADVANCED_OPERATIONS
 from fahmyar_core.contracts import load_operation_contract_registry
-from fahmyar_core.math_workbench import OPERATIONS, supported_math_operations
+from fahmyar_core.math_workbench import OPERATIONS, solve_math_request, supported_math_operations
 from fahmyar_core.semantic_contracts import _RULES
+from fahmyar_core.verification import verify_math_result
+
+_TESTS_DIR = ROOT / "tests"
+if str(_TESTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_TESTS_DIR))
+from test_planner import _sample_data_for_contract
 
 VERIFY_PATH = ROOT / "fahmyar_core" / "verification.py"
 BATCH11_PATH = ROOT / "fahmyar_core" / "verification_batch11.py"
@@ -216,6 +222,59 @@ def _test_literal_signals(operation_names: set[str]) -> dict[str, int]:
     return counts
 
 
+def _runtime_operation_evidence(operation: str, required_fields: list[str]) -> dict[str, Any]:
+    """Run one bounded synthetic sample and record the actual verifier state.
+
+    The sample is synthetic and sourced from the CI operation fixture. A PASS is
+    evidence for this one case only, never a proof for all branches or inputs.
+    """
+    try:
+        sample = _sample_data_for_contract(required_fields, operation)
+        solved = solve_math_request({"operation": operation, "data": sample})
+    except Exception:
+        return {
+            "solver_status": "FAIL",
+            "verifier_status": "NOT_RUN",
+            "verifier_id": "not_run_after_solver_exception",
+            "verifier_check_count": 0,
+            "verifier_reason_count": 1,
+        }
+
+    if not isinstance(solved, dict) or solved.get("status") != "solved":
+        return {
+            "solver_status": "FAIL",
+            "verifier_status": "NOT_RUN",
+            "verifier_id": "not_run_solver_did_not_solve",
+            "verifier_check_count": 0,
+            "verifier_reason_count": 1,
+        }
+
+    try:
+        verdict = verify_math_result(operation, sample, solved)
+        status = str(verdict.status).lower()
+        mapped = {
+            "pass": "PASS",
+            "fail": "FAIL",
+            "unknown": "UNKNOWN",
+            "not_run": "NOT_RUN",
+        }.get(status, "UNKNOWN")
+        return {
+            "solver_status": "PASS",
+            "verifier_status": mapped,
+            "verifier_id": str(verdict.verifier_id),
+            "verifier_check_count": len(verdict.checks),
+            "verifier_reason_count": len(verdict.reasons),
+        }
+    except Exception:
+        return {
+            "solver_status": "PASS",
+            "verifier_status": "FAIL",
+            "verifier_id": "verifier_exception",
+            "verifier_check_count": 0,
+            "verifier_reason_count": 1,
+        }
+
+
 def build_report() -> dict[str, Any]:
     operation_records = {item["operation"]: item for item in supported_math_operations()}
     contracts = load_operation_contract_registry()["operations"]
@@ -250,8 +309,19 @@ def build_report() -> dict[str, Any]:
             "evidence_scope": "runtime_registry_and_source_location_only",
         }
         route = routes.get(name)
+        runtime_evidence = _runtime_operation_evidence(name, contract["required"])
         rows[name] = {
             "domain": metadata["domain"],
+            "runtime_solver_status": runtime_evidence["solver_status"],
+            "runtime_verifier_status": runtime_evidence["verifier_status"],
+            "runtime_verifier_id": runtime_evidence["verifier_id"],
+            "runtime_verifier_check_count": runtime_evidence["verifier_check_count"],
+            "runtime_verifier_reason_count": runtime_evidence["verifier_reason_count"],
+            "runtime_case_status": (
+                "FAIL" if runtime_evidence["solver_status"] == "FAIL" or runtime_evidence["verifier_status"] == "FAIL"
+                else "PASS" if runtime_evidence["solver_status"] == "PASS" and runtime_evidence["verifier_status"] == "PASS"
+                else "UNKNOWN"
+            ),
             "runtime_solver_smoke_test": "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_valid_samples_reach_real_solver_and_no_verifier_fails" in (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED",
             "empty_payload_rejection_test": "DEFINED_IN_CI_FOR_ALL_126" if "test_all_126_registered_handlers_reject_empty_payloads" in (ROOT / "tests" / "test_planner.py").read_text(encoding="utf-8") else "NOT_DEFINED",
             "test_matrix_scope": (
@@ -329,6 +399,15 @@ def build_report() -> dict[str, Any]:
         "operations_with_optional_field_null_rejection_test": sum(
             r["optional_field_null_rejection_test"] == "DEFINED_IN_CI_FOR_ALL_126" for r in rows.values()
         ),
+        "runtime_solver_pass_count": sum(r["runtime_solver_status"] == "PASS" for r in rows.values()),
+        "runtime_solver_fail_count": sum(r["runtime_solver_status"] == "FAIL" for r in rows.values()),
+        "runtime_verifier_pass_count": sum(r["runtime_verifier_status"] == "PASS" for r in rows.values()),
+        "runtime_verifier_fail_count": sum(r["runtime_verifier_status"] == "FAIL" for r in rows.values()),
+        "runtime_verifier_unknown_count": sum(r["runtime_verifier_status"] == "UNKNOWN" for r in rows.values()),
+        "runtime_verifier_not_run_count": sum(r["runtime_verifier_status"] == "NOT_RUN" for r in rows.values()),
+        "runtime_case_pass_count": sum(r["runtime_case_status"] == "PASS" for r in rows.values()),
+        "runtime_case_fail_count": sum(r["runtime_case_status"] == "FAIL" for r in rows.values()),
+        "runtime_case_unknown_count": sum(r["runtime_case_status"] == "UNKNOWN" for r in rows.values()),
     }
     hard_pass = (
         len(rows) == 126 and names == contract_names and not (names - handler_names)
@@ -346,6 +425,7 @@ def build_report() -> dict[str, Any]:
             "test_literal_signal": "A literal operation name in a test file is only a traceability hint, not a test-case matrix.",
             "handler_source_evidence": "Runtime callable names and source locations establish traceability only; they do not prove that every handler branch or invariant was manually reviewed.",
             "unknown_policy": "Unproven verifier branches must remain UNKNOWN; do not promote them to PASS.",
+            "runtime_verifier_case": "One synthetic CI sample per operation; PASS is not a proof over all input branches.",
         },
         "operations": rows,
     }
@@ -359,15 +439,15 @@ def _markdown(report: dict[str, Any]) -> str:
         "",
         "این ماتریس، مسیر handler و verifier را از اثبات صحت ریاضی جدا می‌کند. وجود مسیر در کد یا نام عملیات در تست، به‌تنهایی اثبات مستقل نیست.",
         "",
-        "| عملیات | Handler | تابع واقعی | محل سورس | قواعد الزامی جاافتاده | optional جاافتاده | verifier | وضعیت |",
-        "|---|---|---|---|---:|---:|---|---|",
+        "| عملیات | Handler | تابع واقعی | محل سورس | قواعد الزامی جاافتاده | optional جاافتاده | verifier ایستا | runtime verifier | وضعیت |",
+        "|---|---|---|---|---:|---:|---|---|---|",
     ]
     for name, row in report["operations"].items():
         lines.append(
             f"| {name} | {row['handler_registry']} | {row['handler_callable']} "
             f"| {row['handler_source_file']}:{row['handler_source_line']} | {len(row['missing_required_field_rules'])} "
             f"| {len(row['optional_fields_missing_detectable_validation'])} | {row['verifier_route_static_signal']} "
-            f"| **{row['review_status']}** |"
+            f"| {row['runtime_verifier_status']} | **{row['review_status']}** |"
         )
     lines.extend(["", "## خلاصه", ""])
     for key, value in report["summary"].items():
@@ -406,9 +486,14 @@ def main() -> int:
         f"verifier_route_signals={summary['operations_with_verifier_route_static_signal']};"
         f"runtime_smoke={summary['operations_with_runtime_solver_smoke_test']}/126;"
         f"empty_payload={summary['operations_with_empty_payload_rejection_test']}/126;"
+        f"runtime_verifier_pass={summary['runtime_verifier_pass_count']};"
+        f"runtime_verifier_fail={summary['runtime_verifier_fail_count']};"
+        f"runtime_verifier_unknown={summary['runtime_verifier_unknown_count']};"
+        f"runtime_verifier_not_run={summary['runtime_verifier_not_run_count']};"
         "boundary_inconsistent_matrices=PARTIAL;status=PARTIAL_NOT_RELEASE_READY"
     )
-    return 0 if report["hard_registry_invariants"] == "PASS" else 1
+    runtime_failures = summary["runtime_solver_fail_count"] + summary["runtime_verifier_fail_count"]
+    return 0 if report["hard_registry_invariants"] == "PASS" and runtime_failures == 0 else 1
 
 
 if __name__ == "__main__":
