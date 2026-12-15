@@ -96,6 +96,24 @@ def test_ui_static_assets_and_security_headers_are_served():
     assert page.headers["referrer-policy"] == "no-referrer"
 
 
+def test_cognitive_experience_and_locally_hosted_scene_assets_are_served():
+    page = client.get("/cognitive")
+    assert page.status_code == 200
+    assert 'lang="fa" dir="rtl"' in page.text
+    assert 'src="/static/cognitive/app.js"' in page.text
+    assert 'src="/static/cognitive/audio.js"' in page.text
+    assert 'src="/static/cognitive/scene.js"' in page.text
+    assert "https://" not in page.text
+
+    for asset in ("experience.css", "audio.js", "scene.js", "scene-engine.min.js", "multimodal.js"):
+        response = client.get(f"/static/cognitive/{asset}")
+        assert response.status_code == 200
+
+    status = client.get("/api/cognitive/status")
+    assert status.status_code == 200
+    assert status.json()["persistent_storage"] is False
+
+
 def test_api_responses_are_not_cacheable():
     response = client.get("/api/health")
     assert response.status_code == 200

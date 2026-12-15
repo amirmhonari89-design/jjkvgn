@@ -231,6 +231,7 @@
 
   function endAmbient(state) {
     dispatchAmbient(state);
+    if (state === 'success' || state === 'error') window.FahmyarAudio?.playCue(state);
     window.clearTimeout(successTimer);
     successTimer = window.setTimeout(() => {
       dispatchAmbient(input === document.activeElement ? 'focused' : 'idle');
@@ -330,6 +331,7 @@
     const controller = new AbortController();
     activeController = controller;
     appendMessage('user', message, { forceScroll: true });
+    window.FahmyarAudio?.playCue('send');
     input.value = '';
     resizeInput();
     closeSidebar();

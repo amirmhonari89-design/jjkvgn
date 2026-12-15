@@ -1,0 +1,14 @@
+{
+  "name": "fahmyar-cognitive-scene",
+  "private": true,
+  "description": "Locally served real-time 3D renderer for the FAHMYAR cognitive interface",
+  "scripts": {
+    "build:scene": "esbuild fahmyar_core/assets/web/cognitive/scene-engine.js --bundle --minify --format=esm --outfile=fahmyar_core/assets/web/cognitive/scene-engine.min.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

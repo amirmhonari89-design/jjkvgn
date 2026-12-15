@@ -109,7 +109,7 @@
   function setMotionEnabled(enabled) {
     const safe = Boolean(enabled) && !prefersReduced?.matches;
     root.classList.toggle('fy-motion-paused', !safe);
-    document.querySelectorAll('.fy-switch').forEach((node) => node.setAttribute('aria-checked', String(safe)));
+    document.getElementById('ambientMotionToggle')?.setAttribute('aria-checked', String(safe));
     try { localStorage.setItem('fahmyar-ambient-motion', enabled ? 'on' : 'off'); } catch (_) { /* Storage is optional. */ }
   }
   let savedMotion = true;
@@ -131,6 +131,7 @@
     dialogContent.innerHTML = html;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    window.dispatchEvent(new CustomEvent('fahmyar:settings-open'));
   };
 
   document.getElementById('openSettings')?.addEventListener('click', () => {
@@ -141,6 +142,7 @@
         <button type="button" data-set-theme="dark" class="fy-theme-option"><span class="fy-theme-swatch dark"></span><strong>تاریک</strong><small>سرمه‌ای و فیروزه‌ای</small></button>
       </div>
       <div class="fy-motion-setting"><div><strong>حرکت‌های محیطی</strong><small>نورپردازی و ریزحرکت‌های ظریف رابط</small></div><button id="ambientMotionToggle" type="button" class="fy-switch" role="switch" aria-checked="${!root.classList.contains('fy-motion-paused')}"><span></span></button></div>
+      <div class="fy-audio-setting"><div><strong>صدای محیط</strong><small>لایه‌های صوتی آرام و ساخته‌شده با Web Audio؛ خاموش تا انتخاب شما</small></div><div class="fy-audio-control"><button id="fyAudioMute" class="fy-switch" type="button" role="switch" aria-checked="false" aria-label="بی‌صداکردن صدا"><span></span></button><label for="fyAudioVolume">بلندی</label><input id="fyAudioVolume" type="range" min="0" max="100" step="1" value="18" aria-label="بلندی صدای محیط"><output id="fyAudioVolumeOutput" for="fyAudioVolume">۱۸٪</output></div></div>
     `);
     dialogContent.querySelector('#ambientMotionToggle')?.addEventListener('click', (event) => {
       const button = event.currentTarget;
