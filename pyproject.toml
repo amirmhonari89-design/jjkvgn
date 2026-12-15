@@ -25,7 +25,7 @@ postgres = ["psycopg[binary]>=3.1,<4.0"]
 include = ["fahmyar_core*"]
 
 [tool.setuptools.package-data]
-fahmyar_core = ["assets/schemas/*.json", "assets/web/*.html", "assets/web/*.js", "assets/web/*.css", "assets/web/cognitive/*.html", "assets/web/cognitive/*.js", "assets/web/cognitive/*.css"]
+fahmyar_core = ["assets/schemas/*.json", "assets/web/*.html", "assets/web/*.js", "assets/web/*.css", "assets/web/cognitive/*.html", "assets/web/cognitive/*.js", "assets/web/cognitive/*.css", "assets/web/cognitive/vendor/*.js", "assets/web/cognitive/vendor/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
