@@ -16,6 +16,96 @@
 
   if (!shell || !sidebar || !welcome || !messageList) return;
 
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const audioSetting = { context: null, enabled: false, volume: 0.42, master: null, state: 'idle' };
+  try {
+    const storedVolume = localStorage.getItem('fahmyar-sound-volume');
+    if (storedVolume !== null && Number.isFinite(Number(storedVolume))) {
+      audioSetting.volume = Math.min(1, Math.max(0, Number(storedVolume)));
+    }
+  } catch (_) { /* Storage is optional. */ }
+
+  function applyAudioLevel() {
+    if (!audioSetting.master || !audioSetting.context) return;
+    const gains = { thinking: 1.25, streaming: 1.12, focused: 0.78, success: 1.05, error: 0.66, offline: 0.62, 'provider-disabled': 0.68 };
+    const scale = audioSetting.enabled ? 0.018 * audioSetting.volume * (gains[audioSetting.state] || 0.82) : 0;
+    audioSetting.master.gain.setTargetAtTime(scale, audioSetting.context.currentTime, 0.22);
+  }
+
+  async function setAudioEnabled(enabled, statusNode, button) {
+    if (enabled && !AudioContext) {
+      if (statusNode) statusNode.textContent = 'این مرورگر از Web Audio پشتیبانی نمی‌کند.';
+      return;
+    }
+    if (enabled) {
+      try {
+        if (!audioSetting.context) {
+          audioSetting.context = new AudioContext();
+          audioSetting.master = audioSetting.context.createGain();
+          audioSetting.master.gain.value = 0;
+          audioSetting.master.connect(audioSetting.context.destination);
+          const low = audioSetting.context.createOscillator();
+          const high = audioSetting.context.createOscillator();
+          const filter = audioSetting.context.createBiquadFilter();
+          low.type = 'triangle';
+          low.frequency.value = 110;
+          high.type = 'sine';
+          high.frequency.value = 164.81;
+          filter.type = 'lowpass';
+          filter.frequency.value = 520;
+          low.connect(filter);
+          high.connect(filter);
+          filter.connect(audioSetting.master);
+          low.start();
+          high.start();
+        }
+        await audioSetting.context.resume();
+        audioSetting.enabled = true;
+        if (statusNode) statusNode.textContent = 'صدای محیطی روشن است و فقط در همین صفحه پخش می‌شود.';
+      } catch (error) {
+        audioSetting.enabled = false;
+        if (statusNode) statusNode.textContent = 'فعال‌سازی صدا انجام نشد؛ اجازهٔ مرورگر را بررسی کن.';
+      }
+    } else {
+      audioSetting.enabled = false;
+      if (statusNode) statusNode.textContent = 'صدا خاموش است.';
+    }
+    if (button) button.setAttribute('aria-checked', String(audioSetting.enabled));
+    if (!audioSetting.enabled && audioSetting.context?.state === 'running') {
+      await audioSetting.context.suspend();
+    }
+    applyAudioLevel();
+  }
+
+  function playUiCue() {
+    if (!audioSetting.enabled || !audioSetting.context || audioSetting.volume === 0) return;
+    const context = audioSetting.context;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const start = context.currentTime;
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(660, start);
+    oscillator.frequency.exponentialRampToValueAtTime(520, start + 0.075);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.008 * audioSetting.volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.095);
+    oscillator.connect(gain);
+    gain.connect(audioSetting.master);
+    oscillator.start(start);
+    oscillator.stop(start + 0.1);
+  }
+
+  function makeAudioSettings() {
+    return `
+      <section class="fy-audio-setting" aria-label="تنظیمات صدا">
+        <div class="fy-audio-setting-head"><div><strong>صدای محیطی</strong><small>صدای ظریف و نشانه‌های کوتاه رابط</small></div>
+          <button id="fyAudioToggle" type="button" class="fy-switch" role="switch" aria-checked="false" aria-label="روشن یا خاموش کردن صدا"><span></span></button>
+        </div>
+        <label for="fyAudioVolume">بلندی صدا <input id="fyAudioVolume" type="range" min="0" max="1" step="0.01" value="${audioSetting.volume}" aria-valuetext="${Math.round(audioSetting.volume * 100)} درصد"></label>
+        <p class="fy-audio-status" id="fyAudioStatus" role="status" aria-live="polite">${AudioContext ? 'صدا خاموش است. برای فعال‌سازی، کلید را روشن کن.' : 'این مرورگر از Web Audio پشتیبانی نمی‌کند.'}</p>
+      </section>`;
+  }
+
   const stateLabels = {
     idle: 'آمادهٔ دریافت پیام',
     focused: 'در انتظار پیام شما',
@@ -54,7 +144,11 @@
 
   window.addEventListener('fahmyar:ambient', (event) => {
     const state = event.detail?.state;
-    if (state) setAmbientState(state, event.detail);
+    if (state) {
+      setAmbientState(state, event.detail);
+      audioSetting.state = state;
+      applyAudioLevel();
+    }
   });
 
   const updateScreenMode = () => {
@@ -109,7 +203,7 @@
   function setMotionEnabled(enabled) {
     const safe = Boolean(enabled) && !prefersReduced?.matches;
     root.classList.toggle('fy-motion-paused', !safe);
-    document.querySelectorAll('.fy-switch').forEach((node) => node.setAttribute('aria-checked', String(safe)));
+    document.querySelectorAll('.fy-motion-setting .fy-switch').forEach((node) => node.setAttribute('aria-checked', String(safe)));
     try { localStorage.setItem('fahmyar-ambient-motion', enabled ? 'on' : 'off'); } catch (_) { /* Storage is optional. */ }
   }
   let savedMotion = true;
@@ -141,6 +235,7 @@
         <button type="button" data-set-theme="dark" class="fy-theme-option"><span class="fy-theme-swatch dark"></span><strong>تاریک</strong><small>سرمه‌ای و فیروزه‌ای</small></button>
       </div>
       <div class="fy-motion-setting"><div><strong>حرکت‌های محیطی</strong><small>نورپردازی و ریزحرکت‌های ظریف رابط</small></div><button id="ambientMotionToggle" type="button" class="fy-switch" role="switch" aria-checked="${!root.classList.contains('fy-motion-paused')}"><span></span></button></div>
+      ${makeAudioSettings()}
     `);
     dialogContent.querySelector('#ambientMotionToggle')?.addEventListener('click', (event) => {
       const button = event.currentTarget;
@@ -148,6 +243,17 @@
     });
     const switchNode = dialogContent.querySelector('#ambientMotionToggle');
     if (switchNode) switchNode.setAttribute('aria-checked', String(!root.classList.contains('fy-motion-paused')));
+    const audioToggle = dialogContent.querySelector('#fyAudioToggle');
+    const audioStatus = dialogContent.querySelector('#fyAudioStatus');
+    const volume = dialogContent.querySelector('#fyAudioVolume');
+    audioToggle?.addEventListener('click', () => setAudioEnabled(!audioSetting.enabled, audioStatus, audioToggle));
+    if (audioToggle) audioToggle.setAttribute('aria-checked', String(audioSetting.enabled));
+    volume?.addEventListener('input', () => {
+      audioSetting.volume = Number(volume.value);
+      volume.setAttribute('aria-valuetext', `${Math.round(audioSetting.volume * 100)} درصد`);
+      try { localStorage.setItem('fahmyar-sound-volume', String(audioSetting.volume)); } catch (_) { /* Storage is optional. */ }
+      applyAudioLevel();
+    });
   });
 
   document.getElementById('openAbout')?.addEventListener('click', () => {
@@ -164,6 +270,7 @@
   });
 
   document.addEventListener('click', (event) => {
+    if (event.target.closest('button:not(#fyAudioToggle)')) playUiCue();
     const themeButton = event.target.closest('[data-set-theme]');
     if (themeButton) {
       setTheme(themeButton.dataset.setTheme);

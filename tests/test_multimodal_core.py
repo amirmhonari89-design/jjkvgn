@@ -304,6 +304,8 @@ def test_wheel_package_data_includes_nested_cognitive_assets():
     assert '"assets/web/cognitive/*.html"' in pyproject
     assert '"assets/web/cognitive/*.js"' in pyproject
     assert '"assets/web/cognitive/*.css"' in pyproject
+    assert '"assets/web/cognitive/vendor/*.js"' in pyproject
+    assert '"assets/web/cognitive/vendor/*.txt"' in pyproject
 
 
 def test_existing_math_tool_stays_available_without_provider():
